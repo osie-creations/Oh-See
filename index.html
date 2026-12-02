@@ -4,31 +4,895 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Oh-See</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Oh-See">
-<meta name="theme-color" content="#3d5a2c">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#4b6838">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-html,body{margin:0;height:100%}
-body{display:grid;place-items:center;background:#f6f1f5;color:#2a2330;font:17px/1.5 -apple-system,system-ui,sans-serif;text-align:center;padding:24px}
-img{width:120px;height:120px;border-radius:26px;box-shadow:0 10px 30px rgba(60,40,70,.2)}
-h1{font:600 44px/1 Georgia,serif;margin:20px 0 4px}
-p{margin:0 0 20px;color:#4b6838;font-style:italic;font-family:Georgia,serif;font-size:20px}
-a{display:inline-block;background:#4b6838;color:#fff;text-decoration:none;padding:14px 26px;border-radius:12px;font-weight:600}
-small{display:block;margin-top:16px;color:#6c6173;font-size:14px;max-width:320px}
+/* VOICE work tool with a storybook finish: calm, elegant, dense where it matters
+   IDEA a pastel high street at winter dusk; each tab a lit shopfront, Nova the shopkeeper
+   PICTURE illustrated row of gabled townhouses (pink, lilac, sage) with gold-lit windows and falling gold dots
+   COLOUR lilac-mist ground, moss green lead, loosestrife magenta accent, gold for light; night = pond at dusk
+   TYPE Cormorant Garamond display + Jost text
+   LAYOUT laptop: title left, street right, tabs beneath, then two-column home; phone: title, street strip, scrolling tabs, one column */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f1f5,#141814);
+--panel:light-dark(#fffdfe,#1d221d);
+--tint:light-dark(#efe6f1,#262b25);
+--ink:light-dark(#2a2330,#efe8f1);
+--mute:light-dark(#6c6173,#b3a9b8);
+--line:light-dark(#e3d8e5,#343a33);
+--moss:light-dark(#4b6838,#a3c28b);
+--moss2:light-dark(#e3ead9,#2a3424);
+--mag:light-dark(#a8407f,#e48cc2);
+--gold:light-dark(#a87418,#e2b75c);
+--lil:light-dark(#8a6aa3,#c7b0d9);
+--sage:light-dark(#4f7f86,#9cc6c9);
+--red:light-dark(#b23c3c,#ec8b85);
+--sky:light-dark(#f6f1f5,#141814);
+--snow:light-dark(#ffffff,#dfe3e6);
+--h1:light-dark(#efc9d4,#c99aa9);--h2:light-dark(#dccbe8,#a993bd);--h3:light-dark(#f2d5dc,#c6a2ad);--h4:light-dark(#bfd5cf,#8fb0aa);
+--win:light-dark(#f2cf7d,#ffd77a);--door:light-dark(#5b4a63,#3a3141);
+}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Jost",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.08;letter-spacing:-.01em;margin:0}
+h2{font-size:28px}h3{font-size:21px}
+a{color:var(--moss)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--mag);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(16px,4vw,env(safe-area-inset-left,0px));padding-right:max(16px,4vw,env(safe-area-inset-right,0px))}
+.top{background:linear-gradient(var(--tint),var(--bg));padding-top:max(14px,env(safe-area-inset-top,0px))}
+html.app .top{padding-top:34px;app-region:drag}
+html.app .top button,html.app .top a,html.app .tabs{app-region:no-drag}
+.topgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);align-items:end;gap:16px}
+.brand{padding:18px 0 22px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.brand button.home{all:unset;cursor:pointer;display:block}
+.brand h1{font-size:clamp(52px,7vw,84px);line-height:.95;font-weight:700;color:var(--ink)}
+.brand .sub{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:24px;color:var(--moss)}
+.brand .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.street{height:210px;position:relative}
+.street svg{position:absolute;inset:0;width:100%;height:100%}
+.tabs{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+.tab{flex:none;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:9px 18px;min-height:44px;font-weight:500}
+.tab[aria-current=page]{background:var(--moss);border-color:var(--moss);color:var(--bg)}
+.tab.nova{margin-left:auto;border-color:var(--mag);color:var(--mag);display:flex;gap:8px;align-items:center}
+.tab.nova svg{width:16px;height:16px}
+main{padding:24px 0 80px}
+.view{display:none}.view.on{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card h2{margin-bottom:12px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:20px;align-items:start}
+.stack{display:grid;gap:20px}
+.muted{color:var(--mute)}.small{font-size:14px}.tiny{font-size:13px}
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:9px 14px;min-height:44px;font-weight:500}
+.btn.pri{background:var(--moss);color:var(--bg);border-color:var(--moss)}
+.btn.mag{background:var(--mag);color:var(--bg);border-color:var(--mag)}
+.btn.ghost{background:transparent}
+.btn:disabled{opacity:.5;cursor:default}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:var(--panel);font-size:14px;min-height:36px}
+.chip[aria-pressed=true]{background:var(--moss2);border-color:var(--moss);color:var(--moss);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+input[type=text],input[type=date],input[type=number],select,textarea{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px;font-size:16px;width:100%}
+textarea{resize:vertical;min-height:84px}
+label.f{display:grid;gap:6px;font-size:14px;font-weight:500}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+/* ask bar */
+.ask{background:var(--moss);color:#fff;border-radius:18px;padding:20px;display:grid;gap:12px}
+.ask h2{color:#fff;font-size:30px}
+.ask form{display:flex;gap:8px}
+.ask input{background:#fff;color:#2a2330;border:0;min-height:52px;font-size:17px}
+.ask .btn{background:var(--gold);border:0;color:#1b1710;min-width:96px}
+.ask .chips .chip{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .ask{background:#2b3a22}}
+:root[data-theme=dark] .ask{background:#2b3a22}
+/* lists */
+.list{list-style:none;margin:0;padding:0;display:grid}
+.list>li{padding:12px 0;border-top:1px solid var(--line)}
+.list>li:first-child{border-top:0;padding-top:2px}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:6px;background:var(--tint);color:var(--mute);white-space:nowrap}
+.sec{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.sec h3{font-size:22px}
+.use{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:8px}
+.use div{background:var(--tint);border-radius:10px;padding:8px 10px;font-size:14px}
+.use b{display:block;font-size:13px;color:var(--moss)}
+.meter{height:8px;border-radius:4px;background:var(--tint);overflow:hidden;margin:6px 0 4px}
+.meter i{display:block;height:100%;border-radius:4px}
+.rel{display:grid;grid-template-columns:minmax(0,1fr) 9em;gap:4px 16px;align-items:start}
+.rel .v{font-size:13px;text-align:right}
+/* times */
+.today{display:grid;gap:8px}
+.trow{display:grid;grid-template-columns:7em minmax(0,1fr);gap:10px;align-items:baseline;padding:8px 0;border-top:1px solid var(--line)}
+.trow:first-child{border-top:0}
+.trow b{font-weight:600}
+.trow .t{font-size:18px;font-weight:600;color:var(--moss);white-space:nowrap}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top;font-size:14px}
+th{font-weight:600;color:var(--mute)}
+.scroll{overflow-x:auto}
+/* calendar */
+.calhead{display:flex;align-items:center;gap:8px;justify-content:space-between;margin-bottom:10px}
+.calhead h3{font-size:24px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal .dow{font-size:13px;color:var(--mute);text-align:center;padding:2px 0}
+.cal button{all:unset;cursor:pointer;border-radius:10px;min-height:44px;padding:5px;display:flex;flex-direction:column;gap:3px;background:var(--bg);border:1px solid transparent;font-size:14px}
+.cal button.out{opacity:.35}
+.cal button.td{border-color:var(--mag)}
+.cal button.sel{background:var(--moss2);border-color:var(--moss)}
+.cal button:focus-visible{outline:2px solid var(--mag)}
+.dots{display:flex;gap:3px;flex-wrap:wrap}
+.dots i{width:7px;height:7px;border-radius:50%}
+.big .cal button{min-height:96px;align-items:stretch}
+.big .cal .ev{display:flex;align-items:center;gap:5px;font-size:13px;line-height:1.25;padding:3px 8px;border-radius:999px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-weight:500}
+.big .cal .ev i{flex:none;width:7px;height:7px;border-radius:50%}
+.big .cal .ev span{overflow:hidden;text-overflow:ellipsis}
+.cal .more{font-size:13px;color:var(--mute);padding-left:6px}
+.cnt{align-self:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;color:#fff;font-size:13px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px var(--bg)}
+.cnt.more2{background-image:linear-gradient(135deg,transparent 60%,rgba(255,255,255,.35) 60%)}
+.big .cnt{display:none}
+.calpop{position:fixed;z-index:70;max-width:280px;background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 12px;font-size:14px;box-shadow:0 10px 30px rgba(30,20,40,.25);pointer-events:none;display:none}
+.calpop b{display:block;margin-bottom:4px}
+.calpop div{display:flex;gap:8px;align-items:baseline;margin-top:3px}
+.calpop i{flex:none;width:8px;height:8px;border-radius:50%;box-shadow:0 0 0 1.5px var(--bg)}
+.calpop:after{content:"";position:absolute;left:var(--tx,50%);bottom:-6px;width:12px;height:12px;background:var(--ink);transform:translateX(-50%) rotate(45deg)}
+.calpop.below:after{bottom:auto;top:-6px}
+.daybub{position:relative;margin-top:14px;background:var(--tint);border-radius:14px;padding:12px 14px}
+.daybub:before{content:"";position:absolute;top:-7px;left:var(--bx,50%);width:14px;height:14px;background:var(--tint);transform:translateX(-50%) rotate(45deg)}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--mute);margin-top:10px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:9px;height:9px;border-radius:50%}
+.up li{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:10px}
+.up .d{font-weight:600;color:var(--moss);white-space:nowrap}
+/* analytics */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin:12px 0}
+.kpi{background:var(--tint);border-radius:12px;padding:12px}
+.kpi .n{font-size:clamp(24px,3vw,32px);font-weight:600;font-variant-numeric:tabular-nums}
+.kpi .l{font-size:13px;color:var(--mute)}
+.up1{color:var(--moss)}.dn1{color:var(--red)}
+.fig{position:relative;height:260px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 9px;border-radius:8px;white-space:nowrap;display:none;z-index:2}
+.acct{display:grid;grid-template-columns:minmax(0,1fr) 92px 6.5em;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.acct:first-child{border-top:0}
+.acct .n{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.spark{width:92px;height:30px}
+.note{background:var(--tint);border-radius:12px;padding:12px 14px;font-size:14px}
+.sample{border:1px dashed var(--gold);color:var(--gold);border-radius:10px;padding:8px 12px;font-size:14px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+/* plans */
+.pcard{display:grid;gap:6px;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;width:100%}
+.pcard:hover{border-color:var(--moss)}
+.pbar{height:6px;background:var(--tint);border-radius:3px;overflow:hidden}.pbar i{display:block;height:100%;background:var(--moss)}
+.steps{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.steps span{font-size:13px;padding:4px 10px;border-radius:999px;background:var(--tint);color:var(--mute)}
+.steps span.on{background:var(--moss);color:var(--bg)}
+.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.types button{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:14px;display:grid;gap:4px;min-height:84px}
+.types button[aria-pressed=true]{border-color:var(--moss);background:var(--moss2)}
+.types b{font-size:16px}
+.phase{border-left:3px solid var(--lil);padding:4px 0 4px 14px;margin:12px 0}
+.task{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;align-items:start;padding:8px 0;border-top:1px solid var(--line)}
+.task input{width:20px;height:20px;margin-top:3px;accent-color:var(--moss)}
+.task.done .tx{text-decoration:line-through;color:var(--mute)}
+.who{font-size:13px;color:var(--mute)}
+.who b{color:var(--lil);font-weight:600}
+/* tips */
+.tipc{border-top:1px solid var(--line);padding:14px 0}
+.tipc:first-child{border-top:0}
+.src{font-size:13px}
+/* markdown */
+.md p{margin:0 0 10px}.md ul,.md ol{margin:0 0 10px;padding-left:20px}.md li{margin:3px 0}
+.md h4{font-family:"Cormorant Garamond",serif;font-size:20px;margin:12px 0 6px}
+/* nova drawer */
+.nova-d{position:fixed;inset:0 0 0 auto;width:min(460px,100%);background:var(--panel);border-left:1px solid var(--line);z-index:50;display:flex;flex-direction:column;transform:translateX(105%);transition:transform .25s ease;box-shadow:-12px 0 40px rgba(40,20,50,.12)}
+.nova-d.open{transform:none}
+html.app .nova-d{padding-top:28px}
+.nh{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line);padding-top:max(14px,env(safe-area-inset-top,0px))}
+.nh .av{width:40px;height:40px;flex:none}
+.nh h2{font-size:26px;margin:0}
+.nh .x{margin-left:auto}
+.nbody{flex:1;overflow-y:auto;padding:16px;display:grid;align-content:start;gap:12px}
+.msg{padding:10px 14px;border-radius:14px;max-width:92%;font-size:15px}
+.msg.u{background:var(--moss);color:var(--bg);justify-self:end;border-bottom-right-radius:4px;white-space:pre-wrap}
+.msg.a{background:var(--tint);justify-self:start;border-bottom-left-radius:4px}
+.nfoot{position:relative;border-top:1px solid var(--line);padding:12px 16px max(12px,env(safe-area-inset-bottom,0px));display:grid;gap:8px}
+.jump{position:absolute;top:-58px;left:50%;transform:translateX(-50%);display:none;align-items:center;gap:6px;border:0;border-radius:999px;background:var(--mag);color:#fff;padding:10px 16px;min-height:44px;font-weight:600;box-shadow:0 6px 18px rgba(120,40,90,.3);white-space:nowrap}
+.jump.on{display:inline-flex}
+.nfoot form{display:flex;gap:8px;align-items:flex-end}
+.nfoot textarea{min-height:48px;max-height:160px}
+.modes{display:flex;gap:6px;flex-wrap:wrap}
+.hist{display:grid;gap:6px}
+.hist button{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px;font-size:14px;min-height:44px}
+.scrim{position:fixed;inset:0;background:rgba(30,20,35,.25);z-index:49;display:none}
+.scrim.on{display:block}
+.idea{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}
+.idea:first-child{border-top:0}
+.drop{border:2px dashed var(--lil);border-radius:14px;padding:18px;display:grid;gap:10px;justify-items:start;background:var(--tint)}
+.drop.over{border-color:var(--mag)}
+.rv input,.rv select{padding:6px 8px;font-size:15px;min-width:5.5em}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:10px}
+.how div{font-size:14px;background:var(--bg);border-radius:10px;padding:10px}
+.toast{position:fixed;top:max(16px,env(safe-area-inset-top,0px));right:16px;z-index:60;width:min(390px,calc(100% - 32px));background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:0 16px 40px rgba(40,20,50,.18);padding:14px 16px;display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;align-items:center;transform:translateY(-160%);transition:transform .45s cubic-bezier(.2,.9,.3,1.15)}
+.toast.on{transform:none}
+.toast svg{width:84px;height:60px;overflow:visible}
+.toast .env{animation:whoosh 1.2s cubic-bezier(.15,.8,.25,1) .15s both;transform-box:fill-box;transform-origin:center}
+.toast .trail line{stroke:var(--lil);stroke-width:3;stroke-linecap:round;animation:trail 1s ease-out .15s both}
+@keyframes whoosh{0%{transform:translate(-150px,30px) rotate(-20deg) scale(.55);opacity:0}55%{transform:translate(6px,-5px) rotate(5deg) scale(1.06);opacity:1}75%{transform:translate(-2px,1px) rotate(-2deg) scale(.99)}100%{transform:none}}
+@keyframes trail{0%{opacity:0;transform:translateX(-70px)}40%{opacity:.9}100%{opacity:0;transform:translateX(6px)}}
+.switch{display:flex;align-items:center;gap:10px;font-weight:500;min-height:44px}
+.switch input{width:22px;height:22px;accent-color:var(--moss)}
+.md .mdt{margin:6px 0 12px;font-size:13px}
+.md .mdt th,.md .mdt td{padding:6px;font-size:13px;white-space:normal;min-width:5em}
+.md .mdt tr.best td{background:var(--moss2)}
+.fab{display:none}
+@media(max-width:600px){.fab{display:flex;position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;width:58px;height:58px;border-radius:50%;border:0;background:var(--mag);color:#fff;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(120,40,90,.35)}.fab svg{width:24px;height:24px}}
+.empty{padding:16px;border:1px dashed var(--line);border-radius:12px;color:var(--mute);font-size:15px}
+.err{color:var(--red)}
+@media(max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}.topgrid{grid-template-columns:minmax(0,1fr)}.street{height:130px;margin:0 -4vw}.brand{padding-bottom:4px}}
+@media(max-width:600px){.use{grid-template-columns:minmax(0,1fr)}.rel{grid-template-columns:minmax(0,1fr)}.rel .v{text-align:left}.big .cal button{min-height:58px}.big .cal .ev,.big .cal .more{display:none}.big .cnt{display:inline-flex}.tab.nova{margin-left:0}h2{font-size:25px}.ask h2{font-size:26px}.ask form{flex-direction:column}.acct{grid-template-columns:minmax(0,1fr) 6.5em}.acct .spark{display:none}}
+@media(prefers-reduced-motion:reduce){.nova-d,.toast{transition:none}.toast .env,.toast .trail line{animation:none}#snowfall{display:none}}
+.auth{display:grid;gap:12px;margin-bottom:20px}
+.auth form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;align-items:end}
+.ngo{display:flex;justify-content:center;align-items:center;gap:8px;text-decoration:none}
+#nPaste,#impPaste,#impOld,#wPaste{min-height:110px}
 </style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
-<main>
-<img src="icon-512.png" alt="">
-<h1>Oh-See</h1>
-<p>Marketing Hub</p>
-<a id="go" href="https://claude.ai/artifact/36eTQcmZTGthYuTWG6NNRR">Open Oh-See</a>
-<small>Opens your hub in Claude. Sign in to Claude in this browser once and it remembers you.</small>
+<header class="top">
+ <div class="wrap topgrid">
+  <div class="brand">
+   <button class="home" id="homeBtn" aria-label="Oh-See home"><h1>Oh-See</h1></button>
+   <div class="sub">Marketing Hub</div>
+   <div class="row" id="appRow"></div>
+  </div>
+  <div class="street" aria-hidden="true"><svg id="streetSvg" viewBox="0 0 560 210" preserveAspectRatio="xMidYMax meet"></svg></div>
+ </div>
+</header>
+<nav class="tabs" aria-label="Sections">
+ <div class="wrap">
+  <button class="tab" data-v="analytics">Analytics</button>
+  <button class="tab" data-v="trends">Trends</button>
+  <button class="tab" data-v="plans">Plans</button>
+  <button class="tab" data-v="calendar">Calendar</button>
+  <button class="tab" data-v="tips">Tips</button>
+  <button class="tab nova" id="novaTab"><svg viewBox="0 0 16 16"><path d="M8 0l1.8 6.2L16 8l-6.2 1.8L8 16l-1.8-6.2L0 8l6.2-1.8z" fill="currentColor"/></svg>Nova</button>
+ </div>
+</nav>
+<main class="wrap">
+ <div id="authBox"></div>
+ <div id="status" class="small muted" role="status"></div>
+
+ <!-- HOME -->
+ <section class="view" id="v-home">
+  <div class="ask">
+   <h2>Ask Nova</h2>
+   <form id="askForm"><input type="text" id="askIn" placeholder="e.g. What made the Wicked press tour work, and what could my film borrow?" aria-label="Ask Nova"><button class="btn" type="submit">Ask</button></form>
+   <div class="chips" id="askChips"></div>
+  </div>
+  <div class="grid2" style="margin-top:20px">
+   <div class="stack">
+    <div class="card" id="h-brief"></div>
+    <div class="card" id="h-rel"></div>
+   </div>
+   <div class="stack">
+    <div class="card" id="h-cal"></div>
+    <div class="card" id="h-times"></div>
+    <div class="card" id="h-ideas"></div>
+    <div class="card" id="h-an"></div>
+    <div class="card" id="h-tips"></div>
+   </div>
+  </div>
+ </section>
+
+ <!-- ANALYTICS -->
+ <section class="view" id="v-analytics"><div class="stack" id="an"></div></section>
+ <!-- TRENDS -->
+ <section class="view" id="v-trends"><div class="stack" id="tr"></div></section>
+ <!-- PLANS -->
+ <section class="view" id="v-plans"><div class="stack" id="pl"></div></section>
+ <!-- CALENDAR -->
+ <section class="view" id="v-calendar"><div class="stack" id="ca"></div></section>
+ <!-- TIPS -->
+ <section class="view" id="v-tips"><div class="stack" id="ti"></div></section>
 </main>
+
+<button class="fab" id="novaFab" aria-label="Open Nova"><svg viewBox="0 0 16 16"><path d="M8 0l1.8 6.2L16 8l-6.2 1.8L8 16l-1.8-6.2L0 8l6.2-1.8z" fill="currentColor"/></svg></button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="scrim" id="scrim"></div>
+<aside class="nova-d" id="nova" aria-label="Nova assistant" aria-hidden="true">
+ <div class="nh">
+  <svg class="av" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="var(--mag)"/><path d="M20 7l3 10 10 3-10 3-3 10-3-10-10-3 10-3z" fill="var(--win)"/></svg>
+  <div><h2>Nova</h2><div class="tiny muted">Opens in Claude with your projects, plans, ideas &amp; today's briefing</div></div>
+  <button class="btn ghost x" id="novaClose" aria-label="Close Nova">Close</button>
+ </div>
+ <div class="nbody" id="nbody"></div>
+ <div class="nfoot">
+  <div class="modes" id="modes"></div>
+  <textarea id="nIn" rows="3" placeholder="Ask, brainstorm, or drop in a half-formed idea…" aria-label="Message for Nova"></textarea>
+  <a class="btn mag ngo" id="nGo" href="https://claude.ai/new" target="_blank" rel="noopener">Ask Nova in Claude ↗</a>
+ </div>
+</aside>
+
 <script>
-setTimeout(function(){location.replace(document.getElementById('go').href)},600);
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const url=u=>/^https:\/\//.test(String(u||''))?esc(u):'';
+const link=(u,t)=>url(u)?`<a href="${url(u)}" target="_blank" rel="noopener">${esc(t||host(u))}</a>`:esc(t||'');
+const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return ''}};
+const ls={get(k,d){try{const v=localStorage.getItem('ohsee.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('ohsee.'+k,JSON.stringify(v))}catch(e){}}};
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const NOW=new Date();const TODAY=iso(NOW);
+const parse=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
+const fmtD=(s,o={month:'short',day:'numeric'})=>{try{return parse(s).toLocaleDateString('en-US',o)}catch(e){return s}};
+const DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const fmtN=n=>n==null||isNaN(n)?'–':Math.abs(n)>=1e6?(n/1e6).toFixed(1)+'M':Math.abs(n)>=1e4?(n/1e3).toFixed(1)+'K':Math.round(n).toLocaleString('en-US');
+const uid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);
+
+/* ---------- street illustration ---------- */
+(function street(){
+ const s=$('#streetSvg');let seed=7;const r=()=>(seed=seed*16807%2147483647)/2147483647;
+ let out='';
+ for(let i=0;i<46;i++){const x=r()*560,y=r()*120;out+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(1.2+r()*2).toFixed(1)}" fill="var(--gold)" opacity="${(.45+r()*.5).toFixed(2)}"/>`}
+ const H=[{x:70,w:110,h:170,c:'--h1',g:'bell'},{x:180,w:84,h:150,c:'--h2',g:'pt'},{x:264,w:112,h:178,c:'--h3',g:'step'},{x:376,w:104,h:164,c:'--h4',g:'bell'}];
+ const base=196;
+ H.forEach((h,k)=>{
+  const top=base-h.h,L=h.x,R=h.x+h.w,m=L+h.w/2;
+  let roof;
+  if(h.g==='pt')roof=`M${L},${top+34} L${m},${top} L${R},${top+34}`;
+  else if(h.g==='step')roof=`M${L},${top+40} L${L+14},${top+40} L${L+14},${top+24} L${L+28},${top+24} L${L+28},${top+10} L${R-28},${top+10} L${R-28},${top+24} L${R-14},${top+24} L${R-14},${top+40} L${R},${top+40}`;
+  else roof=`M${L},${top+40} Q${L+6},${top+18} ${m-16},${top+12} Q${m},${top-6} ${m+16},${top+12} Q${R-6},${top+18} ${R},${top+40}`;
+  out+=`<path d="${roof} L${R},${base} L${L},${base} Z" fill="var(${h.c})"/>`;
+  out+=`<path d="${roof}" fill="none" stroke="var(--snow)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`;
+  out+=`<rect x="${R-8}" y="${top+40}" width="8" height="${h.h-40}" fill="#000" opacity=".06"/>`;
+  const cols=h.w>100?3:2,ww=16,gap=(h.w-cols*ww)/(cols+1);
+  for(let row=0;row<3;row++){const y=top+52+row*30;if(y>base-58)break;for(let c=0;c<cols;c++){const x=L+gap+c*(ww+gap);out+=`<rect x="${x.toFixed(1)}" y="${y}" width="${ww}" height="20" rx="2" fill="var(--win)"/><rect x="${x.toFixed(1)}" y="${y+18}" width="${ww}" height="3" fill="var(--snow)"/><line x1="${(x+ww/2).toFixed(1)}" y1="${y}" x2="${(x+ww/2).toFixed(1)}" y2="${y+18}" stroke="var(${h.c})" stroke-width="1.5"/>`}}
+  out+=`<rect x="${L+6}" y="${base-48}" width="${h.w-12}" height="8" rx="2" fill="${k%2?'var(--moss)':'var(--door)'}"/>`;
+  out+=`<rect x="${L+10}" y="${base-38}" width="${h.w*0.55}" height="38" fill="var(--win)" opacity=".85"/>`;
+  out+=`<rect x="${R-30}" y="${base-36}" width="18" height="36" rx="2" fill="var(--door)"/>`;
+  out+=`<path d="M${L+6},${base-48} q${(h.w-12)/8},10 ${(h.w-12)/4},0 t${(h.w-12)/4},0 t${(h.w-12)/4},0 t${(h.w-12)/4},0" fill="none" stroke="var(--mag)" stroke-width="1.5" opacity=".7"/>`;
+ });
+ const tree=(x,sc)=>`<g transform="translate(${x},${base}) scale(${sc})"><rect x="-3" y="-10" width="6" height="10" fill="var(--door)"/><path d="M0,-70 L18,-36 L9,-36 L24,-10 L-24,-10 L-9,-36 L-18,-36 Z" fill="var(--moss)"/><path d="M0,-70 L9,-52 L-9,-52 Z M-12,-36 L12,-36 L16,-30 L-16,-30Z" fill="var(--snow)" opacity=".9"/><circle cx="0" cy="-73" r="3.5" fill="var(--gold)"/></g>`;
+ out+=tree(42,1)+tree(512,.9)+tree(170,.62);
+ out+=`<ellipse cx="290" cy="${base+6}" rx="300" ry="12" fill="var(--snow)"/>`;
+ out+=`<g id="snowfall">${Array.from({length:14},(_,i)=>`<circle r="1.6" fill="var(--snow)" cx="${(40+i*37)%560}" cy="0"><animate attributeName="cy" from="-10" to="200" dur="${(6+i%5)}s" begin="${(i*.7).toFixed(1)}s" repeatCount="indefinite"/></circle>`).join('')}</g>`;
+ s.innerHTML=out;
+})();
+
+/* ---------- state ---------- */
+const S={db:null,ok:false,briefs:[],times:null,keys:[],projects:[],plans:[],accounts:[],events:[],chats:[],asks:[],ideas:[]};
+let view='home';
+let prof=ls.get('prof','general');
+let tipPlat=ls.get('tipPlat','instagram');
+let briefSel=null;
+let cal={y:NOW.getFullYear(),m:NOW.getMonth(),sel:TODAY};
+let acctSel=ls.get('acct',null);
+let planSel=null;
+let W=null;
+const PLAT={instagram:'Instagram',tiktok:'TikTok',facebook:'Facebook',x:'X'};
+const PLAB={...PLAT,youtube:'YouTube'};
+const PJ={church:'Church',film:'Film',other:'Other'};
+const PROF={general:'Overall',church:'Church & nonprofit',film:'Film & entertainment'};
+const CAT={church:['One Love Ministries','var(--moss)'],film:['Found','var(--lil)'],release:['Releases','var(--mag)'],industry:['Industry & awards','var(--gold)'],holiday:['Holidays','var(--sage)'],mine:['Personal','var(--ink)']};
+const catL=k=>k==='church'||k==='film'?(S.projects.find(p=>p.kind===k)?.name||CAT[k][0]):(CAT[k]?.[0]||'');
+const catC=k=>CAT[k]?.[1]||'var(--ink)';
+
+/* ---------- routing ---------- */
+const VIEWS=['analytics','trends','plans','calendar','tips'];
+function route(){const h=location.hash.slice(1);view=VIEWS.includes(h)?h:'home';
+ document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+view));
+ document.querySelectorAll('.tab[data-v]').forEach(t=>t.setAttribute('aria-current',t.dataset.v===view?'page':'false'));
+ render();}
+window.addEventListener('hashchange',route);
+document.querySelectorAll('.tab[data-v]').forEach(t=>t.onclick=()=>{location.hash=t.dataset.v});
+$('#homeBtn').onclick=()=>{history.replaceState(null,'',location.pathname+location.search);route();window.scrollTo(0,0)};
+function go(v){if(v==='home'){$('#homeBtn').click()}else location.hash=v}
+
+/* ---------- helpers ---------- */
+const brief=()=>briefSel?S.briefs.find(b=>b.id===briefSel)||S.briefs[0]:S.briefs[0];
+function md(t){
+ const lines=esc(t).split('\n');let html='',list=null;
+ const inline=s=>s.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
+ const close=()=>{if(list){html+=list==='table'?'</tbody></table></div>':`</${list}>`;list=null}};
+ for(const ln of lines){
+  let m;
+  if(/^\s*\|.*\|\s*$/.test(ln)){const cells=ln.trim().slice(1,-1).split('|').map(c=>c.trim());if(cells.every(c=>/^:?-{2,}:?$/.test(c)))continue;
+   if(list!=='table'){close();html+='<div class="scroll"><table class="mdt">';list='table';html+=`<thead><tr>${cells.map(c=>`<th>${inline(c)}</th>`).join('')}</tr></thead><tbody>`}
+   else html+=`<tr${/Best pick/.test(ln)?' class="best"':''}>${cells.map(c=>`<td>${inline(c)}</td>`).join('')}</tr>`;continue}
+  if(m=ln.match(/^#{1,4}\s+(.*)/)){close();html+=`<h4>${inline(m[1])}</h4>`}
+  else if(m=ln.match(/^\s*[-*•]\s+(.*)/)){if(list!=='ul'){close();html+='<ul>';list='ul'}html+=`<li>${inline(m[1])}</li>`}
+  else if(m=ln.match(/^\s*\d+[.)]\s+(.*)/)){if(list!=='ol'){close();html+='<ol>';list='ol'}html+=`<li>${inline(m[1])}</li>`}
+  else if(!ln.trim()){close()}
+  else{close();html+=`<p>${inline(ln)}</p>`}
+ }
+ close();return html;}
+function relLabel(s){if(s==null)return['Reaction pending','var(--mute)'];if(s>=75)return['Strong','var(--moss)'];if(s>=55)return['Mixed','var(--gold)'];return['Soft','var(--red)']}
+function allDates(){
+ const a=[];(S.keys||[]).forEach(k=>a.push({...k,src:'key'}));
+ S.events.forEach(e=>a.push({...e,cat:e.cat||'mine',src:'mine'}));
+ S.plans.forEach(p=>{if(p.keyDate)a.push({date:p.keyDate,title:p.title,cat:p.project==='film'?'film':p.project==='church'?'church':'mine',note:'Plan key date',src:'plan'})});
+ return a.filter(x=>x.date).sort((x,y)=>x.date<y.date?-1:1);}
+function upcoming(n,days){const lim=iso(new Date(NOW.getTime()+days*864e5));return allDates().filter(d=>d.date>=TODAY&&d.date<=lim).slice(0,n)}
+function daysTo(s){return Math.round((parse(s)-parse(TODAY))/864e5)}
+
+/* ---------- render: home ---------- */
+const CHIPS=['What did Paramount do at the Regretting You premiere, and what would work for my film?','Fresh ideas for this Sunday\'s service posts','Brainstorm a Christmas Eve invite campaign','Which creators should I pitch for a period romance?','How should my film handle "Dunesday" weekend?'];
+$('#askChips').innerHTML=CHIPS.map(c=>`<button class="chip" type="button">${esc(c)}</button>`).join('');
+$('#askChips').onclick=e=>{const b=e.target.closest('button');if(b)askNow(b.textContent)};
+$('#askForm').onsubmit=e=>{e.preventDefault();const q=$('#askIn').value.trim();if(!q)return;$('#askIn').value='';askNow(q)};
+
+function briefHead(b){return b?`<div class="small muted">Briefing for ${esc(fmtD(b.date,{weekday:'long',month:'long',day:'numeric'}))}${b.date!==TODAY?' · today\'s refresh is on its way':''}</div>`:''}
+function emptyBrief(){return `<div class="empty">${S.pubOk?'No briefing saved yet. Your daily research run fills this in each morning.':'Loading your briefing…'}</div>`}
+
+function renderHome(){
+ const b=brief();
+ $('#h-brief').innerHTML=`<div class="sec"><h2>Today's briefing</h2><button class="btn ghost small" data-go="trends">All trends</button></div>${briefHead(b)}
+ ${b?`${b.headline?`<p style="font-size:18px;margin:10px 0 4px">${esc(b.headline)}</p>`:''}
+ <h3 style="margin-top:16px">Trending now</h3><ul class="list">${(b.trends||[]).slice(0,4).map(trendLi).join('')}</ul>
+ <h3 style="margin-top:16px">Events to know</h3><ul class="list">${(b.events||[]).slice(0,4).map(evLi).join('')}</ul>
+ <h3 style="margin-top:16px">Celebrity &amp; culture</h3><ul class="list">${(b.celeb||[]).slice(0,3).map(evLi).join('')}</ul>`:emptyBrief()}`;
+ $('#h-rel').innerHTML=`<div class="sec"><h2>Releases &amp; how people are responding</h2></div>${b?`<ul class="list">${(b.releases||[]).slice(0,7).map(relLi).join('')}</ul>`:emptyBrief()}`;
+ $('#h-cal').innerHTML=calWidget(false)+`<h3 style="margin-top:14px">Coming up</h3>`+upList(6,21);
+ $('#h-times').innerHTML=timesToday();
+ $('#h-an').innerHTML=anSnapshot();
+ $('#h-ideas').innerHTML=`<div class="sec"><h2>Ideas</h2><button class="btn ghost small" data-go="plans">Notebook</button></div>`+ideasList(4,false);
+ $('#h-tips').innerHTML=tipsToday();
+ drawSparks();}
+function trendLi(t){return `<li><div class="sec" style="margin:0"><b>${esc(t.name)}</b><span class="tag">${esc(t.platform)}${t.stage?' · '+esc(t.stage):''}</span></div><div class="small">${esc(t.what)}</div>${t.use?`<div class="use"><div><b>For the church</b>${esc(t.use.church)}</div><div><b>For the film</b>${esc(t.use.film)}</div></div>`:''}${t.src?`<div class="src muted" style="margin-top:4px">${link(t.src,'Source: '+host(t.src))}</div>`:''}</li>`}
+function evLi(e){return `<li><div class="sec" style="margin:0"><b>${esc(e.title)}</b>${e.date?`<span class="tag">${esc(fmtD(e.date))}</span>`:''}</div><div class="small">${esc(e.why)}</div>${e.src?`<div class="src">${link(e.src,host(e.src))}</div>`:''}</li>`}
+function relLi(r){const [lab,col]=relLabel(r.score);return `<li class="rel"><div><b>${esc(r.title)}</b> <span class="tag">${esc(r.kind)}</span><div class="tiny muted">${esc(r.date?fmtD(r.date,{month:'short',day:'numeric'}):'')}${r.where?' · '+esc(r.where):''}</div><div class="small" style="margin-top:4px">${esc(r.buzz)}</div>${r.takeaway?`<div class="small" style="margin-top:4px;color:var(--moss)"><b>Takeaway:</b> ${esc(r.takeaway)}</div>`:''}${r.src?`<div class="src">${link(r.src,host(r.src))}</div>`:''}</div><div class="v"><div class="meter"><i style="width:${r.score==null?0:Math.max(4,Math.min(100,r.score))}%;background:${col}"></i></div><span style="color:${col};font-weight:600">${esc(lab)}</span></div></li>`}
+
+function timesToday(){
+ const t=S.times;const dk=DOW[NOW.getDay()];
+ if(!t)return `<h2>Best time to post today</h2>${emptyBrief()}`;
+ return `<div class="sec"><h2>Best time to post today</h2><span class="tag">${dk}, your audience's local time</span></div>
+ <div class="chips" style="margin-bottom:8px">${Object.keys(PROF).map(p=>`<button class="chip" data-prof="${p}" aria-pressed="${p===prof}">${PROF[p]}</button>`).join('')}</div>
+ <div class="today">${Object.keys(PLAT).map(p=>{const r=t.platforms?.[p]?.[prof];return `<div class="trow"><b>${PLAT[p]}</b><div><div class="t">${esc(r?.days?.[dk]||'–')}</div>${r?.avoid?`<div class="tiny muted">Avoid: ${esc(r.avoid)}</div>`:''}</div></div>`}).join('')}</div>
+ ${t.profNotes?.[prof]?`<div class="note" style="margin-top:10px">${esc(t.profNotes[prof])}</div>`:''}
+ <button class="btn ghost small" data-go="trends" style="margin-top:8px">Full week, every app</button>`;}
+
+function tipsToday(){const b=brief();
+ return `<div class="sec"><h2>Today's tips</h2><button class="btn ghost small" data-go="tips">All tips</button></div>${b?Object.keys(PLAT).map(p=>{const t=(b.tips?.[p]||[])[0];return t?`<div class="tipc"><span class="tag">${PLAT[p]}</span><div style="margin-top:4px">${esc(t.t)}</div><div class="src">${link(t.src,t.srcName||host(t.src))}</div></div>`:''}).join(''):emptyBrief()}`}
+
+/* ---------- calendar ---------- */
+function calWidget(big){
+ const first=new Date(cal.y,cal.m,1),start=new Date(first);start.setDate(1-first.getDay());
+ const dates=allDates();const by={};dates.forEach(d=>{(by[d.date]=by[d.date]||[]).push(d)});
+ let cells='';
+ for(let i=0;i<42;i++){const d=new Date(start);d.setDate(start.getDate()+i);const k=iso(d);const it=by[k]||[];
+  if(i===35&&d.getMonth()!==cal.m)break;
+  cells+=`<button data-day="${k}" class="${d.getMonth()!==cal.m?'out':''} ${k===TODAY?'td':''} ${k===cal.sel?'sel':''}" aria-label="${esc(d.toDateString())}${it.length?', '+it.length+' items':''}"><span>${d.getDate()}</span>${big?it.slice(0,3).map(x=>`<span class="ev" style="background:color-mix(in srgb,${catC(x.cat)} 16%,var(--panel))"><i style="background:${catC(x.cat)}"></i><span>${esc(x.title)}</span></span>`).join('')+(it.length>3?`<span class="more">+${it.length-3} more</span>`:''):''}${it.length?`<span class="cnt ${new Set(it.map(x=>x.cat)).size>1?'more2':''}" style="background:${catC(it[0].cat)}">${it.length}</span>`:''}</button>`}
+ calBy=by;
+ const sel=by[cal.sel]||[];
+ return `<div class="${big?'big':''}"><div class="calhead"><button class="btn ghost" data-cal="-1" aria-label="Previous month">‹</button><h3>${first.toLocaleDateString('en-US',{month:'long',year:'numeric'})}</h3><button class="btn ghost" data-cal="1" aria-label="Next month">›</button></div>
+ <div class="cal">${DOW.map(d=>`<div class="dow">${d[0]}${big?d.slice(1):''}</div>`).join('')}${cells}</div>
+ <div class="legend">${Object.keys(CAT).map(k=>`<span><i style="background:${catC(k)}"></i>${esc(catL(k))}</span>`).join('')}</div>
+ <div class="daybub" data-bub="${esc(cal.sel)}"><b>${esc(fmtD(cal.sel,{weekday:'long',month:'long',day:'numeric'}))}</b>${sel.length?`<ul class="list" style="margin-top:6px">${sel.map(x=>`<li><span class="tag" style="border-left:3px solid ${catC(x.cat)}">${esc(catL(x.cat))}</span> <b>${esc(x.title)}</b>${x.note?`<div class="small muted">${esc(x.note)}</div>`:''}${x.src==='mine'?` <button class="btn ghost tiny" data-delev="${esc(x.id)}">Remove</button>`:''}</li>`).join('')}</ul>`:`<div class="small muted">Nothing scheduled.</div>`}</div></div>`;}
+function upList(n,days){const u=upcoming(n,days);return u.length?`<ul class="list up">${u.map(x=>`<li><span class="d">${esc(fmtD(x.date))}</span><div><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${catC(x.cat)};margin-right:6px"></span><b>${esc(x.title)}</b>${x.note?`<div class="small muted">${esc(x.note)}</div>`:''}</div></li>`).join('')}</ul>`:`<div class="small muted">Nothing in the next ${days} days.</div>`}
+
+function renderCalendar(){
+ $('#ca').innerHTML=`<div class="card">${calWidget(true)}</div><div class="grid2" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))"><div class="card"><h2>Add to calendar</h2><form id="evForm" class="stack" style="gap:12px">
+ <label class="f">What<input type="text" id="evT" required placeholder="e.g. Choir rehearsal shoot"></label>
+ <div class="fgrid"><label class="f">Date<input type="date" id="evD" value="${esc(cal.sel)}" required></label><label class="f">Type<select id="evC">${Object.keys(CAT).map(k=>`<option value="${k}" ${k==='mine'?'selected':''}>${esc(catL(k))}</option>`).join('')}</select></label></div>
+ <label class="f">Note<input type="text" id="evN" placeholder="Optional"></label><button class="btn pri" type="submit">Add</button><div id="evMsg" class="small"></div></form></div>
+ <div class="card"><h2>Next 30 days</h2>${upList(14,30)}</div></div>`;
+ $('#evForm').onsubmit=async e=>{e.preventDefault();if(!S.db){$('#evMsg').textContent='Sign in at the top of Oh-See to save.';return}
+  const id=uid();try{await S.db.doc('events/'+id).set({date:$('#evD').value,title:$('#evT').value.trim(),cat:$('#evC').value,note:$('#evN').value.trim(),created:Date.now()});cal.sel=$('#evD').value}catch(err){$('#evMsg').textContent='Could not save: '+(err.message||err.code)}};}
+
+/* ---------- trends ---------- */
+function briefPicker(){return S.briefs.length>1?`<label class="f" style="max-width:260px">Briefing day<select id="bSel">${S.briefs.map(b=>`<option value="${esc(b.id)}" ${b===brief()?'selected':''}>${esc(fmtD(b.date,{weekday:'short',month:'short',day:'numeric'}))}</option>`).join('')}</select></label>`:''}
+function renderTrends(){
+ const b=brief();const t=S.times;
+ $('#tr').innerHTML=`<div class="card"><div class="sec"><h2>Trends</h2>${briefPicker()}</div>${briefHead(b)}${b?`<p class="small muted">Every trend comes with a way to use it for each project. Ask Nova to adapt any of them.</p><ul class="list">${(b.trends||[]).map(trendLi).join('')}</ul>`:emptyBrief()}</div>
+ <div class="grid2"><div class="card"><h2>Events to know</h2>${b?`<ul class="list">${(b.events||[]).map(evLi).join('')}</ul>`:emptyBrief()}</div><div class="card"><h2>Celebrity &amp; culture</h2>${b?`<ul class="list">${(b.celeb||[]).map(evLi).join('')}</ul>`:emptyBrief()}</div></div>
+ <div class="card"><h2>Movies &amp; shows: what's out and how it's landing</h2>${b?`<ul class="list">${(b.releases||[]).map(relLi).join('')}</ul>`:emptyBrief()}</div>
+ <div class="card"><div class="sec"><h2>Best times to post, by app and profile</h2><span class="tag">Updated ${esc(t?.updated?fmtD(t.updated,{month:'short',day:'numeric',year:'numeric'}):'–')}</span></div>
+ <div class="chips" style="margin:6px 0 12px">${Object.keys(PROF).map(p=>`<button class="chip" data-prof="${p}" aria-pressed="${p===prof}">${PROF[p]}</button>`).join('')}</div>
+ ${t?`<div class="scroll"><table><thead><tr><th>App</th>${DOW.slice(1).concat('Sun').map(d=>`<th>${d}</th>`).join('')}</tr></thead><tbody>${Object.keys(PLAT).map(p=>{const r=t.platforms?.[p]?.[prof]||{};return `<tr><td><b>${PLAT[p]}</b><div class="tiny muted">${esc(r.best||'')}</div></td>${DOW.slice(1).concat('Sun').map(d=>`<td style="${d===DOW[NOW.getDay()]?'background:var(--moss2)':''}">${esc(r.days?.[d]||'–')}</td>`).join('')}</tr>`}).join('')}</tbody></table></div>
+ ${t.profNotes?.[prof]?`<div class="note" style="margin-top:12px">${esc(t.profNotes[prof])}</div>`:''}
+ <p class="small muted" style="margin-top:12px">${esc(t.note||'')}</p><div class="src">${(t.sources||[]).map(s=>link(s.url,s.name)).join(' · ')}</div>`:emptyBrief()}</div>`;
+ const bs=$('#bSel');if(bs)bs.onchange=()=>{briefSel=bs.value;render()};}
+
+/* ---------- tips ---------- */
+function renderTips(){const b=brief();const list=b?.tips?.[tipPlat]||[];
+ $('#ti').innerHTML=`<div class="card"><div class="sec"><h2>Helpful tips</h2>${briefPicker()}</div>${briefHead(b)}
+ <div class="chips" style="margin:10px 0">${Object.keys(PLAT).map(p=>`<button class="chip" data-tp="${p}" aria-pressed="${p===tipPlat}">${PLAT[p]}</button>`).join('')}</div>
+ ${b?(list.length?list.map(t=>`<div class="tipc"><div style="font-size:17px">${esc(t.t)}</div>${t.how?`<div class="small muted" style="margin-top:4px">${esc(t.how)}</div>`:''}<div class="src" style="margin-top:4px">Source: ${link(t.src,t.srcName||host(t.src))}</div></div>`).join(''):`<div class="empty">No ${PLAT[tipPlat]} tips that day.</div>`):emptyBrief()}
+ <p class="small muted" style="margin-top:12px">New tips arrive each morning from the daily research run. Pick an earlier day above to see past tips.</p></div>
+ <div class="card"><div class="sec"><h2>8 am alert</h2></div><p class="small muted">At 8:00 each morning (or when you first open Oh-See after that), a letter whooshes in with a soft ding to say fresh tips are ready${('Notification' in window)?', plus a notification if you\'ve turned them on':''}. Keep Oh-See open in the background to get it right at 8.</p>
+ <div class="chips" style="align-items:center"><label class="switch"><input type="checkbox" id="alOn" ${ls.get('alertOn',true)?'checked':''}> Daily alert on</label><label class="switch"><input type="checkbox" id="alSnd" ${ls.get('alertSound',true)?'checked':''}> Ding</label><button class="btn" id="alTest">Preview it</button></div></div>`;
+ $('#alOn').onchange=e=>ls.set('alertOn',e.target.checked);$('#alSnd').onchange=e=>ls.set('alertSound',e.target.checked);
+ $('#alTest').onclick=()=>{unlockAudio();fireAlert(brief(),true)};
+
+ const bs=$('#bSel');if(bs)bs.onchange=()=>{briefSel=bs.value;render()};}
+
+/* ---------- analytics ---------- */
+function stats(a){const e=(a.entries||[]).slice().sort((x,y)=>x.d<y.d?-1:1);const L=e[e.length-1],P=e[e.length-2],F=e[0];
+ const er=x=>x&&x.views?x.eng/x.views*100:null;
+ return {e,L,followers:L?.followers,dW:L&&P?L.followers-P.followers:null,dAll:L&&F?L.followers-F.followers:null,views:L?.views,er:er(L),erP:er(P),posts:L?.posts}}
+function anSnapshot(){
+ const acc=S.accounts;const smp=acc.some(a=>a.sample);
+ return `<div class="sec"><h2>Your pages</h2><button class="btn ghost small" data-go="analytics">Analytics</button></div>${smp?`<div class="sample" style="margin-bottom:8px">Sample numbers: replace with yours</div>`:''}
+ ${acc.length?acc.map(a=>{const s=stats(a);return `<div class="acct"><div><b>${esc(a.name)}</b><div class="tiny muted">${esc(PLAB[a.platform]||a.platform)}</div></div><svg class="spark" data-acct="${esc(a.id)}" aria-hidden="true"></svg><div class="n">${fmtN(s.followers)}<div class="tiny ${s.dW>=0?'up1':'dn1'}">${s.dW==null?'':(s.dW>=0?'▲ ':'▼ ')+fmtN(Math.abs(s.dW))+' wk'}</div></div></div>`}).join(''):`<div class="empty">Add your pages in Analytics.</div>`}${acc.length&&acc.every(a=>!(a.entries||[]).length)?`<div class="note" style="margin-top:8px">No numbers yet. Drop your Insights screenshots in Analytics and Nova fills these in.</div>`:''}`;}
+function drawSparks(){document.querySelectorAll('svg.spark').forEach(s=>{const a=S.accounts.find(x=>x.id===s.dataset.acct);if(!a)return;const e=stats(a).e;if(e.length<2){s.innerHTML='';return}
+ const W=s.clientWidth||92,H=s.clientHeight||30;const v=e.map(x=>x.followers);const mn=Math.min(...v),mx=Math.max(...v)||1;const pts=v.map((y,i)=>`${(i/(v.length-1)*(W-4)+2).toFixed(1)},${(H-3-(y-mn)/((mx-mn)||1)*(H-6)).toFixed(1)}`);
+ s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML=`<polyline points="${pts.join(' ')}" fill="none" stroke="var(--moss)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${pts[pts.length-1].split(',')[0]}" cy="${pts[pts.length-1].split(',')[1]}" r="3" fill="var(--moss)"/>`})}
+function renderAnalytics(){
+ const acc=S.accounts;if(!acctSel||!acc.find(a=>a.id===acctSel))acctSel=acc[0]?.id||null;
+ const a=acc.find(x=>x.id===acctSel);const s=a?stats(a):null;const smp=acc.some(x=>x.sample);
+ const grp={church:catL('church'),film:catL('film'),other:'Other'};
+ $('#an').innerHTML=importCard()+`<div class="card"><div class="sec"><h2>Analytics</h2>${smp?`<div class="sample">These are sample numbers so you can see how it works. <button class="btn small" id="clrS">Clear sample data</button></div>`:''}</div>
+ ${Object.entries(grp).map(([k,l])=>{const xs=acc.filter(x=>(x.project||'other')===k);return xs.length?`<div style="margin:8px 0"><div class="tiny muted">${l}</div><div class="chips" style="margin-top:4px">${xs.map(x=>`<button class="chip" data-acc="${esc(x.id)}" aria-pressed="${x.id===acctSel}">${esc(x.name)}</button>`).join('')}</div></div>`:''}).join('')}
+ ${a?`<div class="kpis"><div class="kpi"><div class="n">${fmtN(s.followers)}</div><div class="l">Followers</div></div><div class="kpi"><div class="n ${s.dW>=0?'up1':'dn1'}">${s.dW==null?'–':(s.dW>=0?'+':'')+fmtN(s.dW)}</div><div class="l">Since last entry</div></div><div class="kpi"><div class="n">${fmtN(s.views)}</div><div class="l">${a.platform==='facebook'?'Viewers':'Views'}, latest week</div></div><div class="kpi"><div class="n">${s.er==null?'–':s.er.toFixed(1)+'%'}</div><div class="l">Engagement rate${s.erP!=null&&s.er!=null?` (${s.er>=s.erP?'▲':'▼'} from ${s.erP.toFixed(1)}%)`:''}</div></div></div>
+ <h3>Followers over time · ${esc(a.name)}${a.handle?` <span class="tag">${esc(a.handle)}</span>`:''}</h3><div class="fig" id="fig"><svg></svg><div class="tip" id="ftip"></div></div>
+ <details style="margin-top:12px"><summary class="small">Table view (${s.e.length} entries)</summary><div class="scroll"><table><thead><tr><th>Week of</th><th style="text-align:right">Followers</th><th style="text-align:right">Views</th><th style="text-align:right">Engagements</th><th style="text-align:right">Posts</th><th></th></tr></thead><tbody>${s.e.slice().reverse().map(x=>`<tr><td>${esc(fmtD(x.d,{month:'short',day:'numeric',year:'numeric'}))}</td><td style="text-align:right">${fmtN(x.followers)}</td><td style="text-align:right">${fmtN(x.views)}</td><td style="text-align:right">${fmtN(x.eng)}</td><td style="text-align:right">${fmtN(x.posts)}</td><td><button class="btn ghost tiny" data-delen="${esc(x.d)}">Remove</button></td></tr>`).join('')}</tbody></table></div></details>`:`<div class="empty">No pages yet. Add one below.</div>`}</div>
+ <div class="grid2"><div class="card"><h2>Enter by hand</h2><p class="small muted">Only if a screenshot won't do.</p>${a?`<form id="enForm" class="stack" style="gap:12px"><div class="fgrid"><label class="f">Week of<input type="date" id="enD" value="${TODAY}" required></label><label class="f">Followers<input type="number" id="enF" min="0" required></label><label class="f">${a.platform==='facebook'?'Viewers':'Views'}<input type="number" id="enV" min="0"></label><label class="f">Engagements<input type="number" id="enE" min="0"></label><label class="f">Posts<input type="number" id="enP" min="0"></label></div><button class="btn pri" type="submit">Save to ${esc(a.name)}</button><div class="small" id="enMsg"></div></form>
+ <details style="margin-top:12px"><summary class="small">Paste many weeks at once</summary><p class="small muted">One line per week: date, followers, views, engagements, posts. Example: 2026-11-30, 1820, 9400, 610, 5</p><textarea id="csv"></textarea><button class="btn" id="csvGo" style="margin-top:8px">Import</button></details>`:''}
+ <div class="note" style="margin-top:14px">Facebook retired Reach on Oct 31, 2026 and now reports Viewers, which runs lower. Start your Facebook trend line fresh from November rather than comparing to old Reach numbers.</div></div>
+ <div class="card"><h2>Add a page</h2><form id="acForm" class="stack" style="gap:12px"><label class="f">Name<input type="text" id="acN" required placeholder="e.g. Found · TikTok"></label><label class="f">Handle<input type="text" id="acH" placeholder="@…"></label><div class="fgrid"><label class="f">App<select id="acP">${Object.entries(PLAT).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}<option value="youtube">YouTube</option></select></label><label class="f">Project<select id="acJ"><option value="church">Church</option><option value="film">Film</option><option value="other">Other</option></select></label></div><button class="btn pri" type="submit">Add page</button></form>
+ ${a?`<button class="btn ghost small" id="acDel" style="margin-top:12px">Remove ${esc(a.name)}</button>`:''}
+ <p class="small muted" style="margin-top:12px">Want these to fill in on their own? A social analytics connector (such as Windsor.ai for Social Media) can feed Instagram, Facebook and TikTok numbers once it's connected in Claude.</p></div></div>`;
+ if(a)drawChart(a);
+ bindAnalytics(a);}
+function drawChart(a){const box=$('#fig');if(!box)return;const s=box.querySelector('svg'),tip=$('#ftip');const e=stats(a).e;
+ const draw=()=>{const W=box.clientWidth,H=box.clientHeight;if(!W)return;if(e.length<2){s.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle" fill="var(--mute)" font-size="14">Log two weeks to see a trend</text>`;return}
+  const m={l:52,r:16,t:16,b:30};const v=e.map(x=>x.followers);let mn=Math.min(...v),mx=Math.max(...v);const span=(mx-mn)||mx*.1||10;mn=Math.max(0,mn-span*.15);mx=mx+span*.15;
+  const X=i=>m.l+i/(e.length-1)*(W-m.l-m.r),Y=y=>m.t+(1-(y-mn)/(mx-mn))*(H-m.t-m.b);
+  const ticks=4;let g='';for(let i=0;i<=ticks;i++){const y=mn+(mx-mn)*i/ticks;g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(y)}" y2="${Y(y)}" stroke="var(--line)"/><text x="${m.l-8}" y="${Y(y)+4}" text-anchor="end" font-size="13" fill="var(--mute)">${fmtN(y)}</text>`}
+  const step=W<520?Math.ceil(e.length/3):Math.ceil(e.length/6);
+  e.forEach((x,i)=>{if(i%step===0||i===e.length-1)g+=`<text x="${X(i)}" y="${H-8}" text-anchor="middle" font-size="13" fill="var(--mute)">${esc(fmtD(x.d))}</text>`});
+  const pts=e.map((x,i)=>`${X(i).toFixed(1)},${Y(x.followers).toFixed(1)}`).join(' ');
+  s.innerHTML=g+`<polygon points="${X(0)},${H-m.b} ${pts} ${X(e.length-1)},${H-m.b}" fill="var(--moss)" opacity=".1"/><polyline points="${pts}" fill="none" stroke="var(--moss)" stroke-width="2" stroke-linejoin="round"/>${e.map((x,i)=>`<circle cx="${X(i)}" cy="${Y(x.followers)}" r="${i===e.length-1?5:3.5}" fill="var(--moss)" stroke="var(--panel)" stroke-width="2"/>`).join('')}<line id="xh" y1="${m.t}" y2="${H-m.b}" stroke="var(--mute)" stroke-dasharray="3 3" opacity="0"/><rect x="${m.l}" y="0" width="${W-m.l-m.r}" height="${H}" fill="transparent" id="hit"/>`;
+  const hit=s.querySelector('#hit'),xh=s.querySelector('#xh');
+  hit.onpointermove=ev=>{const r=s.getBoundingClientRect();const px=ev.clientX-r.left;const i=Math.max(0,Math.min(e.length-1,Math.round((px-m.l)/(W-m.l-m.r)*(e.length-1))));const x=e[i];xh.setAttribute('x1',X(i));xh.setAttribute('x2',X(i));xh.setAttribute('opacity',1);tip.style.display='block';tip.textContent=`${fmtD(x.d)}: ${fmtN(x.followers)} followers`;tip.style.left=Math.min(W-170,Math.max(0,X(i)-80))+'px';tip.style.top=Math.max(0,Y(x.followers)-40)+'px'};
+  hit.onpointerleave=()=>{tip.style.display='none';xh.setAttribute('opacity',0)};};
+ if(window.__ro)window.__ro.disconnect();window.__ro=new ResizeObserver(draw);window.__ro.observe(box);}
+let IMP=null;
+const lastDate=a=>{const e=stats(a).e;return e.length?e[e.length-1].d:null};
+function importCard(){
+ const ages=S.accounts.map(a=>lastDate(a)).filter(Boolean).sort();const oldest=ages[0];
+ const status=!S.accounts.length?'':!ages.length?'<span class="tag">No numbers yet</span>':`<span class="tag">Oldest update ${daysTo(oldest)===0?'today':Math.abs(daysTo(oldest))+' days ago'}</span>`;
+ return `<div class="card"><div class="sec"><h2>Update your numbers</h2>${status}</div>
+ <p class="small muted" style="margin-bottom:10px">Once a week, Nova reads your insights screenshots in Claude and turns them into numbers you paste here. You check them before anything is saved.</p>
+ <div class="drop"><b>1. Screenshot each page's insights (last 7 days).</b><b>2. Open Nova, attach the screenshots, and send.</b><a class="btn pri" href="${esc(NOVA_LINK(numbersPrompt()))}" target="_blank" rel="noopener">Read my screenshots with Nova ↗</a><b>3. Copy Nova's reply and paste it here.</b><textarea id="impPaste" placeholder="NUMBERS: ol-ig | 2026-12-06 | 1738 | 9600 | 655 | 6 | …"></textarea><button class="btn" id="impGo" type="button">Check the numbers</button></div>
+ ${IMP?.busy?`<div class="note" style="margin-top:10px">Nova is reading ${IMP.n} file${IMP.n>1?'s':''}…</div>`:''}${IMP?.err?`<div class="err small" style="margin-top:10px">${esc(IMP.err)}</div>`:''}${IMP?.rows?reviewTable():''}
+ <details style="margin-top:12px"><summary class="small">Where to find the numbers</summary><div class="how">
+ <div><b>Instagram</b><br>Profile → Professional dashboard → Insights → Last 7 days. Screenshot the overview.</div>
+ <div><b>Facebook</b><br>Meta Business Suite → Insights → Overview, last 7 days. Or Export to CSV.</div>
+ <div><b>YouTube</b><br>YouTube Studio app → Analytics → Last 7 days.</div>
+ <div><b>TikTok</b><br>Profile → menu → TikTok Studio → Analytics → Last 7 days.</div></div></details></div>`}
+function reviewTable(){const R=IMP.rows;if(!R.length)return `<div class="note" style="margin-top:10px">Nova couldn't find numbers in those files. Try a clearer screenshot of the insights overview.</div>`;
+ return `<div class="scroll" style="margin-top:12px"><table class="rv"><thead><tr><th>Save</th><th>Page</th><th>Week of</th><th>Followers</th><th>Views</th><th>Engagements</th><th>Posts</th></tr></thead><tbody>${R.map((r,i)=>`<tr><td><input type="checkbox" data-rv="${i}" data-k="keep" ${r.keep?'checked':''} aria-label="Save row"></td><td><select data-rv="${i}" data-k="acct"><option value="">Choose page…</option>${S.accounts.map(a=>`<option value="${esc(a.id)}" ${a.id===r.acct?'selected':''}>${esc(a.name)}</option>`).join('')}</select>${r.note?`<div class="tiny muted">${esc(r.note)}</div>`:''}${r.confidence==='low'?`<div class="tiny err">Low confidence: double-check</div>`:''}</td><td><input type="date" data-rv="${i}" data-k="d" value="${esc(r.d)}"></td>${['followers','views','eng','posts'].map(k=>`<td><input type="number" data-rv="${i}" data-k="${k}" value="${r[k]==null?'':esc(r[k])}"></td>`).join('')}</tr>`).join('')}</tbody></table></div>
+ <div class="chips" style="margin-top:10px"><button class="btn pri" id="rvSave">Save checked rows</button><button class="btn ghost" id="rvCancel">Discard</button></div>`}
+function numbersPrompt(){return `You are Nova, the marketing partner in my Oh-See hub. I'm attaching screenshots (or exports) of my social media insights. Today is ${TODAY}.
+My pages (id | name | app | handle):
+${S.accounts.map(a=>`${a.id} | ${a.name} | ${a.platform} | ${a.handle||''}`).join('\n')}
+
+For each page and period you can see, reply ONLY with one line in exactly this format, nothing before or after:
+NUMBERS: page-id | YYYY-MM-DD | followers | views | engagements | posts | note
+Rules: the date is the last day of the period shown (today if it just says "last 7 days"). Copy numbers exactly as shown (12.3K becomes 12300). Use - for anything not shown; never estimate. views = Views (Facebook: Viewers; otherwise impressions or accounts reached, and say which in the note). engagements = total interactions; if only likes, comments, shares and saves are shown, add them and say so in the note. If you can't tell which page a screenshot is, use - as the page-id and describe it in the note.`}
+async function saveReview(){if(!S.db){alertMsg('Sign in at the top of Oh-See to save.');return}
+ const by={};for(const r of IMP.rows){if(!r.keep||!r.acct)continue;(by[r.acct]=by[r.acct]||[]).push(r)}
+ if(!Object.keys(by).length){alertMsg('Pick a page for each row you want to save.');return}
+ for(const [id,rows] of Object.entries(by)){const a=S.accounts.find(x=>x.id===id);if(!a)continue;const m={};(a.entries||[]).forEach(x=>m[x.d]=x);
+  const last=stats(a).L;
+  rows.forEach(r=>{const prev=m[r.d]||{};m[r.d]={d:r.d,followers:r.followers??prev.followers??last?.followers??0,views:r.views??prev.views??0,eng:r.eng??prev.eng??0,posts:r.posts??prev.posts??0}});
+  await S.db.doc('accounts/'+id).update({entries:Object.values(m)}).catch(err=>alertMsg(err.message))}
+ IMP=null;alertMsg('Numbers saved.');render()}
+function bindImport(){const g=$('#impGo');if(g)g.onclick=()=>{const r=parseNova($('#impPaste').value);IMP={rows:r.numbers};render()};
+ document.querySelectorAll('[data-rv]').forEach(el=>{const h=()=>{const r=IMP.rows[+el.dataset.rv];const k=el.dataset.k;r[k]=el.type==='checkbox'?el.checked:el.type==='number'?(el.value===''?null:+el.value):el.value};el.onchange=h;el.oninput=h});
+ const sv=$('#rvSave');if(sv)sv.onclick=saveReview;const cn=$('#rvCancel');if(cn)cn.onclick=()=>{IMP=null;render()}}
+function bindAnalytics(a){
+ bindImport();
+ const need=()=>{if(!S.db){alertMsg('Sign in at the top of Oh-See to save.');return false}return true};
+ const en=$('#enForm');if(en)en.onsubmit=async e=>{e.preventDefault();if(!need())return;const row={d:$('#enD').value,followers:+$('#enF').value||0,views:+$('#enV').value||0,eng:+$('#enE').value||0,posts:+$('#enP').value||0};
+  const entries=(a.entries||[]).filter(x=>x.d!==row.d).concat(row);try{await S.db.doc('accounts/'+a.id).update({entries});}catch(err){$('#enMsg').textContent='Could not save: '+(err.message||err.code)}};
+ const cg=$('#csvGo');if(cg)cg.onclick=async()=>{if(!need())return;const rows=$('#csv').value.split('\n').map(l=>l.split(/[,\t]/).map(x=>x.trim())).filter(r=>/^\d{4}-\d{2}-\d{2}$/.test(r[0])).map(r=>({d:r[0],followers:+r[1]||0,views:+r[2]||0,eng:+r[3]||0,posts:+r[4]||0}));
+  if(!rows.length){alertMsg('No lines started with a date like 2026-11-30.');return}const m={};(a.entries||[]).concat(rows).forEach(x=>m[x.d]=x);await S.db.doc('accounts/'+a.id).update({entries:Object.values(m)}).catch(err=>alertMsg(err.message))};
+ $('#acForm').onsubmit=async e=>{e.preventDefault();if(!need())return;const id=uid();await S.db.doc('accounts/'+id).set({name:$('#acN').value.trim(),handle:$('#acH').value.trim(),platform:$('#acP').value,project:$('#acJ').value,entries:[],created:Date.now()}).catch(err=>alertMsg(err.message));acctSel=id;ls.set('acct',id)};
+ const ad=$('#acDel');if(ad)ad.onclick=()=>{if(ad.dataset.sure){S.db?.doc('accounts/'+a.id).delete();acctSel=null}else{ad.dataset.sure=1;ad.textContent='Tap again to remove '+a.name}};
+ const cs=$('#clrS');if(cs)cs.onclick=async()=>{if(!need())return;for(const x of S.accounts.filter(x=>x.sample))await S.db.doc('accounts/'+x.id).delete().catch(()=>{})};}
+function alertMsg(t){$('#status').textContent=t;setTimeout(()=>{if($('#status').textContent===t)$('#status').textContent=''},6000)}
+
+/* ---------- ideas ---------- */
+function projName(k){const p=S.projects.find(x=>x.kind===k);return p?.name||PJ[k]||'Other'}
+function ideasList(n,edit){const xs=S.ideas.slice(0,n||999);
+ if(!xs.length)return `<div class="empty">Tell Nova an idea ("note this: …") or add one here, and it lands in this notebook.</div>`;
+ return `<div>${xs.map(i=>`<div class="idea"><div><div>${esc(i.text)}</div><div class="tiny muted">${esc(projName(i.project))}${(i.tags||[]).length?' · '+i.tags.map(esc).join(', '):''} · ${esc(new Date(i.ts||0).toLocaleDateString('en-US',{month:'short',day:'numeric'}))}${i.source==='nova'?' · saved by Nova':''}</div></div>${edit?`<div class="chips"><button class="chip" data-ideanova="${esc(i.id)}">Develop with Nova</button><button class="chip" data-delidea="${esc(i.id)}">Remove</button></div>`:''}</div>`).join('')}</div>`}
+async function saveIdea(text,project,tags,source){if(!S.db)throw new Error('Sign in at the top of Oh-See to save.');const id=uid();
+ const d={text:String(text).slice(0,2000),project:['church','film','other'].includes(project)?project:'other',tags:Array.isArray(tags)?tags.slice(0,6).map(String):[],source:source||'me',ts:Date.now()};
+ S.ideas.unshift({id,...d});await S.db.doc('ideas/'+id).set(d);return id}
+
+/* ---------- plans ---------- */
+const TYPES=[['event','Promote an event','Christmas Eve service, concert, fundraiser'],['film','Film release & premiere','Social, premiere night, creators, press'],['weekly','Weekly services or series','Keep Sundays fresh week after week'],['brand','New personal brand','Someone starting from zero'],['launch','Product or business launch','Opening, new offering, campaign'],['other','Something else','Describe it and Nova will shape it']];
+function renderPlans(){
+ if(W){renderWizard();return}
+ if(planSel){const p=S.plans.find(x=>x.id===planSel);if(p){renderPlan(p);return}planSel=null}
+ const pr=S.projects;
+ $('#pl').innerHTML=`<div class="card"><div class="sec"><h2>Plans</h2><button class="btn pri" id="newPlan">New plan</button></div>
+ <p class="small muted">Pick what you're promoting and give the details. Nova builds the full plan in Claude (phases, a posting calendar, creators to pitch, a budget, and a task list you can hand off), and you paste it back here.</p>
+ ${S.plans.length?`<div class="fgrid" style="margin-top:12px">${S.plans.slice().sort((a,b)=>(a.keyDate||'9')<(b.keyDate||'9')?-1:1).map(p=>{const t=p.plan?.tasks||[];const dn=t.filter(x=>p.done?.[x.id]).length;const dd=p.keyDate?daysTo(p.keyDate):null;return `<button class="pcard" data-plan="${esc(p.id)}"><span class="tag">${esc(TYPES.find(x=>x[0]===p.type)?.[1]||'Plan')}${p.sample?' · sample':''}</span><b style="font-size:18px">${esc(p.title)}</b><span class="small muted">${p.keyDate?esc(fmtD(p.keyDate,{month:'long',day:'numeric'}))+(dd!=null?` · ${dd>0?dd+' days to go':dd===0?'today':'done'}`:''):''}</span><div class="pbar"><i style="width:${t.length?dn/t.length*100:0}%"></i></div><span class="tiny muted">${dn} of ${t.length} tasks done</span></button>`}).join('')}</div>`:`<div class="empty" style="margin-top:12px">No plans yet.</div>`}</div>
+ <div class="card"><div class="sec"><h2>Ideas notebook</h2><span class="tag">${S.ideas.length} saved</span></div>
+ <form id="idForm" class="fgrid" style="margin:8px 0 12px;align-items:end"><label class="f" style="grid-column:span 2">New idea<input type="text" id="idT" placeholder="e.g. Cast members read lines from the script at a beach at sunset"></label><label class="f">For<select id="idP"><option value="film">${esc(projName('film'))}</option><option value="church">${esc(projName('church'))}</option><option value="other">Other</option></select></label><button class="btn pri" type="submit">Save idea</button></form>
+ ${ideasList(0,true)}</div>
+ <div class="card"><div class="sec"><h2>Your projects</h2></div><p class="small muted">Nova reads these before every answer and plan. The more you fill in, the sharper the advice.</p>
+ <div class="fgrid" style="margin-top:8px">${pr.map(p=>`<form class="stack prj" data-prj="${esc(p.id)}" style="gap:10px;border:1px solid var(--line);border-radius:12px;padding:14px"><span class="tag">${esc(p.kind==='church'?'Church':p.kind==='film'?'Film':'Project')}</span><label class="f">Name<input type="text" name="name" value="${esc(p.name)}"></label><label class="f">Handles<input type="text" name="handles" value="${esc(p.handles)}" placeholder="@…"></label><label class="f">Key dates<input type="text" name="dates" value="${esc(p.dates)}"></label><label class="f">Audience<input type="text" name="audience" value="${esc(p.audience)}"></label><label class="f">What I'm responsible for &amp; notes<textarea name="notes">${esc(p.notes)}</textarea></label><button class="btn" type="submit">Save</button><span class="tiny muted" data-m></span></form>`).join('')}</div></div>`;
+ $('#pl').insertAdjacentHTML('beforeend',accountCard());bindAccount();
+ $('#idForm').onsubmit=async e=>{e.preventDefault();const t=$('#idT').value.trim();if(!t)return;try{await saveIdea(t,$('#idP').value,[],'me')}catch(err){alertMsg(err.message)}};
+ $('#newPlan').onclick=()=>{W={step:1,type:'',project:'',f:{platforms:['instagram','tiktok','facebook','x']},q:[],a:{}};render()};
+ document.querySelectorAll('form.prj').forEach(f=>f.onsubmit=async e=>{e.preventDefault();if(!S.db)return alertMsg('Sign in at the top of Oh-See to save.');const d=Object.fromEntries(new FormData(f));await S.db.doc('projects/'+f.dataset.prj).update(d).then(()=>{f.querySelector('[data-m]').textContent='Saved'}).catch(err=>alertMsg(err.message))});}
+
+function renderWizard(){
+ const st=['What','Details','Build with Nova'];
+ let body='';
+ if(W.step===1)body=`<h3>What are you promoting?</h3><div class="types" style="margin-top:10px">${TYPES.map(([k,l,d])=>`<button type="button" data-ty="${k}" aria-pressed="${W.type===k}"><b>${l}</b><span class="small muted">${d}</span></button>`).join('')}</div>
+ <h3 style="margin-top:18px">For which project?</h3><div class="chips" style="margin-top:8px">${S.projects.map(p=>`<button type="button" class="chip" data-pj="${esc(p.id)}" aria-pressed="${W.project===p.id}">${esc(p.name)}</button>`).join('')}<button type="button" class="chip" data-pj="new" aria-pressed="${W.project==='new'}">Something new</button></div>
+ <div style="margin-top:18px"><button class="btn pri" id="wNext" ${W.type&&W.project?'':'disabled'}>Next</button> <button class="btn ghost" id="wCancel">Cancel</button></div>`;
+ if(W.step===2){const f=W.f;body=`<form id="wF" class="stack" style="gap:14px"><div class="fgrid"><label class="f">Name of the thing<input type="text" name="name" required value="${esc(f.name)}" placeholder="${W.type==='film'?'Film title':'e.g. Christmas Eve candlelight service'}"></label><label class="f">Key date<input type="date" name="keyDate" value="${esc(f.keyDate)}"></label><label class="f">Main goal<select name="goal">${['Awareness and buzz','Attendance / RSVPs','Ticket sales','Followers and community','Press coverage','Donations'].map(g=>`<option ${f.goal===g?'selected':''}>${g}</option>`).join('')}</select></label><label class="f">Target, if you have one<input type="text" name="target" value="${esc(f.target)}" placeholder="e.g. 400 guests, $2M opening"></label></div>
+ <label class="f">Who it's for<input type="text" name="audience" value="${esc(f.audience)}" placeholder="e.g. families within 15 minutes, Austen fans 18–34"></label>
+ <div><div class="small" style="font-weight:500;margin-bottom:6px">Channels</div><div class="chips">${['instagram','tiktok','facebook','x','youtube','email','press','print'].map(p=>`<label class="chip"><input type="checkbox" name="pl" value="${p}" ${f.platforms?.includes(p)?'checked':''}> ${PLAT[p]||p[0].toUpperCase()+p.slice(1)}</label>`).join('')}</div></div>
+ <div class="fgrid"><label class="f">Budget (USD)<input type="text" name="budget" value="${esc(f.budget)}" placeholder="e.g. $500, or none"></label><label class="f">Who can help<input type="text" name="team" value="${esc(f.team)}" placeholder="e.g. 3 volunteer creators, 1 designer"></label></div>
+ <label class="f">Assets you have<input type="text" name="assets" value="${esc(f.assets)}" placeholder="trailer, stills, choir footage…"></label>
+ <label class="f">Anything else Nova should know<textarea name="notes">${esc(f.notes)}</textarea></label>
+ <div><button class="btn pri" type="submit">Next</button> <button class="btn ghost" type="button" id="wBack">Back</button></div><div id="wMsg" class="small"></div></form>`}
+ if(W.step===3)body=`<p>Nova builds the plan in Claude, where it can search the web and ask you a few questions first. When it gives you the finished plan, copy its whole reply and paste it here.</p>
+ <a class="btn pri ngo" style="max-width:360px" href="${esc(NOVA_LINK(planPrompt()))}" target="_blank" rel="noopener">Build my plan with Nova ↗</a>
+ <label class="f" style="margin-top:14px">Nova's finished plan<textarea id="wPaste" placeholder="Paste Nova's reply with the plan…"></textarea></label>
+ <div style="margin-top:10px"><button class="btn pri" id="wSave" type="button">Save plan</button> <button class="btn ghost" type="button" id="wBack">Back</button></div><div id="wMsg" class="small"></div>`;
+ $('#pl').innerHTML=`<div class="card"><div class="sec"><h2>New plan</h2></div><div class="steps">${st.map((s,i)=>`<span class="${i+1===W.step?'on':''}">${s}</span>`).join('')}</div>${body}</div>`;
+ const bk=$('#wBack');if(bk)bk.onclick=()=>{W.step--;render()};
+ const cn=$('#wCancel');if(cn)cn.onclick=()=>{W=null;render()};
+ if(W.step===1){document.querySelectorAll('[data-ty]').forEach(b=>b.onclick=()=>{W.type=b.dataset.ty;render()});document.querySelectorAll('[data-pj]').forEach(b=>b.onclick=()=>{W.project=b.dataset.pj;render()});$('#wNext').onclick=()=>{W.step=2;render()}}
+ if(W.step===2)$('#wF').onsubmit=e=>{e.preventDefault();const fd=new FormData(e.target);W.f={...Object.fromEntries(fd),platforms:fd.getAll('pl')};W.step=3;render()};
+ if(W.step===3)$('#wSave').onclick=async()=>{const r=parseNova($('#wPaste').value);if(!r.plan){$('#wMsg').textContent='I couldn\'t find a finished plan in that text. Make sure you copied Nova\'s whole reply, including the part in the code box.';return}
+  try{const id=await savePlan(r.plan,{type:W.type,project:projOf(W.project).kind||'other',keyDate:W.f.keyDate,inputs:W.f});W=null;planSel=id;render()}catch(err){$('#wMsg').textContent=err.message}};}
+function projOf(id){const p=S.projects.find(x=>x.id===id);return p?{name:p.name,kind:p.kind,handles:p.handles,dates:p.dates,audience:p.audience,notes:p.notes}:{name:'New project'}}
+function planPrompt(){const b=brief();
+ return `You are Nova, a senior marketing strategist for a Marketing Director who is stretched thin and needs work they can delegate. Today is ${TODAY}. Help me build a complete, specific marketing plan. Use web search for current tactics, trends, prices and examples, and tie ideas to the trends and events below where they genuinely fit. Never invent statistics, past results, or named people as confirmed partners; suggest creator types or well-known public accounts only as "to pitch". Dates run from today to the key date, plus a short follow-up phase. Budget in US dollars and within my budget.
+
+First, if something important is missing, ask me up to 3 short questions and wait. When you're ready, reply with the finished plan as ONE json code block in exactly this shape (I'll paste it into my Oh-See app):
+{"title":"","project":"church|film|other","keyDate":"YYYY-MM-DD","summary":"2-3 sentences","bigIdea":"","keyMessage":"","kpis":[{"metric":"","target":""}],"audience":[""],"phases":[{"name":"","dates":"e.g. Dec 2-8","focus":"","actions":[""]}],"content":[{"date":"YYYY-MM-DD","platform":"","format":"","idea":"","time":""}],"partners":[{"who":"","type":"creator|press|community|partner","ask":""}],"budget":[{"item":"","amount":0}],"tasks":[{"id":"t1","task":"","owner":"you|delegate role","due":"YYYY-MM-DD"}],"risks":[{"risk":"","fix":""}],"measure":""}
+Include 10-20 content items and 10-18 tasks; give at least half the tasks to someone other than "you".
+
+PROJECT: ${JSON.stringify(projOf(W.project))}
+PLAN TYPE: ${W.type}
+DETAILS: ${JSON.stringify(W.f)}
+CURRENT TRENDS: ${JSON.stringify((b?.trends||[]).map(t=>t.name).slice(0,8))}
+UPCOMING DATES: ${JSON.stringify(upcoming(14,90).map(d=>d.date+' '+d.title))}
+BEST POSTING TIMES: ${JSON.stringify(timesBrief())}`}
+async function savePlan(plan,meta){if(!S.db)throw new Error('Sign in at the top of Oh-See to save.');
+ const kind=['church','film','other'].includes(plan.project)?plan.project:(meta?.project||(/found/i.test(plan.title)?'film':/one love|church|service/i.test(plan.title)?'church':'other'));
+ const id=uid();const doc={title:String(plan.title),type:meta?.type||'other',project:kind,keyDate:(/^\d{4}-\d{2}-\d{2}$/.test(meta?.keyDate||'')?meta.keyDate:(/^\d{4}-\d{2}-\d{2}$/.test(plan.keyDate||'')?plan.keyDate:'')),inputs:meta?.inputs||{},plan,done:{},created:Date.now()};
+ await S.db.doc('plans/'+id).set(doc);return id}
+function timesBrief(){const t=S.times;if(!t)return {};const o={};Object.keys(PLAT).forEach(p=>{o[p]={church:t.platforms?.[p]?.church?.best,film:t.platforms?.[p]?.film?.best}});return o}
+function planText(p){const x=p.plan||{};let s=`${x.title}\n\n${x.summary||''}\n\nBig idea: ${x.bigIdea||''}\nKey message: ${x.keyMessage||''}\n\nKPIs\n`+(x.kpis||[]).map(k=>`- ${k.metric}: ${k.target}`).join('\n');
+ s+='\n\nPhases\n'+(x.phases||[]).map(ph=>`${ph.name} (${ph.dates}): ${ph.focus}\n`+(ph.actions||[]).map(a=>'  - '+a).join('\n')).join('\n');
+ s+='\n\nContent calendar\n'+(x.content||[]).map(c=>`- ${c.date} ${c.time||''} ${c.platform} ${c.format}: ${c.idea}`).join('\n');
+ s+='\n\nTasks\n'+(x.tasks||[]).map(t=>`- [${p.done?.[t.id]?'x':' '}] ${t.task} (${t.owner}, due ${t.due})`).join('\n');
+ s+='\n\nCreators & partners to pitch\n'+(x.partners||[]).map(c=>`- ${c.who} (${c.type}): ${c.ask}`).join('\n');
+ s+='\n\nBudget\n'+(x.budget||[]).map(b=>`- ${b.item}: $${b.amount}`).join('\n');
+ s+='\n\nRisks\n'+(x.risks||[]).map(r=>`- ${r.risk} → ${r.fix}`).join('\n');return s}
+function renderPlan(p){const x=p.plan||{};const tasks=x.tasks||[];const dn=tasks.filter(t=>p.done?.[t.id]).length;const tot=(x.budget||[]).reduce((a,b)=>a+(+b.amount||0),0);
+ $('#pl').innerHTML=`<div class="card"><button class="btn ghost small" id="pBack">‹ All plans</button>
+ <div class="sec" style="margin-top:10px"><h2 style="font-size:36px">${esc(x.title||p.title)}</h2>${p.keyDate?`<span class="tag">${esc(fmtD(p.keyDate,{weekday:'short',month:'long',day:'numeric'}))}</span>`:''}</div>
+ ${p.sample?`<div class="sample" style="margin:8px 0">Sample plan written by Claude so you can see the format. Edit your church details in Projects, then build your own.</div>`:''}
+ <p style="font-size:18px">${esc(x.summary)}</p>
+ <div class="use"><div><b>Big idea</b>${esc(x.bigIdea)}</div><div><b>Key message</b>${esc(x.keyMessage)}</div></div>
+ <div class="kpis">${(x.kpis||[]).map(k=>`<div class="kpi"><div class="l">${esc(k.metric)}</div><div style="font-weight:600;font-size:18px">${esc(k.target)}</div></div>`).join('')}</div>
+ <div class="chips"><button class="btn" id="pCopy">Copy as text</button><button class="btn" id="pAsk">Ask Nova about this plan</button><button class="btn ghost" id="pDel">Delete plan</button></div></div>
+ <div class="grid2"><div class="stack"><div class="card"><h2>Phases</h2>${(x.phases||[]).map(ph=>`<div class="phase"><b>${esc(ph.name)}</b> <span class="tag">${esc(ph.dates)}</span><div class="small muted">${esc(ph.focus)}</div><ul class="small">${(ph.actions||[]).map(a=>`<li>${esc(a)}</li>`).join('')}</ul></div>`).join('')}</div>
+ <div class="card"><h2>Posting calendar</h2><div class="scroll"><table><thead><tr><th>Date</th><th>App</th><th>Post</th></tr></thead><tbody>${(x.content||[]).map(c=>`<tr><td style="white-space:nowrap">${esc(fmtD(c.date))}${c.time?`<div class="tiny muted">${esc(c.time)}</div>`:''}</td><td>${esc(c.platform)}<div class="tiny muted">${esc(c.format)}</div></td><td>${esc(c.idea)}</td></tr>`).join('')}</tbody></table></div></div></div>
+ <div class="stack"><div class="card"><div class="sec"><h2>Tasks</h2><span class="tag">${dn}/${tasks.length} done</span></div><div class="pbar" style="margin-bottom:8px"><i style="width:${tasks.length?dn/tasks.length*100:0}%"></i></div>${tasks.map(t=>`<label class="task ${p.done?.[t.id]?'done':''}"><input type="checkbox" data-tk="${esc(t.id)}" ${p.done?.[t.id]?'checked':''}><div><div class="tx">${esc(t.task)}</div><div class="who">${/^you$/i.test(t.owner)?'You':`Hand off to <b>${esc(t.owner)}</b>`}${t.due?' · due '+esc(fmtD(t.due)):''}</div></div></label>`).join('')}</div>
+ <div class="card"><h2>Creators, press &amp; partners to pitch</h2><ul class="list">${(x.partners||[]).map(c=>`<li><b>${esc(c.who)}</b> <span class="tag">${esc(c.type)}</span><div class="small">${esc(c.ask)}</div></li>`).join('')}</ul></div>
+ <div class="card"><div class="sec"><h2>Budget</h2><b>$${tot.toLocaleString('en-US')}</b></div><ul class="list">${(x.budget||[]).map(b=>`<li class="sec" style="margin:0"><span>${esc(b.item)}</span><b style="white-space:nowrap">$${(+b.amount||0).toLocaleString('en-US')}</b></li>`).join('')}</ul></div>
+ <div class="card"><h2>Risks</h2><ul class="list">${(x.risks||[]).map(r=>`<li><b>${esc(r.risk)}</b><div class="small">${esc(r.fix)}</div></li>`).join('')}</ul>${x.measure?`<div class="note" style="margin-top:8px"><b>Measuring it:</b> ${esc(x.measure)}</div>`:''}</div></div></div>`;
+ $('#pBack').onclick=()=>{planSel=null;render()};
+ $('#pCopy').onclick=()=>navigator.clipboard.writeText(planText(p)).then(()=>alertMsg('Plan copied'),()=>alertMsg('Copy was blocked here.'));
+ $('#pAsk').onclick=()=>{novaPlan=p;openNova(true);$('#nIn').value=`About my plan "${x.title}": `;updLink();$('#nIn').focus()};
+ const del=$('#pDel');del.onclick=()=>{if(del.dataset.sure){S.db?.doc('plans/'+p.id).delete();planSel=null;render()}else{del.dataset.sure=1;del.textContent='Tap again to delete'}};
+ document.querySelectorAll('[data-tk]').forEach(c=>c.onchange=()=>{const done={...(p.done||{}),[c.dataset.tk]:c.checked};S.db?.doc('plans/'+p.id).update({done}).catch(err=>alertMsg(err.message))});}
+
+/* ---------- Nova (opens in Claude) ---------- */
+let novaPlan=null;let mode='ask';let showIdeas=false;
+const MODES={ask:['Ask','Answer directly and concretely.'],brainstorm:['Brainstorm','Brainstorm: give 8-12 varied, specific ideas (mix safe bets and bold swings), each one line with the platform and why it fits, then pick your top 2 and say why.'],critique:['Critique','Critique the idea I share: what works, what will fall flat and why, and how to make it stronger. Be candid.'],write:['Write copy','Write ready-to-post copy: captions, hooks, scripts or emails in my voice, with 2-3 variations and suggested posting times.']};
+const NOVA_LINK=q=>'https://claude.ai/new?q='+encodeURIComponent(String(q).slice(0,13000));
+function openNova(){$('#toast').classList.remove('on');$('#nova').classList.add('open');$('#nova').setAttribute('aria-hidden','false');$('#scrim').classList.add('on');renderNova();updLink();setTimeout(()=>$('#nIn').focus(),200)}
+function closeNova(){$('#nova').classList.remove('open');$('#nova').setAttribute('aria-hidden','true');$('#scrim').classList.remove('on')}
+$('#novaTab').onclick=()=>openNova();$('#novaFab').onclick=()=>openNova();$('#novaClose').onclick=closeNova;$('#scrim').onclick=closeNova;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeNova();if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openNova()}});
+$('#modes').innerHTML=Object.entries(MODES).map(([k,[l]])=>`<button class="chip" data-mode="${k}" aria-pressed="${k===mode}">${l}</button>`).join('');
+$('#modes').onclick=e=>{const b=e.target.closest('[data-mode]');if(!b)return;mode=b.dataset.mode;document.querySelectorAll('[data-mode]').forEach(x=>x.setAttribute('aria-pressed',x===b));updLink()};
+function novaPrompt(q){return novaPreamble()+'\n\n---\nMy message:\n'+q}
+function updLink(){const q=$('#nIn').value.trim();$('#nGo').href=NOVA_LINK(novaPrompt(q||'Say hi and ask what I need help with today.'))}
+$('#nIn').addEventListener('input',updLink);
+$('#nGo').addEventListener('click',()=>{updLink();setTimeout(()=>{$('#nIn').value='';novaPlan=null},400)});
+function novaSend(q){openNova();$('#nIn').value=q;updLink();$('#nIn').focus()}
+function askNow(q){const w=window.open(NOVA_LINK(novaPrompt(q)),'_blank');if(w){try{w.opener=null}catch(e){}}else novaSend(q)}
+function renderNova(){const nb=$('#nbody');
+ nb.innerHTML=`<div class="note">Type below, pick a mode, then tap <b>Ask Nova in Claude</b>. Claude opens with your projects, plans, ideas and today's briefing already attached, and Nova can search the web there for prices, vendors and news. You just review and send.</div>
+ <h3 style="margin-top:6px">Bring Nova's reply back</h3><p class="small muted" style="margin:0">When Nova notes ideas, builds a plan or reads your screenshots, copy its whole reply and paste it here.</p>
+ <textarea id="nPaste" placeholder="Paste Nova's reply…"></textarea><div><button class="btn pri" id="nPasteGo" type="button">Save to Oh-See</button></div><div id="nPasteMsg" class="small"></div>
+ <h3 style="margin-top:10px">Ideas notebook</h3>${ideasList(0,true)}`;
+ $('#nPasteGo').onclick=()=>importNova($('#nPaste').value,$('#nPasteMsg'))}
+function parseNova(t){t=String(t||'');const ideas=[],numbers=[];let plan=null;
+ const im=t.match(/^[ \t]*\**IDEAS:?\**[ \t]*$/im);
+ if(im){for(const ln of t.slice(im.index+im[0].length).split('\n')){const m=ln.match(/^\s*[-*•]\s*(?:\[(church|film|other)\]\s*)?(.+)/i);if(m)ideas.push({project:(m[1]||'other').toLowerCase(),text:m[2].replace(/\*\*/g,'').trim()});else if(ln.trim()&&ideas.length)break}}
+ const num=v=>{v=String(v??'').replace(/[,\s$]/g,'');if(!v||v==='-'||v==='—')return null;const k=/k$/i.test(v)?1e3:/m$/i.test(v)?1e6:1;const n=parseFloat(v);return isNaN(n)?null:Math.round(n*k)};
+ for(const ln of t.split('\n')){const m=ln.match(/NUMBERS:\s*(.+)/i);if(!m)continue;const c=m[1].replace(/`/g,'').split('|').map(x=>x.trim());
+  numbers.push({acct:S.accounts.some(a=>a.id===c[0])?c[0]:'',d:/^\d{4}-\d{2}-\d{2}$/.test(c[1]||'')?c[1]:TODAY,followers:num(c[2]),views:num(c[3]),eng:num(c[4]),posts:num(c[5]),note:c[6]||'',keep:true})}
+ const blocks=[...t.matchAll(/```(?:json)?\s*([\s\S]*?)```/gi)].map(m=>m[1]);if(!blocks.length&&t.includes('"phases"'))blocks.push(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1));
+ for(const raw of blocks){try{const o=JSON.parse(raw);if(o&&o.title&&(o.phases||o.tasks)){plan=o;break}}catch(e){}}
+ return {ideas,numbers,plan}}
+async function importNova(text,el){const r=parseNova(text);const out=[];
+ if(!S.db){el.textContent='Sign in at the top of Oh-See to save.';return}
+ try{for(const i of r.ideas)await saveIdea(i.text,i.project,[],'nova');if(r.ideas.length)out.push(`${r.ideas.length} idea${r.ideas.length>1?'s':''}`);
+  let pid=null;if(r.plan){pid=await savePlan(r.plan,null);out.push('a plan')}
+  if(r.numbers.length){IMP={rows:r.numbers};out.push(`${r.numbers.length} row${r.numbers.length>1?'s':''} of numbers to check in Analytics`)}
+  if(!out.length){el.textContent='I couldn\'t find ideas, a plan or numbers in that text. Copy Nova\'s whole reply and try again.';return}
+  el.textContent='Saved '+out.join(', ')+'.';$('#nPaste').value='';
+  if(r.numbers.length){closeNova();go('analytics')}else if(pid){planSel=pid;W=null;closeNova();go('plans')}else renderNova()}
+ catch(err){el.textContent='Not saved: '+err.message}}
+function novaPreamble(){const b=brief();const cl=(v,n)=>String(v||'').slice(0,n);
+ const ctx={today:TODAY+' ('+DOW[NOW.getDay()]+')',projects:S.projects.map(p=>({name:p.name,kind:p.kind,handles:p.handles,dates:p.dates,audience:p.audience,notes:cl(p.notes,400)})),
+  plans:S.plans.map(p=>({title:p.title,keyDate:p.keyDate,bigIdea:p.plan?.bigIdea,tasksDone:Object.values(p.done||{}).filter(Boolean).length+'/'+(p.plan?.tasks||[]).length})),
+  focusPlan:novaPlan?{title:novaPlan.plan?.title,summary:novaPlan.plan?.summary,phases:(novaPlan.plan?.phases||[]).map(x=>x.name+' ('+x.dates+')'),tasks:(novaPlan.plan?.tasks||[]).map(t=>t.task+' – '+t.owner+(novaPlan.done?.[t.id]?' (done)':''))}:undefined,
+  ideas:S.ideas.slice(0,25).map(i=>'['+i.project+'] '+cl(i.text,220)),
+  briefing:b?{date:b.date,headline:b.headline,trends:(b.trends||[]).map(t=>t.name+' ('+t.platform+')'),events:(b.events||[]).map(e=>(e.date||'')+' '+e.title),releases:(b.releases||[]).map(r=>r.title+' ('+(r.date||'')+'): '+cl(r.buzz,110))}:null,
+  upcoming:upcoming(15,60).map(d=>d.date+' · '+d.title),
+  pages:S.accounts.map(a=>{const s=stats(a);return {name:a.name,followers:s.followers,weekChange:s.dW,engagementRate:s.er?.toFixed(1)}})};
+ return `You are Nova, the marketing partner built into "Oh-See", my Marketing Hub. I'm a Marketing Director. I run marketing for One Love Ministries (a church in Honolulu: weekly services plus Christmas events, where I need fresh ideas) and for the film "Found" (social media, premiere planning, influencer outreach and buzz), and I advise on other film promotions. I'm overloaded, so favor ideas I can hand off to volunteers or freelancers.
+
+How to work with me:
+- Mode: ${MODES[mode][1]}
+- If my request is ambiguous or missing a fact that changes the answer (which project, date, budget, audience, platform), ask 1-3 short questions first. If a useful partial answer is possible, give it and then ask.
+- Check my premises: if I state a wrong fact (studio, title, date), say so politely first.
+- Use web search for anything current: news, trends, prices, vendors, availability, and what other campaigns actually did. Link your sources. Never invent facts, numbers, quotes or campaign details; label estimates.
+- For anything to buy, print, rent, hire or book: include a comparison table (Vendor | Price at my quantity, total and per unit | Minimum order | Turnaround | Shipping | Arrives in time? | Link) with 3-6 real vendors, mark the cheapest on-time option "**Best pick**", and end with 2-3 things to confirm on the quote. If I don't give a quantity or deadline, assume a sensible one, say so, and use the matching project date.
+- When you explain what other campaigns did, separate what worked from what didn't and why, then say exactly how to adapt it for me.
+- Saving ideas: whenever I share an idea or ask you to note, save or remember something, end your reply with a block exactly like this (one line per idea; tag church, film or other), because I paste your reply into Oh-See and it saves these:
+IDEAS:
+- [film] the idea as a clean one-to-two-sentence note
+- Be warm, direct and specific. Short markdown: a one-line answer first, then headings and bullets, under 350 words unless I ask for more. Money in US dollars.
+
+MY OH-SEE DATA (JSON):
+${JSON.stringify(ctx)}`}
+
+/* ---------- calendar bubbles ---------- */
+let calBy={};
+const pop=document.createElement('div');pop.className='calpop';pop.setAttribute('aria-hidden','true');document.body.appendChild(pop);
+function showPop(cell){const it=calBy[cell.dataset.day]||[];if(!it.length){pop.style.display='none';return}
+ pop.innerHTML=`<b>${esc(fmtD(cell.dataset.day,{weekday:'short',month:'short',day:'numeric'}))}</b>`+it.map(x=>`<div><i style="background:${catC(x.cat)}"></i><span>${esc(x.title)}</span></div>`).join('');
+ pop.style.display='block';const r=cell.getBoundingClientRect(),pw=pop.offsetWidth,ph=pop.offsetHeight;
+ let left=Math.max(8,Math.min(innerWidth-pw-8,r.left+r.width/2-pw/2));let top=r.top-ph-10,below=false;if(top<8){top=r.bottom+10;below=true}
+ pop.classList.toggle('below',below);pop.style.left=left+'px';pop.style.top=top+'px';pop.style.setProperty('--tx',(r.left+r.width/2-left)+'px')}
+const hidePop=()=>{pop.style.display='none'};
+document.addEventListener('pointerover',e=>{const c=e.target.closest?.('.cal [data-day]');if(c&&e.pointerType!=='touch')showPop(c);else if(!c)hidePop()});
+document.addEventListener('focusin',e=>{const c=e.target.closest?.('.cal [data-day]');if(c)showPop(c);else hidePop()});
+window.addEventListener('scroll',hidePop,{passive:true});
+window.addEventListener('resize',()=>{hidePop();placeBubbles()});
+function placeBubbles(){document.querySelectorAll('.daybub').forEach(b=>{const c=b.parentElement.querySelector(`.cal [data-day="${b.dataset.bub}"]`);if(!c){b.style.setProperty('--bx','24px');return}const br=b.getBoundingClientRect(),cr=c.getBoundingClientRect();b.style.setProperty('--bx',Math.max(18,Math.min(br.width-18,cr.left+cr.width/2-br.left))+'px')})}
+
+/* ---------- global clicks ---------- */
+document.addEventListener('click',e=>{const t=e.target.closest('[data-delidea],[data-ideanova],[data-go],[data-prof],[data-cal],[data-day],[data-tp],[data-acc],[data-plan],[data-delev],[data-delen]');if(!t)return;
+ if(t.dataset.delidea){S.db?.doc('ideas/'+t.dataset.delidea).delete();S.ideas=S.ideas.filter(x=>x.id!==t.dataset.delidea);render();renderNova()}
+ if(t.dataset.ideanova){const i=S.ideas.find(x=>x.id===t.dataset.ideanova);if(i){openNova(true);mode='brainstorm';document.querySelectorAll('[data-mode]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.mode==='brainstorm'));novaSend('Help me develop this idea for '+projName(i.project)+': '+i.text)}}
+ if(t.dataset.go){go(t.dataset.go);if(t.closest('#toast'))$('#toast').classList.remove('on')}
+ if(t.dataset.prof){prof=t.dataset.prof;ls.set('prof',prof);render()}
+ if(t.dataset.cal){cal.m+=+t.dataset.cal;if(cal.m<0){cal.m=11;cal.y--}if(cal.m>11){cal.m=0;cal.y++}render()}
+ if(t.dataset.day){cal.sel=t.dataset.day;const d=parse(cal.sel);cal.y=d.getFullYear();cal.m=d.getMonth();render()}
+ if(t.dataset.tp){tipPlat=t.dataset.tp;ls.set('tipPlat',tipPlat);render()}
+ if(t.dataset.acc){acctSel=t.dataset.acc;ls.set('acct',acctSel);render()}
+ if(t.dataset.plan){planSel=t.dataset.plan;W=null;if(view!=='plans')go('plans');else render()}
+ if(t.dataset.delev){S.db?.doc('events/'+t.dataset.delev).delete()}
+ if(t.dataset.delen){const a=S.accounts.find(x=>x.id===acctSel);if(a)S.db?.doc('accounts/'+a.id).update({entries:(a.entries||[]).filter(x=>x.d!==t.dataset.delen)})}});
+
+/* ---------- render ---------- */
+function render(){hidePop();try{
+ if(view==='home')renderHome();else if(view==='analytics')renderAnalytics();else if(view==='trends')renderTrends();else if(view==='plans')renderPlans();else if(view==='calendar')renderCalendar();else if(view==='tips')renderTips();
+ requestAnimationFrame(placeBubbles);
+ if(S.ok)$('#status').textContent=$('#status').textContent.startsWith('Can')?'':$('#status').textContent;
+}catch(err){console.error(err);$('#status').textContent='Display error: '+err.message}}
+let rq=0;function soon(){cancelAnimationFrame(rq);rq=requestAnimationFrame(()=>{if(view==='plans'&&W)return;if(view==='analytics'&&IMP&&IMP.rows)return;const a=document.activeElement;if(a&&a.closest&&a.closest('main')&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&a.type!=='checkbox')return;render()})}
+
+/* ---------- 8 am alert ---------- */
+let AC=null;
+function unlockAudio(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume&&AC.resume()}catch(e){}}
+document.addEventListener('pointerdown',unlockAudio);document.addEventListener('keydown',unlockAudio);
+function ding(){if(!AC||!ls.get('alertSound',true))return;try{AC.resume&&AC.resume();const t=AC.currentTime+.05;
+ const n=AC.createBuffer(1,Math.floor(AC.sampleRate*.45),AC.sampleRate),d=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+ const src=AC.createBufferSource();src.buffer=n;const bp=AC.createBiquadFilter();bp.type='bandpass';bp.Q.value=.9;bp.frequency.setValueAtTime(350,t);bp.frequency.exponentialRampToValueAtTime(2600,t+.4);
+ const wg=AC.createGain();wg.gain.setValueAtTime(.0001,t);wg.gain.exponentialRampToValueAtTime(.05,t+.18);wg.gain.exponentialRampToValueAtTime(.0001,t+.45);src.connect(bp).connect(wg).connect(AC.destination);src.start(t);src.stop(t+.46);
+ [[1318.5,.11],[2637,.03],[1975.5,.025]].forEach(([f,v])=>{const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f;const s0=t+.42;g.gain.setValueAtTime(.0001,s0);g.gain.exponentialRampToValueAtTime(v,s0+.012);g.gain.exponentialRampToValueAtTime(.0001,s0+1.8);o.connect(g).connect(AC.destination);o.start(s0);o.stop(s0+1.85)})}catch(e){}}
+function showToast(b){const el=$('#toast');
+ el.innerHTML=`<svg viewBox="0 0 84 60" aria-hidden="true"><g class="trail"><line x1="2" y1="22" x2="22" y2="22"/><line x1="8" y1="32" x2="26" y2="32"/><line x1="0" y1="42" x2="18" y2="42"/></g><g class="env"><rect x="22" y="12" width="56" height="38" rx="5" fill="var(--h3)" stroke="var(--mag)" stroke-width="2"/><path d="M23 14 L50 34 L77 14" fill="none" stroke="var(--mag)" stroke-width="2" stroke-linejoin="round"/><path d="M23 49 L42 31 M77 49 L58 31" stroke="var(--mag)" stroke-width="1.5" opacity=".5"/><circle cx="50" cy="34" r="6" fill="var(--gold)"/><path d="M50 31.5l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2-1.45-1.4 2-.3z" fill="var(--panel)"/></g></svg>
+ <div><b style="font-size:17px">Fresh tips are in</b><div class="small muted">${esc(b?.headline||'Today\'s briefing and tips are ready.')}</div><div class="chips" style="margin-top:8px"><button class="btn small pri" data-go="tips">Read today's tips</button><button class="btn small ghost" id="tClose">Later</button></div></div>`;
+ el.classList.remove('on');void el.offsetWidth;el.classList.add('on');
+ $('#tClose').onclick=()=>el.classList.remove('on')}
+function fireAlert(b,test){showToast(b);ding();
+ if(!test&&'Notification' in window&&Notification.permission==='granted'){try{new Notification('Fresh tips are in',{body:("Today's Oh-See briefing is ready"+(b?.headline?': '+b.headline:'.')).slice(0,300),icon:'icon-192.png'})}catch(e){}}}
+function checkAlert(){if(iso(new Date())!==TODAY){location.reload();return}
+ if(!ls.get('alertOn',true)||ls.get('alerted','')===TODAY)return;if(new Date().getHours()<8)return;
+ const b=S.briefs[0];if(!b||b.date!==TODAY)return;ls.set('alerted',TODAY);fireAlert(b,false)}
+setInterval(checkAlert,30000);
+
+/* ---------- public research (published to this site daily) ---------- */
+const DK=null;
+async function getJSON(p){const r=await fetch(p+'?v='+Math.floor(Date.now()/300000),{cache:'no-store'});if(!r.ok)throw new Error(p+' '+r.status);return r.json()}
+async function loadPublic(){
+ try{const idx=await getJSON('data/briefings/index.json');const dates=(idx.dates||[]).slice().sort().reverse().slice(0,21);
+  const docs=await Promise.all(dates.map(d=>getJSON('data/briefings/'+d+'.json').then(x=>({id:d,...x})).catch(()=>null)));
+  S.briefs=docs.filter(Boolean).sort((a,b)=>a.date<b.date?1:-1)}catch(e){}
+ try{S.times=await getJSON('data/postingTimes.json')}catch(e){}
+ try{S.keys=(await getJSON('data/keyDates.json')).items||[]}catch(e){}
+ S.pubOk=true;soon();setTimeout(checkAlert,1500)}
+
+/* ---------- your data (synced with Supabase) ---------- */
+const SUPA_URL='%%SUPA_URL%%',SUPA_KEY='%%SUPA_KEY%%';
+let sb=null,session=null,bound=false,lastW=0,pulling=false;const cache=new Map();const subs=new Set();
+const fire=()=>subs.forEach(f=>f());
+const DB={collection(name){return{onSnapshot(cb){const f=()=>cb({docs:[...cache].filter(([p])=>{const q=p.split('/');return q.length===2&&q[0]===name}).map(([p,d])=>({id:p.split('/')[1],exists:true,data:()=>d}))});subs.add(f);f();return()=>subs.delete(f)}}},
+ doc(path){return{
+  onSnapshot(cb){const f=()=>{const d=cache.get(path);cb({id:path.split('/').pop(),exists:!!d,data:()=>d})};subs.add(f);f();return()=>subs.delete(f)},
+  async set(d){cache.set(path,d);fire();await put(path,d)},
+  async update(d){const n={...(cache.get(path)||{}),...d};cache.set(path,n);fire();await put(path,n)},
+  async delete(){cache.delete(path);fire();lastW=Date.now();const {error}=await sb.from('oh_docs').delete().eq('path',path);if(error)throw new Error(error.message)}}}};
+async function put(path,data){lastW=Date.now();const {error}=await sb.from('oh_docs').upsert({user_id:session.user.id,path,data,updated_at:new Date().toISOString()},{onConflict:'user_id,path'});if(error){alertMsg('Not saved: '+error.message);throw new Error(error.message)}}
+async function pull(force){if(!sb||!session||pulling)return;if(!force&&Date.now()-lastW<5000)return;pulling=true;
+ try{const {data,error}=await sb.from('oh_docs').select('path,data');if(error)throw error;cache.clear();(data||[]).forEach(r=>cache.set(r.path,r.data));S.ok=true;if(!data.length&&!ls.get('seeded:'+session.user.id,false))await seedDefaults();fire()}
+ catch(e){alertMsg('Couldn\'t load your saved data: '+(e.message||e))}pulling=false}
+async function seedDefaults(){ls.set('seeded:'+session.user.id,true);const T=Date.now();
+ const d={'projects/church':{order:1,kind:'church',name:'One Love Ministries',handles:'@onelovehawaii (Instagram, Facebook, YouTube)',dates:'Services Sat 5:30 pm, Sun 8:00 & 10:30 am (Hawaii time); Christmas events',audience:'Honolulu, HI community and congregation',notes:'Local church in Honolulu. Weekly services plus Christmas events. Needs fresh ideas so posts don\'t feel like announcements.'},
+  'projects/film':{order:2,kind:'film',name:'Found',handles:'@foundthemovie.official (Instagram only so far)',dates:'Trailer drop Dec 25, 2026 · Premiere Jan 15, 2027 · Online release Jan 27, 2027 (to be confirmed)',audience:'',notes:'Hired as marketing lead: social media, premiere planning, influencer outreach, building buzz.'},
+  'accounts/found-ig':{name:'Found · Instagram',handle:'@foundthemovie.official',platform:'instagram',project:'film',entries:[],created:T},
+  'accounts/ol-ig':{name:'One Love · Instagram',handle:'@onelovehawaii',platform:'instagram',project:'church',entries:[],created:T+1},
+  'accounts/ol-fb':{name:'One Love · Facebook',handle:'onelovehawaii',platform:'facebook',project:'church',entries:[],created:T+2},
+  'accounts/ol-yt':{name:'One Love · YouTube',handle:'@onelovehawaii',platform:'youtube',project:'church',entries:[],created:T+3}};
+ for(const [p,v] of Object.entries(d)){cache.set(p,v);await put(p,v).catch(()=>{})}}
+function bindData(){if(bound)return;bound=true;S.db=DB;
+ const list=(col,key,map)=>DB.collection(col).onSnapshot(snap=>{S[key]=snap.docs.map(x=>({id:x.id,...x.data()}));if(map)map();soon()});
+ list('projects','projects',()=>S.projects.sort((a,b)=>(a.order||0)-(b.order||0)));
+ list('accounts','accounts');list('plans','plans');list('events','events');
+ list('ideas','ideas',()=>{S.ideas.sort((a,b)=>(b.ts||0)-(a.ts||0));if($('#nova').classList.contains('open'))renderNova()})}
+function renderAuth(){const box=$('#authBox');
+ if(!/^https:/.test(SUPA_URL)){box.innerHTML=`<div class="note" style="margin-bottom:16px">Syncing isn't switched on yet, so plans, ideas and numbers can't be saved. Everything else works.</div>`;return}
+ if(session){box.innerHTML='';return}
+ box.innerHTML=`<div class="card auth"><h2>Sign in to sync your plans, ideas and numbers</h2><p class="small muted" style="margin:0">Use the same email and password on your Mac and your phone. Today's briefing, trends, tips and calendar work without signing in.</p>
+ <form id="auF"><label class="f">Email<input type="email" id="auE" autocomplete="email" required></label><label class="f">Password<input type="password" id="auP" autocomplete="current-password" minlength="6" required></label><button class="btn pri" type="submit">Sign in</button><button class="btn" type="button" id="auNew">Create account</button></form><div class="small" id="auM"></div></div>`;
+ const msg=t=>$('#auM').textContent=t;
+ $('#auF').onsubmit=async e=>{e.preventDefault();msg('Signing in…');const {error}=await sb.auth.signInWithPassword({email:$('#auE').value.trim(),password:$('#auP').value});if(error)msg(error.message)};
+ $('#auNew').onclick=async()=>{if(!$('#auF').reportValidity())return;msg('Creating your account…');const {data,error}=await sb.auth.signUp({email:$('#auE').value.trim(),password:$('#auP').value});if(error)msg(error.message);else if(!data.session)msg('Check your email to confirm, then sign in here.')}}
+function accountCard(){if(!session)return '';return `<div class="card"><div class="sec"><h2>Account</h2></div><p class="small">Signed in as <b>${esc(session.user.email)}</b>. Your plans, ideas, calendar items and numbers sync between your devices.</p>
+ <div class="chips"><button class="btn" id="acOut">Sign out</button></div>
+ <details style="margin-top:12px"><summary class="small">Bring over data from the old Claude hub</summary><p class="small muted">In the old hub inside Claude, open Plans, scroll to "Moving to the standalone app", tap Copy my data, then paste it here.</p><textarea id="impOld" placeholder="Paste here…"></textarea><button class="btn" id="impOldGo" style="margin-top:8px">Import</button><div class="small" id="impOldM"></div></details></div>`}
+function bindAccount(){const o=$('#acOut');if(!o)return;o.onclick=async()=>{await sb.auth.signOut();cache.clear();bound=false;subs.clear();S.db=null;fire();render()};
+ $('#impOldGo').onclick=async()=>{const m=$('#impOldM');let j;try{j=JSON.parse($('#impOld').value)}catch(e){m.textContent='That doesn\'t look like the copied data. Try copying again.';return}
+  let n=0;for(const col of ['projects','ideas','events','accounts','plans']){for(const it of (j[col]||[])){if(!it||!it.id)continue;const {id,...rest}=it;const p=col+'/'+String(id).replace(/[^\w.~:@+-]/g,'');const cur=cache.get(p);await put(p,col==='accounts'&&cur?{...rest,entries:[...(cur.entries||[]),...(rest.entries||[])]}:rest).catch(()=>{});cache.set(p,rest);n++}}
+  fire();m.textContent=`Imported ${n} item${n===1?'':'s'}.`}}
+async function initAuth(){renderAuth();if(!/^https:/.test(SUPA_URL)||!window.supabase)return;
+ sb=window.supabase.createClient(SUPA_URL,SUPA_KEY,{auth:{persistSession:true,autoRefreshToken:true}});
+ const {data}=await sb.auth.getSession();session=data.session;renderAuth();if(session){bindData();pull(true)}
+ sb.auth.onAuthStateChange((_e,sess)=>{const was=!!session;session=sess;renderAuth();if(sess&&!was){bindData();pull(true)}soon()});
+ setInterval(()=>{if(document.visibilityState==='visible')pull()},60000);
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')pull()})}
+
+/* ---------- alerts permission ---------- */
+if('Notification' in window&&Notification.permission==='default'){const b=document.createElement('button');b.className='btn small';b.textContent='Turn on 8 am alerts';b.onclick=()=>{unlockAudio();Notification.requestPermission().then(()=>b.remove()).catch(()=>b.remove())};$('#appRow').appendChild(b)}
+
+route();loadPublic();initAuth();
+
+}
 </script>
 </body>
 </html>
