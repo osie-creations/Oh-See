@@ -57,8 +57,8 @@ html.app .top{padding-top:34px;app-region:drag}
 html.app .top button,html.app .top a,html.app .tabs{app-region:no-drag}
 .topgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);align-items:end;gap:16px}
 .brand{padding:18px 0 22px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
-.brand button.home{all:unset;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:18px 34px;border-radius:999px;background:color-mix(in srgb,var(--panel) 88%,transparent);border:2px solid var(--line);box-shadow:0 8px 22px rgba(42,108,134,.14);transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease}
-.brand button.home:hover{border-color:var(--moss);transform:translateY(-2px);box-shadow:0 10px 26px rgba(42,108,134,.22)}
+.brand button.home{all:unset;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:18px 34px;border-radius:999px;background:color-mix(in srgb,var(--panel) 88%,transparent);border:2px solid var(--line);box-shadow:0 8px 22px var(--glow);transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease}
+.brand button.home:hover{border-color:var(--moss);transform:translateY(-2px);box-shadow:0 10px 26px var(--glow2)}
 .brand button.home:focus-visible{outline:2px solid var(--mag);outline-offset:3px}
 .brand button.home h1{line-height:1;text-box:trim-both cap alphabetic;white-space:nowrap;word-break:keep-all;hyphens:none;flex:none;writing-mode:horizontal-tb}
 .brand button.home{max-width:100%;flex-wrap:nowrap}
@@ -91,7 +91,7 @@ main{padding:24px 0 80px}
 .chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:var(--panel);font-size:14px;min-height:36px}
 .chip[aria-pressed=true]{background:var(--moss2);border-color:var(--moss);color:var(--moss);font-weight:600}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-input[type=text],input[type=date],input[type=number],select,textarea{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px;font-size:16px;width:100%}
+input[type=text],input[type=email],input[type=password],input[type=date],input[type=number],select,textarea{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px;font-size:16px;width:100%}
 textarea{resize:vertical;min-height:84px}
 label.f{display:grid;gap:6px;font-size:14px;font-weight:500}
 .fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
@@ -256,6 +256,22 @@ html.app .nova-d{padding-top:28px}
 .auth form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;align-items:end}
 .ngo{display:flex;justify-content:center;align-items:center;gap:8px;text-decoration:none}
 #nPaste,#impPaste,#impOld,#wPaste{min-height:110px}
+
+/* glow on every button, matching the title bubble */
+:root{--glow:light-dark(rgba(42,108,134,.14),rgba(143,203,224,.14));--glow2:light-dark(rgba(42,108,134,.24),rgba(143,203,224,.26))}
+.btn,.tab,.chip,.pcard,.types button,.hist button,.fab,.jump{box-shadow:0 6px 16px var(--glow);transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
+.btn:hover,.tab:hover,button.chip:hover,label.chip:hover,.pcard:hover,.types button:hover,.hist button:hover,.fab:hover,.jump:hover{transform:translateY(-2px);box-shadow:0 10px 24px var(--glow2);border-color:var(--moss)}
+.btn:active,.tab:active,.chip:active,.pcard:active{transform:translateY(0)}
+.btn.pri,.tab[aria-current=page]{box-shadow:0 8px 20px var(--glow2)}
+.btn.mag,.tab.nova:hover{box-shadow:0 8px 22px rgba(168,64,127,.26)}
+.ask .btn{box-shadow:0 8px 20px rgba(0,0,0,.2)}
+.ask .chips .chip{box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.ask .chips .chip:hover{border-color:#fff;box-shadow:0 8px 20px rgba(0,0,0,.22)}
+.cal button{transition:transform .15s ease,box-shadow .15s ease}
+.cal button:hover{transform:translateY(-1px);box-shadow:0 8px 18px var(--glow2)}
+.btn:disabled,.btn:disabled:hover{box-shadow:none;transform:none}
+.btn.ghost{box-shadow:0 4px 12px var(--glow)}
+@media(prefers-reduced-motion:reduce){.btn,.tab,.chip,.pcard,.types button,.hist button,.fab,.jump,.cal button,.brand button.home{transition:none}.btn:hover,.tab:hover,.chip:hover,.pcard:hover,.types button:hover,.hist button:hover,.fab:hover,.jump:hover,.cal button:hover,.brand button.home:hover{transform:none}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
