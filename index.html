@@ -274,6 +274,25 @@ html.app .nova-d{padding-top:28px}
 @media(prefers-reduced-motion:reduce){.btn,.tab,.chip,.pcard,.types button,.hist button,.fab,.jump,.cal button,.brand button.home{transition:none}.btn:hover,.tab:hover,.chip:hover,.pcard:hover,.types button:hover,.hist button:hover,.fab:hover,.jump:hover,.cal button:hover,.brand button.home:hover{transform:none}}
 
 
+/* ---------- in-app Nova ---------- */
+.nrow{display:flex;gap:8px;align-items:center}
+.nrow[hidden]{display:none}
+.nrow .nsend{flex:1;justify-content:center}
+.nattach{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.nattach svg{width:18px;height:18px}
+.nova-d.live .ngo{background:none;border:0;box-shadow:none;color:var(--muted);font-size:13px;min-height:32px;padding:4px;text-decoration:underline}
+.nimgs{display:flex;gap:8px;flex-wrap:wrap}
+.nimgs:empty{display:none}
+.nimgs figure{position:relative;margin:0;width:56px;height:56px;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.nimgs img{width:100%;height:100%;object-fit:cover;display:block}
+.nimgs button{position:absolute;top:2px;right:2px;width:22px;height:22px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:13px;line-height:1;padding:0;min-height:0}
+.typing{display:inline-flex;gap:5px;align-items:center}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--mag);opacity:.35;animation:tdot 1.2s ease-in-out infinite}
+.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes tdot{40%{opacity:1;transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){.typing i{animation:none;opacity:.7}}
+.msg.err{background:color-mix(in srgb,var(--mag) 12%,var(--panel));border:1px solid color-mix(in srgb,var(--mag) 40%,transparent)}
+.nsaved{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--muted)}
 /* ---------- headline ticker ---------- */
 .ticker{display:flex;align-items:stretch;opacity:.8;background:var(--panel);border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:4px 0 16px;min-height:44px;box-shadow:0 6px 16px var(--glow)}
 .ticker:empty{display:none}
@@ -401,13 +420,15 @@ body:not(.locked) #landing{display:none}
 <aside class="nova-d" id="nova" aria-label="Nova assistant" aria-hidden="true">
  <div class="nh">
   <svg class="av" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="var(--mag)"/><path d="M20 7l3 10 10 3-10 3-3 10-3-10-10-3 10-3z" fill="var(--win)"/></svg>
-  <div><h2>Nova</h2><div class="tiny muted">Opens in Claude with your projects, plans, ideas &amp; today's briefing</div></div>
+  <div><h2>Nova</h2><div class="tiny muted" id="novaSub">Opens in Claude with your projects, plans, ideas &amp; today's briefing</div></div>
   <button class="btn ghost x" id="novaClose" aria-label="Close Nova">Close</button>
  </div>
  <div class="nbody" id="nbody"></div>
  <div class="nfoot">
   <div class="modes" id="modes"></div>
+  <div class="nimgs" id="nImgs"></div>
   <textarea id="nIn" rows="3" placeholder="Ask, brainstorm, or drop in a half-formed idea…" aria-label="Message for Nova"></textarea>
+  <div class="nrow" id="nRow" hidden><label class="btn ghost nattach" title="Add screenshots"><input type="file" id="nFile" accept="image/*" multiple hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13.5 6.5l-6 6a1.8 1.8 0 002.5 2.5l6.5-6.5a3.5 3.5 0 00-5-5L5 10a5 5 0 007 7l5.5-5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Screenshots</span></label><button class="btn mag nsend" id="nSend" type="button">Send</button></div>
   <a class="btn mag ngo" id="nGo" href="https://claude.ai/new" target="_blank" rel="noopener">Ask Nova in Claude ↗</a>
  </div>
 </aside>
@@ -676,8 +697,8 @@ function importCard(){
  const ages=S.accounts.map(a=>lastDate(a)).filter(Boolean).sort();const oldest=ages[0];
  const status=!S.accounts.length?'':!ages.length?'<span class="tag">No numbers yet</span>':`<span class="tag">Oldest update ${daysTo(oldest)===0?'today':Math.abs(daysTo(oldest))+' days ago'}</span>`;
  return `<div class="card"><div class="sec"><h2>Update your numbers</h2>${status}</div>
- <p class="small muted" style="margin-bottom:10px">Once a week, Nova reads your insights screenshots in Claude and turns them into numbers you paste here. You check them before anything is saved.</p>
- <div class="drop"><b>1. Screenshot each page's insights (last 7 days).</b><b>2. Open Nova, attach the screenshots, and send.</b><a class="btn pri" href="${esc(NOVA_LINK(numbersPrompt()))}" target="_blank" rel="noopener">Read my screenshots with Nova ↗</a><b>3. Copy Nova's reply and paste it here.</b><textarea id="impPaste" placeholder="NUMBERS: ol-ig | 2026-12-06 | 1738 | 9600 | 655 | 6 | …"></textarea><button class="btn" id="impGo" type="button">Check the numbers</button></div>
+ <p class="small muted" style="margin-bottom:10px">Once a week, Nova reads your insights screenshots and turns them into numbers. You check them before anything is saved.</p>
+ ${novaLive?`<div class="drop"><b>1. Screenshot each page's insights (last 7 days).</b><b>2. Add them here. Nova reads the numbers, and you check them before anything is saved.</b><label class="btn pri" style="cursor:pointer">Choose screenshots<input type="file" id="shotIn" accept="image/*" multiple hidden></label></div>`:`<div class="drop"><b>1. Screenshot each page's insights (last 7 days).</b><b>2. Open Nova, attach the screenshots, and send.</b><a class="btn pri" href="${esc(NOVA_LINK(numbersPrompt()))}" target="_blank" rel="noopener">Read my screenshots with Nova ↗</a><b>3. Copy Nova's reply and paste it here.</b><textarea id="impPaste" placeholder="NUMBERS: ol-ig | 2026-12-06 | 1738 | 9600 | 655 | 6 | …"></textarea><button class="btn" id="impGo" type="button">Check the numbers</button></div>`}
  ${IMP?.busy?`<div class="note" style="margin-top:10px">Nova is reading ${IMP.n} file${IMP.n>1?'s':''}…</div>`:''}${IMP?.err?`<div class="err small" style="margin-top:10px">${esc(IMP.err)}</div>`:''}${IMP?.rows?reviewTable():''}
  <details style="margin-top:12px"><summary class="small">Where to find the numbers</summary><div class="how">
  <div><b>Instagram</b><br>Profile → Professional dashboard → Insights → Last 7 days. Screenshot the overview.</div>
@@ -703,6 +724,11 @@ async function saveReview(){if(!S.db){alertMsg('Sign in at the top of Oh-See to 
   await S.db.doc('accounts/'+id).update({entries:Object.values(m)}).catch(err=>alertMsg(err.message))}
  IMP=null;alertMsg('Numbers saved.');render()}
 function bindImport(){const g=$('#impGo');if(g)g.onclick=()=>{const r=parseNova($('#impPaste').value);IMP={rows:r.numbers};render()};
+ const si=$('#shotIn');if(si)si.onchange=async()=>{const files=[...si.files].slice(0,8);if(!files.length)return;IMP={busy:true,n:files.length};render();
+  try{const imgs=[];for(const f of files)imgs.push(await shrink(f));
+   const {data,error}=await sb.functions.invoke('nova',{body:{system:'You read social media insights screenshots precisely.',search:false,max_tokens:1500,messages:apiMsgs([{r:'u',c:numbersPrompt()}],imgs)}});
+   if(error)throw new Error(await fnErr(error));IMP={rows:parseNova(String(data&&data.text||'')).numbers}}
+  catch(e){IMP={err:e.message||String(e)}}render()};
  document.querySelectorAll('[data-rv]').forEach(el=>{const h=()=>{const r=IMP.rows[+el.dataset.rv];const k=el.dataset.k;r[k]=el.type==='checkbox'?el.checked:el.type==='number'?(el.value===''?null:+el.value):el.value};el.onchange=h;el.oninput=h});
  const sv=$('#rvSave');if(sv)sv.onclick=saveReview;const cn=$('#rvCancel');if(cn)cn.onclick=()=>{IMP=null;render()}}
 function bindAnalytics(a){
@@ -819,7 +845,7 @@ function renderPlan(p){const x=p.plan||{};const tasks=x.tasks||[];const dn=tasks
 let novaPlan=null;let mode='ask';let showIdeas=false;
 const MODES={ask:['Ask','Answer directly and concretely.'],brainstorm:['Brainstorm','Brainstorm: give 8-12 varied, specific ideas (mix safe bets and bold swings), each one line with the platform and why it fits, then pick your top 2 and say why.'],critique:['Critique','Critique the idea I share: what works, what will fall flat and why, and how to make it stronger. Be candid.'],write:['Write copy','Write ready-to-post copy: captions, hooks, scripts or emails in my voice, with 2-3 variations and suggested posting times.']};
 const NOVA_LINK=q=>'https://claude.ai/new?q='+encodeURIComponent(String(q).slice(0,13000));
-function openNova(){$('#toast').classList.remove('on');$('#nova').classList.add('open');$('#nova').setAttribute('aria-hidden','false');$('#scrim').classList.add('on');renderNova();updLink();setTimeout(()=>$('#nIn').focus(),200)}
+function openNova(){checkNova();$('#toast').classList.remove('on');$('#nova').classList.add('open');$('#nova').setAttribute('aria-hidden','false');$('#scrim').classList.add('on');renderNova();updLink();setTimeout(()=>$('#nIn').focus(),200)}
 function closeNova(){$('#nova').classList.remove('open');$('#nova').setAttribute('aria-hidden','true');$('#scrim').classList.remove('on')}
 $('#novaTab').onclick=()=>openNova();$('#novaFab').onclick=()=>openNova();$('#novaClose').onclick=closeNova;$('#scrim').onclick=closeNova;
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeNova();if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openNova()}});
@@ -843,7 +869,57 @@ function updLink(){const q=$('#nIn').value.trim();$('#nGo').href=NOVA_LINK(novaP
 $('#nIn').addEventListener('input',updLink);
 $('#nGo').addEventListener('click',()=>{updLink();const q=$('#nIn').value.trim();setTimeout(async()=>{$('#nIn').value='';novaPlan=null;pasteNote='';if(q){await logAsk(q);renderNova()}},400)});
 function novaSend(q){openNova();$('#nIn').value=q;updLink();$('#nIn').focus()}
-function askNow(q){const w=window.open(NOVA_LINK(novaPrompt(q)),'_blank');if(w){try{w.opener=null}catch(e){}}else novaSend(q)}
+/* ---------- in-app Nova (asks Claude through the "nova" server function) ---------- */
+let novaLive=null,novaChecked=0,novaImgs=[];const novaBusy={},novaErr={},novaNote={};
+async function checkNova(force){if(!sb||!session){novaLive=false;applyNovaUI();return false}
+ if(!force&&novaLive!==null&&(novaLive||Date.now()-novaChecked<60000))return novaLive;novaChecked=Date.now();
+ try{const {data,error}=await sb.functions.invoke('nova',{body:{ping:true}});novaLive=!error&&data&&data.ok===true}catch(e){novaLive=false}
+ applyNovaUI();return novaLive}
+function applyNovaUI(){const on=!!novaLive;$('#nova').classList.toggle('live',on);$('#nRow').hidden=!on;
+ $('#nGo').textContent=on?'Open this in Claude instead ↗':'Ask Nova in Claude ↗';
+ $('#novaSub').textContent=on?'Your marketing partner. Knows your projects and searches the web.':'Opens in Claude with your projects, plans, ideas & today\'s briefing';
+ if($('#nova').classList.contains('open')&&!novaTyping())renderNova();soon()}
+async function fnErr(error){try{const j=await error.context.json();return {sign_in:'Sign in again to use Nova.',not_allowed:'Your email isn\'t on Nova\'s allowed list yet (ALLOWED_EMAILS in Supabase).',not_configured:'Nova\'s Anthropic key isn\'t set yet.',api:'Claude said: '+(j.detail||'something went wrong')}[j.error]||j.error||'Something went wrong.'}catch(e){return /fetch|network|relay/i.test(String(error?.name||error?.message))?'Couldn\'t reach Nova. Check your connection and try again.':(error?.message||'Something went wrong.')}}
+function shrink(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),i=new Image();i.onload=()=>{const k=Math.min(1,1568/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);const d=c.toDataURL('image/jpeg',.85);res({b64:d.split(',')[1],thumb:d})};i.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('That file isn\'t an image Oh-See can read.'))};i.src=u})}
+function renderImgs(){$('#nImgs').innerHTML=novaImgs.map((x,k)=>`<figure><img src="${x.thumb}" alt="Screenshot ${k+1}"><button type="button" data-rmimg="${k}" aria-label="Remove screenshot ${k+1}">×</button></figure>`).join('')}
+$('#nImgs').onclick=e=>{const b=e.target.closest('[data-rmimg]');if(b){novaImgs.splice(+b.dataset.rmimg,1);renderImgs()}};
+$('#nFile').onchange=async e=>{for(const f of [...e.target.files].slice(0,6-novaImgs.length)){try{novaImgs.push(await shrink(f))}catch(err){alertMsg(err.message)}}e.target.value='';renderImgs()};
+function novaSystem(){return novaPreamble().replace('because I paste your reply into Oh-See and it saves these','because Oh-See saves these automatically')
+ +`\n\nYou are answering inside the Oh-See app, so keep links as markdown links.\nIf I attach screenshots of social media insights, read them and add one line per page and period, exactly:\nNUMBERS: page-id | YYYY-MM-DD | followers | views | engagements | posts | note\n(copy numbers exactly as shown, 12.3K becomes 12300; use - for anything not shown; never estimate). My page ids: ${S.accounts.map(a=>a.id+' = '+a.name+' ('+a.platform+')').join('; ')}`}
+function apiMsgs(msgs,imgs){const out=[];for(const m of (msgs||[]).slice(-16)){const role=m.r==='u'?'user':'assistant';const t=String(m.c||'').slice(0,8000);
+  if(out.length&&out[out.length-1].role===role)out[out.length-1].content+='\n\n'+t;else out.push({role,content:t})}
+ while(out.length&&out[0].role!=='user')out.shift();
+ if(out.length&&imgs&&imgs.length){const last=out[out.length-1];if(last.role==='user')last.content=[...imgs.map(x=>({type:'image',source:{type:'base64',media_type:'image/jpeg',data:x.b64}})),{type:'text',text:last.content||'Here are my screenshots.'}]}
+ return out}
+async function sendNova(q){q=String(q||'').trim();const imgs=novaImgs.slice();if(!q&&!imgs.length)return;
+ if(!S.db){alertMsg('Sign in to use Nova.');return}
+ const label=(q||'Read these screenshots.')+(imgs.length?`\n[${imgs.length} screenshot${imgs.length>1?'s':''} attached]`:'');
+ const cur=chatOf(curChat);if(cur&&novaBusy[cur.id])return;
+ novaImgs=[];renderImgs();$('#nIn').value='';updLink();pasteNote='';
+ await logAsk(label);const id=curChat;if(!id)return;
+ runNova(id,imgs,q||'Read these screenshots.')}
+async function runNova(id,imgs,lastText){novaBusy[id]=true;delete novaErr[id];delete novaNote[id];renderNova();scrollNova();
+ try{const c=chatOf(id);let msgs=apiMsgs(c?c.msgs:[{r:'u',c:lastText}],imgs);
+  const {data,error}=await sb.functions.invoke('nova',{body:{system:novaSystem(),messages:msgs}});
+  if(error)throw new Error(await fnErr(error));
+  const raw=String(data&&data.text||'').trim()||'Nova didn\'t send an answer. Try asking again.';
+  const src=(data&&data.sources||[]).filter(x=>/^https:\/\//.test(x.url)).slice(0,8);
+  const text=raw.replace(/^[ \t]*\**IDEAS:?\**[ \t]*$/im,'**Saved to your Ideas notebook**')+(src.length?'\n\n**Sources**\n'+src.map(x=>`- [${String(x.title||x.url).replace(/[\[\]]/g,'')}](${x.url})`).join('\n'):'');
+  const cc=chatOf(id);await S.db.doc('chats/'+id).set({title:cc?cc.title:lastText.slice(0,80),msgs:[...(cc?cc.msgs:[]),{r:'a',c:text}],updated:Date.now()});
+  novaNote[id]=await autoSave(raw)}
+ catch(e){novaErr[id]=e.message||String(e)}
+ finally{delete novaBusy[id];novaPlan=null;if($('#nova').classList.contains('open')&&!novaTyping())renderNova();scrollNova()}}
+async function autoSave(text){const r=parseNova(text);const out={msg:[],plan:null,numbers:false};
+ try{for(const i of r.ideas)await saveIdea(i.text,i.project,[],'nova');if(r.ideas.length)out.msg.push(`Saved ${r.ideas.length} idea${r.ideas.length>1?'s':''} to your notebook.`);
+  if(r.plan){out.plan=await savePlan(r.plan,null);out.msg.push('Saved the plan.')}
+  if(r.numbers.length){IMP={rows:r.numbers};out.numbers=true;out.msg.push(`Found ${r.numbers.length} row${r.numbers.length>1?'s':''} of numbers to check.`)}}
+ catch(e){out.msg.push('Couldn\'t save: '+e.message)}
+ return out.msg.length?out:null}
+function scrollNova(){const nb=$('#nbody');if(nb)requestAnimationFrame(()=>nb.scrollTop=nb.scrollHeight)}
+$('#nSend').onclick=()=>sendNova($('#nIn').value);
+$('#nIn').addEventListener('keydown',e=>{if(novaLive&&e.key==='Enter'&&((!e.shiftKey&&matchMedia('(pointer:fine)').matches)||e.metaKey||e.ctrlKey)){e.preventDefault();sendNova($('#nIn').value)}});
+async function askNow(q){if(await checkNova()){curChat=null;openNova();sendNova(q);return}
+ const w=window.open(NOVA_LINK(novaPrompt(q)),'_blank');if(w){try{w.opener=null}catch(e){}}else novaSend(q)}
 function renderNova(){const nb=$('#nbody');const c=chatOf(curChat);
  const paste=(lbl)=>`<h3 style="margin-top:6px">${lbl}</h3><p class="small muted" style="margin:0">Copy Nova's whole reply in Claude and paste it here. It's added to this chat, and any ideas, plan or numbers in it are saved too.</p>
  <textarea id="nPaste" placeholder="Paste Nova's reply…"></textarea><div><button class="btn pri" id="nPasteGo" type="button">Save to Oh-See</button></div><div id="nPasteMsg" class="small" role="status">${esc(pasteNote)}</div>`;
@@ -852,16 +928,24 @@ function renderNova(){const nb=$('#nbody');const c=chatOf(curChat);
   nb.innerHTML=`<div class="row" style="display:flex;justify-content:space-between;gap:8px"><button class="btn ghost" id="nBack">← All chats</button><button class="btn ghost" id="nNew">New chat</button></div>
   <h3 style="margin:0">${esc(c.title||'Chat')}</h3>
   ${(c.msgs||[]).map(m=>m.r==='u'?`<div class="msg u">${esc(m.c)}</div>`:`<div class="msg a md">${md(m.c)}</div>`).join('')}
-  ${waiting?`<div class="note small">Waiting for Nova's reply from Claude.</div>`:`<div class="note small">Type below to keep going. Claude gets this conversation so far.</div>`}
-  ${paste(waiting?'Paste the reply here':'Add a reply')}`;
+  ${novaBusy[c.id]?`<div class="msg a" role="status" aria-label="Nova is thinking"><span class="typing"><i></i><i></i><i></i></span> <span class="small muted">Nova is thinking${/research|price|cost|vendor|compare|find/i.test(c.msgs[c.msgs.length-1]?.c||'')?' and searching the web':''}…</span></div>`:''}
+  ${novaErr[c.id]?`<div class="msg a err"><p style="margin:0 0 8px">${esc(novaErr[c.id])}</p><button class="btn small" id="nRetry">Try again</button></div>`:''}
+  ${novaNote[c.id]?`<div class="nsaved">${esc(novaNote[c.id].msg.join(' '))}${novaNote[c.id].numbers?`<button class="btn small" id="nNums">Review numbers</button>`:''}${novaNote[c.id].plan?`<button class="btn small" id="nPlan">Open plan</button>`:''}</div>`:''}
+  ${novaLive?'':waiting?`<div class="note small">Waiting for Nova's reply from Claude.</div>`:`<div class="note small">Type below to keep going. Claude gets this conversation so far.</div>`}
+  ${novaLive?'':paste(waiting?'Paste the reply here':'Add a reply')}`;
+  if($('#nRetry'))$('#nRetry').onclick=()=>runNova(c.id,[],'');
+  if($('#nNums'))$('#nNums').onclick=()=>{closeNova();go('analytics')};
+  if($('#nPlan'))$('#nPlan').onclick=()=>{planSel=novaNote[c.id].plan;W=null;closeNova();go('plans')};
   $('#nBack').onclick=()=>{curChat=null;pasteNote='';renderNova()};$('#nNew').onclick=()=>{curChat=null;pasteNote='';renderNova();$('#nIn').focus()};
  }else{
-  nb.innerHTML=`<div class="note">Type below, pick a mode, then tap <b>Ask Nova in Claude</b>. Claude opens with your projects, plans, ideas and today's briefing attached. Your question is saved here under Past chats, and you paste Nova's reply back to keep the whole conversation in Oh-See.</div>
+  nb.innerHTML=novaLive?`<div class="msg a md"><p>Hi, I'm Nova. I know your church and film projects, your plans and ideas, and today's briefing, and I can search the web for prices, vendors and news.</p><p>Ask me anything below, or add screenshots of your insights and I'll read the numbers.</p></div>
+  <h3 style="margin-top:6px">Past chats</h3><div class="hist">${S.chats.length?S.chats.map(x=>`<button data-chat="${esc(x.id)}"><b>${esc(x.title||'Untitled')}</b><div class="tiny muted">${when(x.updated)} · ${(x.msgs||[]).length} message${(x.msgs||[]).length===1?'':'s'}${novaBusy[x.id]?' · Nova is answering…':''}</div></button>`).join(''):'<p class="small muted" style="margin:0">No chats yet.</p>'}</div>
+  <h3 style="margin-top:10px">Ideas notebook</h3>${ideasList(0,true)}`:`<div class="note">Type below, pick a mode, then tap <b>Ask Nova in Claude</b>. Claude opens with your projects, plans, ideas and today's briefing attached. Your question is saved here under Past chats, and you paste Nova's reply back to keep the whole conversation in Oh-See.</div>
   <h3 style="margin-top:6px">Past chats</h3><div class="hist">${S.chats.length?S.chats.map(x=>`<button data-chat="${esc(x.id)}"><b>${esc(x.title||'Untitled')}</b><div class="tiny muted">${when(x.updated)} · ${(x.msgs||[]).length} message${(x.msgs||[]).length===1?'':'s'}</div></button>`).join(''):`<p class="small muted" style="margin:0">${S.db?'No chats yet.':'Sign in to see your chats.'}</p>`}</div>
   ${paste('Bring Nova\'s reply back')}
   <h3 style="margin-top:10px">Ideas notebook</h3>${ideasList(0,true)}`;
   nb.querySelectorAll('[data-chat]').forEach(b=>b.onclick=()=>{curChat=b.dataset.chat;pasteNote='';renderNova();updLink();nb.scrollTop=nb.scrollHeight})}
- $('#nPasteGo').onclick=()=>importNova($('#nPaste').value,$('#nPasteMsg'))}
+ if($('#nPasteGo'))$('#nPasteGo').onclick=()=>importNova($('#nPaste').value,$('#nPasteMsg'))}
 function parseNova(t){t=String(t||'');const ideas=[],numbers=[];let plan=null;
  const im=t.match(/^[ \t]*\**IDEAS:?\**[ \t]*$/im);
  if(im){for(const ln of t.slice(im.index+im[0].length).split('\n')){const m=ln.match(/^\s*[-*•]\s*(?:\[(church|film|other)\]\s*)?(.+)/i);if(m)ideas.push({project:(m[1]||'other').toLowerCase(),text:m[2].replace(/\*\*/g,'').trim()});else if(ln.trim()&&ideas.length)break}}
@@ -1027,8 +1111,8 @@ function bindLanding(){const msg=t=>$('#lnM').textContent=t;
 async function initAuth(){renderAuth();if(!/^https:/.test(SUPA_URL)||!window.supabase){authChecked=true;reveal();return}
  sb=window.supabase.createClient(SUPA_URL,SUPA_KEY,{auth:{persistSession:true,autoRefreshToken:true}});bindLanding();
  const {data}=await sb.auth.getSession();session=data.session;authChecked=true;renderAuth();
- if(session){reveal();bindData();pull(true)}else setTimeout(()=>{if(!session)lock(true)},Math.max(0,1600-(performance.now()-splashT0)));
- sb.auth.onAuthStateChange((_e,sess)=>{const was=!!session;session=sess;renderAuth();if(sess&&!was){splash();reveal(goHome);bindData();pull(true)}else if(!sess&&was){lock(true)}soon()});
+ if(session){reveal();bindData();pull(true);checkNova(true)}else setTimeout(()=>{if(!session)lock(true)},Math.max(0,1600-(performance.now()-splashT0)));
+ sb.auth.onAuthStateChange((_e,sess)=>{const was=!!session;session=sess;renderAuth();if(sess&&!was){splash();reveal(goHome);bindData();pull(true);checkNova(true)}else if(!sess&&was){lock(true)}soon()});
  setInterval(()=>{if(document.visibilityState==='visible')pull()},60000);
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')pull()})}
 
