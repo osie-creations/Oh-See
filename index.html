@@ -272,10 +272,54 @@ html.app .nova-d{padding-top:28px}
 .btn:disabled,.btn:disabled:hover{box-shadow:none;transform:none}
 .btn.ghost{box-shadow:0 4px 12px var(--glow)}
 @media(prefers-reduced-motion:reduce){.btn,.tab,.chip,.pcard,.types button,.hist button,.fab,.jump,.cal button,.brand button.home{transition:none}.btn:hover,.tab:hover,.chip:hover,.pcard:hover,.types button:hover,.hist button:hover,.fab:hover,.jump:hover,.cal button:hover,.brand button.home:hover{transform:none}}
+
+/* ---------- sign-in landing ---------- */
+body.locked>*:not(#landing):not(script){display:none!important}
+body:not(.locked) #landing{display:none}
+#landing{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:max(28px,env(safe-area-inset-top,0px)) 20px max(28px,env(safe-area-inset-bottom,0px));background:linear-gradient(var(--tint),var(--bg) 70%);text-align:center}
+#landing .lstreet{width:min(560px,100%);aspect-ratio:560/210}
+#landing .lstreet svg{width:100%;height:100%;display:block}
+#landing .brand{display:flex;flex-direction:column;align-items:center;gap:10px}
+#landing .lbubble{display:inline-flex;align-items:center;justify-content:center;padding:18px 40px;border-radius:999px;background:color-mix(in srgb,var(--panel) 88%,transparent);border:2px solid var(--line);box-shadow:0 8px 22px var(--glow)}
+#landing .lbubble h1{line-height:1;text-box:trim-both cap alphabetic;white-space:nowrap;flex:none;margin:0}
+@supports not (text-box:trim-both cap alphabetic){#landing .lbubble{padding:12px 40px 6px}}
+#landing .ltag{max-width:34ch;margin:0;color:var(--muted)}
+#landing .lcard{width:min(400px,100%);text-align:left;box-shadow:0 10px 30px var(--glow)}
+#landing .lcard form{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+#landing .lcard .row2{display:flex;gap:10px;flex-wrap:wrap}
+#landing .lcard .row2 .btn{flex:1 1 140px}
+#landing .lwait{color:var(--muted)}
+#landing[data-state=wait] .lcard{display:none}
+#landing:not([data-state=wait]) .lwait{display:none}
+#landing .lglobe{width:168px;height:168px;border-radius:38px;box-shadow:0 14px 36px var(--glow2);animation:lpop .8s cubic-bezier(.2,1.5,.4,1) both,lfloat 3s ease-in-out .8s infinite}
+@keyframes lpop{from{opacity:0;transform:scale(.55) rotate(-14deg)}}
+@keyframes lfloat{50%{transform:translateY(-6px) rotate(2deg)}}
+#landing[data-state=wait] .lbubble{animation:lpop .7s cubic-bezier(.2,1.4,.4,1) .25s both}
+#landing[data-state=wait] .sub{animation:lfade .6s ease .5s both}
+@keyframes lfade{from{opacity:0;transform:translateY(6px)}}
+#landing[data-state=wait] .lstreet,#landing[data-state=wait] .ltag{display:none}
+#landing:not([data-state=wait]) .lglobe{display:none}
+#landing{transition:opacity .45s ease}
+#landing.leaving{opacity:0}
+@media(prefers-reduced-motion:reduce){#landing .lglobe,#landing .lbubble,#landing .sub{animation:none!important}#landing{transition:none}}
+#lnM:empty{display:none}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
-<body>
+<body class="locked">
+<section id="landing" data-state="wait" aria-label="Sign in to Oh-See">
+ <img class="lglobe" src="icon-512.png" alt="" width="168" height="168">
+ <div class="lstreet" aria-hidden="true"><svg id="landSvg" viewBox="0 0 560 210" preserveAspectRatio="xMidYMax meet"></svg></div>
+ <div class="brand"><div class="lbubble"><h1>Oh‑See</h1></div><div class="sub">Marketing Hub</div></div>
+ <p class="ltag">Trends, plans, posting times and Nova, all in one place.</p>
+ <p class="lwait" role="status">Opening Oh‑See…</p>
+ <div class="card lcard">
+  <h2 style="margin:0">Welcome back</h2>
+  <form id="lnF"><label class="f">Email<input type="email" id="lnE" autocomplete="email" required></label><label class="f">Password<input type="password" id="lnP" autocomplete="current-password" minlength="6" required></label>
+   <div class="row2"><button class="btn pri" type="submit">Sign in</button><button class="btn" type="button" id="lnNew">Create account</button></div></form>
+  <p class="small" id="lnM" role="status" style="margin:10px 0 0"></p>
+ </div>
+</section>
 <header class="top">
  <div class="wrap topgrid">
   <div class="brand">
@@ -884,7 +928,7 @@ async function loadPublic(){
 /* ---------- your data (synced with Supabase) ---------- */
 const SUPA_URL='https://nmuuewbavnwdjptkbxzd.supabase.co',SUPA_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5tdXVld2Jhdm53ZGpwdGtieHpkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYyMjcyNjIsImV4cCI6MjExMTgwMzI2Mn0.11MKV1mnjYUxUnlWNqZKy_B34I6hozWrvvqP535ZCkg';
 let sb=null,session=null,bound=false,lastW=0,pulling=false,authChecked=false;
-const alertReady=()=>authChecked&&(!session||S.prefsLoaded);const cache=new Map();const subs=new Set();
+const alertReady=()=>authChecked&&!document.body.classList.contains('locked')&&(!session||S.prefsLoaded);const cache=new Map();const subs=new Set();
 const fire=()=>subs.forEach(f=>f());
 const DB={collection(name){return{onSnapshot(cb){const f=()=>cb({docs:[...cache].filter(([p])=>{const q=p.split('/');return q.length===2&&q[0]===name}).map(([p,d])=>({id:p.split('/')[1],exists:true,data:()=>d}))});subs.add(f);f();return()=>subs.delete(f)}}},
  doc(path){return{
@@ -911,12 +955,7 @@ function bindData(){if(bound)return;bound=true;S.db=DB;
  list('ideas','ideas',()=>{S.ideas.sort((a,b)=>(b.ts||0)-(a.ts||0));if($('#nova').classList.contains('open'))renderNova()})}
 function renderAuth(){const box=$('#authBox');
  if(!/^https:/.test(SUPA_URL)){box.innerHTML=`<div class="note" style="margin-bottom:16px">Syncing isn't switched on yet, so plans, ideas and numbers can't be saved. Everything else works.</div>`;return}
- if(session){box.innerHTML='';return}
- box.innerHTML=`<div class="card auth"><h2>Sign in to sync your plans, ideas and numbers</h2><p class="small muted" style="margin:0">Use the same email and password on your Mac and your phone. Today's briefing, trends, tips and calendar work without signing in.</p>
- <form id="auF"><label class="f">Email<input type="email" id="auE" autocomplete="email" required></label><label class="f">Password<input type="password" id="auP" autocomplete="current-password" minlength="6" required></label><button class="btn pri" type="submit">Sign in</button><button class="btn" type="button" id="auNew">Create account</button></form><div class="small" id="auM"></div></div>`;
- const msg=t=>$('#auM').textContent=t;
- $('#auF').onsubmit=async e=>{e.preventDefault();msg('Signing in…');const {error}=await sb.auth.signInWithPassword({email:$('#auE').value.trim(),password:$('#auP').value});if(error)msg(error.message)};
- $('#auNew').onclick=async()=>{if(!$('#auF').reportValidity())return;msg('Creating your account…');const {data,error}=await sb.auth.signUp({email:$('#auE').value.trim(),password:$('#auP').value});if(error)msg(error.message);else if(!data.session)msg('Check your email to confirm, then sign in here.')}}
+ box.innerHTML=''}
 function accountCard(){if(!session)return '';return `<div class="card"><div class="sec"><h2>Account</h2></div><p class="small">Signed in as <b>${esc(session.user.email)}</b>. Your plans, ideas, calendar items and numbers sync between your devices.</p>
  <div class="chips"><button class="btn" id="acOut">Sign out</button></div>
  <details style="margin-top:12px"><summary class="small">Bring over data from the old Claude hub</summary><p class="small muted">In the old hub inside Claude, open Plans, scroll to "Moving to the standalone app", tap Copy my data, then paste it here.</p><textarea id="impOld" placeholder="Paste here…"></textarea><button class="btn" id="impOldGo" style="margin-top:8px">Import</button><div class="small" id="impOldM"></div></details></div>`}
@@ -924,16 +963,27 @@ function bindAccount(){const o=$('#acOut');if(!o)return;o.onclick=async()=>{awai
  $('#impOldGo').onclick=async()=>{const m=$('#impOldM');let j;try{j=JSON.parse($('#impOld').value)}catch(e){m.textContent='That doesn\'t look like the copied data. Try copying again.';return}
   let n=0;for(const col of ['projects','ideas','events','accounts','plans']){for(const it of (j[col]||[])){if(!it||!it.id)continue;const {id,...rest}=it;const p=col+'/'+String(id).replace(/[^\w.~:@+-]/g,'');const cur=cache.get(p);await put(p,col==='accounts'&&cur?{...rest,entries:[...(cur.entries||[]),...(rest.entries||[])]}:rest).catch(()=>{});cache.set(p,rest);n++}}
   fire();m.textContent=`Imported ${n} item${n===1?'':'s'}.`}}
-async function initAuth(){renderAuth();if(!/^https:/.test(SUPA_URL)||!window.supabase){authChecked=true;return}
- sb=window.supabase.createClient(SUPA_URL,SUPA_KEY,{auth:{persistSession:true,autoRefreshToken:true}});
- const {data}=await sb.auth.getSession();session=data.session;authChecked=true;renderAuth();if(session){bindData();pull(true)}
- sb.auth.onAuthStateChange((_e,sess)=>{const was=!!session;session=sess;renderAuth();if(sess&&!was){bindData();pull(true)}soon()});
+function lock(on){document.body.classList.toggle('locked',on);if(on){$('#landing').dataset.state='form';const m=$('#lnM');if(m)m.textContent=''}}
+let splashT0=performance.now(),revealT=0;
+function splash(){const L=$('#landing');L.classList.remove('leaving');L.dataset.state='wait';document.body.classList.add('locked');splashT0=performance.now()}
+function reveal(after){const L=$('#landing');clearTimeout(revealT);
+ revealT=setTimeout(()=>{L.classList.add('leaving');revealT=setTimeout(()=>{after&&after();lock(false);L.classList.remove('leaving');setTimeout(checkAlert,600)},matchMedia('(prefers-reduced-motion:reduce)').matches?0:450)},Math.max(0,1600-(performance.now()-splashT0)))}
+function goHome(){if(location.hash)history.replaceState(null,'',location.pathname+location.search);route();window.scrollTo(0,0)}
+function bindLanding(){const msg=t=>$('#lnM').textContent=t;
+ $('#lnF').onsubmit=async e=>{e.preventDefault();msg('Signing in…');const {error}=await sb.auth.signInWithPassword({email:$('#lnE').value.trim(),password:$('#lnP').value});if(error)msg(error.message==='Invalid login credentials'?'That email and password don\'t match. Try again, or create an account.':error.message)};
+ $('#lnNew').onclick=async()=>{if(!$('#lnF').reportValidity())return;msg('Creating your account…');const {data,error}=await sb.auth.signUp({email:$('#lnE').value.trim(),password:$('#lnP').value});if(error)msg(error.message);else if(!data.session)msg('Check your email to confirm, then come back and sign in.')}}
+async function initAuth(){renderAuth();if(!/^https:/.test(SUPA_URL)||!window.supabase){authChecked=true;reveal();return}
+ sb=window.supabase.createClient(SUPA_URL,SUPA_KEY,{auth:{persistSession:true,autoRefreshToken:true}});bindLanding();
+ const {data}=await sb.auth.getSession();session=data.session;authChecked=true;renderAuth();
+ if(session){reveal();bindData();pull(true)}else setTimeout(()=>{if(!session)lock(true)},Math.max(0,1600-(performance.now()-splashT0)));
+ sb.auth.onAuthStateChange((_e,sess)=>{const was=!!session;session=sess;renderAuth();if(sess&&!was){splash();reveal(goHome);bindData();pull(true)}else if(!sess&&was){lock(true)}soon()});
  setInterval(()=>{if(document.visibilityState==='visible')pull()},60000);
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')pull()})}
 
 /* ---------- alerts permission ---------- */
 if('Notification' in window&&Notification.permission==='default'){const b=document.createElement('button');b.className='btn small';b.textContent='Turn on 8 am alerts';b.onclick=()=>{unlockAudio();Notification.requestPermission().then(()=>b.remove()).catch(()=>b.remove())};$('#appRow').appendChild(b)}
 
+$('#landSvg').innerHTML=$('#streetSvg').innerHTML;
 route();loadPublic();initAuth();
 
 }
