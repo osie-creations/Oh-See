@@ -273,6 +273,22 @@ html.app .nova-d{padding-top:28px}
 .btn.ghost{box-shadow:0 4px 12px var(--glow)}
 @media(prefers-reduced-motion:reduce){.btn,.tab,.chip,.pcard,.types button,.hist button,.fab,.jump,.cal button,.brand button.home{transition:none}.btn:hover,.tab:hover,.chip:hover,.pcard:hover,.types button:hover,.hist button:hover,.fab:hover,.jump:hover,.cal button:hover,.brand button.home:hover{transform:none}}
 
+
+/* ---------- headline ticker ---------- */
+.ticker{display:flex;align-items:stretch;opacity:.8;background:var(--panel);border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:4px 0 16px;min-height:44px;box-shadow:0 6px 16px var(--glow)}
+.ticker:empty{display:none}
+.ticker .lbl{flex:none;display:flex;align-items:center;gap:8px;padding:0 16px;background:var(--mag);color:#fff;font-weight:600;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.ticker .lbl i{width:7px;height:7px;border-radius:50%;background:#fff;animation:tpulse 1.6s ease-in-out infinite}
+@keyframes tpulse{50%{opacity:.3}}
+.ticker .vp{flex:1;min-width:0;overflow:hidden;display:flex;align-items:center;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.ticker .run{display:flex;width:max-content;max-width:none;flex:none;animation:tick var(--dur,60s) linear infinite}
+.ticker:hover .run,.ticker:focus-within .run{animation-play-state:paused}
+.ticker .run>div{flex:none;max-width:none}
+.ticker a{flex:none;display:flex;align-items:center;white-space:nowrap;color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;padding:10px 0}
+.ticker a:hover{color:var(--moss);text-decoration:underline}
+.ticker a::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold);margin:0 18px}
+@keyframes tick{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.ticker .run{animation:none}.ticker .vp{overflow-x:auto}.ticker .lbl i{animation:none}}
 /* ---------- sign-in landing ---------- */
 body.locked>*:not(#landing):not(script){display:none!important}
 body:not(.locked) #landing{display:none}
@@ -346,6 +362,7 @@ body:not(.locked) #landing{display:none}
 
  <!-- HOME -->
  <section class="view" id="v-home">
+  <div class="ticker" id="h-tick" role="region" aria-label="Today's headlines"></div>
   <div class="ask">
    <h2>Ask Nova</h2>
    <form id="askForm"><input type="text" id="askIn" placeholder="e.g. What made the Wicked press tour work, and what could my film borrow?" aria-label="Ask Nova"><button class="btn" type="submit">Ask</button></form>
@@ -520,8 +537,18 @@ $('#askForm').onsubmit=e=>{e.preventDefault();const q=$('#askIn').value.trim();i
 function briefHead(b){return b?`<div class="small muted">Briefing for ${esc(fmtD(b.date,{weekday:'long',month:'long',day:'numeric'}))}${b.date!==TODAY?' · today\'s refresh is on its way':''}</div>`:''}
 function emptyBrief(){return `<div class="empty">${S.pubOk?'No briefing saved yet. Your daily research run fills this in each morning.':'Loading your briefing…'}</div>`}
 
+function tickerItems(b){if(!b)return [];if(Array.isArray(b.ticker)&&b.ticker.length)return b.ticker.map(x=>typeof x==='string'?{t:x}:x);
+ const w=t=>String(t||'').replace(/["“”]/g,'').split(/\s+/).filter(Boolean).slice(0,5).join(' ');
+ return [...(b.trends||[]).slice(0,4).map(x=>({t:w(x.name),src:x.src})),...(b.events||[]).slice(0,4).map(x=>({t:w(x.title),src:x.src})),...(b.releases||[]).slice(0,4).map(x=>({t:w(x.title),src:x.src})),...(b.celeb||[]).slice(0,2).map(x=>({t:w(x.title),src:x.src}))]}
+let tickKey='';
+function renderTicker(b){const el=$('#h-tick');const items=tickerItems(b).filter(x=>x.t);const key=JSON.stringify(items);if(key===tickKey)return;tickKey=key;
+ if(!items.length){el.innerHTML='';return}
+ const one=(hide)=>items.map(x=>{const u=/^https?:/.test(x.src||'')?x.src:'';return u?`<a href="${esc(u)}" target="_blank" rel="noopener"${hide?' tabindex="-1"':''}>${esc(x.t)}</a>`:`<a href="#/trends"${hide?' tabindex="-1"':''}>${esc(x.t)}</a>`}).join('');
+ const px=items.reduce((n,x)=>n+x.t.length*8.2+42,0);
+ el.innerHTML=`<div class="lbl"><i></i>Today</div><div class="vp"><div class="run" style="--dur:${Math.max(20,Math.round(px/55))}s"><div style="display:flex">${one(false)}</div><div style="display:flex" aria-hidden="true">${one(true)}</div></div></div>`;}
 function renderHome(){ensureChips();
  const b=brief();
+ renderTicker(b);
  $('#h-brief').innerHTML=`<div class="sec"><h2>Today's briefing</h2><button class="btn ghost small" data-go="trends">All trends</button></div>${briefHead(b)}
  ${b?`${b.headline?`<p style="font-size:18px;margin:10px 0 4px">${esc(b.headline)}</p>`:''}
  <h3 style="margin-top:16px">Trending now</h3><ul class="list">${(b.trends||[]).slice(0,4).map(trendLi).join('')}</ul>
