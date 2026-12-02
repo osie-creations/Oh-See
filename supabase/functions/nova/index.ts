@@ -23,10 +23,13 @@ Deno.serve(async (req) => {
   if (req.method !== "POST") return reply({ error: "bad_request" }, 405);
 
   // 1. Only you, signed in, may use your key.
-  const supa = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_ANON_KEY")!, {
-    global: { headers: { Authorization: req.headers.get("Authorization") ?? "" } },
-  });
-  const { data: { user } } = await supa.auth.getUser();
+  const token = (req.headers.get("Authorization") ?? "").replace(/^Bearer\s+/i, "");
+  const supa = createClient(
+    Deno.env.get("SUPABASE_URL")!,
+    Deno.env.get("SUPABASE_ANON_KEY") ?? Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
+    { auth: { persistSession: false, autoRefreshToken: false } },
+  );
+  const { data: { user } } = token ? await supa.auth.getUser(token) : { data: { user: null } };
   if (!user) return reply({ error: "sign_in" }, 401);
   const allowed = (Deno.env.get("ALLOWED_EMAILS") ?? "").toLowerCase().split(",").map((s) => s.trim()).filter(Boolean);
   if (!allowed.includes((user.email ?? "").toLowerCase())) return reply({ error: "not_allowed" }, 403);
