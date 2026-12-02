@@ -455,15 +455,28 @@ function upcoming(n,days){const lim=iso(new Date(NOW.getTime()+days*864e5));retu
 function daysTo(s){return Math.round((parse(s)-parse(TODAY))/864e5)}
 
 /* ---------- render: home ---------- */
-const CHIPS=['What did Paramount do at the Regretting You premiere, and what would work for my film?','Fresh ideas for this Sunday\'s service posts','Brainstorm a Christmas Eve invite campaign','Which creators should I pitch for a period romance?','How should my film handle "Dunesday" weekend?'];
-$('#askChips').innerHTML=CHIPS.map(c=>`<button class="chip" type="button">${esc(c)}</button>`).join('');
+const EVERGREEN=['Brainstorm 10 posts for this Sunday that don\'t feel like announcements','Write three Christmas Eve invite captions for One Love','Who are 5 creator types I should pitch for a mystery thriller like Found?','What would a small-budget creator screening for Found look like?','Give me a 7-day Instagram plan to build buzz for Found','How can volunteers create more of our church content without me?','What are churches doing on TikTok that actually works right now?','Draft a press release outline for Found\'s premiere','Critique my plan for the Found trailer drop','What premiere-night moments get the most social coverage?','Ideas for a One Love New Year\'s series kickoff','How do I get local Honolulu media to cover a church Christmas event?','What should a movie\'s Instagram post in the month before release?','Suggest a weekly content rhythm I can delegate for One Love'];
+let chipState=0;
+function freshChips(){const dyn=[];const b=S.briefs[0];const cl=(t,n)=>{t=String(t||'');return t.length>n?t.slice(0,n-1).trim()+'…':t};
+ (b?.prompts||[]).forEach(p=>dyn.push(String(p)));
+ (b?.trends||[]).slice(0,6).forEach((t,i)=>{const n=cl(String(t.name||'').replace(/["“”]/g,''),40);dyn.push(i%2?`Turn the "${n}" trend into a Found teaser`:`How could One Love use the "${n}" trend this week?`)});
+ (b?.events||[]).slice(0,4).forEach(e=>dyn.push(`What should we post around ${cl(e.title,45)}${e.date?' ('+fmtD(e.date)+')':''}?`));
+ (b?.releases||[]).filter(r=>r.kind==='Film').slice(0,4).forEach(r=>dyn.push(`What can Found learn from how ${cl(r.title,40)} was marketed?`));
+ upcoming(8,45).filter(d=>d.cat==='film').forEach(d=>{const n=daysTo(d.date);dyn.push(`${n} day${n===1?'':'s'} until ${cl(d.title,40)}: what's my countdown plan?`)});
+ S.ideas.slice(0,4).forEach(i=>dyn.push(`Help me develop my idea: ${cl(i.text,60)}`));
+ S.plans.filter(p=>!p.sample).slice(0,3).forEach(p=>dyn.push(`What should I hand off this week for "${cl(p.title,40)}"?`));
+ const last=ls.get('lastChips',[]);const shuf=a=>a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+ const fresh=a=>{const f=a.filter(x=>!last.includes(x));return f.length>=2?f:a};
+ const pick=[...new Set([...shuf(fresh(dyn)).slice(0,3),...shuf(fresh(EVERGREEN))])].slice(0,5);
+ ls.set('lastChips',pick);$('#askChips').innerHTML=pick.map(c=>`<button class="chip" type="button">${esc(c)}</button>`).join('')}
+function ensureChips(){if(chipState<2){if(S.briefs.length){freshChips();chipState=2}else if(!chipState){freshChips();chipState=1}}}
 $('#askChips').onclick=e=>{const b=e.target.closest('button');if(b)askNow(b.textContent)};
 $('#askForm').onsubmit=e=>{e.preventDefault();const q=$('#askIn').value.trim();if(!q)return;$('#askIn').value='';askNow(q)};
 
 function briefHead(b){return b?`<div class="small muted">Briefing for ${esc(fmtD(b.date,{weekday:'long',month:'long',day:'numeric'}))}${b.date!==TODAY?' · today\'s refresh is on its way':''}</div>`:''}
 function emptyBrief(){return `<div class="empty">${S.pubOk?'No briefing saved yet. Your daily research run fills this in each morning.':'Loading your briefing…'}</div>`}
 
-function renderHome(){
+function renderHome(){ensureChips();
  const b=brief();
  $('#h-brief').innerHTML=`<div class="sec"><h2>Today's briefing</h2><button class="btn ghost small" data-go="trends">All trends</button></div>${briefHead(b)}
  ${b?`${b.headline?`<p style="font-size:18px;margin:10px 0 4px">${esc(b.headline)}</p>`:''}
