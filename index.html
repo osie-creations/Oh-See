@@ -60,7 +60,8 @@ html.app .top button,html.app .top a,html.app .tabs{app-region:no-drag}
 .brand button.home{all:unset;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:18px 34px;border-radius:999px;background:color-mix(in srgb,var(--panel) 88%,transparent);border:2px solid var(--line);box-shadow:0 8px 22px rgba(42,108,134,.14);transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease}
 .brand button.home:hover{border-color:var(--moss);transform:translateY(-2px);box-shadow:0 10px 26px rgba(42,108,134,.22)}
 .brand button.home:focus-visible{outline:2px solid var(--mag);outline-offset:3px}
-.brand button.home h1{line-height:1;text-box:trim-both cap alphabetic}
+.brand button.home h1{line-height:1;text-box:trim-both cap alphabetic;white-space:nowrap;word-break:keep-all;hyphens:none;flex:none;writing-mode:horizontal-tb}
+.brand button.home{max-width:100%;flex-wrap:nowrap}
 @supports not (text-box:trim-both cap alphabetic){.brand button.home{padding:12px 34px 6px}}
 @media(max-width:600px){.brand button.home{padding:14px 24px}}
 @media(max-width:600px){@supports not (text-box:trim-both cap alphabetic){.brand button.home{padding:9px 24px 4px}}}
@@ -262,7 +263,7 @@ html.app .nova-d{padding-top:28px}
 <header class="top">
  <div class="wrap topgrid">
   <div class="brand">
-   <button class="home" id="homeBtn" aria-label="Oh-See: back to home" title="Back to home"><h1>Oh-See</h1></button>
+   <button class="home" id="homeBtn" aria-label="Oh-See: back to home" title="Back to home"><h1>Oh‑See</h1></button>
    <div class="sub">Marketing Hub</div>
    <div class="row" id="appRow"></div>
   </div>
