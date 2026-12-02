@@ -825,17 +825,42 @@ $('#novaTab').onclick=()=>openNova();$('#novaFab').onclick=()=>openNova();$('#no
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeNova();if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openNova()}});
 $('#modes').innerHTML=Object.entries(MODES).map(([k,[l]])=>`<button class="chip" data-mode="${k}" aria-pressed="${k===mode}">${l}</button>`).join('');
 $('#modes').onclick=e=>{const b=e.target.closest('[data-mode]');if(!b)return;mode=b.dataset.mode;document.querySelectorAll('[data-mode]').forEach(x=>x.setAttribute('aria-pressed',x===b));updLink()};
-function novaPrompt(q){return novaPreamble()+'\n\n---\nMy message:\n'+q}
+let curChat=null,pasteNote='';
+const novaTyping=()=>document.activeElement&&['nIn','nPaste'].includes(document.activeElement.id);
+const chatOf=id=>S.chats.find(c=>c.id===id);
+function transcript(c){if(!c||!c.msgs||!c.msgs.length)return '';let out=[],n=0;
+ for(const m of c.msgs.slice().reverse()){const t=(m.r==='u'?'Me: ':'Nova: ')+String(m.c).slice(0,1800);if(n+t.length>6000)break;out.unshift(t);n+=t.length}
+ return '\n\n---\nOur conversation so far (saved in my Oh-See app, continue from here):\n'+out.join('\n\n')}
+function novaPrompt(q){const c=chatOf(curChat);const tail=transcript(c)+'\n\n---\nMy message:\n'+q;return novaPreamble().slice(0,Math.max(2000,12900-tail.length))+tail}
+async function logAsk(q){if(!S.db||!q)return;const now=Date.now();const c=chatOf(curChat);
+ if(c){await S.db.doc('chats/'+c.id).set({...c,id:undefined,msgs:[...(c.msgs||[]),{r:'u',c:q}],updated:now}).catch(()=>{})}
+ else{const id=uid();curChat=id;await S.db.doc('chats/'+id).set({title:q.replace(/\s+/g,' ').slice(0,80),msgs:[{r:'u',c:q}],updated:now}).catch(()=>{})}}
+async function logReply(text){if(!S.db)return null;const now=Date.now();
+ let c=chatOf(curChat)||S.chats.find(x=>x.msgs&&x.msgs.length&&x.msgs[x.msgs.length-1].r==='u');
+ if(c){curChat=c.id;await S.db.doc('chats/'+c.id).set({title:c.title,msgs:[...(c.msgs||[]),{r:'a',c:text}],updated:now});return c.id}
+ const id=uid();curChat=id;await S.db.doc('chats/'+id).set({title:'Nova reply, '+new Date().toLocaleDateString(undefined,{month:'short',day:'numeric'}),msgs:[{r:'a',c:text}],updated:now});return id}
 function updLink(){const q=$('#nIn').value.trim();$('#nGo').href=NOVA_LINK(novaPrompt(q||'Say hi and ask what I need help with today.'))}
 $('#nIn').addEventListener('input',updLink);
-$('#nGo').addEventListener('click',()=>{updLink();setTimeout(()=>{$('#nIn').value='';novaPlan=null},400)});
+$('#nGo').addEventListener('click',()=>{updLink();const q=$('#nIn').value.trim();setTimeout(async()=>{$('#nIn').value='';novaPlan=null;pasteNote='';if(q){await logAsk(q);renderNova()}},400)});
 function novaSend(q){openNova();$('#nIn').value=q;updLink();$('#nIn').focus()}
 function askNow(q){const w=window.open(NOVA_LINK(novaPrompt(q)),'_blank');if(w){try{w.opener=null}catch(e){}}else novaSend(q)}
-function renderNova(){const nb=$('#nbody');
- nb.innerHTML=`<div class="note">Type below, pick a mode, then tap <b>Ask Nova in Claude</b>. Claude opens with your projects, plans, ideas and today's briefing already attached, and Nova can search the web there for prices, vendors and news. You just review and send.</div>
- <h3 style="margin-top:6px">Bring Nova's reply back</h3><p class="small muted" style="margin:0">When Nova notes ideas, builds a plan or reads your screenshots, copy its whole reply and paste it here.</p>
- <textarea id="nPaste" placeholder="Paste Nova's reply…"></textarea><div><button class="btn pri" id="nPasteGo" type="button">Save to Oh-See</button></div><div id="nPasteMsg" class="small"></div>
- <h3 style="margin-top:10px">Ideas notebook</h3>${ideasList(0,true)}`;
+function renderNova(){const nb=$('#nbody');const c=chatOf(curChat);
+ const paste=(lbl)=>`<h3 style="margin-top:6px">${lbl}</h3><p class="small muted" style="margin:0">Copy Nova's whole reply in Claude and paste it here. It's added to this chat, and any ideas, plan or numbers in it are saved too.</p>
+ <textarea id="nPaste" placeholder="Paste Nova's reply…"></textarea><div><button class="btn pri" id="nPasteGo" type="button">Save to Oh-See</button></div><div id="nPasteMsg" class="small" role="status">${esc(pasteNote)}</div>`;
+ const when=t=>t?new Date(t).toLocaleDateString(undefined,{month:'short',day:'numeric'}):'';
+ if(c){const waiting=c.msgs&&c.msgs.length&&c.msgs[c.msgs.length-1].r==='u';
+  nb.innerHTML=`<div class="row" style="display:flex;justify-content:space-between;gap:8px"><button class="btn ghost" id="nBack">← All chats</button><button class="btn ghost" id="nNew">New chat</button></div>
+  <h3 style="margin:0">${esc(c.title||'Chat')}</h3>
+  ${(c.msgs||[]).map(m=>m.r==='u'?`<div class="msg u">${esc(m.c)}</div>`:`<div class="msg a md">${md(m.c)}</div>`).join('')}
+  ${waiting?`<div class="note small">Waiting for Nova's reply from Claude.</div>`:`<div class="note small">Type below to keep going. Claude gets this conversation so far.</div>`}
+  ${paste(waiting?'Paste the reply here':'Add a reply')}`;
+  $('#nBack').onclick=()=>{curChat=null;pasteNote='';renderNova()};$('#nNew').onclick=()=>{curChat=null;pasteNote='';renderNova();$('#nIn').focus()};
+ }else{
+  nb.innerHTML=`<div class="note">Type below, pick a mode, then tap <b>Ask Nova in Claude</b>. Claude opens with your projects, plans, ideas and today's briefing attached. Your question is saved here under Past chats, and you paste Nova's reply back to keep the whole conversation in Oh-See.</div>
+  <h3 style="margin-top:6px">Past chats</h3><div class="hist">${S.chats.length?S.chats.map(x=>`<button data-chat="${esc(x.id)}"><b>${esc(x.title||'Untitled')}</b><div class="tiny muted">${when(x.updated)} · ${(x.msgs||[]).length} message${(x.msgs||[]).length===1?'':'s'}</div></button>`).join(''):`<p class="small muted" style="margin:0">${S.db?'No chats yet.':'Sign in to see your chats.'}</p>`}</div>
+  ${paste('Bring Nova\'s reply back')}
+  <h3 style="margin-top:10px">Ideas notebook</h3>${ideasList(0,true)}`;
+  nb.querySelectorAll('[data-chat]').forEach(b=>b.onclick=()=>{curChat=b.dataset.chat;pasteNote='';renderNova();updLink();nb.scrollTop=nb.scrollHeight})}
  $('#nPasteGo').onclick=()=>importNova($('#nPaste').value,$('#nPasteMsg'))}
 function parseNova(t){t=String(t||'');const ideas=[],numbers=[];let plan=null;
  const im=t.match(/^[ \t]*\**IDEAS:?\**[ \t]*$/im);
@@ -846,13 +871,12 @@ function parseNova(t){t=String(t||'');const ideas=[],numbers=[];let plan=null;
  const blocks=[...t.matchAll(/```(?:json)?\s*([\s\S]*?)```/gi)].map(m=>m[1]);if(!blocks.length&&t.includes('"phases"'))blocks.push(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1));
  for(const raw of blocks){try{const o=JSON.parse(raw);if(o&&o.title&&(o.phases||o.tasks)){plan=o;break}}catch(e){}}
  return {ideas,numbers,plan}}
-async function importNova(text,el){const r=parseNova(text);const out=[];
+async function importNova(text,el){text=String(text||'').trim();if(!text){el.textContent='Paste Nova\'s reply first.';return}const r=parseNova(text);const out=[];
  if(!S.db){el.textContent='Sign in at the top of Oh-See to save.';return}
- try{for(const i of r.ideas)await saveIdea(i.text,i.project,[],'nova');if(r.ideas.length)out.push(`${r.ideas.length} idea${r.ideas.length>1?'s':''}`);
+ try{await logReply(text);out.push('the reply to this chat');for(const i of r.ideas)await saveIdea(i.text,i.project,[],'nova');if(r.ideas.length)out.push(`${r.ideas.length} idea${r.ideas.length>1?'s':''}`);
   let pid=null;if(r.plan){pid=await savePlan(r.plan,null);out.push('a plan')}
   if(r.numbers.length){IMP={rows:r.numbers};out.push(`${r.numbers.length} row${r.numbers.length>1?'s':''} of numbers to check in Analytics`)}
-  if(!out.length){el.textContent='I couldn\'t find ideas, a plan or numbers in that text. Copy Nova\'s whole reply and try again.';return}
-  el.textContent='Saved '+out.join(', ')+'.';$('#nPaste').value='';
+  pasteNote=el.textContent='Saved '+out.join(', ')+'.';$('#nPaste').value='';
   if(r.numbers.length){closeNova();go('analytics')}else if(pid){planSel=pid;W=null;closeNova();go('plans')}else renderNova()}
  catch(err){el.textContent='Not saved: '+err.message}}
 function novaPreamble(){const b=brief();const cl=(v,n)=>String(v||'').slice(0,n);
@@ -979,6 +1003,7 @@ function bindData(){if(bound)return;bound=true;S.db=DB;
  const list=(col,key,map)=>DB.collection(col).onSnapshot(snap=>{S[key]=snap.docs.map(x=>({id:x.id,...x.data()}));if(map)map();soon()});
  list('projects','projects',()=>S.projects.sort((a,b)=>(a.order||0)-(b.order||0)));
  list('accounts','accounts');list('plans','plans');list('events','events');
+ list('chats','chats',()=>{S.chats.sort((a,b)=>(b.updated||0)-(a.updated||0));if($('#nova').classList.contains('open')&&!novaTyping())renderNova()});
  list('ideas','ideas',()=>{S.ideas.sort((a,b)=>(b.ts||0)-(a.ts||0));if($('#nova').classList.contains('open'))renderNova()})}
 function renderAuth(){const box=$('#authBox');
  if(!/^https:/.test(SUPA_URL)){box.innerHTML=`<div class="note" style="margin-bottom:16px">Syncing isn't switched on yet, so plans, ideas and numbers can't be saved. Everything else works.</div>`;return}
@@ -988,7 +1013,7 @@ function accountCard(){if(!session)return '';return `<div class="card"><div clas
  <details style="margin-top:12px"><summary class="small">Bring over data from the old Claude hub</summary><p class="small muted">In the old hub inside Claude, open Plans, scroll to "Moving to the standalone app", tap Copy my data, then paste it here.</p><textarea id="impOld" placeholder="Paste here…"></textarea><button class="btn" id="impOldGo" style="margin-top:8px">Import</button><div class="small" id="impOldM"></div></details></div>`}
 function bindAccount(){const o=$('#acOut');if(!o)return;o.onclick=async()=>{await sb.auth.signOut();cache.clear();bound=false;subs.clear();S.db=null;fire();render()};
  $('#impOldGo').onclick=async()=>{const m=$('#impOldM');let j;try{j=JSON.parse($('#impOld').value)}catch(e){m.textContent='That doesn\'t look like the copied data. Try copying again.';return}
-  let n=0;for(const col of ['projects','ideas','events','accounts','plans']){for(const it of (j[col]||[])){if(!it||!it.id)continue;const {id,...rest}=it;const p=col+'/'+String(id).replace(/[^\w.~:@+-]/g,'');const cur=cache.get(p);await put(p,col==='accounts'&&cur?{...rest,entries:[...(cur.entries||[]),...(rest.entries||[])]}:rest).catch(()=>{});cache.set(p,rest);n++}}
+  let n=0;for(const col of ['projects','ideas','events','accounts','plans','chats']){for(const it of (j[col]||[])){if(!it||!it.id)continue;const {id,...rest}=it;const p=col+'/'+String(id).replace(/[^\w.~:@+-]/g,'');const cur=cache.get(p);await put(p,col==='accounts'&&cur?{...rest,entries:[...(cur.entries||[]),...(rest.entries||[])]}:rest).catch(()=>{});cache.set(p,rest);n++}}
   fire();m.textContent=`Imported ${n} item${n===1?'':'s'}.`}}
 function lock(on){document.body.classList.toggle('locked',on);if(on){$('#landing').dataset.state='form';const m=$('#lnM');if(m)m.textContent=''}}
 let splashT0=performance.now(),revealT=0;
