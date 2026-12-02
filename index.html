@@ -979,6 +979,12 @@ async function initAuth(){renderAuth();if(!/^https:/.test(SUPA_URL)||!window.sup
  sb.auth.onAuthStateChange((_e,sess)=>{const was=!!session;session=sess;renderAuth();if(sess&&!was){splash();reveal(goHome);bindData();pull(true)}else if(!sess&&was){lock(true)}soon()});
  setInterval(()=>{if(document.visibilityState==='visible')pull()},60000);
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')pull()})}
+/* installed app: replay the logo beat when it comes back from the background */
+const isApp=()=>navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+let hiddenAt=0;
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){hiddenAt=Date.now();return}
+ if(isApp()&&session&&hiddenAt&&Date.now()-hiddenAt>4000&&!document.body.classList.contains('locked')){splash();reveal()}});
+addEventListener('pageshow',e=>{if(e.persisted&&isApp()&&session){splash();reveal()}});
 
 /* ---------- alerts permission ---------- */
 if('Notification' in window&&Notification.permission==='default'){const b=document.createElement('button');b.className='btn small';b.textContent='Turn on 8 am alerts';b.onclick=()=>{unlockAudio();Notification.requestPermission().then(()=>b.remove()).catch(()=>b.remove())};$('#appRow').appendChild(b)}
