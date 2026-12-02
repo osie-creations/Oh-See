@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Oh-See">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#4b6838">
+<meta name="theme-color" content="#2a6c86">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.json">
@@ -23,20 +23,20 @@
    TYPE Cormorant Garamond display + Jost text
    LAYOUT laptop: title left, street right, tabs beneath, then two-column home; phone: title, street strip, scrolling tabs, one column */
 :root{color-scheme:light dark;
---bg:light-dark(#f6f1f5,#141814);
---panel:light-dark(#fffdfe,#1d221d);
---tint:light-dark(#efe6f1,#262b25);
+--bg:light-dark(#f6f1f5,#11171c);
+--panel:light-dark(#fffdfe,#18212a);
+--tint:light-dark(#efe6f1,#212c36);
 --ink:light-dark(#2a2330,#efe8f1);
 --mute:light-dark(#6c6173,#b3a9b8);
---line:light-dark(#e3d8e5,#343a33);
---moss:light-dark(#4b6838,#a3c28b);
---moss2:light-dark(#e3ead9,#2a3424);
+--line:light-dark(#e3d8e5,#32404c);
+--moss:light-dark(#2a6c86,#8fcbe0);
+--moss2:light-dark(#dcedf3,#1d3442);
 --mag:light-dark(#a8407f,#e48cc2);
 --gold:light-dark(#a87418,#e2b75c);
 --lil:light-dark(#8a6aa3,#c7b0d9);
---sage:light-dark(#4f7f86,#9cc6c9);
+--sage:light-dark(#b4503a,#f0a08a);
 --red:light-dark(#b23c3c,#ec8b85);
---sky:light-dark(#f6f1f5,#141814);
+--sky:light-dark(#f6f1f5,#11171c);
 --snow:light-dark(#ffffff,#dfe3e6);
 --h1:light-dark(#efc9d4,#c99aa9);--h2:light-dark(#dccbe8,#a993bd);--h3:light-dark(#f2d5dc,#c6a2ad);--h4:light-dark(#bfd5cf,#8fb0aa);
 --win:light-dark(#f2cf7d,#ffd77a);--door:light-dark(#5b4a63,#3a3141);
@@ -45,7 +45,7 @@
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 "Jost",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.08;letter-spacing:-.01em;margin:0}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.08;letter-spacing:.04em;text-transform:uppercase;margin:0}
 h2{font-size:28px}h3{font-size:21px}
 a{color:var(--moss)}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -59,7 +59,7 @@ html.app .top button,html.app .top a,html.app .tabs{app-region:no-drag}
 .brand{padding:18px 0 22px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
 .brand button.home{all:unset;cursor:pointer;display:block}
 .brand h1{font-size:clamp(52px,7vw,84px);line-height:.95;font-weight:700;color:var(--ink)}
-.brand .sub{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:24px;color:var(--moss)}
+.brand .sub{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:24px;color:var(--moss);text-transform:uppercase;letter-spacing:.12em}
 .brand .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 .street{height:210px;position:relative}
 .street svg{position:absolute;inset:0;width:100%;height:100%}
@@ -95,8 +95,8 @@ label.f{display:grid;gap:6px;font-size:14px;font-weight:500}
 .ask input{background:#fff;color:#2a2330;border:0;min-height:52px;font-size:17px}
 .ask .btn{background:var(--gold);border:0;color:#1b1710;min-width:96px}
 .ask .chips .chip{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .ask{background:#2b3a22}}
-:root[data-theme=dark] .ask{background:#2b3a22}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .ask{background:#173544}}
+:root[data-theme=dark] .ask{background:#173544}
 /* lists */
 .list{list-style:none;margin:0;padding:0;display:grid}
 .list>li{padding:12px 0;border-top:1px solid var(--line)}
@@ -192,7 +192,7 @@ th{font-weight:600;color:var(--mute)}
 .src{font-size:13px}
 /* markdown */
 .md p{margin:0 0 10px}.md ul,.md ol{margin:0 0 10px;padding-left:20px}.md li{margin:3px 0}
-.md h4{font-family:"Cormorant Garamond",serif;font-size:20px;margin:12px 0 6px}
+.md h4{font-family:"Cormorant Garamond",serif;font-size:20px;margin:12px 0 6px;text-transform:uppercase;letter-spacing:.04em}
 /* nova drawer */
 .nova-d{position:fixed;inset:0 0 0 auto;width:min(460px,100%);background:var(--panel);border-left:1px solid var(--line);z-index:50;display:flex;flex-direction:column;transform:translateX(105%);transition:transform .25s ease;box-shadow:-12px 0 40px rgba(40,20,50,.12)}
 .nova-d.open{transform:none}
@@ -225,7 +225,9 @@ html.app .nova-d{padding-top:28px}
 .toast{position:fixed;top:max(16px,env(safe-area-inset-top,0px));right:16px;z-index:60;width:min(390px,calc(100% - 32px));background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:0 16px 40px rgba(40,20,50,.18);padding:14px 16px;display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;align-items:center;transform:translateY(-160%);transition:transform .45s cubic-bezier(.2,.9,.3,1.15)}
 .toast.on{transform:none}
 .toast svg{width:84px;height:60px;overflow:visible}
+.toast b{text-transform:uppercase;letter-spacing:.04em}
 .toast .env{animation:whoosh 1.2s cubic-bezier(.15,.8,.25,1) .15s both;transform-box:fill-box;transform-origin:center}
+.toast b{text-transform:uppercase;letter-spacing:.04em}
 .toast .trail line{stroke:var(--lil);stroke-width:3;stroke-linecap:round;animation:trail 1s ease-out .15s both}
 @keyframes whoosh{0%{transform:translate(-150px,30px) rotate(-20deg) scale(.55);opacity:0}55%{transform:translate(6px,-5px) rotate(5deg) scale(1.06);opacity:1}75%{transform:translate(-2px,1px) rotate(-2deg) scale(.99)}100%{transform:none}}
 @keyframes trail{0%{opacity:0;transform:translateX(-70px)}40%{opacity:.9}100%{opacity:0;transform:translateX(6px)}}
@@ -240,7 +242,9 @@ html.app .nova-d{padding-top:28px}
 .err{color:var(--red)}
 @media(max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}.topgrid{grid-template-columns:minmax(0,1fr)}.street{height:130px;margin:0 -4vw}.brand{padding-bottom:4px}}
 @media(max-width:600px){.use{grid-template-columns:minmax(0,1fr)}.rel{grid-template-columns:minmax(0,1fr)}.rel .v{text-align:left}.big .cal button{min-height:58px}.big .cal .ev,.big .cal .more{display:none}.big .cnt{display:inline-flex}.tab.nova{margin-left:0}h2{font-size:25px}.ask h2{font-size:26px}.ask form{flex-direction:column}.acct{grid-template-columns:minmax(0,1fr) 6.5em}.acct .spark{display:none}}
-@media(prefers-reduced-motion:reduce){.nova-d,.toast{transition:none}.toast .env,.toast .trail line{animation:none}#snowfall{display:none}}
+@media(prefers-reduced-motion:reduce){.nova-d,.toast{transition:none}.toast b{text-transform:uppercase;letter-spacing:.04em}
+.toast .env,.toast b{text-transform:uppercase;letter-spacing:.04em}
+.toast .trail line{animation:none}#snowfall{display:none}}
 .auth{display:grid;gap:12px;margin-bottom:20px}
 .auth form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;align-items:end}
 .ngo{display:flex;justify-content:center;align-items:center;gap:8px;text-decoration:none}
@@ -824,7 +828,10 @@ function fireAlert(b,test){showToast(b);ding();
  if(!test&&'Notification' in window&&Notification.permission==='granted'){try{new Notification('Fresh tips are in',{body:("Today's Oh-See briefing is ready"+(b?.headline?': '+b.headline:'.')).slice(0,300),icon:'icon-192.png'})}catch(e){}}}
 function checkAlert(){if(iso(new Date())!==TODAY){location.reload();return}
  if(!ls.get('alertOn',true)||ls.get('alerted','')===TODAY)return;if(new Date().getHours()<8)return;
- const b=S.briefs[0];if(!b||b.date!==TODAY)return;ls.set('alerted',TODAY);fireAlert(b,false)}
+ const b=S.briefs[0];if(!b||b.date!==TODAY)return;if(!alertReady())return;
+ if(S.prefs?.alerted===TODAY){ls.set('alerted',TODAY);return}
+ ls.set('alerted',TODAY);S.prefs={...(S.prefs||{}),alerted:TODAY};try{S.db?.doc('prefs/alert').set({alerted:TODAY}).catch(()=>{})}catch(e){}
+ fireAlert(b,false)}
 setInterval(checkAlert,30000);
 
 /* ---------- public research (published to this site daily) ---------- */
@@ -840,7 +847,8 @@ async function loadPublic(){
 
 /* ---------- your data (synced with Supabase) ---------- */
 const SUPA_URL='https://nmuuewbavnwdjptkbxzd.supabase.co',SUPA_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5tdXVld2Jhdm53ZGpwdGtieHpkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYyMjcyNjIsImV4cCI6MjExMTgwMzI2Mn0.11MKV1mnjYUxUnlWNqZKy_B34I6hozWrvvqP535ZCkg';
-let sb=null,session=null,bound=false,lastW=0,pulling=false;const cache=new Map();const subs=new Set();
+let sb=null,session=null,bound=false,lastW=0,pulling=false,authChecked=false;
+const alertReady=()=>authChecked&&(!session||S.prefsLoaded);const cache=new Map();const subs=new Set();
 const fire=()=>subs.forEach(f=>f());
 const DB={collection(name){return{onSnapshot(cb){const f=()=>cb({docs:[...cache].filter(([p])=>{const q=p.split('/');return q.length===2&&q[0]===name}).map(([p,d])=>({id:p.split('/')[1],exists:true,data:()=>d}))});subs.add(f);f();return()=>subs.delete(f)}}},
  doc(path){return{
@@ -850,7 +858,7 @@ const DB={collection(name){return{onSnapshot(cb){const f=()=>cb({docs:[...cache]
   async delete(){cache.delete(path);fire();lastW=Date.now();const {error}=await sb.from('oh_docs').delete().eq('path',path);if(error)throw new Error(error.message)}}}};
 async function put(path,data){lastW=Date.now();const {error}=await sb.from('oh_docs').upsert({user_id:session.user.id,path,data,updated_at:new Date().toISOString()},{onConflict:'user_id,path'});if(error){alertMsg('Not saved: '+error.message);throw new Error(error.message)}}
 async function pull(force){if(!sb||!session||pulling)return;if(!force&&Date.now()-lastW<5000)return;pulling=true;
- try{const {data,error}=await sb.from('oh_docs').select('path,data');if(error)throw error;cache.clear();(data||[]).forEach(r=>cache.set(r.path,r.data));S.ok=true;if(!data.length&&!ls.get('seeded:'+session.user.id,false))await seedDefaults();fire()}
+ try{const {data,error}=await sb.from('oh_docs').select('path,data');if(error)throw error;cache.clear();(data||[]).forEach(r=>cache.set(r.path,r.data));S.ok=true;S.prefs=cache.get('prefs/alert')||{};S.prefsLoaded=true;setTimeout(checkAlert,300);if(!data.length&&!ls.get('seeded:'+session.user.id,false))await seedDefaults();fire()}
  catch(e){alertMsg('Couldn\'t load your saved data: '+(e.message||e))}pulling=false}
 async function seedDefaults(){ls.set('seeded:'+session.user.id,true);const T=Date.now();
  const d={'projects/church':{order:1,kind:'church',name:'One Love Ministries',handles:'@onelovehawaii (Instagram, Facebook, YouTube)',dates:'Services Sat 5:30 pm, Sun 8:00 & 10:30 am (Hawaii time); Christmas events',audience:'Honolulu, HI community and congregation',notes:'Local church in Honolulu. Weekly services plus Christmas events. Needs fresh ideas so posts don\'t feel like announcements.'},
@@ -880,9 +888,9 @@ function bindAccount(){const o=$('#acOut');if(!o)return;o.onclick=async()=>{awai
  $('#impOldGo').onclick=async()=>{const m=$('#impOldM');let j;try{j=JSON.parse($('#impOld').value)}catch(e){m.textContent='That doesn\'t look like the copied data. Try copying again.';return}
   let n=0;for(const col of ['projects','ideas','events','accounts','plans']){for(const it of (j[col]||[])){if(!it||!it.id)continue;const {id,...rest}=it;const p=col+'/'+String(id).replace(/[^\w.~:@+-]/g,'');const cur=cache.get(p);await put(p,col==='accounts'&&cur?{...rest,entries:[...(cur.entries||[]),...(rest.entries||[])]}:rest).catch(()=>{});cache.set(p,rest);n++}}
   fire();m.textContent=`Imported ${n} item${n===1?'':'s'}.`}}
-async function initAuth(){renderAuth();if(!/^https:/.test(SUPA_URL)||!window.supabase)return;
+async function initAuth(){renderAuth();if(!/^https:/.test(SUPA_URL)||!window.supabase){authChecked=true;return}
  sb=window.supabase.createClient(SUPA_URL,SUPA_KEY,{auth:{persistSession:true,autoRefreshToken:true}});
- const {data}=await sb.auth.getSession();session=data.session;renderAuth();if(session){bindData();pull(true)}
+ const {data}=await sb.auth.getSession();session=data.session;authChecked=true;renderAuth();if(session){bindData();pull(true)}
  sb.auth.onAuthStateChange((_e,sess)=>{const was=!!session;session=sess;renderAuth();if(sess&&!was){bindData();pull(true)}soon()});
  setInterval(()=>{if(document.visibilityState==='visible')pull()},60000);
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')pull()})}
