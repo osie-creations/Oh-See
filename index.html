@@ -839,7 +839,7 @@ async function loadPublic(){
  S.pubOk=true;soon();setTimeout(checkAlert,1500)}
 
 /* ---------- your data (synced with Supabase) ---------- */
-const SUPA_URL='%%SUPA_URL%%',SUPA_KEY='%%SUPA_KEY%%';
+const SUPA_URL='https://nmuuewbavnwdjptkbxzd.supabase.co',SUPA_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5tdXVld2Jhdm53ZGpwdGtieHpkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYyMjcyNjIsImV4cCI6MjExMTgwMzI2Mn0.11MKV1mnjYUxUnlWNqZKy_B34I6hozWrvvqP535ZCkg';
 let sb=null,session=null,bound=false,lastW=0,pulling=false;const cache=new Map();const subs=new Set();
 const fire=()=>subs.forEach(f=>f());
 const DB={collection(name){return{onSnapshot(cb){const f=()=>cb({docs:[...cache].filter(([p])=>{const q=p.split('/');return q.length===2&&q[0]===name}).map(([p,d])=>({id:p.split('/')[1],exists:true,data:()=>d}))});subs.add(f);f();return()=>subs.delete(f)}}},
