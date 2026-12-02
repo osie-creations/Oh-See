@@ -57,10 +57,13 @@ html.app .top{padding-top:34px;app-region:drag}
 html.app .top button,html.app .top a,html.app .tabs{app-region:no-drag}
 .topgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);align-items:end;gap:16px}
 .brand{padding:18px 0 22px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
-.brand button.home{all:unset;cursor:pointer;display:inline-block;padding:10px 30px 14px;border-radius:999px;background:color-mix(in srgb,var(--panel) 88%,transparent);border:2px solid var(--line);box-shadow:0 8px 22px rgba(42,108,134,.14);transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease}
+.brand button.home{all:unset;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:18px 34px;border-radius:999px;background:color-mix(in srgb,var(--panel) 88%,transparent);border:2px solid var(--line);box-shadow:0 8px 22px rgba(42,108,134,.14);transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease}
 .brand button.home:hover{border-color:var(--moss);transform:translateY(-2px);box-shadow:0 10px 26px rgba(42,108,134,.22)}
 .brand button.home:focus-visible{outline:2px solid var(--mag);outline-offset:3px}
-@media(max-width:600px){.brand button.home{padding:8px 22px 11px}}
+.brand button.home h1{line-height:1;text-box:trim-both cap alphabetic}
+@supports not (text-box:trim-both cap alphabetic){.brand button.home{padding:12px 34px 6px}}
+@media(max-width:600px){.brand button.home{padding:14px 24px}}
+@media(max-width:600px){@supports not (text-box:trim-both cap alphabetic){.brand button.home{padding:9px 24px 4px}}}
 .brand h1{font-size:clamp(52px,7vw,84px);line-height:.95;font-weight:700;color:var(--ink)}
 .brand .sub{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:24px;color:var(--moss);text-transform:uppercase;letter-spacing:.12em}
 .brand .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
