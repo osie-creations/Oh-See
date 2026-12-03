@@ -293,6 +293,10 @@ html.app .nova-d{padding-top:28px}
 @media(prefers-reduced-motion:reduce){.typing i{animation:none;opacity:.7}}
 .msg.err{background:color-mix(in srgb,var(--mag) 12%,var(--panel));border:1px solid color-mix(in srgb,var(--mag) 40%,transparent)}
 .nsaved{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--muted)}
+#nFind{width:100%;margin:0 0 8px}
+.mem{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.mem li{display:flex;gap:8px;align-items:flex-start;justify-content:space-between;font-size:14px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.mem li button{flex:none;min-height:30px;padding:2px 10px;font-size:12px}
 /* ---------- headline ticker ---------- */
 .ticker{display:flex;align-items:stretch;opacity:.8;background:var(--panel);border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:4px 0 16px;min-height:44px;box-shadow:0 6px 16px var(--glow)}
 .ticker:empty{display:none}
@@ -852,7 +856,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeNova();if((e.me
 $('#modes').innerHTML=Object.entries(MODES).map(([k,[l]])=>`<button class="chip" data-mode="${k}" aria-pressed="${k===mode}">${l}</button>`).join('');
 $('#modes').onclick=e=>{const b=e.target.closest('[data-mode]');if(!b)return;mode=b.dataset.mode;document.querySelectorAll('[data-mode]').forEach(x=>x.setAttribute('aria-pressed',x===b));updLink()};
 let curChat=null,pasteNote='';
-const novaTyping=()=>!!document.activeElement&&document.activeElement.id==='nPaste'&&!!document.activeElement.value;
+const novaTyping=()=>{const a=document.activeElement;return !!a&&((a.id==='nPaste'&&!!a.value)||a.id==='nFind')};
 const chatOf=id=>S.chats.find(c=>c.id===id);
 function transcript(c){if(!c||!c.msgs||!c.msgs.length)return '';let out=[],n=0;
  for(const m of c.msgs.slice().reverse()){const t=(m.r==='u'?'Me: ':'Nova: ')+String(m.c).slice(0,1800);if(n+t.length>6000)break;out.unshift(t);n+=t.length}
@@ -884,7 +888,31 @@ function shrink(file){return new Promise((res,rej)=>{const u=URL.createObjectURL
 function renderImgs(){$('#nImgs').innerHTML=novaImgs.map((x,k)=>`<figure><img src="${x.thumb}" alt="Screenshot ${k+1}"><button type="button" data-rmimg="${k}" aria-label="Remove screenshot ${k+1}">×</button></figure>`).join('')}
 $('#nImgs').onclick=e=>{const b=e.target.closest('[data-rmimg]');if(b){novaImgs.splice(+b.dataset.rmimg,1);renderImgs()}};
 $('#nFile').onchange=async e=>{for(const f of [...e.target.files].slice(0,6-novaImgs.length)){try{novaImgs.push(await shrink(f))}catch(err){alertMsg(err.message)}}e.target.value='';renderImgs()};
-function novaSystem(){return novaPreamble().replace('because I paste your reply into Oh-See and it saves these','because Oh-See saves these automatically')
+const novaMem=()=>((cache.get('memory/nova')||{}).items||[]);
+async function remember(list){if(!list.length||!S.db)return 0;const cur=novaMem().slice(),seen=new Set(cur.map(x=>x.t.toLowerCase()));let n=0;
+ for(const it of list){const k=it.t.toLowerCase();if(!it.t||seen.has(k))continue;seen.add(k);cur.unshift({t:it.t.slice(0,300),project:it.project,ts:Date.now()});n++}
+ if(n)await S.db.doc('memory/nova').set({items:cur.slice(0,80)});return n}
+async function forget(i){const cur=novaMem().slice();cur.splice(i,1);await S.db.doc('memory/nova').set({items:cur})}
+function splitRemember(text){const lines=String(text).split('\n'),out=[],keep=[];let inB=false;
+ for(const l of lines){if(/^\s*[*_]*REMEMBER:?[*_]*\s*$/i.test(l)){inB=true;continue}
+  if(inB){const m=l.match(/^\s*[-*•]\s*(?:\[(church|film|other)\]\s*)?(.+)$/i);if(m){out.push({project:(m[1]||'other').toLowerCase(),t:m[2].trim()});continue}if(!l.trim())continue;inB=false}
+  keep.push(l)}
+ return {text:keep.join('\n').trim(),items:out}}
+const STOP=new Set('about after again also because been before being could does doing from have here into just like make more most much need only other over should some such than that their them then there these they this those very want what when where which while will with would your yours were plan idea ideas think help please thanks thank'.split(' '));
+function recallContext(curId,q){const others=S.chats.filter(c=>c.id!==curId&&c.msgs&&c.msgs.length);if(!others.length)return '';
+ const words=[...new Set((String(q).toLowerCase().match(/[a-z0-9$']{4,}/g)||[]).filter(w=>!STOP.has(w)))];
+ const when=t=>t?new Date(t).toLocaleDateString('en-US',{month:'short',day:'numeric'}):'';
+ const scored=others.map(c=>{const hay=(c.title+' '+c.msgs.map(m=>m.c).join(' ')).toLowerCase();return {c,s:words.reduce((n,w)=>n+(hay.includes(w)?1:0),0)}}).filter(x=>x.s>=1).sort((a,b)=>b.s-a.s).slice(0,2);
+ let out='\n\n## My earlier chats with you (newest first)\n'+others.slice(0,14).map(c=>{const u=[...c.msgs].reverse().find(m=>m.r==='u'),a=[...c.msgs].reverse().find(m=>m.r==='a');
+  return `- ${when(c.updated)} · "${String(c.title||'').slice(0,80)}": I asked "${String(u?u.c:'').replace(/\s+/g,' ').slice(0,160)}"${a?` and you said: ${String(a.c).replace(/\s+/g,' ').slice(0,420)}`:''}`}).join('\n');
+ for(const {c} of scored){let t=c.msgs.map(m=>(m.r==='u'?'Me: ':'Nova: ')+String(m.c).replace(/\n{3,}/g,'\n\n')).join('\n\n');if(t.length>5000)t='…'+t.slice(-5000);
+  out+=`\n\n## Earlier chat that looks related: "${String(c.title||'').slice(0,80)}" (${when(c.updated)})\n${t}`}
+ return out.slice(0,16000)}
+function novaSystem(){const mem=novaMem().slice(0,60),c=chatOf(curChat),last=c&&c.msgs&&[...c.msgs].reverse().find(m=>m.r==='u');
+ return novaSystemBase()+(mem.length?'\n\n## What you remember from our past chats (decisions and facts)\n'+mem.map(x=>`- [${x.project}] ${x.t}`).join('\n'):'')
+ +recallContext(curChat,last?last.c:'')
+ +`\n\n## Memory\nYou can see my saved memory and earlier chats above. Use them to stay consistent and pick up where we left off. When I mention something we discussed before ("the lanyard idea", "the clue plan"), look there first, and say which chat it came from. If it isn't there, say you don't have it rather than guessing.\nWhen we settle a decision or I tell you a lasting fact about my projects (dates, names, places, budgets, choices), end your reply with a REMEMBER: block of 1-5 short lines like:\nREMEMBER:\n- [film] Full trailer drops Dec 25 at 8 pm ET, framed as a gift\nOnly add facts that are new compared with the memory above.`}
+function novaSystemBase(){return novaPreamble().replace('because I paste your reply into Oh-See and it saves these','because Oh-See saves these automatically')
  +`\n\nYou are answering inside the Oh-See app, so keep links as markdown links.\nIf I attach screenshots of social media insights, read them and add one line per page and period, exactly:\nNUMBERS: page-id | YYYY-MM-DD | followers | views | engagements | posts | note\n(copy numbers exactly as shown, 12.3K becomes 12300; use - for anything not shown; never estimate). My page ids: ${S.accounts.map(a=>a.id+' = '+a.name+' ('+a.platform+')').join('; ')}`}
 function apiMsgs(msgs,imgs){const out=[];for(const m of (msgs||[]).slice(-16)){const role=m.r==='u'?'user':'assistant';const t=String(m.c||'').slice(0,8000);
   if(out.length&&out[out.length-1].role===role)out[out.length-1].content+='\n\n'+t;else out.push({role,content:t})}
@@ -907,11 +935,13 @@ async function runNova(id,imgs,saved){novaBusy[id]=true;delete novaErr[id];delet
   if(!msgs.length||msgs[msgs.length-1].role!=='user')throw new Error('There\'s no question waiting for an answer in this chat. Type one below.');
   const {data,error}=await sb.functions.invoke('nova',{body:{system:novaSystem(),messages:msgs}});
   if(error)throw new Error(await fnErr(error));
-  const raw=String(data&&data.text||'').trim()||'Nova didn\'t send an answer. Try asking again.';
+  const sp=splitRemember(String(data&&data.text||'').trim());const raw=sp.text||'Nova didn\'t send an answer. Try asking again.';
   const src=(data&&data.sources||[]).filter(x=>/^https:\/\//.test(x.url)).slice(0,8);
   const text=raw.replace(/^[ \t]*\**IDEAS:?\**[ \t]*$/im,'**Saved to your Ideas notebook**')+(src.length?'\n\n**Sources**\n'+src.map(x=>`- [${String(x.title||x.url).replace(/[\[\]]/g,'')}](${x.url})`).join('\n'):'');
   const cc=chatOf(id);await S.db.doc('chats/'+id).set({title:cc&&cc.title||String(lastText).slice(0,80),msgs:[...saved,{r:'a',c:text}],updated:Date.now()});
-  novaNote[id]=await autoSave(raw)}
+  const note=await autoSave(raw)||{msg:[],plan:null,numbers:false};
+  try{const n=await remember(sp.items);if(n)note.msg.push(`Nova will remember ${n} new thing${n>1?'s':''}.`)}catch(e){}
+  novaNote[id]=note.msg.length?note:null}
  catch(e){novaErr[id]=e.message||String(e)}
  finally{delete novaBusy[id];novaPlan=null;if($('#nova').classList.contains('open'))renderNova();scrollNova()}}
 async function autoSave(text){const r=parseNova(text);const out={msg:[],plan:null,numbers:false};
@@ -944,11 +974,17 @@ function renderNova(){const nb=$('#nbody');const c=chatOf(curChat);
   $('#nBack').onclick=()=>{curChat=null;pasteNote='';renderNova()};$('#nNew').onclick=()=>{curChat=null;pasteNote='';renderNova();$('#nIn').focus()};
  }else{
   nb.innerHTML=novaLive?`<div class="msg a md"><p>Hi, I'm Nova. I know your church and film projects, your plans and ideas, and today's briefing, and I can search the web for prices, vendors and news.</p><p>Ask me anything below, or add screenshots of your insights and I'll read the numbers.</p></div>
-  <h3 style="margin-top:6px">Past chats</h3><div class="hist">${S.chats.length?S.chats.map(x=>`<button data-chat="${esc(x.id)}"><b>${esc(x.title||'Untitled')}</b><div class="tiny muted">${when(x.updated)} · ${(x.msgs||[]).length} message${(x.msgs||[]).length===1?'':'s'}${novaBusy[x.id]?' · Nova is answering…':''}</div></button>`).join(''):'<p class="small muted" style="margin:0">No chats yet.</p>'}</div>
+  <h3 style="margin-top:6px">Past chats</h3>${S.chats.length>3?`<input id="nFind" type="text" placeholder="Search past chats" aria-label="Search past chats" autocomplete="off">`:''}
+  <div class="hist" id="nHist">${S.chats.length?S.chats.map(x=>`<button data-chat="${esc(x.id)}"><b>${esc(x.title||'Untitled')}</b><div class="tiny muted">${when(x.updated)} · ${(x.msgs||[]).length} message${(x.msgs||[]).length===1?'':'s'}${novaBusy[x.id]?' · Nova is answering…':''}</div></button>`).join(''):'<p class="small muted" style="margin:0">No chats here yet.</p>'}</div>
+  <p class="tiny muted" id="nNoHit" hidden>No chats match that.</p>
+  ${S.chats.some(x=>x.msgs&&x.msgs.length>4&&x.updated<1796240000000)?'':`<details class="small" style="margin-top:6px"><summary>Missing chats from the old Oh-See inside Claude?</summary><p class="muted" style="margin:6px 0 0">Those are still saved there. In the old hub, open Plans and tap <b>Copy my data</b>. Then here, go to Plans → Account → <b>Bring over data from the old Claude hub</b>, paste and tap Import.</p></details>`}
+  <h3 style="margin-top:10px">What Nova remembers</h3>${novaMem().length?`<ul class="mem">${novaMem().map((x,i)=>`<li><span>${esc(x.t)}</span><button type="button" class="btn ghost small" data-forget="${i}" aria-label="Forget: ${esc(x.t)}">Forget</button></li>`).join('')}</ul>`:'<p class="small muted" style="margin:0">Decisions and facts from your chats show up here, and Nova uses them in every new chat.</p>'}
   <h3 style="margin-top:10px">Ideas notebook</h3>${ideasList(0,true)}`:`<div class="note">Type below, pick a mode, then tap <b>Ask Nova in Claude</b>. Claude opens with your projects, plans, ideas and today's briefing attached. Your question is saved here under Past chats, and you paste Nova's reply back to keep the whole conversation in Oh-See.</div>
   <h3 style="margin-top:6px">Past chats</h3><div class="hist">${S.chats.length?S.chats.map(x=>`<button data-chat="${esc(x.id)}"><b>${esc(x.title||'Untitled')}</b><div class="tiny muted">${when(x.updated)} · ${(x.msgs||[]).length} message${(x.msgs||[]).length===1?'':'s'}</div></button>`).join(''):`<p class="small muted" style="margin:0">${S.db?'No chats yet.':'Sign in to see your chats.'}</p>`}</div>
   ${paste('Bring Nova\'s reply back')}
   <h3 style="margin-top:10px">Ideas notebook</h3>${ideasList(0,true)}`;
+  const nf=$('#nFind');if(nf)nf.oninput=()=>{const q=nf.value.trim().toLowerCase();let hits=0;nb.querySelectorAll('#nHist [data-chat]').forEach(b=>{const c=chatOf(b.dataset.chat);const ok=!q||((c.title||'')+' '+(c.msgs||[]).map(m=>m.c).join(' ')).toLowerCase().includes(q);b.hidden=!ok;if(ok)hits++});$('#nNoHit').hidden=hits>0};
+  nb.querySelectorAll('[data-forget]').forEach(b=>b.onclick=()=>forget(+b.dataset.forget).catch(e=>alertMsg(e.message)));
   nb.querySelectorAll('[data-chat]').forEach(b=>b.onclick=()=>{curChat=b.dataset.chat;pasteNote='';renderNova();updLink();nb.scrollTop=nb.scrollHeight})}
  if($('#nPasteGo'))$('#nPasteGo').onclick=()=>importNova($('#nPaste').value,$('#nPasteMsg'))}
 function parseNova(t){t=String(t||'');const ideas=[],numbers=[];let plan=null;
@@ -1075,10 +1111,23 @@ const DB={collection(name){return{onSnapshot(cb){const f=()=>cb({docs:[...cache]
   onSnapshot(cb){const f=()=>{const d=cache.get(path);cb({id:path.split('/').pop(),exists:!!d,data:()=>d})};subs.add(f);f();return()=>subs.delete(f)},
   async set(d){cache.set(path,d);fire();await put(path,d)},
   async update(d){const n={...(cache.get(path)||{}),...d};cache.set(path,n);fire();await put(path,n)},
-  async delete(){cache.delete(path);fire();lastW=Date.now();const {error}=await sb.from('oh_docs').delete().eq('path',path);if(error)throw new Error(error.message)}}}};
-async function put(path,data){lastW=Date.now();const {error}=await sb.from('oh_docs').upsert({user_id:session.user.id,path,data,updated_at:new Date().toISOString()},{onConflict:'user_id,path'});if(error){alertMsg('Not saved: '+error.message);throw new Error(error.message)}}
+  async delete(){cache.delete(path);fire();await del(path)}}}};
+/* Every save is kept on this device until Supabase confirms it, so nothing is lost if a save fails. */
+const pendKey=()=>'pending:'+(session?session.user.id:'');
+const pendGet=()=>ls.get(pendKey(),{}),pendSet=v=>ls.set(pendKey(),v);
+function pendMark(path,v){const p=pendGet();p[path]={...v,ts:Date.now()};pendSet(p);return p[path].ts}
+function pendClear(path,ts){const p=pendGet();if(p[path]&&p[path].ts<=ts){delete p[path];pendSet(p)}}
+let saveWarned=0;function saveFailed(e){if(Date.now()-saveWarned>60000){saveWarned=Date.now();alertMsg('Saved on this device for now. Oh-See will finish syncing when the connection is back. ('+(e.message||e)+')')}}
+async function put(path,data){lastW=Date.now();const ts=pendMark(path,{data});
+ const {error}=await sb.from('oh_docs').upsert({user_id:session.user.id,path,data,updated_at:new Date().toISOString()},{onConflict:'user_id,path'});
+ if(error){saveFailed(error);throw new Error(error.message)}pendClear(path,ts)}
+async function del(path){lastW=Date.now();const ts=pendMark(path,{del:true});
+ const {error}=await sb.from('oh_docs').delete().eq('path',path);if(error){saveFailed(error);throw new Error(error.message)}pendClear(path,ts)}
+function applyPending(){const p=pendGet(),old=Date.now()-21*864e5;let n=0;
+ for(const [path,v] of Object.entries(p)){if(v.ts<old){delete p[path];continue}n++;if(v.del)cache.delete(path);else cache.set(path,v.data)}pendSet(p);return n}
+async function flushPending(){for(const [path,v] of Object.entries(pendGet())){try{if(v.del)await del(path);else await put(path,v.data)}catch(e){return}}}
 async function pull(force){if(!sb||!session||pulling)return;if(!force&&Date.now()-lastW<5000)return;pulling=true;
- try{const {data,error}=await sb.from('oh_docs').select('path,data');if(error)throw error;cache.clear();(data||[]).forEach(r=>cache.set(r.path,r.data));S.ok=true;S.prefs=cache.get('prefs/alert')||{};S.prefsLoaded=true;setTimeout(checkAlert,300);if(!data.length&&!ls.get('seeded:'+session.user.id,false))await seedDefaults();fire()}
+ try{const {data,error}=await sb.from('oh_docs').select('path,data');if(error)throw error;cache.clear();(data||[]).forEach(r=>cache.set(r.path,r.data));if(applyPending())setTimeout(flushPending,500);S.ok=true;S.prefs=cache.get('prefs/alert')||{};S.prefsLoaded=true;setTimeout(checkAlert,300);if(!data.length&&!ls.get('seeded:'+session.user.id,false))await seedDefaults();fire()}
  catch(e){alertMsg('Couldn\'t load your saved data: '+(e.message||e))}pulling=false}
 async function seedDefaults(){ls.set('seeded:'+session.user.id,true);const T=Date.now();
  const d={'projects/church':{order:1,kind:'church',name:'One Love Ministries',handles:'@onelovehawaii (Instagram, Facebook, YouTube)',dates:'Services Sat 5:30 pm, Sun 8:00 & 10:30 am (Hawaii time); Christmas events',audience:'Honolulu, HI community and congregation',notes:'Local church in Honolulu. Weekly services plus Christmas events. Needs fresh ideas so posts don\'t feel like announcements.'},
@@ -1092,6 +1141,7 @@ function bindData(){if(bound)return;bound=true;S.db=DB;
  const list=(col,key,map)=>DB.collection(col).onSnapshot(snap=>{S[key]=snap.docs.map(x=>({id:x.id,...x.data()}));if(map)map();soon()});
  list('projects','projects',()=>S.projects.sort((a,b)=>(a.order||0)-(b.order||0)));
  list('accounts','accounts');list('plans','plans');list('events','events');
+ DB.doc('memory/nova').onSnapshot(()=>{if($('#nova').classList.contains('open')&&!novaTyping())renderNova()});
  list('chats','chats',()=>{S.chats.sort((a,b)=>(b.updated||0)-(a.updated||0));if($('#nova').classList.contains('open')&&!novaTyping())renderNova()});
  list('ideas','ideas',()=>{S.ideas.sort((a,b)=>(b.ts||0)-(a.ts||0));if($('#nova').classList.contains('open'))renderNova()})}
 function renderAuth(){const box=$('#authBox');
