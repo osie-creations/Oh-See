@@ -46,11 +46,18 @@ Deno.serve(async (req) => {
   if (!messages.length) return reply({ error: "bad_request" }, 400);
   const tools = body?.search === false ? undefined : [{ type: "web_search_20250305", name: "web_search", max_uses: 6 }];
 
-  // 2. Ask Claude. Web searches can pause a long turn, so continue it up to 4 times.
+  // Claude needs the conversation to end on your message, so drop any trailing replies.
+  while (messages.length && messages[messages.length - 1]?.role !== "user") messages.pop();
+  if (!messages.length) return reply({ error: "bad_request" }, 400);
+
+  // 2. Ask Claude. A long web search can pause the answer; when it does, hand back what
+  //    Claude has so far and ask it to carry on (up to 4 rounds).
   const content: any[] = [];
   let searches = 0, input = 0, output = 0;
   for (let i = 0; i < 4; i++) {
-    const convo = content.length ? [...messages, { role: "assistant", content }] : messages;
+    const convo = content.length
+      ? [...messages, { role: "assistant", content }, { role: "user", content: "Please continue where you left off." }]
+      : messages;
     const r = await fetch("https://api.anthropic.com/v1/messages", {
       method: "POST",
       headers: { "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json" },
@@ -63,7 +70,11 @@ Deno.serve(async (req) => {
       }),
     });
     const d = await r.json().catch(() => ({}));
-    if (!r.ok) return reply({ error: "api", detail: d?.error?.message ?? r.statusText }, 502);
+    if (!r.ok) {
+      // If a follow-up round fails, still send back the answer written so far.
+      if (content.some((b) => b.type === "text" && b.text?.trim())) break;
+      return reply({ error: "api", detail: d?.error?.message ?? r.statusText }, 502);
+    }
     content.push(...(d.content ?? []));
     searches += d.usage?.server_tool_use?.web_search_requests ?? 0;
     input += d.usage?.input_tokens ?? 0;

@@ -858,9 +858,9 @@ function transcript(c){if(!c||!c.msgs||!c.msgs.length)return '';let out=[],n=0;
  for(const m of c.msgs.slice().reverse()){const t=(m.r==='u'?'Me: ':'Nova: ')+String(m.c).slice(0,1800);if(n+t.length>6000)break;out.unshift(t);n+=t.length}
  return '\n\n---\nOur conversation so far (saved in my Oh-See app, continue from here):\n'+out.join('\n\n')}
 function novaPrompt(q){const c=chatOf(curChat);const tail=transcript(c)+'\n\n---\nMy message:\n'+q;return novaPreamble().slice(0,Math.max(2000,12900-tail.length))+tail}
-async function logAsk(q){if(!S.db||!q)return;const now=Date.now();const c=chatOf(curChat);
- if(c){await S.db.doc('chats/'+c.id).set({...c,id:undefined,msgs:[...(c.msgs||[]),{r:'u',c:q}],updated:now}).catch(()=>{})}
- else{const id=uid();curChat=id;await S.db.doc('chats/'+id).set({title:q.replace(/\s+/g,' ').slice(0,80),msgs:[{r:'u',c:q}],updated:now}).catch(()=>{})}}
+async function logAsk(q){if(!S.db||!q)return null;const now=Date.now();const c=chatOf(curChat);
+ if(c){const msgs=[...(c.msgs||[]),{r:'u',c:q}];await S.db.doc('chats/'+c.id).set({title:c.title,msgs,updated:now}).catch(()=>{});return msgs}
+ const id=uid(),msgs=[{r:'u',c:q}];curChat=id;await S.db.doc('chats/'+id).set({title:q.replace(/\s+/g,' ').slice(0,80),msgs,updated:now}).catch(()=>{});return msgs}
 async function logReply(text){if(!S.db)return null;const now=Date.now();
  let c=chatOf(curChat)||S.chats.find(x=>x.msgs&&x.msgs.length&&x.msgs[x.msgs.length-1].r==='u');
  if(c){curChat=c.id;await S.db.doc('chats/'+c.id).set({title:c.title,msgs:[...(c.msgs||[]),{r:'a',c:text}],updated:now});return c.id}
@@ -896,16 +896,21 @@ async function sendNova(q){q=String(q||'').trim();const imgs=novaImgs.slice();if
  const label=(q||'Read these screenshots.')+(imgs.length?`\n[${imgs.length} screenshot${imgs.length>1?'s':''} attached]`:'');
  const cur=chatOf(curChat);if(cur&&novaBusy[cur.id])return;
  novaImgs=[];renderImgs();$('#nIn').value='';updLink();pasteNote='';
- await logAsk(label);const id=curChat;if(!id)return;
- runNova(id,imgs,q||'Read these screenshots.')}
-async function runNova(id,imgs,lastText){novaBusy[id]=true;delete novaErr[id];delete novaNote[id];renderNova();scrollNova();
- try{const c=chatOf(id);let msgs=apiMsgs(c?c.msgs:[{r:'u',c:lastText}],imgs);
+ const msgs=await logAsk(label);const id=curChat;if(!id||!msgs)return;
+ runNova(id,imgs,msgs)}
+async function runNova(id,imgs,saved){novaBusy[id]=true;delete novaErr[id];delete novaNote[id];renderNova();scrollNova();
+ try{saved=(saved||(chatOf(id)||{}).msgs||[]).slice();
+  // Claude needs the conversation to end on your message: drop any trailing replies before asking
+  while(saved.length&&saved[saved.length-1].r!=='u')saved.pop();
+  if(!saved.length)throw new Error('There\'s no question waiting for an answer in this chat. Type one below.');
+  const lastText=saved[saved.length-1].c;let msgs=apiMsgs(saved,imgs);
+  if(!msgs.length||msgs[msgs.length-1].role!=='user')throw new Error('There\'s no question waiting for an answer in this chat. Type one below.');
   const {data,error}=await sb.functions.invoke('nova',{body:{system:novaSystem(),messages:msgs}});
   if(error)throw new Error(await fnErr(error));
   const raw=String(data&&data.text||'').trim()||'Nova didn\'t send an answer. Try asking again.';
   const src=(data&&data.sources||[]).filter(x=>/^https:\/\//.test(x.url)).slice(0,8);
   const text=raw.replace(/^[ \t]*\**IDEAS:?\**[ \t]*$/im,'**Saved to your Ideas notebook**')+(src.length?'\n\n**Sources**\n'+src.map(x=>`- [${String(x.title||x.url).replace(/[\[\]]/g,'')}](${x.url})`).join('\n'):'');
-  const cc=chatOf(id);await S.db.doc('chats/'+id).set({title:cc?cc.title:lastText.slice(0,80),msgs:[...(cc?cc.msgs:[]),{r:'a',c:text}],updated:Date.now()});
+  const cc=chatOf(id);await S.db.doc('chats/'+id).set({title:cc&&cc.title||String(lastText).slice(0,80),msgs:[...saved,{r:'a',c:text}],updated:Date.now()});
   novaNote[id]=await autoSave(raw)}
  catch(e){novaErr[id]=e.message||String(e)}
  finally{delete novaBusy[id];novaPlan=null;if($('#nova').classList.contains('open'))renderNova();scrollNova()}}
@@ -933,7 +938,7 @@ function renderNova(){const nb=$('#nbody');const c=chatOf(curChat);
   ${novaNote[c.id]?`<div class="nsaved">${esc(novaNote[c.id].msg.join(' '))}${novaNote[c.id].numbers?`<button class="btn small" id="nNums">Review numbers</button>`:''}${novaNote[c.id].plan?`<button class="btn small" id="nPlan">Open plan</button>`:''}</div>`:''}
   ${novaLive?'':waiting?`<div class="note small">Waiting for Nova's reply from Claude.</div>`:`<div class="note small">Type below to keep going. Claude gets this conversation so far.</div>`}
   ${novaLive?'':paste(waiting?'Paste the reply here':'Add a reply')}`;
-  if($('#nRetry'))$('#nRetry').onclick=()=>runNova(c.id,[],'');
+  if($('#nRetry'))$('#nRetry').onclick=()=>runNova(c.id,[],null);
   if($('#nNums'))$('#nNums').onclick=()=>{closeNova();go('analytics')};
   if($('#nPlan'))$('#nPlan').onclick=()=>{planSel=novaNote[c.id].plan;W=null;closeNova();go('plans')};
   $('#nBack').onclick=()=>{curChat=null;pasteNote='';renderNova()};$('#nNew').onclick=()=>{curChat=null;pasteNote='';renderNova();$('#nIn').focus()};
