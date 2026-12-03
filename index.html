@@ -852,7 +852,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeNova();if((e.me
 $('#modes').innerHTML=Object.entries(MODES).map(([k,[l]])=>`<button class="chip" data-mode="${k}" aria-pressed="${k===mode}">${l}</button>`).join('');
 $('#modes').onclick=e=>{const b=e.target.closest('[data-mode]');if(!b)return;mode=b.dataset.mode;document.querySelectorAll('[data-mode]').forEach(x=>x.setAttribute('aria-pressed',x===b));updLink()};
 let curChat=null,pasteNote='';
-const novaTyping=()=>document.activeElement&&['nIn','nPaste'].includes(document.activeElement.id);
+const novaTyping=()=>!!document.activeElement&&document.activeElement.id==='nPaste'&&!!document.activeElement.value;
 const chatOf=id=>S.chats.find(c=>c.id===id);
 function transcript(c){if(!c||!c.msgs||!c.msgs.length)return '';let out=[],n=0;
  for(const m of c.msgs.slice().reverse()){const t=(m.r==='u'?'Me: ':'Nova: ')+String(m.c).slice(0,1800);if(n+t.length>6000)break;out.unshift(t);n+=t.length}
@@ -908,7 +908,7 @@ async function runNova(id,imgs,lastText){novaBusy[id]=true;delete novaErr[id];de
   const cc=chatOf(id);await S.db.doc('chats/'+id).set({title:cc?cc.title:lastText.slice(0,80),msgs:[...(cc?cc.msgs:[]),{r:'a',c:text}],updated:Date.now()});
   novaNote[id]=await autoSave(raw)}
  catch(e){novaErr[id]=e.message||String(e)}
- finally{delete novaBusy[id];novaPlan=null;if($('#nova').classList.contains('open')&&!novaTyping())renderNova();scrollNova()}}
+ finally{delete novaBusy[id];novaPlan=null;if($('#nova').classList.contains('open'))renderNova();scrollNova()}}
 async function autoSave(text){const r=parseNova(text);const out={msg:[],plan:null,numbers:false};
  try{for(const i of r.ideas)await saveIdea(i.text,i.project,[],'nova');if(r.ideas.length)out.msg.push(`Saved ${r.ideas.length} idea${r.ideas.length>1?'s':''} to your notebook.`);
   if(r.plan){out.plan=await savePlan(r.plan,null);out.msg.push('Saved the plan.')}
@@ -928,7 +928,7 @@ function renderNova(){const nb=$('#nbody');const c=chatOf(curChat);
   nb.innerHTML=`<div class="row" style="display:flex;justify-content:space-between;gap:8px"><button class="btn ghost" id="nBack">← All chats</button><button class="btn ghost" id="nNew">New chat</button></div>
   <h3 style="margin:0">${esc(c.title||'Chat')}</h3>
   ${(c.msgs||[]).map(m=>m.r==='u'?`<div class="msg u">${esc(m.c)}</div>`:`<div class="msg a md">${md(m.c)}</div>`).join('')}
-  ${novaBusy[c.id]?`<div class="msg a" role="status" aria-label="Nova is thinking"><span class="typing"><i></i><i></i><i></i></span> <span class="small muted">Nova is thinking${/research|price|cost|vendor|compare|find/i.test(c.msgs[c.msgs.length-1]?.c||'')?' and searching the web':''}…</span></div>`:''}
+  ${novaBusy[c.id]&&c.msgs&&c.msgs.length&&c.msgs[c.msgs.length-1].r==='u'?`<div class="msg a" role="status" aria-label="Nova is thinking"><span class="typing"><i></i><i></i><i></i></span> <span class="small muted">Nova is thinking${/research|price|cost|vendor|compare|find/i.test(c.msgs[c.msgs.length-1]?.c||'')?' and searching the web':''}…</span></div>`:''}
   ${novaErr[c.id]?`<div class="msg a err"><p style="margin:0 0 8px">${esc(novaErr[c.id])}</p><button class="btn small" id="nRetry">Try again</button></div>`:''}
   ${novaNote[c.id]?`<div class="nsaved">${esc(novaNote[c.id].msg.join(' '))}${novaNote[c.id].numbers?`<button class="btn small" id="nNums">Review numbers</button>`:''}${novaNote[c.id].plan?`<button class="btn small" id="nPlan">Open plan</button>`:''}</div>`:''}
   ${novaLive?'':waiting?`<div class="note small">Waiting for Nova's reply from Claude.</div>`:`<div class="note small">Type below to keep going. Claude gets this conversation so far.</div>`}
