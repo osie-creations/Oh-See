@@ -871,7 +871,8 @@ async function logReply(text){if(!S.db)return null;const now=Date.now();
  const id=uid();curChat=id;await S.db.doc('chats/'+id).set({title:'Nova reply, '+new Date().toLocaleDateString(undefined,{month:'short',day:'numeric'}),msgs:[{r:'a',c:text}],updated:now});return id}
 function updLink(){const q=$('#nIn').value.trim();$('#nGo').href=NOVA_LINK(novaPrompt(q||'Say hi and ask what I need help with today.'))}
 $('#nIn').addEventListener('input',updLink);
-$('#nGo').addEventListener('click',()=>{updLink();const q=$('#nIn').value.trim();setTimeout(async()=>{$('#nIn').value='';novaPlan=null;pasteNote='';if(q){await logAsk(q);renderNova()}},400)});
+/* Save the question the moment it's tapped: on iPhone, Oh-See is put to sleep (or closed) as soon as Claude opens, so a delayed save never ran. */
+$('#nGo').addEventListener('click',()=>{updLink();const q=$('#nIn').value.trim();if(q)logAsk(q).then(()=>{if($('#nova').classList.contains('open')&&!novaTyping())renderNova()});setTimeout(()=>{$('#nIn').value='';novaPlan=null;pasteNote=''},400)});
 function novaSend(q){openNova();$('#nIn').value=q;updLink();$('#nIn').focus()}
 /* ---------- in-app Nova (asks Claude through the "nova" server function) ---------- */
 let novaLive=null,novaChecked=0,novaImgs=[];const novaBusy={},novaErr={},novaNote={};
@@ -1152,8 +1153,8 @@ function accountCard(){if(!session)return '';return `<div class="card"><div clas
  <details style="margin-top:12px"><summary class="small">Bring over data from the old Claude hub</summary><p class="small muted">In the old hub inside Claude, open Plans, scroll to "Moving to the standalone app", tap Copy my data, then paste it here.</p><textarea id="impOld" placeholder="Paste here…"></textarea><button class="btn" id="impOldGo" style="margin-top:8px">Import</button><div class="small" id="impOldM"></div></details></div>`}
 function bindAccount(){const o=$('#acOut');if(!o)return;o.onclick=async()=>{await sb.auth.signOut();cache.clear();bound=false;subs.clear();S.db=null;fire();render()};
  $('#impOldGo').onclick=async()=>{const m=$('#impOldM');let j;try{j=JSON.parse($('#impOld').value)}catch(e){m.textContent='That doesn\'t look like the copied data. Try copying again.';return}
-  let n=0;for(const col of ['projects','ideas','events','accounts','plans','chats']){for(const it of (j[col]||[])){if(!it||!it.id)continue;const {id,...rest}=it;const p=col+'/'+String(id).replace(/[^\w.~:@+-]/g,'');const cur=cache.get(p);await put(p,col==='accounts'&&cur?{...rest,entries:[...(cur.entries||[]),...(rest.entries||[])]}:rest).catch(()=>{});cache.set(p,rest);n++}}
-  fire();m.textContent=`Imported ${n} item${n===1?'':'s'}.`}}
+  let n=0,bad=0,ch=0;for(const col of ['projects','ideas','events','accounts','plans','chats']){for(const it of (j[col]||[])){if(!it||!it.id)continue;const {id,...rest}=it;const p=col+'/'+String(id).replace(/[^\w.~:@+-]/g,'');const cur=cache.get(p);const v=col==='accounts'&&cur?{...rest,entries:[...(cur.entries||[]),...(rest.entries||[])]}:rest;await put(p,v).catch(()=>{bad++});cache.set(p,v);n++;if(col==='chats')ch++}}
+  fire();m.textContent=`Imported ${n} item${n===1?'':'s'}${ch?` (${ch} Nova chat${ch===1?'':'s'})`:''}.`+(bad?` ${bad} of them are saved on this device for now and will sync when the connection is back.`:'')}}
 function lock(on){document.body.classList.toggle('locked',on);if(on){$('#landing').dataset.state='form';const m=$('#lnM');if(m)m.textContent=''}}
 let splashT0=performance.now(),revealT=0;
 function splash(){const L=$('#landing');L.classList.remove('leaving');L.dataset.state='wait';document.body.classList.add('locked');splashT0=performance.now()}
