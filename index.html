@@ -92,7 +92,7 @@ main{padding:24px 0 80px}
 .chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:var(--panel);font-size:14px;min-height:36px}
 .chip[aria-pressed=true]{background:var(--moss2);border-color:var(--moss);color:var(--moss);font-weight:600}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-input[type=text],input[type=email],input[type=password],input[type=date],input[type=number],select,textarea{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px;font-size:16px;width:100%}
+input[type=text],input[type=email],input[type=password],input[type=date],input[type=time],input[type=number],select,textarea{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px;font-size:16px;width:100%}
 textarea{resize:vertical;min-height:84px}
 label.f{display:grid;gap:6px;font-size:14px;font-weight:500}
 .fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
@@ -298,6 +298,23 @@ html.app .nova-d{padding-top:28px}
 .mem{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
 .mem li{display:flex;gap:8px;align-items:flex-start;justify-content:space-between;font-size:14px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
 .mem li button{flex:none;min-height:30px;padding:2px 10px;font-size:12px}
+/* ---------- to do ---------- */
+.swatches{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.swatches button{width:32px;height:32px;min-height:0;padding:0;border-radius:50%;border:2px solid var(--panel);box-shadow:0 0 0 1px var(--line);cursor:pointer}
+.swatches button[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
+.swatches label{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);cursor:pointer}
+.swatches input[type=color]{width:32px;height:32px;padding:0;border:1px solid var(--line);border-radius:50%;background:none;cursor:pointer;min-height:0}
+.todo-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.todo-item{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:start;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--c) 10%,var(--panel));border:1px solid color-mix(in srgb,var(--c) 30%,var(--line));border-left:6px solid var(--c)}
+.todo-item input[type=checkbox]{width:22px;height:22px;margin:2px 0 0;accent-color:var(--c);cursor:pointer}
+.todo-item .tt{font-size:16px;overflow-wrap:anywhere}
+.todo-item.done .tt{text-decoration:line-through;color:var(--muted)}
+.todo-item .meta{display:flex;flex-wrap:wrap;gap:6px 10px;margin-top:4px;font-size:13px;color:var(--muted)}
+.todo-item .late{color:var(--mag);font-weight:600}
+.todo-item .acts{display:flex;gap:6px}
+.todo-item .acts button{min-height:32px;padding:2px 10px;font-size:13px}
+@media(max-width:560px){.todo-item{grid-template-columns:auto minmax(0,1fr)}.todo-item .acts{grid-column:2}}
+.todo-group{margin:14px 0 6px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 /* ---------- headline ticker ---------- */
 .ticker{display:flex;align-items:stretch;opacity:.8;background:var(--panel);border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:4px 0 16px;min-height:44px;box-shadow:0 6px 16px var(--glow)}
 .ticker:empty{display:none}
@@ -466,7 +483,7 @@ dialog.set .nmrow label{flex:1}
 :root[data-skin=space] .card,:root[data-skin=space] .me-menu,:root[data-skin=space] dialog.set{backdrop-filter:blur(6px)}
 :root[data-skin=space] dialog.set,:root[data-skin=space] .me-menu,:root[data-skin=space] dialog.set .sh{background:#111830}
 :root[data-skin=space] .skin .lb{background:#111830}
-:root[data-skin=space] input[type=text],:root[data-skin=space] input[type=email],:root[data-skin=space] input[type=password],:root[data-skin=space] input[type=date],:root[data-skin=space] input[type=number],:root[data-skin=space] select,:root[data-skin=space] textarea{background:#0c1228}
+:root[data-skin=space] input[type=text],:root[data-skin=space] input[type=email],:root[data-skin=space] input[type=password],:root[data-skin=space] input[type=date],:root[data-skin=space] input[type=time],:root[data-skin=space] input[type=number],:root[data-skin=space] select,:root[data-skin=space] textarea{background:#0c1228}
 :root[data-skin=space] .ask input{background:#fff}
 #sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;display:none}
 :root[data-skin=space] #sky{display:block}
@@ -527,6 +544,7 @@ dialog.set .nmrow label{flex:1}
   <button class="tab" data-v="analytics">Analytics</button>
   <button class="tab" data-v="trends">Trends</button>
   <button class="tab" data-v="plans">Plans</button>
+  <button class="tab" data-v="todo">To Do</button>
   <button class="tab" data-v="calendar">Calendar</button>
   <button class="tab" data-v="tips">Tips</button>
   <button class="tab nova" id="novaTab"><svg viewBox="0 0 16 16"><path d="M8 0l1.8 6.2L16 8l-6.2 1.8L8 16l-1.8-6.2L0 8l6.2-1.8z" fill="currentColor"/></svg>Nova</button>
@@ -566,6 +584,7 @@ dialog.set .nmrow label{flex:1}
  <!-- PLANS -->
  <section class="view" id="v-plans"><div class="stack" id="pl"></div></section>
  <!-- CALENDAR -->
+ <section class="view" id="v-todo"><div class="stack" id="todoV"></div></section>
  <section class="view" id="v-calendar"><div class="stack" id="ca"></div></section>
  <!-- TIPS -->
  <section class="view" id="v-tips"><div class="stack" id="ti"></div></section>
@@ -654,7 +673,7 @@ const uid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36).sli
 })();
 
 /* ---------- state ---------- */
-const S={db:null,ok:false,briefs:[],times:null,keys:[],projects:[],plans:[],accounts:[],events:[],chats:[],asks:[],ideas:[]};
+const S={db:null,ok:false,briefs:[],times:null,keys:[],projects:[],plans:[],accounts:[],events:[],chats:[],asks:[],ideas:[],todos:[]};
 let view='home';
 let prof=ls.get('prof','general');
 let tipPlat=ls.get('tipPlat','instagram');
@@ -667,12 +686,12 @@ const PLAT={instagram:'Instagram',tiktok:'TikTok',facebook:'Facebook',x:'X'};
 const PLAB={...PLAT,youtube:'YouTube'};
 const PJ={church:'Church',film:'Film',other:'Other'};
 const PROF={general:'Overall',church:'Church & nonprofit',film:'Film & entertainment'};
-const CAT={church:['One Love Ministries','var(--moss)'],film:['Found','var(--lil)'],release:['Releases','var(--mag)'],industry:['Industry & awards','var(--gold)'],holiday:['Holidays','var(--sage)'],mine:['Personal','var(--ink)']};
+const CAT={church:['One Love Ministries','var(--moss)'],film:['Found','var(--lil)'],release:['Releases','var(--mag)'],industry:['Industry & awards','var(--gold)'],holiday:['Holidays','var(--sage)'],mine:['Personal','var(--ink)'],todo:['To-dos','var(--mag)']};
 const catL=k=>k==='church'||k==='film'?(S.projects.find(p=>p.kind===k)?.name||CAT[k][0]):(CAT[k]?.[0]||'');
-const catC=k=>CAT[k]?.[1]||'var(--ink)';
+const catC=k=>CAT[k]?.[1]||'var(--ink)';const xc=x=>x.color||catC(x.cat);
 
 /* ---------- routing ---------- */
-const VIEWS=['analytics','trends','plans','calendar','tips'];
+const VIEWS=['analytics','trends','plans','todo','calendar','tips'];
 function route(){const h=location.hash.slice(1);view=VIEWS.includes(h)?h:'home';
  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+view));
  document.querySelectorAll('.tab[data-v]').forEach(t=>t.setAttribute('aria-current',t.dataset.v===view?'page':'false'));
@@ -704,6 +723,7 @@ function relLabel(s){if(s==null)return['Reaction pending','var(--mute)'];if(s>=7
 function allDates(){
  const a=[];(S.keys||[]).forEach(k=>a.push({...k,src:'key'}));
  S.events.forEach(e=>a.push({...e,cat:e.cat||'mine',src:'mine'}));
+ (S.todos||[]).forEach(t=>{if(t.due&&!t.done)a.push({date:t.due,title:'☐ '+t.text,note:[todoProj(t.project),t.time?fmtTime(t.time):''].filter(Boolean).join(' · '),cat:'todo',color:t.color,src:'todo',id:t.id})});
  S.plans.forEach(p=>{if(p.keyDate)a.push({date:p.keyDate,title:p.title,cat:p.project==='film'?'film':p.project==='church'?'church':'mine',note:'Plan key date',src:'plan'})});
  return a.filter(x=>x.date).sort((x,y)=>x.date<y.date?-1:1);}
 function upcoming(n,days){const lim=iso(new Date(NOW.getTime()+days*864e5));return allDates().filter(d=>d.date>=TODAY&&d.date<=lim).slice(0,n)}
@@ -778,23 +798,76 @@ function calWidget(big){
  let cells='';
  for(let i=0;i<42;i++){const d=new Date(start);d.setDate(start.getDate()+i);const k=iso(d);const it=by[k]||[];
   if(i===35&&d.getMonth()!==cal.m)break;
-  cells+=`<button data-day="${k}" class="${d.getMonth()!==cal.m?'out':''} ${k===TODAY?'td':''} ${k===cal.sel?'sel':''}" aria-label="${esc(d.toDateString())}${it.length?', '+it.length+' items':''}"><span>${d.getDate()}</span>${big?it.slice(0,3).map(x=>`<span class="ev" style="background:color-mix(in srgb,${catC(x.cat)} 16%,var(--panel))"><i style="background:${catC(x.cat)}"></i><span>${esc(x.title)}</span></span>`).join('')+(it.length>3?`<span class="more">+${it.length-3} more</span>`:''):''}${it.length?`<span class="cnt ${new Set(it.map(x=>x.cat)).size>1?'more2':''}" style="background:${catC(it[0].cat)}">${it.length}</span>`:''}</button>`}
+  cells+=`<button data-day="${k}" class="${d.getMonth()!==cal.m?'out':''} ${k===TODAY?'td':''} ${k===cal.sel?'sel':''}" aria-label="${esc(d.toDateString())}${it.length?', '+it.length+' items':''}"><span>${d.getDate()}</span>${big?it.slice(0,3).map(x=>`<span class="ev" style="background:color-mix(in srgb,${xc(x)} 16%,var(--panel))"><i style="background:${xc(x)}"></i><span>${esc(x.title)}</span></span>`).join('')+(it.length>3?`<span class="more">+${it.length-3} more</span>`:''):''}${it.length?`<span class="cnt ${new Set(it.map(x=>x.cat)).size>1?'more2':''}" style="background:${catC(it[0].cat)}">${it.length}</span>`:''}</button>`}
  calBy=by;
  const sel=by[cal.sel]||[];
  return `<div class="${big?'big':''}"><div class="calhead"><button class="btn ghost" data-cal="-1" aria-label="Previous month">‹</button><h3>${first.toLocaleDateString('en-US',{month:'long',year:'numeric'})}</h3><button class="btn ghost" data-cal="1" aria-label="Next month">›</button></div>
  <div class="cal">${DOW.map(d=>`<div class="dow">${d[0]}${big?d.slice(1):''}</div>`).join('')}${cells}</div>
  <div class="legend">${Object.keys(CAT).map(k=>`<span><i style="background:${catC(k)}"></i>${esc(catL(k))}</span>`).join('')}</div>
- <div class="daybub" data-bub="${esc(cal.sel)}"><b>${esc(fmtD(cal.sel,{weekday:'long',month:'long',day:'numeric'}))}</b>${sel.length?`<ul class="list" style="margin-top:6px">${sel.map(x=>`<li><span class="tag" style="border-left:3px solid ${catC(x.cat)}">${esc(catL(x.cat))}</span> <b>${esc(x.title)}</b>${x.note?`<div class="small muted">${esc(x.note)}</div>`:''}${x.src==='mine'?` <button class="btn ghost tiny" data-delev="${esc(x.id)}">Remove</button>`:''}</li>`).join('')}</ul>`:`<div class="small muted">Nothing scheduled.</div>`}</div></div>`;}
-function upList(n,days){const u=upcoming(n,days);return u.length?`<ul class="list up">${u.map(x=>`<li><span class="d">${esc(fmtD(x.date))}</span><div><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${catC(x.cat)};margin-right:6px"></span><b>${esc(x.title)}</b>${x.note?`<div class="small muted">${esc(x.note)}</div>`:''}</div></li>`).join('')}</ul>`:`<div class="small muted">Nothing in the next ${days} days.</div>`}
+ <div class="daybub" data-bub="${esc(cal.sel)}"><b>${esc(fmtD(cal.sel,{weekday:'long',month:'long',day:'numeric'}))}</b>${sel.length?`<ul class="list" style="margin-top:6px">${sel.map(x=>`<li><span class="tag" style="border-left:3px solid ${xc(x)}">${esc(catL(x.cat))}</span> <b>${esc(x.title)}</b>${x.note?`<div class="small muted">${esc(x.note)}</div>`:''}${x.src==='mine'?` <button class="btn ghost tiny" data-delev="${esc(x.id)}">Remove</button>`:''}</li>`).join('')}</ul>`:`<div class="small muted">Nothing scheduled.</div>`}</div></div>`;}
+function upList(n,days){const u=upcoming(n,days);return u.length?`<ul class="list up">${u.map(x=>`<li><span class="d">${esc(fmtD(x.date))}</span><div><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${xc(x)};margin-right:6px"></span><b>${esc(x.title)}</b>${x.note?`<div class="small muted">${esc(x.note)}</div>`:''}</div></li>`).join('')}</ul>`:`<div class="small muted">Nothing in the next ${days} days.</div>`}
 
 function renderCalendar(){
  $('#ca').innerHTML=`<div class="card">${calWidget(true)}</div><div class="grid2" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))"><div class="card"><h2>Add to calendar</h2><form id="evForm" class="stack" style="gap:12px">
  <label class="f">What<input type="text" id="evT" required placeholder="e.g. Choir rehearsal shoot"></label>
- <div class="fgrid"><label class="f">Date<input type="date" id="evD" value="${esc(cal.sel)}" required></label><label class="f">Type<select id="evC">${Object.keys(CAT).map(k=>`<option value="${k}" ${k==='mine'?'selected':''}>${esc(catL(k))}</option>`).join('')}</select></label></div>
+ <div class="fgrid"><label class="f">Date<input type="date" id="evD" value="${esc(cal.sel)}" required></label><label class="f">Type<select id="evC">${Object.keys(CAT).filter(k=>k!=='todo').map(k=>`<option value="${k}" ${k==='mine'?'selected':''}>${esc(catL(k))}</option>`).join('')}</select></label></div>
  <label class="f">Note<input type="text" id="evN" placeholder="Optional"></label><button class="btn pri" type="submit">Add</button><div id="evMsg" class="small"></div></form></div>
  <div class="card"><h2>Next 30 days</h2>${upList(14,30)}</div></div>`;
  $('#evForm').onsubmit=async e=>{e.preventDefault();if(!S.db){$('#evMsg').textContent='Sign in at the top of Oh-See to save.';return}
   const id=uid();try{await S.db.doc('events/'+id).set({date:$('#evD').value,title:$('#evT').value.trim(),cat:$('#evC').value,note:$('#evN').value.trim(),created:Date.now()});cal.sel=$('#evD').value}catch(err){$('#evMsg').textContent='Could not save: '+(err.message||err.code)}};}
+
+/* ---------- to do ---------- */
+const TODO_COLORS=['#2a6c86','#9b7fd1','#b8327a','#c99a2e','#a3364a','#4f8fd0','#5e8f6c','#5d6470'];
+let todoEdit=null,todoFilter='all',todoColor=null,todoShowDone=false;
+const todoProjects=()=>{const ps=S.projects.map(p=>({k:p.kind||p.id,n:p.name}));[['church','One Love Ministries'],['film','Found']].forEach(([k,n],i)=>{if(!ps.some(p=>p.k===k))ps.splice(i,0,{k,n})});if(!ps.some(p=>p.k==='personal'))ps.push({k:'personal',n:'Personal'});return ps};
+const todoProj=k=>(todoProjects().find(p=>p.k===k)||{}).n||'';
+const todoDefColor=k=>k==='church'?TODO_COLORS[0]:k==='film'?TODO_COLORS[1]:TODO_COLORS[7];
+function fmtTime(t){const [h,m]=String(t).split(':').map(Number);if(isNaN(h))return '';return (h%12||12)+(m?':'+String(m).padStart(2,'0'):'')+(h<12?' am':' pm')}
+function todoWhen(t,today){if(!t.due)return '';const d=t.due===today?'Today':t.due===iso(new Date(Date.now()+864e5))?'Tomorrow':fmtD(t.due,{weekday:'short',month:'short',day:'numeric'});return d+(t.time?' · '+fmtTime(t.time):'')}
+function todoLate(t,today){if(!t.due||t.done)return false;if(t.due<today)return true;if(t.due>today||!t.time)return false;const n=new Date();return t.time<pad(n.getHours())+':'+pad(n.getMinutes())}
+function todoItem(t,today){const c=t.color||todoDefColor(t.project);const late=todoLate(t,today);
+ return `<li class="todo-item ${t.done?'done':''}" style="--c:${esc(c)}"><input type="checkbox" data-tdone="${esc(t.id)}" ${t.done?'checked':''} aria-label="Mark done: ${esc(t.text)}">
+ <div><div class="tt">${esc(t.text)}</div><div class="meta">${todoProj(t.project)?`<span>${esc(todoProj(t.project))}</span>`:''}${t.due?`<span class="${late?'late':''}">${late?'Overdue · ':''}${esc(todoWhen(t,today))}</span>`:'<span>No due date</span>'}${t.note?`<span>${esc(t.note)}</span>`:''}</div></div>
+ <div class="acts"><button class="btn ghost" data-tedit="${esc(t.id)}">Edit</button><button class="btn ghost" data-tdel="${esc(t.id)}" aria-label="Delete: ${esc(t.text)}">Delete</button></div></li>`}
+function renderTodo(){const today=iso(new Date()),ed=todoEdit&&S.todos.find(t=>t.id===todoEdit);const ps=todoProjects();
+ const proj=ed?ed.project:(todoFilter!=='all'?todoFilter:ps[0]?.k||'personal');
+ if(todoColor===null)todoColor=ed?(ed.color||todoDefColor(ed.project)):todoDefColor(proj);
+ const all=S.todos.filter(t=>todoFilter==='all'||t.project===todoFilter);
+ const open=all.filter(t=>!t.done).sort((a,b)=>((a.due||'9999')+(a.time||'99'))<((b.due||'9999')+(b.time||'99'))?-1:1);
+ const wk=iso(new Date(Date.now()+7*864e5));
+ const groups=[['Overdue',open.filter(t=>todoLate(t,today))],['Today',open.filter(t=>t.due===today&&!todoLate(t,today))],['This week',open.filter(t=>t.due>today&&t.due<=wk)],['Later',open.filter(t=>t.due>wk)],['No due date',open.filter(t=>!t.due)]];
+ const done=all.filter(t=>t.done).sort((a,b)=>(b.doneAt||0)-(a.doneAt||0));
+ $('#todoV').innerHTML=`<div class="card"><h2>${ed?'Edit to-do':'Add a to-do'}</h2>
+ <form id="tdForm" class="stack" style="gap:12px">
+  <label class="f">What needs doing<input type="text" id="tdT" required maxlength="300" placeholder="e.g. Send actor guides to the two influencer actors" value="${esc(ed?ed.text:'')}"></label>
+  <div class="fgrid"><label class="f">Project<select id="tdP">${ps.map(p=>`<option value="${esc(p.k)}" ${p.k===proj?'selected':''}>${esc(p.n)}</option>`).join('')}</select></label>
+  <label class="f">Due date<input type="date" id="tdD" value="${esc(ed?ed.due||'':'')}"></label>
+  <label class="f">Time<input type="time" id="tdH" value="${esc(ed?ed.time||'':'')}"></label></div>
+  <label class="f">Note<input type="text" id="tdN" maxlength="300" placeholder="Optional" value="${esc(ed?ed.note||'':'')}"></label>
+  <div><div class="small" style="margin-bottom:6px">Color</div><div class="swatches" role="group" aria-label="Color">${TODO_COLORS.map(c=>`<button type="button" data-tcol="${c}" style="background:${c}" aria-pressed="${c===todoColor}" aria-label="Color ${c}"></button>`).join('')}<label>Custom <input type="color" id="tdC" value="${esc(todoColor)}" aria-label="Pick a custom color"></label></div></div>
+  <div class="chips"><button class="btn pri" type="submit">${ed?'Save changes':'Add to-do'}</button>${ed?'<button class="btn ghost" type="button" id="tdCancel">Cancel</button>':''}</div>
+  <div id="tdMsg" class="small" role="status"></div></form></div>
+ <div class="card"><div class="sec"><h2>To do</h2><span class="tag">${open.length} open</span></div>
+  <div class="chips" style="margin:6px 0 4px"><button class="chip" data-tfil="all" aria-pressed="${todoFilter==='all'}">All</button>${ps.map(p=>`<button class="chip" data-tfil="${esc(p.k)}" aria-pressed="${todoFilter===p.k}">${esc(p.n)}</button>`).join('')}</div>
+  ${!S.db?'<div class="empty">Sign in to keep a to-do list.</div>':open.length?groups.filter(g=>g[1].length).map(g=>`<div class="todo-group">${g[0]}</div><ul class="todo-list">${g[1].map(t=>todoItem(t,today)).join('')}</ul>`).join(''):'<div class="empty">Nothing on your list. Add something above.</div>'}
+  ${done.length?`<details style="margin-top:14px" ${todoShowDone?'open':''} id="tdDone"><summary class="small">Done (${done.length})</summary><ul class="todo-list" style="margin-top:8px">${done.slice(0,50).map(t=>todoItem(t,today)).join('')}</ul></details>`:''}</div>`;
+ const f=$('#tdForm');
+ $('#tdP').onchange=()=>{if(!ed&&TODO_COLORS.includes(todoColor)){todoColor=todoDefColor($('#tdP').value);paintSw()}};
+ const paintSw=()=>{document.querySelectorAll('[data-tcol]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tcol===todoColor));$('#tdC').value=todoColor};
+ document.querySelectorAll('[data-tcol]').forEach(b=>b.onclick=()=>{todoColor=b.dataset.tcol;paintSw()});
+ $('#tdC').oninput=e=>{todoColor=e.target.value;paintSw()};
+ if($('#tdCancel'))$('#tdCancel').onclick=()=>{todoEdit=null;todoColor=null;render()};
+ if($('#tdDone'))$('#tdDone').ontoggle=e=>todoShowDone=e.target.open;
+ f.onsubmit=async e=>{e.preventDefault();if(!S.db){$('#tdMsg').textContent='Sign in to save.';return}
+  const d={text:$('#tdT').value.trim(),project:$('#tdP').value,due:$('#tdD').value||'',time:$('#tdD').value?($('#tdH').value||''):'',note:$('#tdN').value.trim(),color:todoColor,done:ed?!!ed.done:false,doneAt:ed?ed.doneAt||null:null,created:ed?ed.created||Date.now():Date.now()};
+  if(!d.text)return;if($('#tdH').value&&!$('#tdD').value){$('#tdMsg').textContent='Pick a due date to go with the time.';return}
+  try{await S.db.doc('todos/'+(ed?ed.id:uid())).set(d);todoEdit=null;todoColor=null;document.activeElement.blur();render();const m=$('#tdMsg');if(m)m.textContent=ed?'Saved.':'Added.'}catch(err){$('#tdMsg').textContent='Could not save: '+(err.message||err)}};
+ const v=$('#todoV');v.onclick=async e=>{const t=e.target.closest('[data-tedit],[data-tdel],[data-tfil]');if(!t)return;
+  if(t.dataset.tfil){todoFilter=t.dataset.tfil;if(!todoEdit)todoColor=null;render();return}
+  if(t.dataset.tedit){todoEdit=t.dataset.tedit;todoColor=null;render();$('#tdT').focus();window.scrollTo({top:0,behavior:'smooth'});return}
+  if(t.dataset.tdel){const x=S.todos.find(y=>y.id===t.dataset.tdel);if(x&&confirm('Delete "'+x.text+'"?')){if(todoEdit===x.id){todoEdit=null;todoColor=null}await S.db.doc('todos/'+x.id).delete().catch(err=>alertMsg(err.message))}}};
+ v.onchange=async e=>{const t=e.target.closest('[data-tdone]');if(!t)return;const x=S.todos.find(y=>y.id===t.dataset.tdone);if(!x)return;
+  const {id,...rest}=x;await S.db.doc('todos/'+id).set({...rest,done:t.checked,doneAt:t.checked?Date.now():null}).catch(err=>alertMsg(err.message))}}
 
 /* ---------- trends ---------- */
 function briefPicker(){return S.briefs.length>1?`<label class="f" style="max-width:260px">Briefing day<select id="bSel">${S.briefs.map(b=>`<option value="${esc(b.id)}" ${b===brief()?'selected':''}>${esc(fmtD(b.date,{weekday:'short',month:'short',day:'numeric'}))}</option>`).join('')}</select></label>`:''}
@@ -1078,9 +1151,10 @@ function recallContext(curId,q){const others=S.chats.filter(c=>c.id!==curId&&c.m
  for(const {c} of scored){let t=c.msgs.map(m=>(m.r==='u'?'Me: ':'Nova: ')+String(m.c).replace(/\n{3,}/g,'\n\n')).join('\n\n');if(t.length>5000)t='…'+t.slice(-5000);
   out+=`\n\n## Earlier chat that looks related: "${String(c.title||'').slice(0,80)}" (${when(c.updated)})\n${t}`}
  return out.slice(0,16000)}
+function todoContext(){const o=S.todos.filter(t=>!t.done).sort((a,b)=>((a.due||'9999')+(a.time||''))<((b.due||'9999')+(b.time||''))?-1:1).slice(0,30);return o.length?'\n\n## My open to-do list\n'+o.map(t=>`- [${todoProj(t.project)||'Other'}] ${t.text}${t.due?' (due '+t.due+(t.time?' '+fmtTime(t.time):'')+')':''}`).join('\n'):''}
 function novaSystem(){const mem=novaMem().slice(0,60),c=chatOf(curChat),last=c&&c.msgs&&[...c.msgs].reverse().find(m=>m.r==='u');
  return novaSystemBase()+(mem.length?'\n\n## What you remember from our past chats (decisions and facts)\n'+mem.map(x=>`- [${x.project}] ${x.t}`).join('\n'):'')
- +recallContext(curChat,last?last.c:'')
+ +todoContext()+recallContext(curChat,last?last.c:'')
  +`\n\n## Memory\nYou can see my saved memory and earlier chats above. Use them to stay consistent and pick up where we left off. When I mention something we discussed before ("the lanyard idea", "the clue plan"), look there first, and say which chat it came from. If it isn't there, say you don't have it rather than guessing.\nWhen we settle a decision or I tell you a lasting fact about my projects (dates, names, places, budgets, choices), end your reply with a REMEMBER: block of 1-5 short lines like:\nREMEMBER:\n- [film] Full trailer drops Dec 25 at 8 pm ET, framed as a gift\nOnly add facts that are new compared with the memory above.`}
 function novaSystemBase(){return novaPreamble().replace('because I paste your reply into Oh-See and it saves these','because Oh-See saves these automatically')
  +`\n\nYou are answering inside the Oh-See app, so keep links as markdown links.\nIf I attach screenshots of social media insights, read them and add one line per page and period, exactly:\nNUMBERS: page-id | YYYY-MM-DD | followers | views | engagements | posts | note\n(copy numbers exactly as shown, 12.3K becomes 12300; use - for anything not shown; never estimate). My page ids: ${S.accounts.map(a=>a.id+' = '+a.name+' ('+a.platform+')').join('; ')}`}
@@ -1203,7 +1277,7 @@ ${JSON.stringify(ctx)}`}
 let calBy={};
 const pop=document.createElement('div');pop.className='calpop';pop.setAttribute('aria-hidden','true');document.body.appendChild(pop);
 function showPop(cell){const it=calBy[cell.dataset.day]||[];if(!it.length){pop.style.display='none';return}
- pop.innerHTML=`<b>${esc(fmtD(cell.dataset.day,{weekday:'short',month:'short',day:'numeric'}))}</b>`+it.map(x=>`<div><i style="background:${catC(x.cat)}"></i><span>${esc(x.title)}</span></div>`).join('');
+ pop.innerHTML=`<b>${esc(fmtD(cell.dataset.day,{weekday:'short',month:'short',day:'numeric'}))}</b>`+it.map(x=>`<div><i style="background:${xc(x)}"></i><span>${esc(x.title)}</span></div>`).join('');
  pop.style.display='block';const r=cell.getBoundingClientRect(),pw=pop.offsetWidth,ph=pop.offsetHeight;
  let left=Math.max(8,Math.min(innerWidth-pw-8,r.left+r.width/2-pw/2));let top=r.top-ph-10,below=false;if(top<8){top=r.bottom+10;below=true}
  pop.classList.toggle('below',below);pop.style.left=left+'px';pop.style.top=top+'px';pop.style.setProperty('--tx',(r.left+r.width/2-left)+'px')}
@@ -1230,7 +1304,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-delidea],[
 
 /* ---------- render ---------- */
 function render(){hidePop();try{
- if(view==='home')renderHome();else if(view==='analytics')renderAnalytics();else if(view==='trends')renderTrends();else if(view==='plans')renderPlans();else if(view==='calendar')renderCalendar();else if(view==='tips')renderTips();
+ if(view==='home')renderHome();else if(view==='analytics')renderAnalytics();else if(view==='trends')renderTrends();else if(view==='plans')renderPlans();else if(view==='todo')renderTodo();else if(view==='calendar')renderCalendar();else if(view==='tips')renderTips();
  requestAnimationFrame(placeBubbles);
  if(S.ok)$('#status').textContent=$('#status').textContent.startsWith('Can')?'':$('#status').textContent;
 }catch(err){console.error(err);$('#status').textContent='Display error: '+err.message}}
@@ -1310,7 +1384,7 @@ async function seedDefaults(){ls.set('seeded:'+session.user.id,true);const T=Dat
 function bindData(){if(bound)return;bound=true;S.db=DB;
  const list=(col,key,map)=>DB.collection(col).onSnapshot(snap=>{S[key]=snap.docs.map(x=>({id:x.id,...x.data()}));if(map)map();soon()});
  list('projects','projects',()=>S.projects.sort((a,b)=>(a.order||0)-(b.order||0)));
- list('accounts','accounts');list('plans','plans');list('events','events');
+ list('accounts','accounts');list('plans','plans');list('events','events');list('todos','todos');
  DB.doc('memory/nova').onSnapshot(()=>{if($('#nova').classList.contains('open')&&!novaTyping())renderNova()});
  list('chats','chats',()=>{S.chats.sort((a,b)=>(b.updated||0)-(a.updated||0));if($('#nova').classList.contains('open')&&!novaTyping())renderNova()});
  list('ideas','ideas',()=>{S.ideas.sort((a,b)=>(b.ts||0)-(a.ts||0));if($('#nova').classList.contains('open'))renderNova()});
