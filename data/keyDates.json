@@ -111,14 +111,20 @@
     {
       "cat": "industry",
       "date": "2026-12-10",
-      "note": "Trailer premieres flood feeds; keep Found posts off Dec 10–11",
+      "note": "Thu 8 pm ET (3 pm HST), streams on YouTube, TikTok, X, Facebook; trailer premieres flood feeds, keep Found posts off Dec 10–11",
       "title": "The Game Awards"
     },
     {
       "cat": "release",
       "date": "2026-12-11",
-      "note": "Faith film (Angel), tracking $10M–$15M opening; possible church group outing",
+      "note": "Faith film (Angel), tracking $11M–$16M opening; possible church group outing",
       "title": "Zero A.D.: The Birth of Christ in theaters"
+    },
+    {
+      "date": "2026-12-11",
+      "title": "The Debut, Elsinore + Ink in theaters",
+      "cat": "release",
+      "note": "The Debut (A24, limited): Julianne Moore's Gotham-winning role; Ink streams on Netflix Jan 8"
     },
     {
       "cat": "church",
@@ -178,9 +184,15 @@
       "title": "Avengers: Doomsday reviews (reported 6 pm ET)"
     },
     {
+      "date": "2026-12-17",
+      "title": "Hide and See (Netflix)",
+      "cat": "release",
+      "note": "Turkish crime mystery; genre comp for Found"
+    },
+    {
       "cat": "release",
       "date": "2026-12-18",
-      "note": "Huge noise weekend, one week before Found's trailer; Ray Gunn also hits Netflix",
+      "note": "Doomsday tracking $390M–$452M, Dune $91M–$115M; loudest week of the year, one week before Found's trailer; Ray Gunn also hits Netflix",
       "title": "Dunesday: Avengers: Doomsday + Dune: Part Three"
     },
     {
@@ -195,9 +207,27 @@
       "title": "Hawaii Kai Festival of Lights boat parade"
     },
     {
+      "date": "2026-12-19",
+      "title": "Hawaii State Ballet's Nutcracker (Kaimuki HS)",
+      "cat": "holiday",
+      "note": "Dec 19–20"
+    },
+    {
       "cat": "church",
       "date": "2026-12-20",
       "title": "One Love: Sunday 8:00 & 10:30 am · 4th Sunday of Advent"
+    },
+    {
+      "date": "2026-12-20",
+      "title": "The Åre Murders S2 (Netflix)",
+      "cat": "release",
+      "note": "Swedish crime mystery"
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Mo'olelo Studios Christmas Spectacular ends",
+      "cat": "holiday",
+      "note": "Sacred Hearts Academy, Kaimuki; free nightly snow and light shows"
     },
     {
       "cat": "release",
@@ -231,7 +261,7 @@
     {
       "cat": "holiday",
       "date": "2026-12-25",
-      "note": "Harry Potter series (HBO Max) · Jumanji: Open World · Werwulf",
+      "note": "Harry Potter series (HBO Max) · Jumanji: Open World · Werwulf · Artificial (select theaters) · Mr. Irrelevant",
       "title": "Christmas Day"
     },
     {
@@ -253,7 +283,8 @@
     {
       "cat": "holiday",
       "date": "2026-12-31",
-      "title": "New Year's Eve"
+      "title": "New Year's Eve",
+      "note": "Waikiki fireworks at midnight"
     },
     {
       "cat": "holiday",
@@ -280,6 +311,11 @@
       "cat": "holiday",
       "date": "2027-01-06",
       "title": "Epiphany"
+    },
+    {
+      "date": "2027-01-08",
+      "title": "Ink on Netflix; Artificial expands",
+      "cat": "release"
     },
     {
       "cat": "church",

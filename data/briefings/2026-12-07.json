@@ -1,0 +1,379 @@
+{
+  "date": "2026-12-07",
+  "updated": "2026-12-07T12:55:00Z",
+  "headline": "Golden Globe nominations land this morning, Hunger Games won a third weekend while Violent Night 2 and Behemoth! stumbled, and Instagram now keeps unlabeled realistic AI posts out of recommendations.",
+  "trends": [
+    {
+      "name": "\"A Random Day In...\" year recap",
+      "platform": "TikTok / Instagram",
+      "stage": "Seasonal",
+      "what": "One ordinary clip from each month of the year, each labeled with the month, often built from a CapCut template. It's the low-effort year-in-review format of the moment.",
+      "use": {
+        "church": "\"A random day at One Love in 2026\": January to December in 12 quick clips (café line, Halau rehearsal, baptism, set-up crew), ending on a December clip of the decorated sanctuary and the Christmas Eve times.",
+        "film": "\"A random day making Found\": one behind-the-scenes clip per month of production, ending on a black card that says Dec 25. Keep plot details out so it stays a tease."
+      },
+      "src": "https://newengen.com/insights/tiktok-trends/"
+    },
+    {
+      "name": "\"Tries to act nonchalant\" throwback",
+      "platform": "TikTok",
+      "stage": "Rising",
+      "what": "A cool, composed present-day clip cuts to old footage of the same person going all in, set to Mozzy and Iamsu!'s \"Famous (I'm the One)\".",
+      "use": {
+        "church": "Worship team looking calm before service, then cut to old footage of the same people at a past Christmas Eve, fully lit up. Ask members to send in their oldest One Love clips.",
+        "film": "A Found cast member posing coolly on set, then cutting to an early audition tape or table-read moment. Good fit for the actor-led clue posts planned before Dec 25."
+      },
+      "src": "https://newengen.com/insights/tiktok-trends/"
+    },
+    {
+      "name": "\"Dear Santa, I'm a size...\"",
+      "platform": "TikTok",
+      "stage": "Seasonal",
+      "what": "Text overlay \"Dear Santa, I'm a size...\" with the blank filled by a wish instead of a clothing size, over any festive trending audio.",
+      "use": {
+        "church": "\"Dear Santa, I'm a size: one more chair at Christmas Eve for a friend.\" Pairs neatly with the \"Save a seat for someone\" ad idea and ends on Kaka'ako 4:30 & 6:30 pm, Windward 5:30 pm.",
+        "film": "\"Dear Santa, I'm a size: just tell me who did it.\" A light, in-character wish that points to Found's trailer on Dec 25."
+      },
+      "src": "https://www.ramd.am/blog/trends-tiktok"
+    },
+    {
+      "name": "\"Best case scenario\" lucky moments",
+      "platform": "TikTok",
+      "stage": "Fresh",
+      "what": "An original sound used to celebrate moments when everything lines up unexpectedly well, like someone covering the bill or occasions landing on the same day.",
+      "use": {
+        "church": "\"The whole family home for Christmas Eve and there's a 6:30 service\" as the best case scenario. Warm and invitational rather than an announcement.",
+        "film": "\"Christmas morning, presents opened, and a new mystery trailer drops\": frame the Dec 25 release as the lucky bonus of the day."
+      },
+      "src": "https://www.ramd.am/blog/trends-tiktok"
+    },
+    {
+      "name": "AI colored-sweater portrait",
+      "platform": "TikTok",
+      "stage": "Rising",
+      "what": "An AI template turns a portrait into an image with a colorful sweater and glowing eyes. About 61 creators used it in the past week, up 39%.",
+      "use": {
+        "church": "A playful staff or volunteer team \"sweater portrait\" carousel. Label it as AI-made on both TikTok and Instagram.",
+        "film": "The glowing eyes suit a thriller: run the template on a Found character still for a slightly eerie holiday post, clearly labeled as AI so it isn't mistaken for real footage."
+      },
+      "src": "https://virlo.ai/trends"
+    },
+    {
+      "name": "Kung Fu Fighting bottle stack",
+      "platform": "TikTok",
+      "stage": "Rising",
+      "what": "People take turns balancing bottles into a growing stack, each striking a kung fu pose, until it stands or falls.",
+      "use": {
+        "church": "Youth group or café team stacks cocoa cups between services. A low-cost, team-building clip that shows the people behind the church.",
+        "film": "The cast stacks props from the set, with a different suspect adding each piece. The one who topples it is \"the guilty one\" for a playful comment prompt."
+      },
+      "src": "https://newengen.com/insights/tiktok-trends/"
+    },
+    {
+      "name": "Movie & series edits",
+      "platform": "TikTok",
+      "stage": "Rising",
+      "what": "Cinematic fan-style edits of film and TV scenes are up 71% this week, with about 216 million views, led by the US.",
+      "use": {
+        "church": "Less of a fit; at most, a cinematic edit of the Christmas Eve TV ad footage in the same moody style.",
+        "film": "Seed the format: release a few short, official edit-ready clips after the trailer so fans make their own Found edits, and repost the best ones."
+      },
+      "src": "https://trendrole.com/tiktok-trends"
+    },
+    {
+      "name": "\"Deck the Halls (Jazz)\" holiday setup",
+      "platform": "Instagram",
+      "stage": "Peaking",
+      "what": "Global Genius's jazz \"Deck the Halls\" is on about 971,000 Reels, used for tree-lighting countdowns and \"how I set up my tree\" videos.",
+      "use": {
+        "church": "Time-lapse of the sanctuary and café being decorated, ending on the finished tree and the Christmas Eve times.",
+        "film": "A gift-wrapping reveal: a wrapped box with \"Found\" on the tag, unwrapped to a black screen and \"Dec 25\". It previews the gift-countdown idea for Dec 20 to 24."
+      },
+      "src": "https://www.que.es/2026/12/01/tendencias-instagram-reels-audios/"
+    },
+    {
+      "name": "Year-end recaps on YouTube and TikTok",
+      "platform": "YouTube / TikTok",
+      "stage": "Seasonal",
+      "what": "YouTube's 2026 Recap is live for viewers, with a separate creator recap by email. TikTok made its 2026 recap searchable, with categories like \"TV & film of 2026\".",
+      "use": {
+        "church": "Share One Love's YouTube creator recap (new subscribers, top videos) as a thank-you post, and pin the most-watched message.",
+        "film": "Post a Found piece that rides year-end searches, such as \"the mystery you'll be talking about in 2027\", while people browse 2026 film recaps."
+      },
+      "src": "https://www.peggyktc.com/2026/12/creator-weekly-youtube-2026-recap.html"
+    }
+  ],
+  "events": [
+    {
+      "title": "Golden Globe nominations",
+      "date": "2026-12-07",
+      "why": "Cara Delevingne and Mike Colter read nominees at 7:55 am ET today (2:55 am in Honolulu) on CBS News' site, YouTube and TikTok. The ceremony airs Jan 10 on CBS with Nikki Glaser hosting, five days before Found's premiere, so awards talk will fill feeds that week.",
+      "src": "https://forbes.com/sites/conormurray/2026/12/07/golden-globe-nominees-announced-today-live-updates"
+    },
+    {
+      "title": "Pearl Harbor 85th anniversary",
+      "date": "2026-12-07",
+      "why": "The commemorative program runs 7:50 to 9 am Hawaii time at Pearl Harbor National Memorial, themed \"Courage of Commitment\" and livestreamed. A respectful remembrance post from One Love fits; no promotion today, and keep Found quiet on Hawaii channels.",
+      "src": "https://www.nps.gov/perl/learn/news/media-invited-to-attend-and-cover-85th-anniversary-commemoration-events-at-pearl-harbor-national-memorial.htm"
+    },
+    {
+      "title": "The Game Awards",
+      "date": "2026-12-10",
+      "why": "Thursday at 5 pm PT / 8 pm ET (3 pm in Honolulu), streaming free on YouTube, Twitch, TikTok, X, Facebook and more. Trailer premieres will crowd every feed that night, so hold Found posts.",
+      "src": "https://wccftech.com/the-game-awards-2026-where-to-watch-all-nominees-what-to-expect/"
+    },
+    {
+      "title": "Zero A.D.: The Birth of Christ opens",
+      "date": "2026-12-11",
+      "why": "Angel Studios' nativity film is tracking an $11M to $16M opening. A natural One Love group outing or discussion post, and a test of how faith audiences turn out a week before Doomsday and Dune.",
+      "src": "https://boxofficetheory.com/box-office-tracking-avengers-doomsday-dune-part-three-2026-box-office-records/"
+    },
+    {
+      "title": "Holiday shows across Oahu",
+      "why": "Mo'olelo Studios' Christmas Spectacular runs through Dec 22 at Sacred Hearts Academy in Kaimuki with free nightly snow and light shows; a candlelight carols concert is Dec 18; Hawaii State Ballet's Nutcracker is Dec 19 and 20. Good material for a \"Christmas around Honolulu\" roundup that ends with One Love's Christmas Eve times.",
+      "src": "https://www.hawaiiparentmedia.com/things-to-do-december-2026/"
+    }
+  ],
+  "celeb": [
+    {
+      "title": "Hemsworth and Evans take Avengers: Doomsday to Seoul",
+      "why": "Kevin Feige said he asked for Korea to be added to the tour. Lesson for Found: a cast stop in a city with a strong fan base can carry a campaign. Pick one or two premiere-week appearances where the audience already is.",
+      "src": "https://www.outlookindia.com/art-entertainment/hollywood/avengers-doomsday-chris-evans-chris-hemsworth-and-kevin-feige-get-a-thunderous-welcome-in-south-korea"
+    },
+    {
+      "title": "Robert Pattinson says he mostly uses Instagram to shop",
+      "why": "Ahead of Dune: Part Three, he told Esquire UK his feed is mainly Christmas-gift ads. A reminder that December Instagram is crowded with shopping content, so Found and One Love posts need a strong first frame to stand out.",
+      "src": "https://thenationaldesk.com/news/entertainment/how-robert-pattinson-uses-his-secret-instagram-account-i-just-talk-into-my-phone"
+    },
+    {
+      "title": "Julianne Moore's Gotham win leads into The Debut",
+      "why": "She tied for the Gotham lead performance award for A24's The Debut, which opens in limited release Friday. Small films use early award wins as a release-week headline, something Found can do with any festival or press praise before Jan 15.",
+      "src": "https://www.sweetyhigh.com/read/biggest-movies-december-2026"
+    }
+  ],
+  "releases": [
+    {
+      "title": "The Hunger Games: Sunrise on the Reaping",
+      "kind": "Film",
+      "date": "2026-11-20",
+      "where": "Theaters",
+      "score": 85,
+      "buzz": "No. 1 for a third weekend with $21.7M (down 61%), $267.8M domestic and past half a billion worldwide; projected around $340M domestic.",
+      "takeaway": "Three straight wins built on fans who already knew the world. Found's goal before Jan 15 is a small, committed core of mystery fans who will show up first.",
+      "src": "https://editorial.rottentomatoes.com/article/weekend-box-office-the-hunger-games-sunrise-on-the-reaping-week-3/"
+    },
+    {
+      "title": "Violent Night 2",
+      "kind": "Film",
+      "date": "2026-12-04",
+      "where": "Theaters",
+      "score": 50,
+      "buzz": "Opened third with $7.5M, well below the original's $13.4M debut, and hasn't yet covered its $25M budget worldwide.",
+      "takeaway": "A known sequel still needs a reason to go now. Found's trailer and premiere posts should give one clear hook per post rather than relying on genre alone.",
+      "src": "https://editorial.rottentomatoes.com/article/weekend-box-office-the-hunger-games-sunrise-on-the-reaping-week-3/"
+    },
+    {
+      "title": "Focker-In-Law",
+      "kind": "Film",
+      "date": "2026-11-25",
+      "where": "Theaters",
+      "score": 50,
+      "buzz": "$9.1M in its second weekend (down 64%) for $54.2M; projected to finish around $75M to $85M.",
+      "takeaway": "Steep drops follow when word of mouth is weak. Found's creator screenings should be timed to feed reactions into release week, not just opening night.",
+      "src": "https://editorial.rottentomatoes.com/article/weekend-box-office-the-hunger-games-sunrise-on-the-reaping-week-3/"
+    },
+    {
+      "title": "Behemoth!",
+      "kind": "Film",
+      "date": "2026-12-04",
+      "where": "Theaters",
+      "score": 65,
+      "buzz": "Opened eighth with $2.7M despite Pedro Pascal in the lead.",
+      "takeaway": "A star name alone didn't open it. For Found, the mystery itself (clues, questions, theories) has to be the draw, with the cast as the messengers.",
+      "src": "https://editorial.rottentomatoes.com/article/weekend-box-office-the-hunger-games-sunrise-on-the-reaping-week-3/"
+    },
+    {
+      "title": "Spider-Man: Brand New Day (re-release)",
+      "kind": "Film",
+      "date": "2026-12-04",
+      "where": "Theaters",
+      "score": 88,
+      "buzz": "Still in the top five with $5.0M this weekend, for a $964.0M running total.",
+      "takeaway": "A return to theaters kept it in the top five. Found can do the same online after Jan 27 with something new, like bonus scenes or a clue-reveal cut.",
+      "src": "https://editorial.rottentomatoes.com/article/weekend-box-office-the-hunger-games-sunrise-on-the-reaping-week-3/"
+    },
+    {
+      "title": "Zero A.D.: The Birth of Christ",
+      "kind": "Film",
+      "date": "2026-12-11",
+      "where": "Theaters",
+      "buzz": "Tracking an $11M to $16M opening and $45M to $65M total for Angel Studios.",
+      "takeaway": "Faith titles lean on group outings. One Love can organize a church night and post about it; Found can note how Angel uses organized audiences for its premiere invites.",
+      "src": "https://boxofficetheory.com/box-office-tracking-avengers-doomsday-dune-part-three-2026-box-office-records/"
+    },
+    {
+      "title": "Avengers: Doomsday",
+      "kind": "Film",
+      "date": "2026-12-18",
+      "where": "Theaters",
+      "buzz": "Tracking a $390M to $452M opening, with Dune: Part Three at $91M to $115M the same day; presales are well ahead of most films at this stage.",
+      "takeaway": "Dec 15 to 20 will be the loudest week of the year. Keep Found to quiet, fan-facing posts then and save the big push for Dec 25.",
+      "src": "https://boxofficetheory.com/box-office-tracking-avengers-doomsday-dune-part-three-2026-box-office-records/"
+    },
+    {
+      "title": "The Debut",
+      "kind": "Film",
+      "date": "2026-12-11",
+      "where": "Theaters (limited)",
+      "buzz": "Jesse Eisenberg's A24 film arrives with Julianne Moore's Gotham Award for lead performance behind it.",
+      "takeaway": "A limited release opens on prestige. If Found gets any festival or critic praise before Jan 15, lead its premiere posts with it.",
+      "src": "https://www.sweetyhigh.com/read/biggest-movies-december-2026"
+    }
+  ],
+  "tips": {
+    "instagram": [
+      {
+        "t": "Unlabeled realistic AI images and videos are now kept out of Explore, Reels and Feed recommendations. Labels don't cut reach, so toggle the AI label on any AI-touched Found poster.",
+        "how": "Cartoons, animation and color correction don't need a label.",
+        "src": "https://www.thekeyword.co/news/instagram-ai-label-recommendations",
+        "srcName": "The Keyword"
+      },
+      {
+        "t": "Instagram is adding a camera-capture label for posts confirmed as shot in its own camera. Film some Found set moments and One Love service clips in-app for that authenticity badge.",
+        "src": "https://www.thekeyword.co/news/instagram-ai-label-recommendations",
+        "srcName": "The Keyword"
+      },
+      {
+        "t": "Before using a sound, check when its latest Reels were posted, not just the total count. Recent uploads mean it's still climbing.",
+        "src": "https://www.que.es/2026/12/01/tendencias-instagram-reels-audios/",
+        "srcName": "Qué!"
+      },
+      {
+        "t": "A new Stories effect makes a 'receipt' of your time on Instagram. Use it for a light One Love year-end Story.",
+        "src": "https://www.peggyktc.com/2026/12/creator-weekly-youtube-2026-recap.html",
+        "srcName": "Peggy K"
+      }
+    ],
+    "tiktok": [
+      {
+        "t": "iOS now has a 'Close friends' audience for posts. Share draft Found clue cuts with the cast and team for feedback before going public.",
+        "src": "https://socialbee.com/blog/tiktok-updates-news-features/",
+        "srcName": "SocialBee"
+      },
+      {
+        "t": "AI Highlight Previews now show the best moments of LIVEs in For You. Strong moments in an Advent LIVE or cast Q&A can pull new viewers in.",
+        "how": "Plan one clear high point (a song, a reveal) early in the LIVE.",
+        "src": "https://socialbee.com/blog/tiktok-updates-news-features/",
+        "srcName": "SocialBee"
+      },
+      {
+        "t": "TikTok's 2026 recap is searchable ('2026 trends', 'TV & film of 2026'). Post year-in-review content this week while people are searching it.",
+        "src": "https://wersm.com/tiktok-turns-2026-recap-into-searchable-in-app-experience/",
+        "srcName": "WeRSM"
+      },
+      {
+        "t": "Using an AI template like the colored-sweater portrait? Turn on TikTok's AI-generated content setting when you post.",
+        "src": "https://newengen.com/insights/tiktok-trends/",
+        "srcName": "NewEngen"
+      }
+    ],
+    "facebook": [
+      {
+        "t": "Christmas Eve attendance runs about 32% above a normal weekend. Have a welcome post ready for Dec 26 that thanks first-time guests.",
+        "src": "https://www.touchpointsoftware.com/december-church-attendance-trends/",
+        "srcName": "TouchPoint"
+      },
+      {
+        "t": "Give December guests one clear next step on Facebook: a connect card link, a newcomer lunch or a volunteer sign-up, pinned the week after Christmas.",
+        "src": "https://www.touchpointsoftware.com/december-church-attendance-trends/",
+        "srcName": "TouchPoint"
+      },
+      {
+        "t": "Meta's AI-label rule covers Facebook too: unlabeled realistic AI posts lose recommendations. Label AI-made graphics on the One Love Page.",
+        "src": "https://www.thekeyword.co/news/instagram-ai-label-recommendations",
+        "srcName": "The Keyword"
+      }
+    ],
+    "x": [
+      {
+        "t": "X users can now clip and share moments from posted videos. Upload Found teasers natively so fans can clip their favorite beat.",
+        "src": "https://www.heyorca.com/blog/x-twitter-social-news",
+        "srcName": "HeyOrca"
+      },
+      {
+        "t": "Buffer's top X slot is Tuesday 9 am, with weekday mornings strongest. Put Found's key X updates there.",
+        "src": "https://buffer.com/library/best-time-to-post-social-media/",
+        "srcName": "Buffer"
+      },
+      {
+        "t": "Globe nominations are out this morning. Reply to the nominee threads with a light question rather than posting Found news into the flood.",
+        "src": "https://forbes.com/sites/conormurray/2026/12/07/golden-globe-nominees-announced-today-live-updates",
+        "srcName": "Forbes"
+      }
+    ]
+  },
+  "prompts": [
+    "Plan a month-by-month 'Random Day at One Love' recap Reel",
+    "Write a 'Dear Santa, I'm a size' Christmas Eve post for @onelovehawaii",
+    "Draft a follow-up plan for first-time Christmas Eve guests at One Love",
+    "Write 3 X posts for Found that invite fans to clip and share scenes",
+    "What can Found learn from Doomsday's Seoul press tour stop?",
+    "Draft a Found post that rides today's Golden Globe nominations",
+    "How should both accounts label AI-edited images under the new rule?",
+    "Script a 'nonchalant vs all-in' throwback Reel for each account"
+  ],
+  "ticker": [
+    {
+      "t": "Globe nominations announced today",
+      "src": "https://forbes.com/sites/conormurray/2026/12/07/golden-globe-nominees-announced-today-live-updates"
+    },
+    {
+      "t": "Pearl Harbor marks 85 years",
+      "src": "https://www.nps.gov/perl/learn/news/media-invited-to-attend-and-cover-85th-anniversary-commemoration-events-at-pearl-harbor-national-memorial.htm"
+    },
+    {
+      "t": "Hunger Games hits $267.8M",
+      "src": "https://editorial.rottentomatoes.com/article/weekend-box-office-the-hunger-games-sunrise-on-the-reaping-week-3/"
+    },
+    {
+      "t": "Violent Night 2 opens $7.5M",
+      "src": "https://editorial.rottentomatoes.com/article/weekend-box-office-the-hunger-games-sunrise-on-the-reaping-week-3/"
+    },
+    {
+      "t": "Behemoth! stumbles at $2.7M",
+      "src": "https://editorial.rottentomatoes.com/article/weekend-box-office-the-hunger-games-sunrise-on-the-reaping-week-3/"
+    },
+    {
+      "t": "Spider-Man reaches $964.0M",
+      "src": "https://editorial.rottentomatoes.com/article/weekend-box-office-the-hunger-games-sunrise-on-the-reaping-week-3/"
+    },
+    {
+      "t": "Game Awards stream Thursday",
+      "src": "https://wccftech.com/the-game-awards-2026-where-to-watch-all-nominees-what-to-expect/"
+    },
+    {
+      "t": "Zero A.D. opens Friday",
+      "src": "https://boxofficetheory.com/box-office-tracking-avengers-doomsday-dune-part-three-2026-box-office-records/"
+    },
+    {
+      "t": "The Debut opens Friday",
+      "src": "https://www.sweetyhigh.com/read/biggest-movies-december-2026"
+    },
+    {
+      "t": "Doomsday tracking up to $452M",
+      "src": "https://boxofficetheory.com/box-office-tracking-avengers-doomsday-dune-part-three-2026-box-office-records/"
+    },
+    {
+      "t": "Avengers stars hit Seoul",
+      "src": "https://www.outlookindia.com/art-entertainment/hollywood/avengers-doomsday-chris-evans-chris-hemsworth-and-kevin-feige-get-a-thunderous-welcome-in-south-korea"
+    },
+    {
+      "t": "Instagram hides unlabeled AI posts",
+      "src": "https://www.thekeyword.co/news/instagram-ai-label-recommendations"
+    },
+    {
+      "t": "TikTok recap now searchable",
+      "src": "https://wersm.com/tiktok-turns-2026-recap-into-searchable-in-app-experience/"
+    }
+  ]
+}
