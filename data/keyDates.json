@@ -51,15 +51,15 @@
       "title": "Violent Night 2 in theaters"
     },
     {
-      "cat": "church",
-      "date": "2026-12-05",
-      "title": "One Love: Saturday service 5:30 pm"
-    },
-    {
       "cat": "holiday",
       "date": "2026-12-05",
       "note": "Block party 4 pm, Electric Light Parade 6 pm; overlaps the 5:30 service; downtown traffic",
       "title": "Honolulu City Lights opening night"
+    },
+    {
+      "cat": "church",
+      "date": "2026-12-05",
+      "title": "One Love: Saturday service 5:30 pm"
     },
     {
       "cat": "holiday",
@@ -109,10 +109,40 @@
       "note": "Two episodes, then weekly Tuesdays to a Jan 26 finale; mystery chatter"
     },
     {
+      "date": "2026-12-09",
+      "title": "Dune: Part Three reviews drop",
+      "cat": "industry",
+      "note": "Embargo lifts after mixed premiere reactions; keep Found's big posts off Wednesday"
+    },
+    {
+      "date": "2026-12-10",
+      "title": "Kapahulu-Mo'ili'ili Christmas Parade",
+      "cat": "holiday",
+      "note": "Street closures from 6:30 pm, King St to Beretania St"
+    },
+    {
+      "date": "2026-12-10",
+      "title": "Permafrost (Netflix)",
+      "cat": "release",
+      "note": "Swedish crime thriller set around the Nobel Banquet"
+    },
+    {
       "cat": "industry",
       "date": "2026-12-10",
       "note": "Thu 8 pm ET (3 pm HST), streams on YouTube, TikTok, X, Facebook; trailer premieres flood feeds, keep Found posts off Dec 10–11",
       "title": "The Game Awards"
+    },
+    {
+      "date": "2026-12-11",
+      "title": "Proxies (Netflix)",
+      "cat": "release",
+      "note": "Spanish Christmas Eve confession mystery from Oriol Paulo; genre comp for Found"
+    },
+    {
+      "date": "2026-12-11",
+      "title": "The Debut, Elsinore + Ink in theaters",
+      "cat": "release",
+      "note": "The Debut (A24): 91% on RT, Julianne Moore; RT lists wide release Dec 25. Ink streams on Netflix Jan 8"
     },
     {
       "cat": "release",
@@ -121,10 +151,22 @@
       "title": "Zero A.D.: The Birth of Christ in theaters"
     },
     {
-      "date": "2026-12-11",
-      "title": "The Debut, Elsinore + Ink in theaters",
-      "cat": "release",
-      "note": "The Debut (A24, limited): Julianne Moore's Gotham-winning role; Ink streams on Netflix Jan 8"
+      "date": "2026-12-12",
+      "title": "Ballet Hawaii's Nutcracker (Blaisdell)",
+      "cat": "holiday",
+      "note": "Sat 4 pm, Sun 2 pm; Honolulu-set, with hula"
+    },
+    {
+      "date": "2026-12-12",
+      "title": "Downtown Family Christmas Parade + Kalakaua Merrie Mile",
+      "cat": "holiday",
+      "note": "Parade 10 am downtown; Merrie Mile 7 am in Waikiki"
+    },
+    {
+      "cat": "holiday",
+      "date": "2026-12-12",
+      "title": "Mele Kalikimaka Marketplace (Blaisdell)",
+      "note": "Dec 12–13, ticketed"
     },
     {
       "cat": "church",
@@ -133,15 +175,9 @@
     },
     {
       "date": "2026-12-12",
-      "title": "Ballet Hawaii's Nutcracker (Blaisdell)",
-      "cat": "holiday",
-      "note": "Sat 4 pm, Sun 2 pm; Honolulu-set, with hula"
-    },
-    {
-      "cat": "holiday",
-      "date": "2026-12-12",
-      "title": "Mele Kalikimaka Marketplace (Blaisdell)",
-      "note": "Dec 12–13, ticketed"
+      "title": "Waimanalo Christmas Parade",
+      "cat": "church",
+      "note": "9 am, Humunuiki St to Waimanalo Beach Park; Windward campus outreach chance"
     },
     {
       "cat": "church",
@@ -157,7 +193,7 @@
     {
       "cat": "industry",
       "date": "2026-12-14",
-      "title": "Avengers: Doomsday premiere (LA)"
+      "title": "Avengers: Doomsday world premiere (Intuit Dome, LA)"
     },
     {
       "cat": "industry",
@@ -196,11 +232,6 @@
       "title": "Dunesday: Avengers: Doomsday + Dune: Part Three"
     },
     {
-      "cat": "church",
-      "date": "2026-12-19",
-      "title": "One Love: Saturday service 5:30 pm"
-    },
-    {
       "cat": "holiday",
       "date": "2026-12-19",
       "note": "Same day as the 5:30 service",
@@ -211,6 +242,11 @@
       "title": "Hawaii State Ballet's Nutcracker (Kaimuki HS)",
       "cat": "holiday",
       "note": "Dec 19–20"
+    },
+    {
+      "cat": "church",
+      "date": "2026-12-19",
+      "title": "One Love: Saturday service 5:30 pm"
     },
     {
       "cat": "church",
@@ -241,6 +277,12 @@
       "note": "After an IMAX-only run; premiere-then-stream model like Found's"
     },
     {
+      "cat": "holiday",
+      "date": "2026-12-24",
+      "note": "Emily in Paris final season (Netflix)",
+      "title": "Christmas Eve"
+    },
+    {
       "cat": "church",
       "date": "2026-12-24",
       "note": "Kaka'ako 4:30 & 6:30 pm · Windward 5:30 pm",
@@ -248,21 +290,15 @@
     },
     {
       "cat": "holiday",
-      "date": "2026-12-24",
-      "note": "Emily in Paris final season (Netflix)",
-      "title": "Christmas Eve"
+      "date": "2026-12-25",
+      "note": "Harry Potter series (HBO Max) · Jumanji: Open World · Werwulf · Artificial (select theaters) · Mr. Irrelevant",
+      "title": "Christmas Day"
     },
     {
       "cat": "film",
       "date": "2026-12-25",
       "note": "Same day as HBO Max's Harry Potter, Jumanji: Open World and Werwulf",
       "title": "Found: trailer drop"
-    },
-    {
-      "cat": "holiday",
-      "date": "2026-12-25",
-      "note": "Harry Potter series (HBO Max) · Jumanji: Open World · Werwulf · Artificial (select theaters) · Mr. Irrelevant",
-      "title": "Christmas Day"
     },
     {
       "cat": "release",
@@ -297,15 +333,15 @@
       "title": "One Love: Saturday service 5:30 pm"
     },
     {
-      "cat": "church",
-      "date": "2027-01-03",
-      "title": "One Love: Sunday 8:00 & 10:30 am · Epiphany Sunday"
-    },
-    {
       "date": "2027-01-03",
       "title": "'Twas the Light Before Christmas on Ice ends",
       "cat": "holiday",
       "note": "Light display + ice rink, Hawaii Convention Center"
+    },
+    {
+      "cat": "church",
+      "date": "2027-01-03",
+      "title": "One Love: Sunday 8:00 & 10:30 am · Epiphany Sunday"
     },
     {
       "cat": "holiday",
@@ -323,16 +359,16 @@
       "title": "One Love: Saturday service 5:30 pm"
     },
     {
-      "cat": "church",
-      "date": "2027-01-10",
-      "note": "Golden Globes ceremony tonight (CBS)",
-      "title": "One Love: Sunday 8:00 & 10:30 am · Baptism of the Lord"
-    },
-    {
       "cat": "industry",
       "date": "2027-01-10",
       "note": "Nikki Glaser hosts",
       "title": "Golden Globes ceremony (CBS)"
+    },
+    {
+      "cat": "church",
+      "date": "2027-01-10",
+      "note": "Golden Globes ceremony tonight (CBS)",
+      "title": "One Love: Sunday 8:00 & 10:30 am · Baptism of the Lord"
     },
     {
       "cat": "film",
