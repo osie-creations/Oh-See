@@ -110,9 +110,15 @@
     },
     {
       "date": "2026-12-09",
+      "title": "Chanukah Car Menorah Parade",
+      "cat": "holiday",
+      "note": "5:30 pm, Kaimuki HS to King Kalakaua Park; menorah lighting 7 pm"
+    },
+    {
+      "date": "2026-12-09",
       "title": "Dune: Part Three reviews drop",
       "cat": "industry",
-      "note": "Embargo lifts after mixed premiere reactions; keep Found's big posts off Wednesday"
+      "note": "Embargo lifts today; first reactions praise visuals, call story thin. Keep Found's big posts off Wednesday"
     },
     {
       "date": "2026-12-10",
@@ -134,6 +140,18 @@
     },
     {
       "date": "2026-12-11",
+      "title": "Avengers: Doomsday soundtrack out",
+      "cat": "industry",
+      "note": "Led by Sienna Spiro's 'The End of the World' cover, already a top TikTok sound"
+    },
+    {
+      "date": "2026-12-11",
+      "title": "Hale'iwa Town Christmas Parade",
+      "cat": "holiday",
+      "note": "6:30 pm, Weed Circle to Hale'iwa Beach Park"
+    },
+    {
+      "date": "2026-12-11",
       "title": "Proxies (Netflix)",
       "cat": "release",
       "note": "Spanish Christmas Eve confession mystery from Oriol Paulo; genre comp for Found"
@@ -142,7 +160,7 @@
       "date": "2026-12-11",
       "title": "The Debut, Elsinore + Ink in theaters",
       "cat": "release",
-      "note": "The Debut (A24): 91% on RT, Julianne Moore; RT lists wide release Dec 25. Ink streams on Netflix Jan 8"
+      "note": "The Debut (A24): 91% on RT, Julianne Moore; 6 Globe nods. RT lists wide release Dec 25. Ink streams on Netflix Jan 8"
     },
     {
       "cat": "release",
@@ -160,7 +178,7 @@
       "date": "2026-12-12",
       "title": "Downtown Family Christmas Parade + Kalakaua Merrie Mile",
       "cat": "holiday",
-      "note": "Parade 10 am downtown; Merrie Mile 7 am in Waikiki"
+      "note": "Parade 10 am downtown (hosted by New Life Church Honolulu); Merrie Mile 7 am in Waikiki; also 'Aiea 9 am, 'Ewa Beach 10 am, Nanakuli 4 pm"
     },
     {
       "cat": "holiday",
@@ -204,7 +222,7 @@
     {
       "cat": "release",
       "date": "2026-12-14",
-      "note": "8/7c, Hulu Dec 15; Taye Diggs as Balthasar; One Love watch-night idea",
+      "note": "8 pm ET/PT on Fox; Hulu and The Chosen app Dec 15; Taye Diggs as Balthasar; One Love watch-night idea",
       "title": "The Chosen: The Three Kings (FOX)"
     },
     {
@@ -247,6 +265,12 @@
       "cat": "church",
       "date": "2026-12-19",
       "title": "One Love: Saturday service 5:30 pm"
+    },
+    {
+      "date": "2026-12-19",
+      "title": "Whitmore, Moanalua + Olomana Christmas parades",
+      "cat": "church",
+      "note": "Whitmore 5 pm, Moanalua 6:30 pm; Olomana (Maunawili, Windward) lane closures from 2 pm; same day as the 5:30 service"
     },
     {
       "cat": "church",
