@@ -118,7 +118,7 @@
       "date": "2026-12-09",
       "title": "Dune: Part Three reviews drop",
       "cat": "industry",
-      "note": "Embargo lifts today; first reactions praise visuals, call story thin. Keep Found's big posts off Wednesday"
+      "note": "78% on Rotten Tomatoes from 76 reviews, the trilogy's lowest; critics praise visuals, call it chilly. Keep Found's big posts off Wednesday"
     },
     {
       "date": "2026-12-10",
@@ -143,6 +143,18 @@
       "title": "Avengers: Doomsday soundtrack out",
       "cat": "industry",
       "note": "Led by Sienna Spiro's 'The End of the World' cover, already a top TikTok sound"
+    },
+    {
+      "date": "2026-12-11",
+      "title": "Bad Day (Netflix)",
+      "cat": "release",
+      "note": "Cameron Diaz action comedy; one-day ticking-clock premise"
+    },
+    {
+      "date": "2026-12-11",
+      "title": "HOT Holiday Concert, Kawaiaha'o Church",
+      "cat": "holiday",
+      "note": "6 pm, free"
     },
     {
       "date": "2026-12-11",
@@ -204,6 +216,12 @@
       "title": "Honolulu Marathon (5 am start)"
     },
     {
+      "date": "2026-12-13",
+      "title": "O'ahu Civic Orchestra Christmas Concert",
+      "cat": "holiday",
+      "note": "4 pm, McKinley HS Auditorium, free"
+    },
+    {
       "cat": "church",
       "date": "2026-12-13",
       "title": "One Love: Sunday 8:00 & 10:30 am · 3rd Sunday of Advent"
@@ -238,6 +256,11 @@
       "title": "Avengers: Doomsday reviews (reported 6 pm ET)"
     },
     {
+      "date": "2026-12-16",
+      "title": "Avengers: Doomsday Canadian premiere (Toronto)",
+      "cat": "industry"
+    },
+    {
       "date": "2026-12-17",
       "title": "Hide and See (Netflix)",
       "cat": "release",
@@ -248,6 +271,18 @@
       "date": "2026-12-18",
       "note": "Doomsday tracking $390M–$452M, Dune $91M–$115M; loudest week of the year, one week before Found's trailer; Ray Gunn also hits Netflix",
       "title": "Dunesday: Avengers: Doomsday + Dune: Part Three"
+    },
+    {
+      "date": "2026-12-18",
+      "title": "Washington Place Christmas Open House",
+      "cat": "holiday",
+      "note": "5 pm, 320 S. Beretania St, free"
+    },
+    {
+      "date": "2026-12-19",
+      "title": "Elf in Concert (Hawaii Symphony, Blaisdell)",
+      "cat": "holiday",
+      "note": "Sat 7 pm, Sun 2 pm; Kalani Pe'a Hawaiian Christmas Show also Dec 19 at Hawaii Theatre"
     },
     {
       "cat": "holiday",
@@ -363,6 +398,12 @@
       "note": "Light display + ice rink, Hawaii Convention Center"
     },
     {
+      "date": "2027-01-03",
+      "title": "Critics Choice Awards (E! and USA)",
+      "cat": "industry",
+      "note": "7–10 pm ET (2–5 pm HST); The Odyssey leads with a record 19 nominations, Dune: Part Three 11"
+    },
+    {
       "cat": "church",
       "date": "2027-01-03",
       "title": "One Love: Sunday 8:00 & 10:30 am · Epiphany Sunday"
@@ -398,6 +439,16 @@
       "cat": "film",
       "date": "2027-01-15",
       "title": "Found: premiere"
+    },
+    {
+      "date": "2027-01-16",
+      "title": "One Love: Saturday service 5:30 pm",
+      "cat": "church"
+    },
+    {
+      "date": "2027-01-17",
+      "title": "One Love: Sunday 8:00 & 10:30 am · 2nd Sunday after Epiphany",
+      "cat": "church"
     },
     {
       "cat": "film",
