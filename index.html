@@ -93,7 +93,7 @@ main{padding:24px 0 80px}
 .chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:var(--panel);font-size:14px;min-height:36px}
 .chip[aria-pressed=true]{background:var(--moss2);border-color:var(--moss);color:var(--moss);font-weight:600}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-input[type=text],input[type=email],input[type=password],input[type=date],input[type=time],input[type=number],select,textarea{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px;font-size:16px;width:100%}
+input[type=text],input[type=url],input[type=email],input[type=password],input[type=date],input[type=time],input[type=number],select,textarea{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px;font-size:16px;width:100%}
 textarea{resize:vertical;min-height:84px}
 label.f{display:grid;gap:6px;font-size:14px;font-weight:500}
 .fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
@@ -413,7 +413,96 @@ main{overflow-x:clip}
 #aTell[hidden],#aForm [data-ause][hidden]{display:none}
 .ashare{font-size:12px;padding:0 7px;border-radius:999px;background:var(--tint);color:var(--mute)}
 .amiss{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-@media(max-width:640px){.pdates{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scroll-snap-type:x proximity}.pdate{flex:0 0 auto;scroll-snap-align:start}.agrid{grid-template-columns:1fr}.ptabs button{padding:6px 12px}}
+.postform{scroll-margin-top:84px}
+.postform.flash{animation:pflash 1.4s ease}
+@keyframes pflash{0%,40%{box-shadow:0 0 0 3px var(--mag),0 10px 24px var(--glow2)}100%{box-shadow:none}}
+.pcompose{display:grid;gap:8px}
+.pcompose textarea{min-height:52px;font-size:17px;transition:min-height .15s}
+.pcompose textarea:focus{min-height:96px}
+.pcompose .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pcompose select{width:auto;min-width:130px}
+.pnotes{columns:3 250px;column-gap:14px}
+.pnote{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;break-inside:avoid;margin:0 0 14px;padding:14px 16px;border-radius:16px;background:color-mix(in srgb,var(--c,var(--gold)) 9%,var(--panel));border:1px solid color-mix(in srgb,var(--c,var(--gold)) 28%,var(--line));box-shadow:0 3px 10px var(--glow2);transition:transform .15s ease,box-shadow .15s ease}
+.pnote:hover{transform:translateY(-2px);box-shadow:0 10px 22px var(--glow2)}
+.pnote:focus-visible{outline:2px solid var(--mag);outline-offset:2px}
+.pnote img{display:block;width:calc(100% + 32px);margin:-14px -16px 10px;aspect-ratio:4/5;object-fit:cover;border-radius:16px 16px 0 0;background:var(--tint)}
+.pnote .pl{font-size:12px;color:var(--mute);font-weight:600;letter-spacing:.02em}
+.pnote b{display:block;font-size:16px;margin:4px 0 4px;line-height:1.3}
+.pnote p{margin:0;font-size:14px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line}
+.pnote .hk{margin-top:8px;font-size:14px;font-weight:600}
+.pnote .ft{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px;font-size:12px;color:var(--mute)}
+.pnote .ft .mk-open{margin-left:auto;font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+dialog.pndlg{border:0;padding:0;border-radius:22px;width:min(1060px,96vw);max-height:92vh;background:var(--bg);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.35);overflow:hidden}
+dialog.pndlg[open]{display:flex;flex-direction:column}
+dialog.pndlg::backdrop{background:rgba(8,8,20,.5)}
+.pn-top{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--panel)}
+.pn-top .sp{flex:1}
+#pnNova{white-space:nowrap}
+.pn-body{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;padding:16px 20px 28px;overflow:auto;-webkit-overflow-scrolling:touch}
+.pn-body.mock{grid-template-columns:minmax(0,1fr) 340px}
+.pn-mock{display:none}.pn-body.mock .pn-mock{display:block}
+.pn-idea{font-size:20px!important;line-height:1.45;min-height:130px!important;border:0!important;background:transparent!important;padding:2px 0!important;resize:none}
+.pn-idea:focus{outline:none}
+.pn-plats{display:flex;gap:6px;flex-wrap:wrap}
+.pn-plats button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pn-thumbs{display:flex;gap:8px;flex-wrap:wrap}
+.pn-thumbs figure{margin:0;position:relative;width:76px;height:95px;border-radius:10px;overflow:hidden;background:var(--tint)}
+.pn-thumbs img{width:100%;height:100%;object-fit:cover}
+.pn-thumbs button{position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:13px;cursor:pointer}
+.pn-addimg{display:grid;place-items:center;width:76px;height:95px;border-radius:10px;border:1px dashed var(--line);color:var(--mute);font-size:13px;text-align:center;cursor:pointer}
+.pn-addimg input{position:absolute;width:1px;height:1px;opacity:0}
+@media(max-width:760px){dialog.pndlg{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0;margin:0}.pn-body.mock{grid-template-columns:1fr}.pn-body.mock .pn-edit{display:none}.pn-body{padding:14px 16px 40px}.pnotes{columns:1}}
+/* mockups */
+.mkwrap{display:grid;gap:10px;justify-items:center}
+.mk{width:300px;max-width:100%;border-radius:36px;border:9px solid #0e0e10;background:#000;color:#fff;overflow:hidden;position:relative;font:13px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;box-shadow:0 18px 40px rgba(0,0,0,.28)}
+.mk *{box-sizing:border-box}
+.mk.feed{background:#fff;color:#111}
+.mk-sb{display:flex;justify-content:space-between;padding:8px 18px 4px;font-size:12px;font-weight:600}
+.mk-h{display:flex;align-items:center;gap:8px;padding:8px 10px}
+.mk-av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;color:#fff;background:var(--c);flex:none;box-shadow:0 0 0 2px #fff,0 0 0 3.5px #d6249f}
+.mk-av.flat{box-shadow:none}
+.mk-h .n{font-weight:600}.mk-h .s{color:#8a8a8a;font-size:11px}.mk-h .d{margin-left:auto;letter-spacing:1px;color:#555}
+.mk-m{position:relative;overflow:hidden;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 85%,#fff) 0%,var(--c) 45%,#0c0b12 100%);display:grid;place-items:center}
+.mk-m img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mk-m.r45{aspect-ratio:4/5}.mk-m.r11{aspect-ratio:1/1}.mk-m.r169{aspect-ratio:16/9}.mk-m.r916{aspect-ratio:9/16}
+.mk-cpt{position:relative;padding:0 22px;text-align:center;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.mk-cpt b{display:block;font-size:22px;line-height:1.15;font-weight:800;letter-spacing:-.01em}
+.mk-cpt span{display:block;margin-top:10px;font-size:11px;opacity:.85}
+.mk-badge{position:absolute;left:8px;top:8px;font-size:10px;padding:2px 7px;border-radius:6px;background:rgba(0,0,0,.45);color:#fff;z-index:2}
+.mk-pg{position:absolute;right:8px;top:8px;font-size:11px;padding:2px 8px;border-radius:999px;background:rgba(0,0,0,.6);color:#fff;z-index:2}
+.mk-nav{position:absolute;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;border:0;background:rgba(255,255,255,.85);color:#111;z-index:2;cursor:pointer;font-size:15px;line-height:1}
+.mk-nav.p{left:6px}.mk-nav.n{right:6px}
+.mk-m.r916 .mk-nav{top:64px;transform:none}
+.mk-story .mk-pg{display:none}
+.mk-dots{display:flex;justify-content:center;gap:4px;padding:6px 0 0}.mk-dots i{width:6px;height:6px;border-radius:50%;background:#c8c8c8}.mk-dots i.on{background:#3897f0}
+.mk-acts{display:flex;gap:14px;align-items:center;padding:8px 12px 4px}.mk-acts .r{margin-left:auto}
+.mk svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}
+.mk-cap{padding:2px 12px;white-space:pre-line;word-break:break-word}.mk-cap .more{color:#8a8a8a}
+.mk-meta{padding:4px 12px 14px;color:#8a8a8a;font-size:11px}
+.mk-ov{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:12px;background:linear-gradient(transparent 55%,rgba(0,0,0,.55))}
+.mk-top{position:absolute;top:30px;left:0;right:0;text-align:center;font-weight:700;font-size:14px;z-index:2;text-shadow:0 1px 4px rgba(0,0,0,.4)}
+.mk-rail{position:absolute;right:8px;bottom:86px;display:grid;gap:14px;justify-items:center;font-size:11px;z-index:2}
+.mk-rail svg{width:26px;height:26px;filter:drop-shadow(0 1px 3px rgba(0,0,0,.4))}
+.mk-bot{position:relative;z-index:2;padding-right:44px;text-shadow:0 1px 3px rgba(0,0,0,.45)}
+.mk-bot .cap{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line;margin-top:3px}
+.mk-aud{margin-top:6px;font-size:12px}
+.mk-txt{position:absolute;left:12%;right:12%;top:26%;z-index:2;text-align:center;font-weight:800;font-size:17px;line-height:1.25;color:#fff}
+.mk-txt span{background:rgba(0,0,0,.78);box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:2px 6px;border-radius:4px}
+.mk-prog{position:absolute;top:10px;left:8px;right:8px;display:flex;gap:3px;z-index:3}.mk-prog i{flex:1;height:2px;background:rgba(255,255,255,.4);border-radius:2px}.mk-prog i.on{background:#fff}
+.mk-sh{position:absolute;top:18px;left:10px;right:10px;display:flex;align-items:center;gap:8px;z-index:3;font-weight:600}
+.mk-sh .mk-av{width:26px;height:26px;box-shadow:none}
+.mk-send{position:absolute;left:10px;right:10px;bottom:12px;border:1px solid rgba(255,255,255,.7);border-radius:999px;padding:8px 14px;font-size:12px;z-index:3}
+.mk-fbt{padding:0 12px 8px;white-space:pre-line;word-break:break-word}
+.mk-fbr{display:flex;justify-content:space-around;border-top:1px solid #e4e6eb;margin:6px 10px 10px;padding-top:6px;color:#65676b;font-weight:600;font-size:12px}
+.mk-x{display:grid;grid-template-columns:34px 1fr;gap:8px;padding:12px}
+.mk-x .mk-av{width:34px;height:34px;box-shadow:none}
+.mk-x .mk-m{border-radius:14px;border:1px solid #e1e8ed;margin-top:8px}
+.mk-x .acts{display:flex;justify-content:space-between;color:#536471;margin-top:8px;padding-right:20px}.mk-x .acts svg{width:18px;height:18px}
+.mk-yt .dur{position:absolute;right:6px;bottom:6px;background:rgba(0,0,0,.8);color:#fff;font-size:11px;padding:1px 4px;border-radius:4px;z-index:2}
+.mk-yt .row{display:grid;grid-template-columns:34px 1fr;gap:10px;padding:10px 12px 16px}
+.mk-yt .t{font-weight:600;font-size:14px;line-height:1.3}
+.mk-note{font-size:12px;color:var(--mute);text-align:center;max-width:300px}
+@media(max-width:640px){#pj .pdates{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scroll-snap-type:x proximity}#pj .pdate{flex:0 0 auto;scroll-snap-align:start}.agrid{grid-template-columns:1fr}.ptabs button{padding:6px 12px}}
 .pdates{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .pdate{display:grid;padding:8px 12px;border-radius:12px;background:color-mix(in srgb,var(--c) 10%,var(--panel));border:1px solid color-mix(in srgb,var(--c) 30%,var(--line));font-size:13px}
 .pdate b{font-size:14px}
@@ -500,6 +589,7 @@ body:not(.locked) #landing{display:none}
 #landing .lwait{color:var(--muted)}
 #landing[data-state=wait] .lcard{display:none}
 #landing:not([data-state=wait]) .lwait{display:none}
+#landing .lwait{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 #landing .lglobe{width:168px;height:168px;border-radius:38px;box-shadow:0 14px 36px var(--glow2);animation:lpop .8s cubic-bezier(.2,1.5,.4,1) both,lfloat 3s ease-in-out .8s infinite}
 @keyframes lpop{from{opacity:0;transform:scale(.55) rotate(-14deg)}}
 @keyframes lfloat{50%{transform:translateY(-6px) rotate(2deg)}}
@@ -635,7 +725,7 @@ dialog.set .nmrow label{flex:1}
 :root[data-skin=space] .card,:root[data-skin=space] .me-menu,:root[data-skin=space] dialog.set{backdrop-filter:blur(6px)}
 :root[data-skin=space] dialog.set,:root[data-skin=space] .me-menu,:root[data-skin=space] dialog.set .sh{background:#111830}
 :root[data-skin=space] .skin .lb{background:#111830}
-:root[data-skin=space] input[type=text],:root[data-skin=space] input[type=email],:root[data-skin=space] input[type=password],:root[data-skin=space] input[type=date],:root[data-skin=space] input[type=time],:root[data-skin=space] input[type=number],:root[data-skin=space] select,:root[data-skin=space] textarea{background:#0c1228}
+:root[data-skin=space] input[type=url],:root[data-skin=space] input[type=text],:root[data-skin=space] input[type=email],:root[data-skin=space] input[type=password],:root[data-skin=space] input[type=date],:root[data-skin=space] input[type=time],:root[data-skin=space] input[type=number],:root[data-skin=space] select,:root[data-skin=space] textarea{background:#0c1228}
 :root[data-skin=space] .ask input{background:#fff}
 #sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;display:none}
 :root[data-skin=space] #sky{display:block}
@@ -646,7 +736,7 @@ dialog.set .nmrow label{flex:1}
 <section id="landing" data-state="wait" aria-label="Sign in to Oh-See">
  <img class="lglobe" src="icon-512.png" alt="" width="168" height="168">
  <div class="lstreet" aria-hidden="true"><svg id="landSvg" viewBox="0 0 560 210" preserveAspectRatio="xMidYMax meet"></svg></div>
- <div class="brand"><div class="lbubble"><h1>Oh‑See</h1></div><div class="sub">Marketing Hub</div></div>
+ <div class="brand"><div class="lbubble"><h1>Oh‑See</h1></div></div>
  <p class="ltag">Trends, plans, posting times and Nova, all in one place.</p>
  <p class="lwait" role="status">Opening Oh‑See…</p>
  <div class="card lcard">
@@ -686,7 +776,6 @@ dialog.set .nmrow label{flex:1}
  <div class="wrap topgrid">
   <div class="brand">
    <button class="home" id="homeBtn" aria-label="Oh-See: back to home" title="Back to home"><h1>Oh‑See</h1></button>
-   <div class="sub">Marketing Hub</div>
    <div class="row" id="appRow"></div>
   </div>
   <div class="street" aria-hidden="true"><svg id="streetSvg" viewBox="0 0 560 210" preserveAspectRatio="xMidYMax meet"></svg></div>
@@ -1024,7 +1113,7 @@ function tipsToday(){const b=brief();
  return `<div class="sec"><h2>Today's tips</h2><button class="btn ghost small" data-go="tips">All tips</button></div>${b?Object.keys(PLAT).map(p=>{const t=(b.tips?.[p]||[])[0];return t?`<div class="tipc"><span class="tag">${PLAT[p]}</span><div style="margin-top:4px">${esc(t.t)}</div><div class="src">${link(t.src,t.srcName||host(t.src))}</div></div>`:''}).join(''):emptyBrief()}`}
 
 /* ---------- content calendar ---------- */
-let postEdit=null,postNewDate=null,calAdd='post';
+let postEdit=null,postNewDate=null,calAdd='post',postScroll=false;
 const CFIL=()=>[['all','Everything'],['posts','Posts only'],...todoProjects().map(p=>[p.k,p.n])];
 function calItems(){const f=view==='calendar'?calFilter:'all';const all=allDates();
  if(f==='all')return all;if(f==='posts')return all.filter(x=>x.src==='post');
@@ -1086,6 +1175,7 @@ function renderCalendar(){
  if($('#poX'))$('#poX').onclick=()=>{postEdit=null;postNewDate=null;postNewProj=null;render()};
  if($('#poNova'))$('#poNova').onclick=()=>{const idea=$('#poIdea').value.trim();if(!idea){$('#poM').textContent='Describe the post first.';return}
   askNow(`Write 3 caption options for this ${PLAB[$('#poPl').value]} ${$('#poFm').value||'post'} for ${todoProj($('#poP').value)} on ${$('#poD').value}: ${idea}${$('#poC').value?'\nMy current draft: '+$('#poC').value:''}`,'write')};
+ if(postScroll){postScroll=false;requestAnimationFrame(()=>{const pf=$('#ca .postform');if(!pf)return;pf.scrollIntoView({block:'start',behavior:'smooth'});pf.classList.remove('flash');void pf.offsetWidth;pf.classList.add('flash');$('#poIdea')?.focus({preventScroll:true})})}
  if($('#calNova'))$('#calNova').onclick=()=>askNow('Look at my content calendar for the next 14 days and find the gaps. Suggest posts to fill them for both projects, tied to current trends and my key dates, and put the best ones on my calendar.','ask');}
 
 /* ---------- to do ---------- */
@@ -1141,7 +1231,7 @@ function renderTodo(){const today=iso(new Date()),ed=todoEdit&&S.todos.find(t=>t
 
 const PCOL=TODO_COLORS;
 /* ---------- projects: one workspace per project ---------- */
-let projSel=ls.get('projSel','film'),projEdit=false,projNew=false,postNewProj=null,projTab=ls.get('projTab','overview'),assetEdit=null,assetAdd=null,assetQ='',assetNote=null;
+let projSel=ls.get('projSel','film'),projEdit=false,projNew=false,postNewProj=null,projTab=ls.get('projTab','overview'),assetEdit=null,assetAdd=null,assetQ='',assetNote=null,pnFilter='all';
 const pkey=p=>p.kind||p.id;
 const projDoc=k=>S.projects.find(p=>pkey(p)===k);
 const ideaKey=k=>k==='personal'?'other':k;
@@ -1256,6 +1346,134 @@ function bindAssets(k){const v=$('#pj');
    try{if(cur){await S.db.doc('assets/'+id).update(cleanAsset({...d,project:proj},k));assetEdit=null}
     else{const pth=await addAsset({...d,project:proj},k);if(!pth){alertMsg('That one is already on your list.');return}assetAdd=null}
     render()}catch(err){alertMsg('Could not save: '+(err.message||err))}}}}
+/* ---------- post ideas as notes, with optional mockups ---------- */
+const PFMT=['Reel','Carousel','Post','Story','Short','Video','Live'];
+const projPosts=k=>S.posts.filter(p=>p.project===k);
+const pnBucket='oh-media',mediaUrl={};
+async function mediaSigned(paths){paths=(paths||[]).filter(x=>x&&(!mediaUrl[x]||mediaUrl[x].exp<Date.now()));
+ if(!paths.length||!sb)return;try{const {data}=await sb.storage.from(pnBucket).createSignedUrls(paths,3600);(data||[]).forEach(r=>{if(r.signedUrl)mediaUrl[r.path]={url:r.signedUrl,exp:Date.now()+3300e3}})}catch(e){}}
+const mUrl=p=>mediaUrl[p]?.url||'';
+async function fillMedia(root){const els=[...(root||document).querySelectorAll('img[data-mpath]')];if(!els.length)return;await mediaSigned(els.map(e=>e.dataset.mpath));els.forEach(e=>{const u=mUrl(e.dataset.mpath);if(u&&e.src!==u)e.src=u})}
+async function shrinkImg(file){const url=URL.createObjectURL(file);try{const img=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=url});
+  const max=1440,sc=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight));const c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*sc);c.height=Math.round(img.naturalHeight*sc);
+  c.getContext('2d').drawImage(img,0,0,c.width,c.height);return await new Promise(ok=>c.toBlob(ok,'image/jpeg',.84))}finally{URL.revokeObjectURL(url)}}
+const handleFor=(k,pl)=>{const a=S.accounts.find(x=>x.project===k&&x.platform===pl)||S.accounts.find(x=>x.project===k);const h=(a&&a.handle)||((projDoc(k)?.handles||'').match(/@[\w.]+/)||[''])[0];
+ return String(h||('@'+(todoProj(k)||'you').toLowerCase().replace(/[^a-z0-9]+/g,''))).replace(/^@?/,'@')};
+const initials=n=>String(n||'?').split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+const IC={heart:'<path d="M12 20.5s-7.6-4.6-9.6-9.1C1 8 3 4.5 6.6 4.5c2.1 0 3.5 1.2 5.4 3.3 1.9-2.1 3.3-3.3 5.4-3.3 3.6 0 5.6 3.5 4.2 6.9-2 4.5-9.6 9.1-9.6 9.1z"/>',
+ cmt:'<path d="M20.5 11.6a8.4 8.4 0 0 1-12.4 7.4L3.5 20.5l1.4-4.3A8.4 8.4 0 1 1 20.5 11.6z"/>',send:'<path d="M21.5 3.5 10.6 13.4M21.5 3.5l-6.8 17-4.1-7.1-7.1-4.1z"/>',
+ save:'<path d="M6 3.5h12v17l-6-4.3-6 4.3z"/>',share:'<path d="M14 5.5l7 6.5-7 6.5v-4c-6 0-9 1.6-11 5 .8-6 4-10 11-10.5z"/>',rt:'<path d="M7 7h10v6M17 17H7v-6M4 10l3-3 3 3M20 14l-3 3-3-3"/>'};
+const ic=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
+function mkType(p){const f=String(p.format||'').toLowerCase(),pl=p.platform;
+ if(f.includes('story'))return 'story';if(pl==='tiktok'||/reel|short|live/.test(f))return 'vert';if(pl==='x')return 'x';if(pl==='youtube')return 'yt';if(pl==='facebook')return 'fb';return 'ig'}
+function mockHTML(p,k,i){const t=mkType(p),c=projColor(k),h=handleFor(k,p.platform),nm=todoProj(k)||'You',av=`<span class="mk-av" style="--c:${esc(c)}">${esc(initials(nm))}</span>`;
+ const imgs=(p.media||[]).filter(Boolean),n=imgs.length,ix=Math.min(i||0,Math.max(0,n-1));
+ const line1=String(p.idea||'').split('\n')[0];const hook=p.hook||'';const cap=p.caption||p.idea||'';
+ const concept=`<div class="mk-cpt"><b>${esc((hook||line1||'Your post').slice(0,80))}</b>${p.visual?`<span>${esc(String(p.visual).split('\n')[0].slice(0,110))}</span>`:''}</div>`;
+ const media=(r,overlayHook)=>`<div class="mk-m ${r}">${n?`<img src="${esc(mUrl(imgs[ix]))}" data-mpath="${esc(imgs[ix])}" alt="">`:concept}${n?'':'<span class="mk-badge">Mock visual</span>'}
+  ${n>1?`<span class="mk-pg">${ix+1}/${n}</span>${ix>0?'<button type="button" class="mk-nav p" data-mki="-1" aria-label="Previous">‹</button>':''}${ix<n-1?'<button type="button" class="mk-nav n" data-mki="1" aria-label="Next">›</button>':''}`:''}
+  ${n&&overlayHook&&hook?`<div class="mk-txt"><span>${esc(hook)}</span></div>`:''}`;
+ const cut=(s,m)=>{s=String(s);return s.length>m?esc(s.slice(0,m).replace(/\s+\S*$/,''))+'<span class="more">… more</span>':esc(s)};
+ const sb9=`<div class="mk-sb"><span>9:41</span><span>●●● ▮</span></div>`;
+ if(t==='vert'){const top=p.platform==='tiktok'?'Following · <u>For You</u>':p.platform==='youtube'?'Shorts':'Reels';
+  return `<div class="mk" style="--c:${esc(c)}">${media('r916',true)}<div class="mk-top">${top}</div>${/live/i.test(p.format||'')?'<span class="mk-badge" style="left:auto;right:8px;top:56px;background:#e1306c">LIVE</span>':''}<div class="mk-rail">${av}<span>${ic('heart')}<br>2.4K</span><span>${ic('cmt')}<br>186</span><span>${ic('share')}<br>Share</span></div><div class="mk-ov"><div class="mk-bot"><b>${esc(h)}</b><div class="cap">${esc(String(cap).replace(/\s*\n+\s*/g,' '))}</div><div class="mk-aud">♫ Original audio · ${esc(h)}</div></div></div></div></div>`}
+ if(t==='story')return `<div class="mk mk-story" style="--c:${esc(c)}">${media('r916',true)}<div class="mk-prog">${(n>1?imgs:[0]).map((_,j)=>`<i class="${j<=ix?'on':''}"></i>`).join('')}</div><div class="mk-sh">${av}<span>${esc(h.replace(/^@/,''))}</span><span style="opacity:.7;font-weight:400">now</span></div><div class="mk-send">Send message</div></div></div>`;
+ if(t==='fb')return `<div class="mk feed" style="--c:${esc(c)}">${sb9}<div class="mk-h">${av.replace('class="mk-av"','class="mk-av flat"')}<div><div class="n">${esc(nm)}</div><div class="s">Just now · 🌐</div></div><span class="d">•••</span></div><div class="mk-fbt">${cut(cap,180)}</div>${media('r45',false)}</div><div class="mk-fbr"><span>👍 Like</span><span>💬 Comment</span><span>↗ Share</span></div></div>`;
+ if(t==='x')return `<div class="mk feed" style="--c:${esc(c)}">${sb9}<div class="mk-x">${av}<div><div><b>${esc(nm)}</b> <span style="color:#536471">${esc(h)} · now</span></div><div style="white-space:pre-line;margin-top:2px">${cut(p.caption||[hook,p.idea].filter(Boolean).join('\n\n'),280)}</div>${n||hook?media('r169',false)+'</div>':''}<div class="acts">${ic('cmt')}${ic('rt')}${ic('heart')}${ic('share')}</div></div></div></div>`;
+ if(t==='yt')return `<div class="mk feed mk-yt" style="--c:${esc(c)}">${sb9}${media('r169',false)}<span class="dur">8:24</span></div><div class="row">${av}<div><div class="t">${esc((hook||line1||'Video title').slice(0,100))}</div><div class="s" style="color:#606060;font-size:11px;margin-top:3px">${esc(nm)} · 0 views · just now</div></div></div></div>`;
+ return `<div class="mk feed" style="--c:${esc(c)}">${sb9}<div class="mk-h">${av}<div><div class="n">${esc(h.replace(/^@/,''))}</div></div><span class="d">•••</span></div>${media('r45',false)}</div>${n>1?`<div class="mk-dots">${imgs.map((_,j)=>`<i class="${j===ix?'on':''}"></i>`).join('')}</div>`:''}<div class="mk-acts">${ic('heart')}${ic('cmt')}${ic('send')}<span class="r">${ic('save')}</span></div><div class="mk-cap"><b>${esc(h.replace(/^@/,''))}</b> ${cut(cap,125)}</div><div class="mk-meta">Just now</div></div>`}
+function pnCard(p,k){const l=String(p.idea||'').split('\n'),ttl=l[0]||p.hook||'Untitled post',rest=l.slice(1).join('\n').trim()||(l[0]?'':'');
+ const when=p.date?fmtD(p.date,{weekday:'short',month:'short',day:'numeric'})+(p.time?' '+fmtTime(p.time):''):'Not scheduled';
+ return `<div role="listitem" style="break-inside:avoid"><button class="pnote" data-pnote="${esc(p.id)}" style="--c:${esc(postColor(p))}">${(p.media||[])[0]?`<img data-mpath="${esc(p.media[0])}" alt="">`:''}<span class="pl">${esc(PLAB[p.platform]||p.platform||'')}${p.format?' · '+esc(p.format):''}${(p.media||[]).length>1?' · '+p.media.length+' photos':''}</span><b>${esc(ttl)}</b>${rest?`<p>${esc(rest)}</p>`:''}${p.hook&&p.hook!==ttl?`<div class="hk">“${esc(p.hook)}”</div>`:''}
+  <span class="ft"><span class="pstat ${esc(p.status||'idea')}">${esc(postStatus(p.status))}</span><span>${esc(when)}</span><span class="mk-open" data-pmock="${esc(p.id)}">Mock up</span></span></button></div>`}
+function postsTab(k,name){const all=projPosts(k);
+ const grp={idea:all.filter(p=>!p.date&&p.status!=='posted'),sched:all.filter(p=>p.date&&p.status!=='posted'),posted:all.filter(p=>p.status==='posted')};
+ grp.idea.sort((a,b)=>(b.created||0)-(a.created||0));grp.sched.sort((a,b)=>(a.date+(a.time||''))<(b.date+(b.time||''))?-1:1);grp.posted.sort((a,b)=>(b.date||'')<(a.date||'')?-1:1);
+ const F=[['all','All',all.length-grp.posted.length],['idea','Ideas',grp.idea.length],['sched','Scheduled',grp.sched.length],['posted','Posted',grp.posted.length]];
+ const xs=pnFilter==='all'?[...grp.idea,...grp.sched]:grp[pnFilter]||[];
+ return `<div class="stack">
+  <div class="card"><div class="sec"><h2>Post ideas</h2><span class="tag">${all.length-grp.posted.length} open</span></div>
+   ${S.db?`<form class="pcompose" id="pnQuick"><textarea id="pnQT" placeholder="Jot a post idea for ${esc(name)}… (first line becomes the title)" aria-label="New post idea"></textarea>
+    <div class="row"><select id="pnQP" aria-label="App">${Object.entries(PLAB).map(([v,l])=>`<option value="${v}">${esc(l)}</option>`).join('')}</select><select id="pnQF" aria-label="Format">${PFMT.map(f=>`<option>${f}</option>`).join('')}</select><button class="btn pri" type="submit">Save idea</button><button class="btn ghost" type="button" id="pnFull">Open full note</button></div></form>`:''}
+   <div class="cfil" role="group" aria-label="Show" style="margin-top:12px">${F.map(([v,l,c])=>`<button class="chip" data-pnf="${v}" aria-pressed="${pnFilter===v}">${l} <span class="tiny muted">${c}</span></button>`).join('')}</div></div>
+  ${xs.length?`<div class="pnotes" role="list">${xs.map(p=>pnCard(p,k)).join('')}</div>`:`<div class="card"><div class="empty">${pnFilter==='posted'?'Nothing marked posted yet.':pnFilter==='sched'?'No scheduled posts. Give a note a date and it lands on your calendar.':`No post ideas for ${esc(name)} yet. Jot one above. Mockups are there when you want them.`}</div></div>`}
+ </div>`}
+/* the note editor (a dialog over the page) */
+let PN=null;
+function pnDialog(){let d=$('#pnDlg');if(!d){d=document.createElement('dialog');d.id='pnDlg';d.className='pndlg';d.setAttribute('aria-label','Post note');document.body.appendChild(d);
+  d.addEventListener('close',()=>{pnFlush();PN=null;render()});d.addEventListener('click',e=>{if(e.target===d)d.close()})}return d}
+function openNote(id,k,mock){const p=id&&id!=='new'?S.posts.find(x=>x.id===id):null;
+ PN={id:p?.id||null,k:p?.project||k,mock:!!mock,ix:0,undo:null,dirty:false,t:null,
+  d:p?{idea:p.idea||'',hook:p.hook||'',visual:p.visual||'',caption:p.caption||'',platform:p.platform||'instagram',format:p.format||'',date:p.date||'',time:p.time||'',status:p.status||'idea',media:[...(p.media||[])]}
+   :{idea:'',hook:'',visual:'',caption:'',platform:'instagram',format:'Reel',date:'',time:'',status:'idea',media:[]}};
+ const d=pnDialog();pnPaint();if(!d.open)d.showModal();if(!p&&!mock)setTimeout(()=>$('#pnIdea')?.focus(),40);mediaSigned(PN.d.media).then(()=>{pnMock();fillMedia(d)})}
+function pnPaint(){const d=pnDialog(),x=PN.d,k=PN.k,ps=todoProjects();
+ d.innerHTML=`<div class="pn-top"><button type="button" class="btn ghost small" id="pnDone">‹ Done</button><span class="tiny muted" id="pnSaved" role="status">${PN.id?'Saved':''}</span><span class="sp"></span>
+  <button type="button" class="btn ${PN.mock?'pri':''} small" id="pnMk" aria-pressed="${PN.mock}">${PN.mock?'‹ Note':'Mock up'}</button>${novaLive?'<button type="button" class="btn mag small" id="pnNova">✦ Fill in</button>':''}</div>
+ <div class="pn-body ${PN.mock?'mock':''}"><div class="pn-edit stack" style="gap:14px">
+  <textarea id="pnIdea" class="pn-idea" placeholder="Post idea…&#10;e.g. Clue 2: supporting actor clip that ends on the evidence bag" aria-label="Post idea">${esc(x.idea)}</textarea>
+  <div class="pn-plats" role="group" aria-label="App">${Object.entries(PLAB).map(([v,l])=>`<button type="button" class="chip" data-pnpl="${v}" aria-pressed="${x.platform===v}">${esc(l)}</button>`).join('')}</div>
+  <div class="fgrid"><label class="f">Format<input type="text" id="pnFm" list="pnFmL" value="${esc(x.format)}" placeholder="Reel"><datalist id="pnFmL">${PFMT.map(f=>`<option value="${f}">`).join('')}</datalist></label>
+   <label class="f">Project<select id="pnP">${ps.map(q=>`<option value="${esc(q.k)}" ${q.k===k?'selected':''}>${esc(q.n)}</option>`).join('')}</select></label>
+   <label class="f">Status<select id="pnS">${POST_ST.map(([v,l])=>`<option value="${v}" ${v===x.status?'selected':''}>${l}</option>`).join('')}</select></label></div>
+  <label class="f">On-screen text or headline<input type="text" id="pnH" maxlength="140" value="${esc(x.hook)}" placeholder="The words on the video or graphic, e.g. Something was found."></label>
+  <label class="f">What we see<textarea id="pnV" maxlength="1200" placeholder="Shots, slides or the design, e.g. Close-up of the evidence bag, then the actor turns to camera.">${esc(x.visual)}</textarea></label>
+  <label class="f">Caption<textarea id="pnC" maxlength="2200" placeholder="Optional. Draft it here or let Nova write it.">${esc(x.caption)}</textarea></label>
+  <div class="fgrid"><label class="f">Post date (optional)<input type="date" id="pnD" value="${esc(x.date)}"></label><label class="f">Time<input type="time" id="pnT" value="${esc(x.time)}"></label></div>
+  <div><div class="small" style="margin-bottom:6px">Photos for the mockup <span class="tiny muted">(optional; a still works as a video cover)</span></div>
+   <div class="pn-thumbs" id="pnThumbs">${x.media.map((m,j)=>`<figure><img data-mpath="${esc(m)}" src="${esc(mUrl(m))}" alt="Photo ${j+1}"><button type="button" data-pnrm="${j}" aria-label="Remove photo ${j+1}">✕</button></figure>`).join('')}
+   ${S.db&&x.media.length<10?`<label class="pn-addimg"><span>+ Add<br>photos</span><input type="file" id="pnFile" accept="image/*" multiple></label>`:''}</div></div>
+  <div id="pnMsg" class="small" role="status">${PN.undo?'Nova filled it in. <button type="button" class="btn ghost small" id="pnUndo">Undo</button>':''}</div>
+  <div class="chips" id="pnFoot">${PN.id?'<button type="button" class="btn ghost small" id="pnDel">Delete this post</button>':''}</div>
+ </div><div class="pn-mock" id="pnMock" aria-label="Mockup preview"></div></div>`;
+ pnMock();pnBind()}
+function pnMock(){const box=$('#pnMock');if(!box||!PN)return;if(!PN.mock){box.innerHTML='';return}
+ box.innerHTML=`<div class="mkwrap">${mockHTML(PN.d,PN.k,PN.ix)}<div class="mk-note">${esc(PLAB[PN.d.platform]||'')}${PN.d.format?' '+esc(PN.d.format):''} preview. ${PN.d.media.length?'':'Add photos to see your real visual. '}Likes and views are placeholders.</div></div>`;
+ box.querySelectorAll('[data-mki]').forEach(b=>b.onclick=()=>{PN.ix=Math.max(0,Math.min(PN.d.media.length-1,PN.ix+ +b.dataset.mki));pnMock()});
+ fillMedia(box)}
+function pnRead(){const v=id=>$('#'+id)?.value??'';Object.assign(PN.d,{idea:v('pnIdea'),hook:v('pnH').trim(),visual:v('pnV'),caption:v('pnC'),format:v('pnFm').trim(),date:v('pnD'),time:v('pnT'),status:v('pnS')||'idea'});const np=v('pnP');if(np)PN.k=np}
+function pnTouch(){if(!PN)return;pnRead();PN.dirty=true;const sv=$('#pnSaved');if(sv)sv.textContent='Editing…';clearTimeout(PN.t);PN.t=setTimeout(pnFlush,700);clearTimeout(PN.mt);PN.mt=setTimeout(pnMock,200)}
+async function pnFlush(){if(!PN||!PN.dirty||!S.db)return;clearTimeout(PN.t);PN.dirty=false;const x=PN.d;
+ if(!PN.id&&!x.idea.trim()&&!x.media.length&&!x.hook)return;
+ const data={project:projKind(PN.k),platform:x.platform,format:x.format.slice(0,40),idea:x.idea.trim().slice(0,2000),hook:x.hook.slice(0,140),visual:x.visual.trim().slice(0,1200),caption:x.caption.trim().slice(0,2200),date:/^\d{4}-\d{2}-\d{2}$/.test(x.date)?x.date:'',time:x.date?x.time:'',status:POST_ST.some(s=>s[0]===x.status)?x.status:'idea',media:x.media.slice(0,10)};
+ try{if(PN.id)await S.db.doc('posts/'+PN.id).update(data);else{const id=uid();PN.id=id;await S.db.doc('posts/'+id).set({...data,created:Date.now()});const del=$('#pnDel');if(!del)$('#pnDone')&&pnPaintTop()}
+  const sv=$('#pnSaved');if(sv)sv.textContent=data.date?'Saved · on your calendar':'Saved'}
+ catch(e){const sv=$('#pnSaved');if(sv)sv.textContent='Saved on this device; will sync';}}
+function pnPaintTop(){const ft=$('#pnFoot');if(ft&&!$('#pnDel')){ft.insertAdjacentHTML('beforeend','<button type="button" class="btn ghost small" id="pnDel">Delete this post</button>');$('#pnDel').onclick=pnDelete}}
+async function pnDelete(){if(!PN?.id||!confirm('Delete this post idea?'))return;const id=PN.id,media=PN.d.media.slice();PN.dirty=false;
+ await S.db.doc('posts/'+id).delete().catch(()=>{});if(media.length&&sb)sb.storage.from(pnBucket).remove(media).catch(()=>{});PN.id=null;pnDialog().close()}
+function pnBind(){const d=pnDialog();
+ $('#pnDone').onclick=()=>d.close();
+ $('#pnMk').onclick=()=>{pnRead();PN.mock=!PN.mock;pnPaint()};
+ if($('#pnDel'))$('#pnDel').onclick=pnDelete;
+ ['pnIdea','pnH','pnV','pnC','pnFm','pnD','pnT'].forEach(id=>{const e=$('#'+id);if(e)e.oninput=pnTouch});
+ ['pnS','pnP','pnD','pnT'].forEach(id=>{const e=$('#'+id);if(e)e.onchange=pnTouch});
+ d.querySelectorAll('[data-pnpl]').forEach(b=>b.onclick=()=>{PN.d.platform=b.dataset.pnpl;d.querySelectorAll('[data-pnpl]').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));pnTouch()});
+ d.querySelectorAll('[data-pnrm]').forEach(b=>b.onclick=()=>{pnRead();const j=+b.dataset.pnrm;const [m]=PN.d.media.splice(j,1);if(m&&sb)sb.storage.from(pnBucket).remove([m]).catch(()=>{});PN.ix=0;PN.dirty=true;pnFlush();pnPaint()});
+ const fi=$('#pnFile');if(fi)fi.onchange=async()=>{const files=[...fi.files].slice(0,10-PN.d.media.length);if(!files.length)return;pnRead();const msg=$('#pnMsg');msg.textContent='Uploading '+files.length+' photo'+(files.length>1?'s':'')+'…';
+  try{if(!PN.id){PN.dirty=true;if(!PN.d.idea.trim())PN.d.idea='';const id=uid();PN.id=id;await S.db.doc('posts/'+id).set({project:projKind(PN.k),platform:PN.d.platform,format:PN.d.format,idea:PN.d.idea.trim(),hook:PN.d.hook,visual:PN.d.visual,caption:PN.d.caption,date:PN.d.date,time:PN.d.date?PN.d.time:'',status:PN.d.status,media:[],created:Date.now()})}
+   for(const f of files){const blob=await shrinkImg(f);const path=`${session.user.id}/${PN.id}/${uid()}.jpg`;const {error}=await sb.storage.from(pnBucket).upload(path,blob,{contentType:'image/jpeg',upsert:false});if(error)throw new Error(error.message);PN.d.media.push(path)}
+   PN.dirty=true;await pnFlush();await mediaSigned(PN.d.media);if(!PN.mock&&matchMedia('(min-width:761px)').matches)PN.mock=true;pnPaint()}
+  catch(e){msg.textContent='Couldn\'t upload: '+(e.message||e)}};
+ if($('#pnUndo'))$('#pnUndo').onclick=()=>{Object.assign(PN.d,PN.undo);PN.undo=null;PN.dirty=true;pnFlush();pnPaint()};
+ const nb=$('#pnNova');if(nb)nb.onclick=async()=>{pnRead();const x=PN.d;if(!x.idea.trim()&&!x.hook){$('#pnMsg').textContent='Jot the idea first, even one line.';return}
+  nb.disabled=true;nb.textContent='Writing…';const k=PN.k,pd=projDoc(k);
+  try{const res=await novaStream({search:false,max_tokens:1800,system:`You turn a Marketing Director's rough social post idea into a post that's ready to make. Project: ${todoProj(k)||'Personal'}${pd?.about?' ('+pd.about+')':''}. Handles: ${pd?.handles||handleFor(k,x.platform)}. Today is ${TODAY}.${assetContext(k)}
+Return ONLY a JSON code block: {"platform":"instagram|tiktok|facebook|x|youtube","format":"Reel|Carousel|Post|Story|Short|Video","hook":"on-screen text or headline, 8 words max","visual":"what we see, 2-5 short lines (shots, slides or layout), naming my assets and the app to make it in","caption":"a ready-to-post caption with line breaks, a clear call to action and 3-6 relevant hashtags"}.
+Keep the idea's intent and anything I've already written. Respect assets marked Internal only or Check first.`,messages:[{role:'user',content:JSON.stringify({idea:x.idea,platform:x.platform,format:x.format,hook:x.hook,visual:x.visual,caption:x.caption})}]});
+   const j=jsonFrom(res.text)||{};const before={hook:x.hook,visual:x.visual,caption:x.caption,platform:x.platform,format:x.format};const empty=!x.hook||!x.visual.trim()||!x.caption.trim();
+   for(const f of ['hook','visual','caption'])if(j[f]&&(!empty||!String(x[f]).trim()))x[f]=String(j[f]).trim();
+   if(!x.format&&j.format)x.format=j.format;if(PLAB[j.platform]&&!x.caption&&!before.caption)x.platform=j.platform;
+   PN.undo=before;PN.dirty=true;PN.mock=true;await pnFlush();pnPaint()}
+  catch(e){nb.disabled=false;nb.textContent='✦ Fill in';$('#pnMsg').textContent='Nova couldn\'t do that: '+(e.message||e)}};
+ fillMedia(d)}
+function bindPosts(k){const v=$('#pj');
+ v.querySelectorAll('[data-pnf]').forEach(b=>b.onclick=()=>{pnFilter=b.dataset.pnf;render()});
+ const q=$('#pnQuick');if(q){q.onsubmit=async e=>{e.preventDefault();const tx=$('#pnQT').value.trim();if(!tx)return;
+   try{const id=uid();await S.db.doc('posts/'+id).set({project:projKind(k),platform:$('#pnQP').value,format:$('#pnQF').value,idea:tx.slice(0,2000),hook:'',visual:'',caption:'',date:'',time:'',status:'idea',media:[],created:Date.now()});pnFilter=pnFilter==='posted'||pnFilter==='sched'?'all':pnFilter;alertMsg('Idea saved')}catch(err){alertMsg(err.message)}};
+  $('#pnQT').onkeydown=e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey))q.requestSubmit()};
+  $('#pnFull').onclick=()=>{const tx=$('#pnQT').value;openNote('new',k);if(tx){$('#pnIdea').value=tx;PN.d.platform=$('#pnQP')?.value||'instagram';pnTouch()}}}
+ fillMedia(v)}
 function projPage(k,d){const s=projStats(k),name=todoProj(k)||'Personal',t=iso(new Date());
  if(projEdit&&d)return projForm(d);
  const stc=s.month.reduce((o,p)=>{o[p.status||'idea']=(o[p.status||'idea']||0)+1;return o},{});
@@ -1264,15 +1482,15 @@ function projPage(k,d){const s=projStats(k),name=todoProj(k)||'Personal',t=iso(n
   <div class="chips" style="margin-top:12px"><button class="btn mag" id="pjNova">Ask Nova about ${esc(name)}</button><button class="btn" id="pjPost">+ Plan a post</button>${d?`<button class="btn" id="pjPlan">+ New plan</button>`:''}</div>
   ${s.dates.length?`<div class="pdates">${s.dates.map(x=>`<span class="pdate"><b>${esc(dTitle(x.title,name))}</b><span>${esc(fmtD(x.date,{month:'short',day:'numeric'}))} · ${esc(inDays(x.date))}</span></span>`).join('')}</div>`:''}
   ${S.db?`<details style="margin-top:10px"><summary class="small">Add a key date</summary><form id="pjDate" class="quick" style="flex-wrap:wrap"><input type="date" id="pjDD" required style="flex:0 1 170px"><input type="text" id="pjDT" required placeholder="e.g. Cast interview airs"><button class="btn" type="submit">Add</button></form></details>`:''}
-  <div class="ptabs" role="tablist" aria-label="${esc(name)} sections">${[['overview','Overview',''],['assets','Assets',s.assets.length]].map(([v,l,n])=>`<button role="tab" data-ptab="${v}" aria-selected="${projTab===v}">${l}${n!==''?`<span class="n">${n}</span>`:''}</button>`).join('')}</div></div>
- ${projTab==='assets'?assetsTab(k,name):`<div class="grid2">
+  <div class="ptabs" role="tablist" aria-label="${esc(name)} sections">${[['overview','Overview',''],['posts','Posts',projPosts(k).filter(p=>p.status!=='posted').length],['assets','Assets',s.assets.length]].map(([v,l,n])=>`<button role="tab" data-ptab="${v}" aria-selected="${projTab===v}">${l}${n!==''?`<span class="n">${n}</span>`:''}</button>`).join('')}</div></div>
+ ${projTab==='assets'?assetsTab(k,name):projTab==='posts'?postsTab(k,name):`<div class="grid2">
   <div class="stack">
    <div class="card"><div class="sec"><h2>To do</h2><span class="tag">${s.todos.length} open${s.late?' · '+s.late+' late':''}</span></div>
     ${s.todos.length?`<ul class="focus-list">${s.todos.slice(0,12).map(x=>{const late=todoLate(x,t);return `<li style="--c:${esc(x.color||todoDefColor(k))}"><input type="checkbox" data-tdone="${esc(x.id)}" aria-label="Done: ${esc(x.text)}"><div><div>${esc(x.text)}</div><div class="meta">${x.due?`<span class="${late?'late':''}">${late?'Overdue · ':''}${esc(todoWhen(x,t))}</span>`:'No due date'}${x.planId?' · from a plan':''}</div></div><span></span></li>`}).join('')}</ul>${s.todos.length>12?`<p class="small"><a href="#todo">See all ${s.todos.length}</a></p>`:''}`:`<div class="empty">Nothing open for ${esc(name)}.</div>`}
     ${S.db?`<form class="quick" id="pjTodo"><input type="text" id="pjTT" placeholder="Add a to-do…" aria-label="Add a to-do for ${esc(name)}"><input type="date" id="pjTD" aria-label="Due date" style="flex:0 1 160px"><button class="btn" type="submit">Add</button></form>`:''}</div>
-   <div class="card"><div class="sec"><h2>Content</h2><button class="btn ghost small" data-go="calendar">Calendar</button></div>
+   <div class="card"><div class="sec"><h2>Content</h2><div class="chips" style="gap:6px"><button class="btn ghost small" data-ptab="posts">Post ideas</button><button class="btn ghost small" data-go="calendar">Calendar</button></div></div>
     <div class="chips" style="margin:0 0 10px">${POST_ST.map(([v,l])=>`<span class="pstat ${v}">${l}: ${stc[v]||0}</span>`).join('')}<span class="tiny muted" style="align-self:center">next 30 days</span></div>
-    ${s.posts.length?`<div class="agenda">${s.posts.map(p=>`<div class="it"><i style="background:${esc(postColor(p))}"></i><span><b>${esc(fmtD(p.date,{weekday:'short',month:'short',day:'numeric'}))}${p.time?' '+esc(fmtTime(p.time)):''}</b> · ${esc(PSH[p.platform]||p.platform)}${p.format?' '+esc(p.format):''}: ${esc(p.idea)}</span><span class="pstat ${esc(p.status||'idea')}">${esc(postStatus(p.status))}</span><button class="btn ghost small" data-postedit="${esc(p.id)}" style="min-height:30px;padding:2px 8px">Edit</button></div>`).join('')}</div>`:`<div class="empty">No posts planned for the next two weeks.${novaLive?' <button class="btn small" id="pjFill">Ask Nova for posts</button>':''}</div>`}</div>
+    ${s.posts.length?`<div class="agenda">${s.posts.map(p=>`<div class="it"><i style="background:${esc(postColor(p))}"></i><span><b>${esc(fmtD(p.date,{weekday:'short',month:'short',day:'numeric'}))}${p.time?' '+esc(fmtTime(p.time)):''}</b> · ${esc(PSH[p.platform]||p.platform)}${p.format?' '+esc(p.format):''}: ${esc(p.idea)}</span><span class="pstat ${esc(p.status||'idea')}">${esc(postStatus(p.status))}</span><button class="btn ghost small" data-pnote="${esc(p.id)}" style="min-height:30px;padding:2px 8px">Open</button></div>`).join('')}</div>`:`<div class="empty">No posts planned for the next two weeks.${novaLive?' <button class="btn small" id="pjFill">Ask Nova for posts</button>':''}</div>`}</div>
   </div>
   <div class="stack">
    <div class="card"><div class="sec"><h2>Plans</h2>${S.plans.length?`<button class="btn ghost small" data-go="plans">All plans</button>`:''}</div>
@@ -1302,10 +1520,11 @@ function bindProjects(k,d){const v=$('#pj');
    await S.db.doc('projects/'+doc.id).delete();projSel='personal';ls.set('projSel',projSel);projEdit=false;render()};
   return}
  v.querySelectorAll('[data-ptab]').forEach(b=>b.onclick=()=>{projTab=b.dataset.ptab;ls.set('projTab',projTab);assetAdd=null;assetEdit=null;assetNote=null;render();if(b.closest('.grid2'))$('#pj .ptabs')?.scrollIntoView({block:'start',behavior:'smooth'})});
- if(projTab==='assets')bindAssets(k);
+ if(projTab==='assets')bindAssets(k);if(projTab==='posts')bindPosts(k);
+ v.querySelectorAll('[data-pnote]').forEach(b=>b.onclick=e=>{const m=e.target.closest('[data-pmock]');openNote(b.dataset.pnote,k,!!m)});
  if($('#pjEdit'))$('#pjEdit').onclick=()=>{projEdit=true;render()};
  $('#pjNova').onclick=()=>{novaFocus=k;ls.set('novaFocus',k);openNova(true)};
- $('#pjPost').onclick=e=>{e.stopPropagation();postEdit='new';postNewDate=iso(new Date());postNewProj=k;go('calendar');setTimeout(()=>$('#poIdea')?.focus(),150)};
+ $('#pjPost').onclick=e=>{e.stopPropagation();if(!S.db){alertMsg('Sign in at the top of Oh-See to save posts.');return}if(projTab!=='posts'){projTab='posts';ls.set('projTab',projTab);render()}openNote('new',k)};
  const np=()=>{W={step:1,type:'',project:d?.id||'',f:{platforms:['instagram','tiktok','facebook','x']},q:[],a:{}};go('plans')};
  if($('#pjPlan'))$('#pjPlan').onclick=np;if($('#pjPlan2'))$('#pjPlan2').onclick=np;
  if($('#pjFill'))$('#pjFill').onclick=()=>{novaFocus=k;ls.set('novaFocus',k);askNow(`Suggest posts for ${todoProj(k)} for the next 14 days, tied to current trends and its key dates, and put the best ones on my calendar.`,'ask')};
@@ -1654,13 +1873,14 @@ function recallContext(curId,q){const others=S.chats.filter(c=>c.id!==curId&&c.m
   out+=`\n\n## Earlier chat that looks related: "${String(c.title||'').slice(0,80)}" (${when(c.updated)})\n${t}`}
  return out.slice(0,16000)}
 function todoContext(){const o=S.todos.filter(t=>!t.done).sort((a,b)=>((a.due||'9999')+(a.time||''))<((b.due||'9999')+(b.time||''))?-1:1).slice(0,30);return o.length?'\n\n## My open to-do list\n'+o.map(t=>`- [${todoProj(t.project)||'Other'}] ${t.text}${t.due?' (due '+t.due+(t.time?' '+fmtTime(t.time):'')+')':''}`).join('\n'):''}
+function ideaPostContext(){const o=S.posts.filter(p=>!p.date&&p.status!=='posted').sort((a,b)=>(b.created||0)-(a.created||0)).slice(0,15);return o.length?'\n\n## Post ideas I have not scheduled yet\n'+o.map(p=>`- [${p.project}] ${PLAB[p.platform]||p.platform}${p.format?' '+p.format:''}: ${String(p.idea||p.hook).replace(/\s+/g,' ').slice(0,160)}`).join('\n'):''}
 function postContext(){const lim=iso(new Date(Date.now()+30*864e5)),t=iso(new Date());const o=S.posts.filter(p=>p.date&&p.date>=t&&p.date<=lim).sort((a,b)=>(a.date+(a.time||''))<(b.date+(b.time||''))?-1:1).slice(0,40);
  return o.length?'\n\n## Posts already on my content calendar (next 30 days)\n'+o.map(p=>`- ${p.date}${p.time?' '+p.time:''} [${todoProj(p.project)}] ${PLAB[p.platform]||p.platform} ${p.format||''}: ${String(p.idea||'').slice(0,140)} (${postStatus(p.status)})`).join('\n'):''}
 function novaSystem(){const mem=novaMem().slice(0,60),c=chatOf(curChat),last=c&&c.msgs&&[...c.msgs].reverse().find(m=>m.r==='u');const f=(c&&c.project)||novaFocus;
  return novaPreamble()
  +(f&&f!=='auto'?`\n\nThis conversation is about ${todoProj(f)}. Keep ideas specific to it unless I say otherwise.`:'')
  +(mem.length?'\n\n## What you remember from our past chats (decisions and facts)\n'+mem.map(x=>`- [${x.project}] ${x.t}`).join('\n'):'')
- +todoContext()+postContext()+assetContext(f)+recallContext(curChat,last?last.c:'')
+ +todoContext()+postContext()+ideaPostContext()+assetContext(f)+recallContext(curChat,last?last.c:'')
  +`\n\n## Memory\nYou can see my saved memory and earlier chats above. Use them to stay consistent and pick up where we left off. When I mention something we discussed before ("the lanyard idea", "the clue plan"), look there first and say which chat it came from. If it isn't there, say you don't have it rather than guessing.
 When we settle a decision or I tell you a lasting fact about my projects (dates, names, places, budgets, choices), end your reply with a REMEMBER: block of 1-5 short lines like:
 REMEMBER:
@@ -1887,9 +2107,9 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-delidea],[
  if(t.dataset.pnext){const p=S.posts.find(x=>x.id===t.dataset.pnext);if(p){const nx={idea:'draft',draft:'ready',ready:'posted',posted:'posted'}[p.status||'idea'];S.db?.doc('posts/'+p.id).update({status:nx}).catch(err=>alertMsg(err.message))}}
  if(t.dataset.pkadd)pickAct('add',t.dataset.pkadd);if(t.dataset.pkskip)pickAct('skip',t.dataset.pkskip);if(t.dataset.pknova)pickAct('nova',t.dataset.pknova);
  if(t.dataset.trendnova)askNow(`Brainstorm how ${novaFocus==='church'?projName('church'):novaFocus==='film'?projName('film'):'One Love and Found'} could use the "${t.dataset.trendnova}" trend this week. Give me specific post ideas I can make or hand off.`,'brainstorm');
- if(t.dataset.postedit){postEdit=t.dataset.postedit;if(view!=='calendar')go('calendar');else render();setTimeout(()=>$('#poIdea')?.focus(),120)}
+ if(t.dataset.postedit){postEdit=t.dataset.postedit;postScroll=true;if(view!=='calendar')go('calendar');else render()}
  if(t.dataset.postdel){const p=S.posts.find(x=>x.id===t.dataset.postdel);if(p&&confirm('Delete this post from your calendar?')){if(postEdit===p.id)postEdit=null;S.db?.doc('posts/'+p.id).delete()}}
- if(t.dataset.newpost){postEdit='new';postNewDate=t.dataset.newpost;if(view!=='calendar')go('calendar');else render();setTimeout(()=>$('#poIdea')?.focus(),120)}
+ if(t.dataset.newpost){postEdit='new';postNewDate=t.dataset.newpost;postScroll=true;if(view!=='calendar')go('calendar');else render()}
  if(t.dataset.trsub){trSub=t.dataset.trsub;ls.set('trSub',trSub);render()}
  if(t.dataset.cfil){calFilter=t.dataset.cfil;ls.set('calFilter',calFilter);render()}
  if(t.dataset.delen){const a=S.accounts.find(x=>x.id===acctSel);if(a)S.db?.doc('accounts/'+a.id).update({entries:(a.entries||[]).filter(x=>x.d!==t.dataset.delen)})}});
