@@ -542,6 +542,30 @@ dialog.pndlg::backdrop{background:rgba(8,8,20,.5)}
 .mk-yt .row{display:grid;grid-template-columns:34px 1fr;gap:10px;padding:10px 12px 16px}
 .mk-yt .t{font-weight:600;font-size:14px;line-height:1.3}
 .mk-note{font-size:12px;color:var(--mute);text-align:center;max-width:300px}
+.mkseg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--panel);gap:2px}
+.mkseg button{all:unset;cursor:pointer;padding:6px 18px;border-radius:999px;font-size:14px;font-weight:600;color:var(--mute)}
+.mkseg button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.mkseg button:focus-visible{outline:2px solid var(--mag);outline-offset:2px}
+.pnbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.mk-grid .gp-top{display:flex;justify-content:space-between;align-items:center;padding:2px 12px 8px;font-size:15px}
+.mk-grid .gp-head{display:flex;align-items:center;gap:12px;padding:4px 12px}
+.mk-av.big{width:66px;height:66px;font-size:20px;box-shadow:0 0 0 2px #fff,0 0 0 4px #d6249f}
+.gp-stats{display:flex;flex:1;justify-content:space-around;text-align:center}
+.gp-stats b{display:block;font-size:15px}.gp-stats span{font-size:11px;color:#555}
+.gp-bio{padding:8px 12px 10px;font-size:12px;line-height:1.35}
+.gp-tabs{display:flex;justify-content:space-around;border-top:1px solid #efefef;padding:7px 0 0;color:#a0a0a0}
+.gp-tabs span{padding:0 18px 6px}.gp-tabs .on{color:#111;border-bottom:1.5px solid #111}
+.gp-tabs svg{width:21px;height:21px}
+.gp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5px;margin-top:1px}
+.gt{position:relative;aspect-ratio:3/4;overflow:hidden;display:grid;place-items:center;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 82%,#fff),var(--c) 50%,#14100e)}
+.gt[data-gpost]{cursor:pointer}.gt[data-gpost]:hover{filter:brightness(1.08)}.gt[data-gpost]:focus-visible{outline:2px solid var(--mag);outline-offset:-2px}
+.gt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gt .gx{position:relative;padding:6px;color:#fff;font-weight:800;font-size:11px;line-height:1.15;text-align:center;text-shadow:0 1px 4px rgba(0,0,0,.45)}
+.gt .gi{position:absolute;top:5px;right:5px;color:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.55));line-height:0}.gt .gi svg{width:15px;height:15px;stroke:#fff}
+.gt.cur{outline:3px solid #ffcf5a;outline-offset:-3px}
+.gt .gl{position:absolute;left:4px;bottom:4px;font-size:9px;font-weight:700;background:#ffcf5a;color:#2a1d10;padding:1px 5px;border-radius:4px}
+.gt .gl.idea{background:rgba(0,0,0,.55);color:#fff}
+.gt.ph{background:color-mix(in srgb,var(--c) var(--p,18%),#ece7e1)}
 @media(max-width:640px){#pj .pdates{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scroll-snap-type:x proximity}#pj .pdate{flex:0 0 auto;scroll-snap-align:start}.agrid{grid-template-columns:1fr}.ptabs button{padding:6px 12px}}
 .pdates{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .pdate{display:grid;padding:8px 12px;border-radius:12px;background:color-mix(in srgb,var(--c) 10%,var(--panel));border:1px solid color-mix(in srgb,var(--c) 30%,var(--line));font-size:13px}
@@ -727,6 +751,28 @@ dialog.set .nmrow label{flex:1}
 .pnote b{font-family:"Playfair Display",Georgia,serif;font-weight:500;font-size:17px}
 :root[data-skin=regency] .brand button.home,:root[data-skin=regency] #landing .lbubble{padding:14px 30px}
 
+/* Today: one button per section */
+.hgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:18px}
+.htile{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex;flex-direction:column;gap:3px;min-height:176px;padding:18px 18px 16px;border-radius:18px;background:var(--panel);border:1px solid var(--line);box-shadow:0 1px 1px color-mix(in srgb,var(--ink) 4%,transparent),0 16px 34px -24px var(--glow2);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;animation:htIn .45s ease both;animation-delay:calc(var(--i,0)*45ms)}
+@keyframes htIn{from{opacity:0;transform:translateY(8px)}}
+.htile:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--moss) 45%,var(--line));box-shadow:0 20px 40px -22px var(--glow2)}
+.htile:focus-visible{outline:2px solid var(--mag);outline-offset:3px}
+.htile .ic{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--tint);color:var(--moss);flex:none}
+.htile .ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.htile .ey{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);font-weight:600;margin-top:16px}
+.htile .ey.warn{color:var(--red)}
+.htile b{font-family:"Playfair Display",Georgia,serif;font-weight:500;font-size:26px;line-height:1.1;letter-spacing:-.01em}
+.htile .sm{font-size:14px;line-height:1.4;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.htile .ar{position:absolute;top:18px;right:18px;color:var(--mute);font-size:18px;transition:transform .18s ease}
+.htile:hover .ar{transform:translateX(3px);color:var(--ink)}
+.htile.hero{background:var(--ask,var(--moss));border-color:transparent;color:#fff8f0}
+.htile.hero .ic{background:rgba(255,255,255,.12);color:var(--gold)}
+.htile.hero .ey,.htile.hero .sm,.htile.hero .ar{color:rgba(255,248,240,.74)}
+:root[data-skin=regency] .htile{border:3px double var(--line);border-radius:6px}
+@media(max-width:980px){.hgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.hgrid{gap:10px;margin-top:14px}.htile{min-height:156px;padding:14px 14px 13px;border-radius:16px}.htile b{font-size:22px}.htile .ar{top:14px;right:14px}.htile .ic{width:38px;height:38px;border-radius:11px}.htile .ey{margin-top:12px;font-size:10.5px}.htile .sm{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.htile{animation:none;transition:none}.htile:hover{transform:none}}
+
 /* ---------- themes ---------- */
 /* manhattan: brownstone, warm window light, holiday red and gilt; film grain */
 :root[data-skin=manhattan]{
@@ -882,23 +928,7 @@ dialog.set .nmrow label{flex:1}
   <div class="hello"><h2 id="hHello">Today</h2><div class="small muted" id="hDate"></div></div>
   <div id="pushNudge"></div>
   <div class="ticker" id="h-tick" role="region" aria-label="Today's headlines"></div>
-  <div class="ask">
-   <h2>Ask Nova</h2>
-   <form id="askForm"><input type="text" id="askIn" placeholder="Ask, brainstorm, or drop in a half-formed idea…" aria-label="Ask Nova"><button class="btn" type="submit">Ask</button></form>
-   <div class="chips" id="askChips"></div>
-  </div>
-  <div class="grid2" style="margin-top:20px">
-   <div class="stack">
-    <div class="card" id="h-focus"></div>
-    <div class="card" id="h-picks"></div>
-    <div class="card" id="h-trend"></div>
-   </div>
-   <div class="stack">
-    <div class="card" id="h-week"></div>
-    <div class="card" id="h-times"></div>
-    <div class="card" id="h-an"></div>
-   </div>
-  </div>
+  <nav class="hgrid" id="h-grid" aria-label="Sections"></nav>
  </section>
 
  <!-- NOVA STUDIO -->
@@ -1285,10 +1315,8 @@ function freshChips(){const dyn=[];const b=S.briefs[0];const cl=(t,n)=>{t=String
  const last=ls.get('lastChips',[]);const shuf=a=>a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
  const fresh=a=>{const f=a.filter(x=>!last.includes(x));return f.length>=2?f:a};
  const pick=[...new Set([...shuf(fresh(dyn)).slice(0,3),...shuf(fresh(EVERGREEN))])].slice(0,5);
- ls.set('lastChips',pick);$('#askChips').innerHTML=pick.map(c=>`<button class="chip" type="button">${esc(c)}</button>`).join('')}
+ ls.set('lastChips',pick);if($('#askChips'))$('#askChips').innerHTML=pick.map(c=>`<button class="chip" type="button">${esc(c)}</button>`).join('')}
 function ensureChips(){if(chipState<2){if(S.briefs.length){freshChips();chipState=2}else if(!chipState){freshChips();chipState=1}}}
-$('#askChips').onclick=e=>{const b=e.target.closest('button');if(b)askNow(b.textContent)};
-$('#askForm').onsubmit=e=>{e.preventDefault();const q=$('#askIn').value.trim();if(!q)return;$('#askIn').value='';askNow(q)};
 
 function briefHead(b){return b?`<div class="small muted">Briefing for ${esc(fmtD(b.date,{weekday:'long',month:'long',day:'numeric'}))}${b.date!==TODAY?' · today\'s refresh is on its way':''}</div>`:''}
 function emptyBrief(){return `<div class="empty">${S.pubOk?'No briefing saved yet. Your daily research run fills this in each morning.':'Loading your briefing…'}</div>`}
@@ -1309,12 +1337,32 @@ const PSH={instagram:'IG',tiktok:'TikTok',facebook:'FB',x:'X',youtube:'YT'};
 const projColor=k=>k==='church'?catC('church'):k==='film'?catC('film'):(S.projects.find(p=>!p.kind&&p.id===k)?.color||catC('mine'));
 const postColor=p=>p.color||projColor(p.project);
 function greet(){const h=new Date().getHours();return h<5?'Working late':h<12?'Good morning':h<17?'Good afternoon':'Good evening'}
-function renderHome(){ensureChips();const b=brief();renderTicker(b);
+const HIC={nova:'<path d="M12 2.8l2.1 6.1 6.1 2.1-6.1 2.1L12 19.2l-2.1-6.1L3.8 11l6.1-2.1z" fill="currentColor" stroke="none"/><path d="M19 2.5v3.5M17.25 4.25h3.5"/>',
+ projects:'<path d="M3 7.5a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',calendar:'<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><path d="M8 14h2M14 14h2M8 17h2"/>',
+ todo:'<rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M8.5 12.2l2.4 2.4 4.6-5"/>',ideas:'<path d="M9.5 18h5M10.5 21h3M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/>',
+ trends:'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',analytics:'<path d="M5 20v-8M11 20V5M17 20v-5M3 20.5h18"/>',plans:'<path d="M9 4.5H7a2 2 0 0 0-2 2V19a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V6.5a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="3.5" rx="1"/><path d="M9 12h6M9 15.5h4"/>'};
+function homeTiles(){const t=iso(new Date()),b=brief(),ps=todoProjects();
+ const due=S.todos.filter(x=>!x.done&&x.due&&x.due<=t).sort((a,c)=>((a.due||'')+(a.time||''))<((c.due||'')+(c.time||''))?-1:1),late=due.filter(x=>todoLate(x,t)).length,open=S.todos.filter(x=>!x.done).length;
+ const wk=iso(new Date(Date.now()+6*864e5)),wkPosts=S.posts.filter(p=>p.date&&p.date>=t&&p.date<=wk&&p.status!=='posted').length;
+ const next=allDates().find(x=>x.date>=t&&x.src!=='todo');const nextWhen=next?(next.date===t?'today':daysTo(next.date)===1?'tomorrow':fmtD(next.date,{weekday:'short',month:'short',day:'numeric'})):'';
+ const chat=S.chats.find(c=>c.msgs&&c.msgs.length);const pk=(picksDoc()?.items||[]).filter(x=>!x.skip&&!x.added);
+ let fol=0,dW=null;S.accounts.forEach(a=>{const st=stats(a);if(st.followers!=null)fol+=st.followers;if(st.dW!=null)dW=(dW||0)+st.dW});
+ const plan=S.plans.filter(p=>p.keyDate&&p.keyDate>=t).sort((a,c)=>a.keyDate<c.keyDate?-1:1)[0]||S.plans[0];
+ return [
+  {k:'nova',t:'Nova',ey:'Ask · brainstorm · write',sm:chat?'Pick up “'+(chat.title||'your last chat')+'”':'Ask anything, or drop in a half-formed idea'},
+  {k:'projects',t:'Projects',ey:ps.length+' project'+(ps.length===1?'':'s'),sm:ps.map(p=>p.n).join(' · ')},
+  {k:'calendar',t:'Calendar',ey:wkPosts+' post'+(wkPosts===1?'':'s')+' this week',sm:next?'Next: '+next.title+' · '+nextWhen:'Nothing scheduled yet'},
+  {k:'todo',t:'To Do',ey:due.length?due.length+' due today'+(late?' · '+late+' late':''):open+' open',sm:due[0]?.text||'All clear for today',warn:late>0},
+  {k:'ideas',t:'Post ideas',ey:picksBusy?'Nova is writing…':pk.length?pk.length+' fresh from Nova':'From today’s briefing',sm:pk[0]?.idea||'Ideas tied to today’s trends and your dates'},
+  {k:'trends',t:'Trends',ey:b?'Briefing · '+fmtD(b.date,{month:'short',day:'numeric'}):'Daily briefing',sm:b?((b.trends||[]).slice(0,2).map(x=>x.name).join(' · ')||b.headline||''):'Arrives each morning'},
+  {k:'analytics',t:'Analytics',ey:fol?fmtN(fol)+' followers':'Your numbers',sm:dW!=null?(dW>=0?'+':'')+dW.toLocaleString()+' this week across your pages':'Drop in an insights screenshot to track growth'},
+  {k:'plans',t:'Plans',ey:S.plans.length+' plan'+(S.plans.length===1?'':'s'),sm:plan?plan.title+(plan.keyDate?' · '+fmtD(plan.keyDate,{month:'short',day:'numeric'}):''):'Build a campaign plan with Nova'}]}
+function renderHome(){const b=brief();renderTicker(b);
  $('#hHello').textContent=greet()+(session&&firstName()?', '+firstName():'');
  $('#hDate').textContent=new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
- $('#h-focus').innerHTML=focusCard();$('#h-picks').innerHTML=picksCard();$('#h-trend').innerHTML=trendCard(b);
- $('#h-week').innerHTML=weekCard();$('#h-times').innerHTML=timesToday();$('#h-an').innerHTML=anSnapshot();
- drawSparks();bindHome();renderNudge();ensurePicks()}
+ $('#h-grid').innerHTML=homeTiles().map((x,i)=>`<button type="button" class="htile ${x.k==='nova'?'hero':''}" data-ht="${x.k}" style="--i:${i}"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${HIC[x.k]}</svg></span><span class="ey ${x.warn?'warn':''}">${esc(x.ey)}</span><b>${esc(x.t)}</b><span class="sm">${esc(x.sm)}</span><span class="ar" aria-hidden="true">→</span></button>`).join('');
+ $('#h-grid').querySelectorAll('[data-ht]').forEach(el=>el.onclick=()=>{const k=el.dataset.ht;if(k==='ideas'){trSub='picks';ls.set('trSub','picks');go('trends')}else go(k)});
+ renderNudge();ensurePicks()}
 function focusCard(){const today=iso(new Date()),tom=iso(new Date(Date.now()+864e5));
  const todos=S.todos.filter(t=>!t.done&&t.due&&(t.due<=today)).sort((a,b)=>((a.due||'')+(a.time||''))<((b.due||'')+(b.time||''))?-1:1);
  const posts=S.posts.filter(p=>p.status!=='posted'&&(p.date===today||p.date===tom||(p.date&&p.date<today&&p.status!=='idea'))).sort((a,b)=>(a.date+(a.time||''))<(b.date+(b.time||''))?-1:1);
@@ -1341,7 +1389,7 @@ function picksCard(){const d=picksDoc();const items=(d?.items||[]).filter(x=>!x.
  if(!d)return head+`<div class="empty">${novaLive===false?'Turn on in-app Nova to get post ideas here every morning.':'Nova suggests posts here each morning.'}</div>`;
  return head+`<p class="small muted" style="margin:0 0 4px">From today's trends, your dates and what's already on your calendar.</p>`+(items.length?items.map(x=>`<div class="pick ${x.added?'done':''}"><div class="pf"><i style="background:${esc(projColor(x.project))}"></i>${esc(todoProj(projKind(x.project)))} · ${esc(PLAB[x.platform]||x.platform)} ${esc(x.format||'')} · ${esc(x.date?fmtD(x.date,{weekday:'short',month:'short',day:'numeric'}):'')}${x.time?' '+esc(fmtTime(x.time)):''}</div><div><b>${esc(x.idea)}</b></div>${x.why?`<div class="small muted">${esc(x.why)}</div>`:''}<div class="acts">${x.added?'<span class="tag">On your calendar</span>':`<button class="btn pri" data-pkadd="${esc(x.id)}">Add to calendar</button>`}<button class="btn" data-pknova="${esc(x.id)}">Develop with Nova</button>${x.added?'':`<button class="btn ghost" data-pkskip="${esc(x.id)}">Skip</button>`}</div></div>`).join(''):'<div class="empty">You\'ve gone through today\'s ideas. Tap New ideas for more.</div>')}
 async function ensurePicks(force){if(picksBusy||!S.db||!S.ok||!S.briefs.length)return;if(!force&&(picksDoc()||picksErr))return;
- if(!(await checkNova()))return;picksBusy=true;picksErr='';if(view==='home')$('#h-picks').innerHTML=picksCard();
+ if(!(await checkNova()))return;picksBusy=true;picksErr='';if(view==='home'||view==='trends')render();
  const b=S.briefs[0],prev=(picksDoc()?.items||[]).map(x=>x.idea);
  const sys=`You are Nova, the marketing partner in the Oh-See app for a Marketing Director who runs social for ${projName('church')} (a church in Honolulu; times in Hawaii time) and the film ${projName('film')} (a mystery thriller). Today is ${TODAY} (${DOW[NOW.getDay()]}).
 Suggest 4 specific posts for the next 7 days that tie into today's trends and upcoming dates, fill gaps in the calendar (don't duplicate posts already planned) and are easy to make or hand off. Mix the two projects. Use the best posting times.${prev.length?' Avoid repeating these: '+JSON.stringify(prev):''}
@@ -1353,7 +1401,7 @@ Return ONLY a JSON code block: {"posts":[{"project":"church|film","platform":"in
   await S.db.doc('picks/'+TODAY).set({items,at:Date.now()});
   for(const k of [...cache.keys()])if(k.startsWith('picks/')&&k!=='picks/'+TODAY)S.db.doc(k).delete().catch(()=>{})}
  catch(e){picksErr=e.message||String(e)}
- picksBusy=false;if(view==='home')renderHome()}
+ picksBusy=false;if(view==='home'||view==='trends')render()}
 async function pickAct(kind,id){const d=picksDoc();if(!d)return;const items=d.items.map(x=>({...x}));const x=items.find(y=>y.id===id);if(!x)return;
  if(kind==='add'){await addPost({...x,idea:x.idea+(x.hook?' Hook: '+x.hook:''),status:'idea'},{source:'nova-pick'});x.added=true;alertMsg('Added to your calendar')}
  if(kind==='skip')x.skip=true;
@@ -1497,7 +1545,7 @@ function renderTodo(){const today=iso(new Date()),ed=todoEdit&&S.todos.find(t=>t
 
 const PCOL=TODO_COLORS;
 /* ---------- projects: one workspace per project ---------- */
-let projSel=ls.get('projSel','film'),projEdit=false,projNew=false,postNewProj=null,projTab=ls.get('projTab','overview'),assetEdit=null,assetAdd=null,assetQ='',assetNote=null,pnFilter='all';
+let projSel=ls.get('projSel','film'),projEdit=false,projNew=false,postNewProj=null,projTab=ls.get('projTab','overview'),assetEdit=null,assetAdd=null,assetQ='',assetNote=null,pnFilter='all',pnView=ls.get('pnView','notes');
 const pkey=p=>p.kind||p.id;
 const projDoc=k=>S.projects.find(p=>pkey(p)===k);
 const ideaKey=k=>k==='personal'?'other':k;
@@ -1628,7 +1676,7 @@ const handleFor=(k,pl)=>{const a=S.accounts.find(x=>x.project===k&&x.platform===
 const initials=n=>String(n||'?').split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
 const IC={heart:'<path d="M12 20.5s-7.6-4.6-9.6-9.1C1 8 3 4.5 6.6 4.5c2.1 0 3.5 1.2 5.4 3.3 1.9-2.1 3.3-3.3 5.4-3.3 3.6 0 5.6 3.5 4.2 6.9-2 4.5-9.6 9.1-9.6 9.1z"/>',
  cmt:'<path d="M20.5 11.6a8.4 8.4 0 0 1-12.4 7.4L3.5 20.5l1.4-4.3A8.4 8.4 0 1 1 20.5 11.6z"/>',send:'<path d="M21.5 3.5 10.6 13.4M21.5 3.5l-6.8 17-4.1-7.1-7.1-4.1z"/>',
- save:'<path d="M6 3.5h12v17l-6-4.3-6 4.3z"/>',share:'<path d="M14 5.5l7 6.5-7 6.5v-4c-6 0-9 1.6-11 5 .8-6 4-10 11-10.5z"/>',rt:'<path d="M7 7h10v6M17 17H7v-6M4 10l3-3 3 3M20 14l-3 3-3-3"/>'};
+ save:'<path d="M6 3.5h12v17l-6-4.3-6 4.3z"/>',play:'<path d="M8 5v14l11-7z" fill="currentColor" stroke="none"/>',stack:'<rect x="7.5" y="7.5" width="12.5" height="12.5" rx="2" fill="currentColor" stroke="none"/><path d="M4 16V6a2 2 0 0 1 2-2h10"/>',grid:'<rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M9.3 4v16M14.7 4v16M4 9.3h16M4 14.7h16"/>',reels:'<rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M3.5 8.5h17M8 3.5l3 5M13.5 3.5l3 5"/><path d="M10 12v5l4.3-2.5z" fill="currentColor" stroke="none"/>',tag:'<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="12" cy="10" r="3"/><path d="M6.5 19c1-3 3-4.3 5.5-4.3s4.5 1.3 5.5 4.3"/>',share:'<path d="M14 5.5l7 6.5-7 6.5v-4c-6 0-9 1.6-11 5 .8-6 4-10 11-10.5z"/>',rt:'<path d="M7 7h10v6M17 17H7v-6M4 10l3-3 3 3M20 14l-3 3-3-3"/>'};
 const ic=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
 function mkType(p){const f=String(p.format||'').toLowerCase(),pl=p.platform;
  if(f.includes('story'))return 'story';if(pl==='tiktok'||/reel|short|live/.test(f))return 'vert';if(pl==='x')return 'x';if(pl==='youtube')return 'yt';if(pl==='facebook')return 'fb';return 'ig'}
@@ -1648,6 +1696,22 @@ function mockHTML(p,k,i){const t=mkType(p),c=projColor(k),h=handleFor(k,p.platfo
  if(t==='x')return `<div class="mk feed" style="--c:${esc(c)}">${sb9}<div class="mk-x">${av}<div><div><b>${esc(nm)}</b> <span style="color:#536471">${esc(h)} · now</span></div><div style="white-space:pre-line;margin-top:2px">${cut(p.caption||[hook,p.idea].filter(Boolean).join('\n\n'),280)}</div>${n||hook?media('r169',false)+'</div>':''}<div class="acts">${ic('cmt')}${ic('rt')}${ic('heart')}${ic('share')}</div></div></div></div>`;
  if(t==='yt')return `<div class="mk feed mk-yt" style="--c:${esc(c)}">${sb9}${media('r169',false)}<span class="dur">8:24</span></div><div class="row">${av}<div><div class="t">${esc((hook||line1||'Video title').slice(0,100))}</div><div class="s" style="color:#606060;font-size:11px;margin-top:3px">${esc(nm)} · 0 views · just now</div></div></div></div>`;
  return `<div class="mk feed" style="--c:${esc(c)}">${sb9}<div class="mk-h">${av}<div><div class="n">${esc(h.replace(/^@/,''))}</div></div><span class="d">•••</span></div>${media('r45',false)}</div>${n>1?`<div class="mk-dots">${imgs.map((_,j)=>`<i class="${j===ix?'on':''}"></i>`).join('')}</div>`:''}<div class="mk-acts">${ic('heart')}${ic('cmt')}${ic('send')}<span class="r">${ic('save')}</span></div><div class="mk-cap"><b>${esc(h.replace(/^@/,''))}</b> ${cut(cap,125)}</div><div class="mk-meta">Just now</div></div>`}
+/* Instagram profile grid: newest first; unscheduled ideas count as upcoming */
+function feedPosts(k,cur){let xs=S.posts.filter(p=>p.project===k&&p.platform==='instagram'&&!/story/i.test(p.format||'')&&(!cur||p.id!==cur.id));
+ if(cur&&cur.platform==='instagram'&&!/story/i.test(cur.format||''))xs.push({...cur,_cur:true});
+ return xs.sort((a,b)=>{const da=a.date||'9999-12-31',db=b.date||'9999-12-31';return da<db?1:da>db?-1:((b.created||Date.now())-(a.created||Date.now()))})}
+function gridHTML(k,cur){const c=projColor(k),nm=todoProj(k)||'You',h=handleFor(k,'instagram'),d=projDoc(k);
+ const acc=S.accounts.find(a=>a.project===k&&a.platform==='instagram');const st=acc?stats(acc):{};
+ const xs=feedPosts(k,cur).slice(0,12),fill=Math.max(0,(xs.length<=9?9:12)-xs.length);
+ const tile=p=>{const m=(p.media||[])[0],t=mkType(p),multi=(p.media||[]).length>1||/carousel/i.test(p.format||'');
+  return `<div class="gt${p._cur?' cur':''}"${p.id&&!p._cur?` data-gpost="${esc(p.id)}" role="button" tabindex="0" aria-label="Open ${esc(String(p.idea||'post').slice(0,60))}"`:''} style="--c:${esc(postColor(p))}">${m?`<img data-mpath="${esc(m)}" src="${esc(mUrl(m))}" alt="">`:`<span class="gx">${esc((p.hook||String(p.idea||'').split('\n')[0]||'Post').slice(0,48))}</span>`}${t==='vert'?`<i class="gi">${ic('play')}</i>`:multi?`<i class="gi">${ic('stack')}</i>`:''}${p._cur?'<span class="gl">This post</span>':!p.date?'<span class="gl idea">Idea</span>':''}</div>`};
+ let ph='';for(let i=0;i<fill;i++)ph+=`<div class="gt ph" style="--c:${esc(c)};--p:${[14,26,9,20,32,12,24,17,29,11,22,15][i%12]}%" aria-hidden="true"></div>`;
+ return `<div class="mk feed mk-grid" style="--c:${esc(c)}"><div class="mk-sb"><span>9:41</span><span>●●● ▮</span></div>
+  <div class="gp-top"><span>‹</span><b>${esc(h.replace(/^@/,''))}</b><span>•••</span></div>
+  <div class="gp-head"><span class="mk-av big" style="--c:${esc(c)}">${esc(initials(nm))}</span><div class="gp-stats"><div><b>${xs.length+fill>0?esc(String((acc&&st.posts)||xs.length)):'0'}</b><span>posts</span></div><div><b>${st.followers!=null?esc(fmtN(st.followers)):'—'}</b><span>followers</span></div><div><b>—</b><span>following</span></div></div></div>
+  <div class="gp-bio"><b>${esc(nm)}</b>${d?.about?`<div>${esc(d.about)}</div>`:''}</div>
+  <div class="gp-tabs"><span class="on">${ic('grid')}</span><span>${ic('reels')}</span><span>${ic('tag')}</span></div>
+  <div class="gp-grid">${xs.map(tile).join('')}${ph}</div></div>`}
 function pnCard(p,k){const l=String(p.idea||'').split('\n'),ttl=l[0]||p.hook||'Untitled post',rest=l.slice(1).join('\n').trim()||(l[0]?'':'');
  const when=p.date?fmtD(p.date,{weekday:'short',month:'short',day:'numeric'})+(p.time?' '+fmtTime(p.time):''):'Not scheduled';
  return `<div role="listitem" style="break-inside:avoid"><button class="pnote" data-pnote="${esc(p.id)}" style="--c:${esc(postColor(p))}">${(p.media||[])[0]?`<img data-mpath="${esc(p.media[0])}" alt="">`:''}<span class="pl">${esc(PLAB[p.platform]||p.platform||'')}${p.format?' · '+esc(p.format):''}${(p.media||[]).length>1?' · '+p.media.length+' photos':''}</span><b>${esc(ttl)}</b>${rest?`<p>${esc(rest)}</p>`:''}${p.hook&&p.hook!==ttl?`<div class="hk">“${esc(p.hook)}”</div>`:''}
@@ -1661,15 +1725,16 @@ function postsTab(k,name){const all=projPosts(k);
   <div class="card"><div class="sec"><h2>Post ideas</h2><span class="tag">${all.length-grp.posted.length} open</span></div>
    ${S.db?`<form class="pcompose" id="pnQuick"><textarea id="pnQT" placeholder="Jot a post idea for ${esc(name)}… (first line becomes the title)" aria-label="New post idea"></textarea>
     <div class="row"><select id="pnQP" aria-label="App">${Object.entries(PLAB).map(([v,l])=>`<option value="${v}">${esc(l)}</option>`).join('')}</select><select id="pnQF" aria-label="Format">${PFMT.map(f=>`<option>${f}</option>`).join('')}</select><button class="btn pri" type="submit">Save idea</button><button class="btn ghost" type="button" id="pnFull">Open full note</button></div></form>`:''}
-   <div class="cfil" role="group" aria-label="Show" style="margin-top:12px">${F.map(([v,l,c])=>`<button class="chip" data-pnf="${v}" aria-pressed="${pnFilter===v}">${l} <span class="tiny muted">${c}</span></button>`).join('')}</div></div>
-  ${xs.length?`<div class="pnotes" role="list">${xs.map(p=>pnCard(p,k)).join('')}</div>`:`<div class="card"><div class="empty">${pnFilter==='posted'?'Nothing marked posted yet.':pnFilter==='sched'?'No scheduled posts. Give a note a date and it lands on your calendar.':`No post ideas for ${esc(name)} yet. Jot one above. Mockups are there when you want them.`}</div></div>`}
+   <div class="pnbar"><div class="mkseg" role="tablist" aria-label="View"><button type="button" role="tab" data-pnv="notes" aria-selected="${pnView!=='grid'}">Notes</button><button type="button" role="tab" data-pnv="grid" aria-selected="${pnView==='grid'}">Grid</button></div>
+   ${pnView==='grid'?'':`<div class="cfil" role="group" aria-label="Show">${F.map(([v,l,c])=>`<button class="chip" data-pnf="${v}" aria-pressed="${pnFilter===v}">${l} <span class="tiny muted">${c}</span></button>`).join('')}</div>`}</div></div>
+  ${pnView==='grid'?`<div class="card"><div class="mkwrap">${gridHTML(k,null)}<div class="mk-note">Your Instagram feed posts for ${esc(name)}, newest top left. Tap a square to open it.</div></div></div>`:xs.length?`<div class="pnotes" role="list">${xs.map(p=>pnCard(p,k)).join('')}</div>`:`<div class="card"><div class="empty">${pnFilter==='posted'?'Nothing marked posted yet.':pnFilter==='sched'?'No scheduled posts. Give a note a date and it lands on your calendar.':`No post ideas for ${esc(name)} yet. Jot one above. Mockups are there when you want them.`}</div></div>`}
  </div>`}
 /* the note editor (a dialog over the page) */
 let PN=null;
 function pnDialog(){let d=$('#pnDlg');if(!d){d=document.createElement('dialog');d.id='pnDlg';d.className='pndlg';d.setAttribute('aria-label','Post note');document.body.appendChild(d);
   d.addEventListener('close',()=>{pnFlush();PN=null;render()});d.addEventListener('click',e=>{if(e.target===d)d.close()})}return d}
 function openNote(id,k,mock){const p=id&&id!=='new'?S.posts.find(x=>x.id===id):null;
- PN={id:p?.id||null,k:p?.project||k,mock:!!mock,ix:0,undo:null,dirty:false,t:null,
+ PN={id:p?.id||null,k:p?.project||k,mock:!!mock,mv:ls.get('mkView','post'),ix:0,undo:null,dirty:false,t:null,
   d:p?{idea:p.idea||'',hook:p.hook||'',visual:p.visual||'',caption:p.caption||'',platform:p.platform||'instagram',format:p.format||'',date:p.date||'',time:p.time||'',status:p.status||'idea',media:[...(p.media||[])]}
    :{idea:'',hook:'',visual:'',caption:'',platform:'instagram',format:'Reel',date:'',time:'',status:'idea',media:[]}};
  const d=pnDialog();pnPaint();if(!d.open)d.showModal();if(!p&&!mock)setTimeout(()=>$('#pnIdea')?.focus(),40);mediaSigned(PN.d.media).then(()=>{pnMock();fillMedia(d)})}
@@ -1694,7 +1759,11 @@ function pnPaint(){const d=pnDialog(),x=PN.d,k=PN.k,ps=todoProjects();
  </div><div class="pn-mock" id="pnMock" aria-label="Mockup preview"></div></div>`;
  pnMock();pnBind()}
 function pnMock(){const box=$('#pnMock');if(!box||!PN)return;if(!PN.mock){box.innerHTML='';return}
- box.innerHTML=`<div class="mkwrap">${mockHTML(PN.d,PN.k,PN.ix)}<div class="mk-note">${esc(PLAB[PN.d.platform]||'')}${PN.d.format?' '+esc(PN.d.format):''} preview. ${PN.d.media.length?'':'Add photos to see your real visual. '}Likes and views are placeholders.</div></div>`;
+ const g=PN.mv==='grid',igOK=PN.d.platform==='instagram'&&!/story/i.test(PN.d.format||'');
+ box.innerHTML=`<div class="mkwrap"><div class="mkseg" role="tablist" aria-label="Mockup view"><button type="button" role="tab" data-mkv="post" aria-selected="${!g}">Post</button><button type="button" role="tab" data-mkv="grid" aria-selected="${g}">Grid</button></div>
+  ${g?gridHTML(PN.k,{...PN.d,project:PN.k,id:PN.id,created:Date.now()})+`<div class="mk-note">${igOK?'How it sits in your Instagram grid with this project’s other posts. Newest is top left; ideas without a date count as upcoming.':'The grid shows Instagram feed posts. Switch this post to Instagram (not a Story) to place it in the grid.'}</div>`
+   :mockHTML(PN.d,PN.k,PN.ix)+`<div class="mk-note">${esc(PLAB[PN.d.platform]||'')}${PN.d.format?' '+esc(PN.d.format):''} preview. ${PN.d.media.length?'':'Add photos to see your real visual. '}Likes and views are placeholders.</div>`}</div>`;
+ box.querySelectorAll('[data-mkv]').forEach(b=>b.onclick=()=>{PN.mv=b.dataset.mkv;ls.set('mkView',PN.mv);pnMock()});
  box.querySelectorAll('[data-mki]').forEach(b=>b.onclick=()=>{PN.ix=Math.max(0,Math.min(PN.d.media.length-1,PN.ix+ +b.dataset.mki));pnMock()});
  fillMedia(box)}
 function pnRead(){const v=id=>$('#'+id)?.value??'';Object.assign(PN.d,{idea:v('pnIdea'),hook:v('pnH').trim(),visual:v('pnV'),caption:v('pnC'),format:v('pnFm').trim(),date:v('pnD'),time:v('pnT'),status:v('pnS')||'idea'});const np=v('pnP');if(np)PN.k=np}
@@ -1735,6 +1804,8 @@ Keep the idea's intent and anything I've already written. Respect assets marked 
  fillMedia(d)}
 function bindPosts(k){const v=$('#pj');
  v.querySelectorAll('[data-pnf]').forEach(b=>b.onclick=()=>{pnFilter=b.dataset.pnf;render()});
+ v.querySelectorAll('[data-pnv]').forEach(b=>b.onclick=()=>{pnView=b.dataset.pnv;ls.set('pnView',pnView);render()});
+ v.querySelectorAll('[data-gpost]').forEach(g=>{const o=()=>openNote(g.dataset.gpost,k);g.onclick=o;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();o()}}});
  const q=$('#pnQuick');if(q){q.onsubmit=async e=>{e.preventDefault();const tx=$('#pnQT').value.trim();if(!tx)return;
    try{const id=uid();await S.db.doc('posts/'+id).set({project:projKind(k),platform:$('#pnQP').value,format:$('#pnQF').value,idea:tx.slice(0,2000),hook:'',visual:'',caption:'',date:'',time:'',status:'idea',media:[],created:Date.now()});pnFilter=pnFilter==='posted'||pnFilter==='sched'?'all':pnFilter;alertMsg('Idea saved')}catch(err){alertMsg(err.message)}};
   $('#pnQT').onkeydown=e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey))q.requestSubmit()};
@@ -1801,7 +1872,7 @@ function bindProjects(k,d){const v=$('#pj');
 
 /* ---------- trends, tips, best times (one place for keeping up) ---------- */
 function briefPicker(){return S.briefs.length>1?`<label class="f" style="max-width:240px">Briefing day<select id="bSel">${S.briefs.map(b=>`<option value="${esc(b.id)}" ${b===brief()?'selected':''}>${esc(fmtD(b.date,{weekday:'short',month:'short',day:'numeric'}))}</option>`).join('')}</select></label>`:''}
-const TRSUB=[['trends','Trends'],['tips','Tips by app'],['times','Best times'],['releases','Movies & shows'],['events','Events & culture']];
+const TRSUB=[['trends','Trends'],['picks','Post ideas'],['tips','Tips by app'],['times','Best times'],['releases','Movies & shows'],['events','Events & culture']];
 function timesTable(){const t=S.times;return `<div class="sec"><h2>Best times to post</h2><span class="tag">Updated ${esc(t?.updated?fmtD(t.updated,{month:'short',day:'numeric',year:'numeric'}):'–')}</span></div>
  <div class="chips" style="margin:6px 0 12px">${Object.keys(PROF).map(p=>`<button class="chip" data-prof="${p}" aria-pressed="${p===prof}">${PROF[p]}</button>`).join('')}</div>
  ${t?`<div class="scroll"><table><thead><tr><th>App</th>${DOW.slice(1).concat('Sun').map(d=>`<th>${d}</th>`).join('')}</tr></thead><tbody>${Object.keys(PLAT).map(p=>{const r=t.platforms?.[p]?.[prof]||{};return `<tr><td><b>${PLAT[p]}</b><div class="tiny muted">${esc(r.best||'')}</div></td>${DOW.slice(1).concat('Sun').map(d=>`<td style="${d===DOW[new Date().getDay()]?'background:var(--moss2)':''}">${esc(r.days?.[d]||'–')}</td>`).join('')}</tr>`}).join('')}</tbody></table></div>
@@ -1814,13 +1885,15 @@ function renderTrends(){const b=brief();if(!TRSUB.some(x=>x[0]===trSub))trSub='t
  if(trSub==='tips')body=`<div class="chips" style="margin:4px 0 10px">${Object.keys(PLAT).map(p=>`<button class="chip" data-tp="${p}" aria-pressed="${p===tipPlat}">${PLAT[p]}</button>`).join('')}</div>
   ${b?(list.length?list.map(t=>`<div class="tipc"><div style="font-size:17px">${esc(t.t)}</div>${t.how?`<div class="small muted" style="margin-top:4px">${esc(t.how)}</div>`:''}<div class="src" style="margin-top:4px">Source: ${link(t.src,t.srcName||host(t.src))}</div></div>`).join(''):`<div class="empty">No ${PLAT[tipPlat]} tips that day.</div>`):emptyBrief()}
   <p class="small muted" style="margin-top:12px">New tips arrive every morning. Pick an earlier day to see past tips.</p>`;
+ if(trSub==='picks')body=picksCard();
  if(trSub==='times')body=timesTable();
  if(trSub==='releases')body=b?`<ul class="list">${(b.releases||[]).map(relLi).join('')}</ul>`:emptyBrief();
  if(trSub==='events')body=b?`<h3>Events to know</h3><ul class="list" style="margin-bottom:16px">${(b.events||[]).map(evLi).join('')}</ul><h3>Celebrity &amp; culture</h3><ul class="list">${(b.celeb||[]).map(evLi).join('')}</ul>`:emptyBrief();
  $('#tr').innerHTML=`<div class="card"><div class="sec"><h2>Keeping up</h2>${briefPicker()}</div>${briefHead(b)}${b?.headline?`<p style="font-size:17px;margin:8px 0 4px">${esc(b.headline)}</p>`:''}
  <div class="cfil" role="tablist" aria-label="Sections" style="margin-top:12px">${TRSUB.map(([k,n])=>`<button class="chip" role="tab" data-trsub="${k}" aria-selected="${k===trSub}" aria-pressed="${k===trSub}">${n}</button>`).join('')}</div></div>
  <div class="card">${body}</div>`;
- const bs=$('#bSel');if(bs)bs.onchange=()=>{briefSel=bs.value;render()};}
+ const bs=$('#bSel');if(bs)bs.onchange=()=>{briefSel=bs.value;render()};
+ if(trSub==='picks'){const m=$('#pkMore');if(m)m.onclick=()=>{picksErr='';ensurePicks(true)};ensurePicks()}}
 
 /* ---------- analytics ---------- */
 function stats(a){const e=(a.entries||[]).slice().sort((x,y)=>x.d<y.d?-1:1);const L=e[e.length-1],P=e[e.length-2],F=e[0];
