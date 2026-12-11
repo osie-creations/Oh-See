@@ -8,15 +8,23 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Oh-See">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#2a6c86">
+<meta name="theme-color" content="#8e2b2b">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
-<script>try{var k=JSON.parse(localStorage.getItem('ohsee.skin')||'"classic"');if(k&&k!=='classic'){document.documentElement.dataset.skin=k;if(k==='regency'){var l=document.createElement('link');l.id='fRegency';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600;6..96,700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Pinyon+Script&display=swap';document.head.appendChild(l)}}}catch(e){}</script>
+<link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/playfair.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/pinyon-script.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var md=JSON.parse(localStorage.getItem('ohsee.mode')||'"auto"');if(md==='light'||md==='dark')document.documentElement.dataset.theme=md}catch(e){}</script>
+<script>try{var k=JSON.parse(localStorage.getItem('ohsee.skin')||'"manhattan"');if(k&&k!=='classic'){document.documentElement.dataset.skin=k;if(k==='regency'){var l=document.createElement('link');l.id='fRegency';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600;6..96,700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Pinyon+Script&display=swap';document.head.appendChild(l)}}}catch(e){}</script>
 <style>
+/* fonts are hosted with the app (SIL Open Font License) */
+@font-face{font-family:"DM Sans";font-style:normal;font-weight:100 1000;font-display:swap;src:url(fonts/dm-sans.woff2) format("woff2")}
+@font-face{font-family:"Playfair Display";font-style:normal;font-weight:400 900;font-display:swap;src:url(fonts/playfair.woff2) format("woff2")}
+@font-face{font-family:"Playfair Display";font-style:italic;font-weight:400 900;font-display:swap;src:url(fonts/playfair-italic.woff2) format("woff2")}
+@font-face{font-family:"Pinyon Script";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/pinyon-script.woff2) format("woff2")}
 /* VOICE work tool with a storybook finish: calm, elegant, dense where it matters
    IDEA a pastel high street at winter dusk; each tab a lit shopfront, Nova the shopkeeper
    PICTURE illustrated row of gabled townhouses (pink, lilac, sage) with gold-lit windows and falling gold dots
@@ -45,9 +53,9 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 "Jost",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.08;letter-spacing:.04em;text-transform:uppercase;margin:0}
-h2{font-size:28px}h3{font-size:21px}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:500;line-height:1.15;letter-spacing:-.005em;text-transform:none;margin:0}
+h2{font-size:26px}h3{font-size:19px}
 a{color:var(--moss)}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
@@ -233,7 +241,7 @@ th{font-weight:600;color:var(--mute)}
 .src{font-size:13px}
 /* markdown */
 .md p{margin:0 0 10px}.md ul,.md ol{margin:0 0 10px;padding-left:20px}.md li{margin:3px 0}
-.md h4{font-family:"Cormorant Garamond",serif;font-size:20px;margin:12px 0 6px;text-transform:uppercase;letter-spacing:.04em}
+.md h4{font-family:"Playfair Display",Georgia,serif;font-weight:600;font-size:18px;margin:12px 0 6px}
 /* nova drawer */
 .nova-d{position:fixed;inset:0 0 0 auto;width:min(460px,100%);background:var(--panel);border-left:1px solid var(--line);z-index:50;display:flex;flex-direction:column;transform:translateX(105%);transition:transform .25s ease;box-shadow:-12px 0 40px rgba(40,20,50,.12)}
 .nova-d.open{transform:none}
@@ -312,7 +320,7 @@ html.app .nova-d{padding-top:28px}
 .minibar{display:none}
 body:not([data-view=home]) .topgrid{display:none}
 body:not([data-view=home]) .minibar{display:flex;align-items:center;min-height:64px;padding-top:2px;padding-bottom:6px}
-.minihome{all:unset;cursor:pointer;font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:28px;letter-spacing:.04em;text-transform:uppercase;line-height:1;padding:10px 20px 8px;border-radius:999px;border:2px solid var(--line);background:color-mix(in srgb,var(--panel) 88%,transparent);box-shadow:0 6px 16px var(--glow);white-space:nowrap;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
+.minihome{all:unset;cursor:pointer;font-family:"Pinyon Script","Snell Roundhand",cursive;font-weight:400;font-size:40px;letter-spacing:0;text-transform:none;line-height:1.1;padding:10px 20px 8px;border-radius:999px;border:2px solid var(--line);background:color-mix(in srgb,var(--panel) 88%,transparent);box-shadow:0 6px 16px var(--glow);white-space:nowrap;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
 .minihome:hover{transform:translateY(-2px);border-color:var(--moss);box-shadow:0 10px 24px var(--glow2)}
 .minihome:focus-visible{outline:2px solid var(--mag);outline-offset:3px}
 @media(max-width:600px){body:not([data-view=home]) .top .brand{padding-top:0}}
@@ -693,7 +701,48 @@ dialog.set .nmrow label{flex:1}
 .pv-space::after{content:"";position:absolute;width:46px;height:1.5px;top:20px;left:44px;background:linear-gradient(90deg,transparent,#fff);transform:rotate(-24deg);border-radius:2px}
 @media(prefers-reduced-motion:reduce){.skin{transition:none}}
 
+/* ===================== New York look: editorial serif, script logo, quiet cards ===================== */
+.brand h1,#landing .lbubble h1{font-family:"Pinyon Script","Snell Roundhand",cursive;font-weight:400;letter-spacing:0;text-transform:none;line-height:1.05;text-box:none}
+.brand h1{font-size:clamp(70px,9vw,112px)}
+#landing .lbubble h1{font-size:clamp(76px,20vw,120px)}
+.brand button.home,#landing .lbubble,.minihome{background:none;border:0;box-shadow:none;padding:4px 8px 0}
+.brand button.home:hover,.minihome:hover{transform:translateY(-1px);box-shadow:none}
+.brand button.home h1,#landing .lbubble h1,.minihome{text-shadow:0 1px 0 color-mix(in srgb,var(--panel) 70%,transparent),0 10px 30px var(--glow2)}
+.card{border-radius:14px;box-shadow:0 1px 1px color-mix(in srgb,var(--ink) 4%,transparent),0 14px 34px -22px var(--glow2)}
+.card h2{letter-spacing:-.01em}
+.btn{border-radius:999px;padding:9px 18px}
+.btn.small,.btn.ghost.small{padding:6px 14px}
+.tabs .wrap{gap:2px}
+.tab{border:0;background:transparent;border-radius:0;box-shadow:none;padding:10px 12px;color:var(--mute);position:relative;letter-spacing:.01em}
+.tab:hover{color:var(--ink);transform:none;box-shadow:none;border-color:transparent}
+.tab[aria-current=page]{background:transparent;color:var(--ink);box-shadow:none;font-weight:600}
+.tab[aria-current=page]::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:2px;border-radius:2px;background:var(--moss)}
+.tab.nova{border:0;color:var(--mag)}
+.tab.nova:hover{box-shadow:none;color:var(--mag)}
+.tab.nova[aria-current=page]{background:transparent;color:var(--mag)}
+.tab.nova[aria-current=page]::after{background:var(--mag)}
+.hello h2{font-style:italic;font-weight:400;font-size:38px}
+.ask h2{font-style:italic;font-weight:400}
+.pcard2 b{font-family:"Playfair Display",Georgia,serif;font-weight:500;font-size:19px}
+.pnote b{font-family:"Playfair Display",Georgia,serif;font-weight:500;font-size:17px}
+:root[data-skin=regency] .brand button.home,:root[data-skin=regency] #landing .lbubble{padding:14px 30px}
+
 /* ---------- themes ---------- */
+/* manhattan: brownstone, warm window light, holiday red and gilt; film grain */
+:root[data-skin=manhattan]{
+--bg:light-dark(#f2ebe1,#14100d);--panel:light-dark(#fbf8f3,#1d1713);--tint:light-dark(#e9dfd1,#271f19);--ink:light-dark(#2a1f19,#f3e9dd);--mute:light-dark(#77675a,#b6a594);--line:light-dark(#e1d4c3,#3a2e26);
+--moss:light-dark(#8e2b2b,#e98a7e);--moss2:light-dark(#f4e3de,#3b201c);--mag:light-dark(#8a5d14,#e3b765);--gold:light-dark(#a87a22,#e3b765);--lil:light-dark(#3e5a46,#8fb59a);--sage:light-dark(#a8482f,#e89070);--red:light-dark(#a3312f,#ec8b85);
+--h1:light-dark(#9c6b52,#6e4a3a);--h2:light-dark(#a24c3b,#7a3a2e);--h3:light-dark(#d8c4a6,#8c7a62);--h4:light-dark(#7d5a48,#5a4034);--win:light-dark(#f5c56e,#ffcf73);--door:light-dark(#3a2620,#1a110d);--snow:light-dark(#fffdf9,#efe6da);--fall:light-dark(#c8642e,#e07a3e);
+--btn:light-dark(#8e2b2b,#b23a33);--ask:light-dark(#4a1c19,#2b1512);--glow:light-dark(rgba(90,45,25,.12),rgba(255,190,120,.07));--glow2:light-dark(rgba(90,45,25,.22),rgba(255,190,120,.14))}
+:root[data-skin=manhattan] .btn.pri{background:var(--btn);border-color:var(--btn);color:#fff8f1}
+:root[data-skin=manhattan] .btn.mag{color:light-dark(#fff8ee,#1d140c)}
+:root[data-skin=manhattan] .top{background:linear-gradient(light-dark(#e8dccb,#201813),var(--bg))}
+:root[data-skin=manhattan] .ask .btn{color:#22160c}
+:root[data-skin=manhattan] body::after{content:"";position:fixed;inset:0;z-index:300;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .2 0 0 0 0 .12 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)'/%3E%3C/svg%3E")}
+@media(prefers-color-scheme:dark){:root[data-skin=manhattan]:not([data-theme=light]) body::after{opacity:.11}}
+:root[data-skin=manhattan][data-theme=dark] body::after{opacity:.11}
+.pv-manhattan{background:linear-gradient(165deg,#e9dccb 0%,#f4ede4 45%,#b07a62 100%)}
+
 #snowfall circle{fill:var(--fall,var(--snow))}
 :root[data-skin] .ask{background:var(--ask,var(--moss))}
 
@@ -768,7 +817,7 @@ dialog.set .nmrow label{flex:1}
 <section id="landing" data-state="wait" aria-label="Sign in to Oh-See">
  <img class="lglobe" src="icon-512.png" alt="" width="168" height="168">
  <div class="lstreet" aria-hidden="true"><svg id="landSvg" viewBox="0 0 560 210" preserveAspectRatio="xMidYMax meet"></svg></div>
- <div class="brand"><div class="lbubble"><h1>Oh‑See</h1></div></div>
+ <div class="brand"><div class="lbubble"><h1>Oh-See</h1></div></div>
  <p class="ltag">Trends, plans, posting times and Nova, all in one place.</p>
  <p class="lwait" role="status">Opening Oh‑See…</p>
  <div class="card lcard">
@@ -804,10 +853,10 @@ dialog.set .nmrow label{flex:1}
    <button role="menuitem" type="button" data-me="out" class="out"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 4H4.5v12H8M12 6.5L15.5 10 12 13.5M15.5 10H8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Log out</button>
   </div>
  </div>
- <div class="wrap minibar"><button class="minihome" id="miniHome" type="button" aria-label="Oh-See: back to Today" title="Back to Today">Oh‑See</button></div>
+ <div class="wrap minibar"><button class="minihome" id="miniHome" type="button" aria-label="Oh-See: back to Today" title="Back to Today">Oh-See</button></div>
  <div class="wrap topgrid">
   <div class="brand">
-   <button class="home" id="homeBtn" aria-label="Oh-See: back to home" title="Back to home"><h1>Oh‑See</h1></button>
+   <button class="home" id="homeBtn" aria-label="Oh-See: back to home" title="Back to home"><h1>Oh-See</h1></button>
    <div class="row" id="appRow"></div>
   </div>
   <div class="street" aria-hidden="true"><svg id="streetSvg" viewBox="0 0 560 210" preserveAspectRatio="xMidYMax meet"></svg></div>
@@ -915,8 +964,13 @@ dialog.set .nmrow label{flex:1}
    <div class="chips" style="margin-top:12px;align-items:center"><label class="switch"><input type="checkbox" id="alOn"> Pop-up when Oh-See is open</label><label class="switch"><input type="checkbox" id="alSnd"> Soft ding</label></div>
   </section>
   <section>
+   <h3>Light or dark</h3>
+   <p class="small muted" style="margin:0 0 10px">Just for this device. Space is always night.</p>
+   <div class="chips" id="modeRow" role="group" aria-label="Light or dark"><button type="button" class="chip" data-mode="light">Light</button><button type="button" class="chip" data-mode="dark">Dark</button><button type="button" class="chip" data-mode="auto">Match my device</button></div>
+  </section>
+  <section>
    <h3>Theme</h3>
-   <p class="small muted" style="margin:0 0 10px">The seasons and Regency follow your device's light or dark setting. Space is always night.</p>
+   <p class="small muted" style="margin:0 0 10px">Each theme has its own colors and scene at the top.</p>
    <div class="skins" id="skinGrid" role="group" aria-label="Choose a theme"></div>
   </section>
  </div>
@@ -1044,7 +1098,16 @@ const Scene=(()=>{
   return o}
 
  /* Autumn: a New York brownstone block, falling leaves and a passing cab */
- function autumn(){seed=55;let o='';
+ function autumn(){return brownstones({trees:'autumn',fall:'leaves',seed:55})}
+ /* Manhattan: the same block through the year; garland, wreaths and lit trees for the holidays */
+ function manhattan(){const m=new Date().getMonth();
+  if(m===10||m===11)return brownstones({trees:'lights',fall:'snow',holiday:true,snow:true,seed:58});
+  if(m<=1)return brownstones({trees:'bare',fall:'snow',snow:true,seed:58});
+  if(m<=4)return brownstones({trees:'blossom',fall:'petals',seed:58});
+  if(m<=7)return brownstones({trees:'green',seed:58});
+  return brownstones({trees:'autumn',fall:'leaves',seed:58})}
+ function brownstones(op){seed=op.seed||55;let o='';const hol=!!op.holiday,sn=!!op.snow;
+  const green='var(--lil,#3d5a4a)',bulb=['#ffd98a','#fff1c9','#ff8a6a','#ffd98a'];
   o+=`<circle cx="70" cy="38" r="17" fill="var(--snow)" opacity=".85"/><circle cx="64" cy="34" r="3" fill="var(--door)" opacity=".08"/><circle cx="75" cy="44" r="4" fill="var(--door)" opacity=".07"/>`;
   let sky='';const sx=[[120,40,90],[160,30,70],[196,26,110],[236,22,58],[300,34,96],[340,26,74],[440,30,100],[478,36,64],[520,40,84]];
   sx.forEach(([x,w,h])=>sky+=`<rect x="${x}" y="${B-h-40}" width="${w}" height="${h+40}"/>`);
@@ -1052,23 +1115,44 @@ const Scene=(()=>{
   sky+=`<path d="M392,${B-136} h26 v136 h-26Z M392,${B-136} q13,-28 26,0Z M398,${B-150} q7,-14 14,0Z M405,${B-150} v-16 h1 v16Z"/>`;
   o+=`<g style="fill:${mix('var(--h2)',70,'var(--door)')}" opacity=".35">${sky}</g>`;
   const bs=[{x:24,w:118,h:150,c:mix('var(--door)',58,'var(--h1)')},{x:142,w:112,h:138,c:mix('var(--fall)',38,'var(--door)')},{x:254,w:120,h:156,c:mix('var(--door)',42,'var(--h2)')},{x:374,w:118,h:142,c:mix('var(--door)',55,'var(--h3)')},{x:492,w:90,h:150,c:mix('var(--fall)',30,'var(--door)')}];
+  if(op.seed===58){bs[0].c=mix('var(--h1)',85,'var(--door)');bs[1].c=mix('var(--h2)',88,'var(--door)');bs[2].c=mix('var(--h3)',70,'var(--door)');bs[3].c=mix('var(--h1)',70,'var(--h2)');bs[4].c=mix('var(--h2)',75,'var(--door)')}
   bs.forEach((b,k)=>{const top=B-b.h,Rr=b.x+b.w;o+=`<rect x="${b.x}" y="${top}" width="${b.w}" height="${b.h}" style="fill:${b.c}"/><rect x="${b.x-3}" y="${top-2}" width="${b.w+6}" height="9" style="fill:${mix(b.c,70,'#000')}"/><rect x="${b.x}" y="${top+7}" width="${b.w}" height="3" fill="var(--snow)" opacity=".25"/>`;
+   if(sn)o+=`<path d="M${b.x-3},${top-2} q${b.w/4},-4 ${b.w/2+3},-1 t${b.w/2+3},1 v2 h-${b.w+6}Z" fill="#fff" opacity=".95"/>`;
+   if(hol){let sw=`M${b.x},${top+9}`;const n=4,seg=b.w/n;for(let i=0;i<n;i++)sw+=` q${f(seg/2)},9 ${f(seg)},0`;o+=`<path d="${sw}" fill="none" stroke="${green}" stroke-width="3.2" stroke-linecap="round"/>`;
+    for(let i=0;i<=n;i++)o+=`<path d="M${f(b.x+i*seg-3)},${top+7} l3,3 l3,-3 l-1,5 l-2,-2 l-2,2Z" fill="var(--red,#a3312f)"/>`;
+    for(let i=0;i<n;i++)for(let j=1;j<4;j++){const t=j/4,x=b.x+i*seg+seg*t,y=top+9+18*t*(1-t);o+=`<circle class="sc-tw" cx="${f(x)}" cy="${f(y+1)}" r="1.3" fill="${bulb[(i+j)%4]}" style="animation-duration:${f(1.6+R()*2)}s;animation-delay:-${f(R()*3)}s"/>`}}
    const cols=b.w>100?3:2,ww=15,gap=(b.w-cols*ww)/(cols+1);
-   for(let r=0;r<3;r++){const y=top+20+r*34;if(y>B-62)break;for(let c=0;c<cols;c++){const x=b.x+gap+c*(ww+gap);o+=`<rect x="${f(x-1.5)}" y="${y-4}" width="${ww+3}" height="3.5" fill="var(--snow)" opacity=".5"/><rect x="${f(x)}" y="${y}" width="${ww}" height="24" fill="var(--win)" class="${R()<.35?'sc-glow':''}" style="animation-delay:-${f(R()*4)}s;opacity:${R()<.3?.55:1}"/><path d="M${f(x)},${y+12} h${ww}" stroke="${b.c}" stroke-width="1.4"/><rect x="${f(x-1.5)}" y="${y+24}" width="${ww+3}" height="2.5" fill="var(--snow)" opacity=".45"/>`}}
+   for(let r=0;r<3;r++){const y=top+20+r*34;if(y>B-62)break;for(let c=0;c<cols;c++){const x=b.x+gap+c*(ww+gap);
+     o+=`<rect x="${f(x-1.5)}" y="${y-4}" width="${ww+3}" height="3.5" fill="var(--snow)" opacity=".5"/>`;
+     if(hol&&k===2&&r===1&&c===1){o+=`<rect x="${f(x)}" y="${y}" width="${ww}" height="24" fill="var(--win)"/><path d="M${f(x+ww/2)},${y+3} l6,17 h-12Z" fill="${green}"/>${[[0,8],[-2,13],[2,15],[-3,18],[3,19]].map(([dx,dy],i)=>`<circle class="sc-tw" cx="${f(x+ww/2+dx)}" cy="${y+dy}" r="1" fill="${bulb[i%4]}" style="animation-delay:-${i*.5}s"/>`).join('')}<path d="M${f(x+ww/2)},${y+1} l1,2 l-2,0Z" fill="#ffd98a"/>`}
+     else o+=`<rect x="${f(x)}" y="${y}" width="${ww}" height="24" fill="var(--win)" class="${R()<.35?'sc-glow':''}" style="animation-delay:-${f(R()*4)}s;opacity:${R()<.3?.55:1}"/><path d="M${f(x)},${y+12} h${ww}" stroke="${b.c}" stroke-width="1.4"/>`;
+     o+=`<rect x="${f(x-1.5)}" y="${y+24}" width="${ww+3}" height="2.5" fill="var(--snow)" opacity=".45"/>`;
+     if(sn)o+=`<rect x="${f(x-1.5)}" y="${y+22.5}" width="${ww+3}" height="2" rx="1" fill="#fff"/>`;
+     if(hol&&r===0&&(c+k)%2===0)o+=`<circle cx="${f(x+ww/2)}" cy="${y+12}" r="4.5" fill="none" stroke="${green}" stroke-width="2.2"/><circle cx="${f(x+ww/2)}" cy="${y+16.5}" r="1.2" fill="var(--red,#a3312f)"/>`}}
    const dx=k%2?b.x+12:Rr-30;o+=`<path d="M${dx},${B-18} v-24 a9,9 0 0 1 18,0 v24Z" fill="var(--door)"/><path d="M${dx+2},${B-44} a7,7 0 0 1 14,0Z" fill="var(--win)" opacity=".8"/>`;
-   const dir=k%2?1:-1;let st='';for(let i=0;i<5;i++)st+=`<rect x="${f(dir>0?dx-2+i*4:dx-2-i*4)}" y="${B-18+i*3.6}" width="22" height="3.6" style="fill:${mix(b.c,80,'#fff')}"/>`;
-   o+=st+`<path d="M${dir>0?dx-2:dx+20},${B-28} L${dir>0?dx+18:dx},${B-4}" stroke="var(--door)" stroke-width="1.6"/>`;
-   if(k===1){let fe='';for(let r=0;r<3;r++){const y=top+44+r*34;if(y>B-30)break;fe+=`<rect x="${b.x+52}" y="${y}" width="44" height="2.5"/><path d="M${b.x+52},${y} v-8 h44 v8" fill="none" stroke-width="1"/><path d="M${b.x+58},${y} L${b.x+90},${y+34}" stroke-width="1.6"/>`}o+=`<g fill="#1f1612" stroke="#1f1612" opacity=".8">${fe}</g>`}
-   if(k===2)o+=`<g transform="translate(${b.x+80},${top-2})" fill="#3a2a20"><path d="M-12,0 L-9,-16 M12,0 L9,-16 M0,0 V-16" stroke="#3a2a20" stroke-width="1.5"/><rect x="-11" y="-36" width="22" height="20" rx="2" style="fill:${mix('var(--fall)',30,'#3a2a20')}"/><path d="M-11,-30 h22 M-11,-23 h22" stroke="#1f1612" stroke-width="1"/><path d="M-13,-36 L0,-48 L13,-36Z"/></g>`});
-  o+=`<rect x="0" y="${B-4}" width="560" height="6" style="fill:${mix('var(--snow)',70,'var(--door)')}"/><rect x="0" y="${B+2}" width="560" height="12" style="fill:${mix('var(--door)',85,'#000')}"/><path d="M0,${B+8} H560" stroke="var(--gold)" stroke-width="1.2" stroke-dasharray="12 10" opacity=".7"/>`;
-  const lamp=x=>`<g transform="translate(${x},${B-2})"><path d="M0,0 V-46" stroke="#1f1612" stroke-width="2.2"/><path d="M-4,-46 h8 l-1.5,-10 h-5Z" fill="#1f1612"/><circle cy="-51" r="7" fill="var(--win)" class="sc-glow" opacity=".45"/><rect x="-2.5" y="-55" width="5" height="8" fill="var(--win)"/></g>`;
+   if(hol)o+=`<circle cx="${dx+9}" cy="${B-30}" r="5.6" fill="none" stroke="${green}" stroke-width="3"/>${[0,1,2,3,4,5].map(i=>`<circle cx="${f(dx+9+Math.cos(i*1.05)*5.6)}" cy="${f(B-30+Math.sin(i*1.05)*5.6)}" r=".9" fill="${i%2?'var(--red,#a3312f)':'#ffd98a'}"/>`).join('')}<path d="M${dx+6},${B-25} l3,1.5 l3,-1.5 l-1,3.5 l-2,-1.5 l-2,1.5Z" fill="var(--red,#a3312f)"/>`;
+   const dir=k%2?1:-1;let st='';for(let i=0;i<5;i++){const sx2=dir>0?dx-2+i*4:dx-2-i*4;st+=`<rect x="${f(sx2)}" y="${B-18+i*3.6}" width="22" height="3.6" style="fill:${mix(b.c,80,'#fff')}"/>`;if(sn)st+=`<rect x="${f(sx2)}" y="${B-18+i*3.6}" width="22" height="1.2" fill="#fff"/>`}
+   const rx1=dir>0?dx-2:dx+20,rx2=dir>0?dx+18:dx;
+   o+=st+`<path d="M${rx1},${B-28} L${rx2},${B-4}" stroke="var(--door)" stroke-width="1.6"/>`;
+   if(hol){o+=`<path d="M${rx1},${B-28} L${rx2},${B-4}" stroke="${green}" stroke-width="3.6" stroke-linecap="round"/>`;for(let i=1;i<6;i++){const t=i/6;o+=`<circle class="sc-tw" cx="${f(rx1+(rx2-rx1)*t)}" cy="${f(B-28+24*t)}" r="1.2" fill="${bulb[i%4]}" style="animation-delay:-${f(R()*3)}s"/>`}}
+   if(k===1){let fe='';for(let r=0;r<3;r++){const y=top+44+r*34;if(y>B-30)break;fe+=`<rect x="${b.x+52}" y="${y}" width="44" height="2.5"/><path d="M${b.x+52},${y} v-8 h44 v8" fill="none" stroke-width="1"/><path d="M${b.x+58},${y} L${b.x+90},${y+34}" stroke-width="1.6"/>`;if(sn)fe+=`<rect x="${b.x+52}" y="${y-1.2}" width="44" height="1.6" fill="#fff" stroke="none"/>`}o+=`<g fill="#1f1612" stroke="#1f1612" opacity=".8">${fe}</g>`}
+   if(k===2)o+=`<g transform="translate(${b.x+80},${top-2})" fill="#3a2a20"><path d="M-12,0 L-9,-16 M12,0 L9,-16 M0,0 V-16" stroke="#3a2a20" stroke-width="1.5"/><rect x="-11" y="-36" width="22" height="20" rx="2" style="fill:${mix('var(--fall)',30,'#3a2a20')}"/><path d="M-11,-30 h22 M-11,-23 h22" stroke="#1f1612" stroke-width="1"/><path d="M-13,-36 L0,-48 L13,-36Z"/>${sn?'<path d="M-13,-36 L0,-48 L13,-36 L9,-36 L0,-44 L-9,-36Z" fill="#fff"/>':''}</g>`});
+  o+=`<rect x="0" y="${B-4}" width="560" height="6" style="fill:${sn?'#fff':mix('var(--snow)',70,'var(--door)')}"/><rect x="0" y="${B+2}" width="560" height="12" style="fill:${mix('var(--door)',85,'#000')}"/><path d="M0,${B+8} H560" stroke="var(--gold)" stroke-width="1.2" stroke-dasharray="12 10" opacity=".7"/>`;
+  const lamp=x=>`<g transform="translate(${x},${B-2})"><path d="M0,0 V-46" stroke="#1f1612" stroke-width="2.2"/><path d="M-4,-46 h8 l-1.5,-10 h-5Z" fill="#1f1612"/><circle cy="-51" r="7" fill="var(--win)" class="sc-glow" opacity=".45"/><rect x="-2.5" y="-55" width="5" height="8" fill="var(--win)"/>${hol?`<path d="M-6,-40 q6,5 12,0" stroke="${green}" stroke-width="2.4" fill="none"/><path d="M-2,-40 l2,2 l2,-2 l-.6,3 l-1.4,-1 l-1.4,1Z" fill="var(--red,#a3312f)"/>`:''}</g>`;
   o+=lamp(140)+lamp(380);
-  const tree=(x,s)=>{let c='';for(let i=0;i<14;i++){const a=R()*6.28,r=R()*16;c+=`<circle cx="${f(Math.cos(a)*r*1.3)}" cy="${f(-50+Math.sin(a)*r*.8)}" r="${f(8+R()*6)}" fill="${['var(--fall)','var(--gold)',mix('var(--fall)',60,'#8b1e1e'),mix('var(--gold)',60,'var(--fall)')][i%4]}"/>`}
-   return `<g transform="translate(${x},${B-2}) scale(${s})"><g class="sc-sway" style="animation-delay:-${f(R()*5)}s"><path d="M0,0 C-1,-14 1,-26 0,-38 M0,-30 L9,-42 M0,-26 L-9,-38" stroke="#3a2a20" stroke-width="3.5" fill="none" stroke-linecap="round"/>${c}</g><rect x="-8" y="-3" width="16" height="3" fill="#3a2a20" opacity=".5"/></g>`};
+  const tree=(x,s)=>{const tr=op.trees;let c='';
+   const pal=tr==='green'?[mix('var(--moss)',30,'#4f7a45'),'#5f8a4f','#46703e','#6f9a5c']:tr==='blossom'?['#f4c6d0','#f8dbe2','#eab0bf','#fff0f3']:['var(--fall)','var(--gold)',mix('var(--fall)',60,'#8b1e1e'),mix('var(--gold)',60,'var(--fall)')];
+   const branches=`<path d="M0,0 C-1,-14 1,-26 0,-38 M0,-30 L9,-42 M0,-26 L-9,-38 M0,-38 L-4,-50 M0,-38 L5,-52 M9,-42 L14,-50 M-9,-38 L-14,-46" stroke="#3a2a20" stroke-width="${tr==='bare'||tr==='lights'?2.6:3.5}" fill="none" stroke-linecap="round"/>`;
+   if(tr==='bare'||tr==='lights'){if(tr==='lights')for(let i=0;i<26;i++){const a=R()*6.28,r=R()*18;c+=`<circle class="sc-tw" cx="${f(Math.cos(a)*r*1.1)}" cy="${f(-36+Math.sin(a)*r*.9)}" r="1.1" fill="${R()<.7?'#ffe4a3':'#fff6dc'}" style="animation-duration:${f(1.4+R()*2.4)}s;animation-delay:-${f(R()*3)}s"/>`}
+    if(sn)c+=`<path d="M-1,-38 l-3,-12 M1,-38 l4,-14" stroke="#fff" stroke-width="1.2" opacity=".9"/>`;
+    return `<g transform="translate(${x},${B-2}) scale(${s})">${branches}${c}<rect x="-8" y="-3" width="16" height="3" fill="#3a2a20" opacity=".5"/></g>`}
+   for(let i=0;i<14;i++){const a=R()*6.28,r=R()*16;c+=`<circle cx="${f(Math.cos(a)*r*1.3)}" cy="${f(-50+Math.sin(a)*r*.8)}" r="${f(8+R()*6)}" fill="${pal[i%4]}"/>`}
+   return `<g transform="translate(${x},${B-2}) scale(${s})"><g class="sc-sway" style="animation-delay:-${f(R()*5)}s">${branches}${c}</g><rect x="-8" y="-3" width="16" height="3" fill="#3a2a20" opacity=".5"/></g>`};
   o+=tree(84,1)+tree(262,.95)+tree(446,1.05);
-  o+=`<g transform="translate(0,${B+1})"><g class="sc-drive"><path d="M0,0 v-7 q1,-3 5,-4 l7,-1 l6,-6 h20 l7,6 l9,1 q4,1 4,5 v6Z" fill="#f5c430"/><path d="M19,-11.5 l5,-5 h7 v5Z M33,-11.5 v-5 h6 l5,5Z" fill="#2a3440"/><rect x="25" y="-21" width="10" height="4" rx="1" fill="#fff6d0"/><text x="30" y="-18" font-size="3" text-anchor="middle" fill="#3a2a20" font-family="sans-serif" font-weight="700">TAXI</text><path d="M3,-5 h52" stroke="#1f1612" stroke-width=".8" stroke-dasharray="2 2"/><circle cx="57" cy="-5" r="1.5" fill="#fff6d0"/><g transform="translate(13,1)"><g class="sc-wheel"><circle r="4" fill="#1f1612"/><path d="M-3,0 h6 M0,-3 v6" stroke="#888" stroke-width=".8"/></g></g><g transform="translate(45,1)"><g class="sc-wheel"><circle r="4" fill="#1f1612"/><path d="M-3,0 h6 M0,-3 v6" stroke="#888" stroke-width=".8"/></g></g></g></g>`;
-  const leaf=i=>`<path d="M0,-4.5 C3.4,-2 3.4,2 0,4.5 C-3.4,2 -3.4,-2 0,-4.5Z M0,-4.5 V4.5" fill="${['var(--fall)','var(--gold)',mix('var(--fall)',60,'#8b1e1e')][i%3]}" stroke="#3a2a20" stroke-width=".3"/>`;
-  o+=fall(18,leaf,{dur:[8,13],sway:36,spin:1});
+  o+=`<g transform="translate(0,${B+1})"><g class="sc-drive"><path d="M0,0 v-7 q1,-3 5,-4 l7,-1 l6,-6 h20 l7,6 l9,1 q4,1 4,5 v6Z" fill="#f5c430"/><path d="M19,-11.5 l5,-5 h7 v5Z M33,-11.5 v-5 h6 l5,5Z" fill="#2a3440"/><rect x="25" y="-21" width="10" height="4" rx="1" fill="#fff6d0"/><text x="30" y="-18" font-size="3" text-anchor="middle" fill="#3a2a20" font-family="sans-serif" font-weight="700">TAXI</text><path d="M3,-5 h52" stroke="#1f1612" stroke-width=".8" stroke-dasharray="2 2"/><circle cx="57" cy="-5" r="1.5" fill="#fff6d0"/>${hol?`<path d="M4,-11 q2,-4 6,-1" stroke="${green}" stroke-width="2.4" fill="none"/><circle cx="7" cy="-11" r="1.2" fill="var(--red,#a3312f)"/>`:''}<g transform="translate(13,1)"><g class="sc-wheel"><circle r="4" fill="#1f1612"/><path d="M-3,0 h6 M0,-3 v6" stroke="#888" stroke-width=".8"/></g></g><g transform="translate(45,1)"><g class="sc-wheel"><circle r="4" fill="#1f1612"/><path d="M-3,0 h6 M0,-3 v6" stroke="#888" stroke-width=".8"/></g></g></g></g>`;
+  if(op.fall==='leaves'){const leaf=i=>`<path d="M0,-4.5 C3.4,-2 3.4,2 0,4.5 C-3.4,2 -3.4,-2 0,-4.5Z M0,-4.5 V4.5" fill="${['var(--fall)','var(--gold)',mix('var(--fall)',60,'#8b1e1e')][i%3]}" stroke="#3a2a20" stroke-width=".3"/>`;o+=fall(18,leaf,{dur:[8,13],sway:36,spin:1})}
+  if(op.fall==='snow')o+=fall(40,()=>`<circle r="${f(1+R()*1.8)}" fill="#fff"/>`,{dur:[7,13],sway:12});
+  if(op.fall==='petals')o+=fall(16,()=>`<ellipse rx="2.8" ry="1.7" fill="#f4c6d0"/>`,{dur:[9,15],sway:34,spin:1});
   return o}
 
  /* Regency: a Bath terrace, topiary and a carriage clopping by */
@@ -1116,7 +1200,7 @@ const Scene=(()=>{
   o+=`<g transform="translate(60,${B-4})"><g class="sc-hop"><circle cy="-15" r="5" fill="var(--snow)"/><path d="M-3,-16 h6 v3 h-6Z" fill="var(--moss)"/><rect x="-4.5" y="-10" width="9" height="9" rx="3" fill="var(--snow)"/><rect x="3" y="-9" width="3" height="6" fill="var(--h2)"/><path d="M-3,-1 v4 M3,-1 v4" stroke="var(--snow)" stroke-width="2.4" stroke-linecap="round"/></g></g>`;
   return o}
 
- const BY={classic,winter,spring,summer,autumn,regency,space};
+ const BY={manhattan,classic,winter,spring,summer,autumn,regency,space};
  const FADE=`<defs><linearGradient id="scFadeG§" gradientUnits="userSpaceOnUse" x1="0" y1="-6" x2="0" y2="84"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".45" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="1"/></linearGradient><mask id="scFade§" maskUnits="userSpaceOnUse" x="-40" y="-40" width="640" height="290"><rect x="-40" y="-40" width="640" height="290" fill="url(#scFadeG§)"/></mask></defs>`;
  return {paint(k){const fn=BY[k]||classic;const html=FADE+fn();[['#streetSvg','S'],['#landSvg','L']].forEach(([id,t])=>{const s=$(id);if(s){s.innerHTML=html.replaceAll('§',t);s.dataset.scene=BY[k]?k:'classic'}})}}})();
 
@@ -2367,7 +2451,7 @@ function applyPending(){const p=pendGet(),old=Date.now()-21*864e5;let n=0;
  for(const [path,v] of Object.entries(p)){if(v.ts<old){delete p[path];continue}n++;if(v.del)cache.delete(path);else cache.set(path,v.data)}pendSet(p);return n}
 async function flushPending(){for(const [path,v] of Object.entries(pendGet())){try{if(v.del)await del(path);else await put(path,v.data)}catch(e){return}}}
 async function pull(force){if(!sb||!session||pulling)return;if(!force&&Date.now()-lastW<5000)return;pulling=true;
- try{const {data,error}=await sb.from('oh_docs').select('path,data');if(error)throw error;cache.clear();(data||[]).forEach(r=>cache.set(r.path,r.data));if(applyPending())setTimeout(flushPending,500);S.ok=true;S.prefs=cache.get('prefs/alert')||{};S.prefsLoaded=true;setTimeout(checkAlert,300);setTimeout(seedAssets,900);if(!data.length&&!ls.get('seeded:'+session.user.id,false))await seedDefaults();fire()}
+ try{const {data,error}=await sb.from('oh_docs').select('path,data');if(error)throw error;cache.clear();(data||[]).forEach(r=>cache.set(r.path,r.data));if(applyPending())setTimeout(flushPending,500);S.ok=true;S.prefs=cache.get('prefs/alert')||{};S.prefsLoaded=true;setTimeout(checkAlert,300);setTimeout(lookMigrate,350);setTimeout(seedAssets,900);if(!data.length&&!ls.get('seeded:'+session.user.id,false))await seedDefaults();fire()}
  catch(e){alertMsg('Couldn\'t load your saved data: '+(e.message||e))}pulling=false}
 async function seedDefaults(){ls.set('seeded:'+session.user.id,true);const T=Date.now();
  const d={'projects/church':{order:1,kind:'church',name:'One Love Ministries',handles:'@onelovehawaii (Instagram, Facebook, YouTube)',dates:'Services Sat 5:30 pm, Sun 8:00 & 10:30 am (Hawaii time); Christmas events',audience:'Honolulu, HI community and congregation',notes:'Local church in Honolulu. Weekly services plus Christmas events. Needs fresh ideas so posts don\'t feel like announcements.'},
@@ -2410,6 +2494,7 @@ async function initAuth(){renderAuth();if(!/^https:/.test(SUPA_URL)||!window.sup
 
 /* ---------- profile chip, menu and settings ---------- */
 const SKINS=[
+ ['manhattan','Manhattan','Brownstones, warm window light and holiday red. Garland, lights and snow in Nov–Dec',['#8e2b2b','#c9a27e','#3e5a46','#e3b765']],
  ['classic','Oh-See Classic','The original pastel high street at winter dusk',['#efc9d4','#dccbe8','#2a6c86','#a8407f']],
  ['winter','Winter','Frosted blues, pine and a little aurora, with snowfall',['#cfe0ec','#e3e9f2','#2f5f80','#7a4fa0']],
  ['spring','Spring','Cherry blossom, daffodil and new leaves, with drifting petals',['#f6cfd9','#fbe7b5','#4a7a38','#c2507a']],
@@ -2417,15 +2502,18 @@ const SKINS=[
  ['autumn','Autumn','Rust, mustard and plum, with falling leaves',['#f0c9a0','#f2dc9b','#984619','#7d2e55']],
  ['regency','Regency','Jane Austen: laid paper, Pomona green, Prussian blue, primrose and copperplate script',['#f1e3a6','#c9d2e6','#3d6a28','#23395b']],
  ['space','Space','Stars, constellations and shooting stars on a deep night sky',['#2b2f62','#3a2f66','#8fb8ff','#ffd27a']]];
-const SKIN_BAR={classic:'#2a6c86',winter:'#2f5f80',spring:'#4a7a38',summer:'#0d7484',autumn:'#984619',regency:'#3d6a28',space:'#070b1a'};
-let skin=ls.get('skin','classic');if(!SKINS.some(x=>x[0]===skin))skin='classic';
+const SKIN_BAR={manhattan:'#8e2b2b',classic:'#2a6c86',winter:'#2f5f80',spring:'#4a7a38',summer:'#0d7484',autumn:'#984619',regency:'#3d6a28',space:'#070b1a'};
+let skin=ls.get('skin','manhattan');if(!SKINS.some(x=>x[0]===skin))skin='manhattan';
 function skinFonts(k){if(k!=='regency'||document.getElementById('fRegency'))return;const l=document.createElement('link');l.id='fRegency';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600;6..96,700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Pinyon+Script&display=swap';document.head.appendChild(l)}
-function applySkin(k,save){if(!SKINS.some(x=>x[0]===k))k='classic';skin=k;skinFonts(k);
+function applySkin(k,save){if(!SKINS.some(x=>x[0]===k))k='manhattan';skin=k;skinFonts(k);
  if(k==='classic')delete document.documentElement.dataset.skin;else document.documentElement.dataset.skin=k;
  const m=document.querySelector('meta[name=theme-color]');if(m)m.content=SKIN_BAR[k];
  ls.set('skin',k);Sky.sync();Scene.paint(k);
  document.querySelectorAll('#skinGrid .skin').forEach(b=>b.setAttribute('aria-pressed',b.dataset.skin===k?'true':'false'));
  if(save&&session&&S.db)S.db.doc('prefs/ui').update({skin:k,at:Date.now()}).catch(()=>{})}
+function applyMode(m){m=m==='light'||m==='dark'?m:'auto';ls.set('mode',m);if(m==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=m;
+ document.querySelectorAll('#modeRow [data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m?'true':'false'));Scene.paint(skin)}
+function lookMigrate(){if(!S.db||!session)return;const u=cache.get('prefs/ui')||{};if(u.look2)return;applySkin('manhattan',false);S.db.doc('prefs/ui').set({...u,skin:'manhattan',look2:true,at:Date.now()}).catch(()=>{})}
 function firstName(){const u=session?.user;if(!u)return '';const md=u.user_metadata||{};let n=String(md.first_name||md.name||md.full_name||'').trim().split(/\s+/)[0];
  if(!n){n=String(u.email||'').split('@')[0].split(/[._+\-0-9]/)[0];n=n.charAt(0).toUpperCase()+n.slice(1)}return n}
 let userFresh='';
@@ -2439,6 +2527,7 @@ async function signOutAll(){await sb.auth.signOut().catch(()=>{});cache.clear();
 function openSettings(){const d=$('#setD');$('#setName').value=firstName();$('#setNameM').textContent='';renderPushBox();$('#alOn').checked=ls.get('alertOn',true);$('#alSnd').checked=ls.get('alertSound',true);
  $('#skinGrid').innerHTML=SKINS.map(([k,t,desc,sw])=>`<button type="button" class="skin" data-skin="${k}" aria-pressed="${k===skin}"><span class="pv pv-${k}">${k==='regency'||k==='space'?'':sw.map(c=>`<i style="background:${c}"></i>`).join('')}<span class="tick" aria-hidden="true">✓</span></span><span class="lb"><b>${esc(t)}</b><span>${esc(desc)}</span></span></button>`).join('');
  $('#skinGrid').querySelectorAll('.skin').forEach(b=>b.onclick=()=>applySkin(b.dataset.skin,true));
+ const mm=ls.get('mode','auto');document.querySelectorAll('#modeRow [data-mode]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.mode===mm?'true':'false');b.onclick=()=>applyMode(b.dataset.mode)});
  if(d.showModal)d.showModal();else d.setAttribute('open','')}
 function bindMe(){
  $('#meBtn').onclick=e=>{e.stopPropagation();meMenu(!$('#meMenu').classList.contains('on'))};
