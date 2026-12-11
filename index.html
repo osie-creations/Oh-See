@@ -16,6 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/playfair.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/pinyon-script.woff2" as="font" type="font/woff2" crossorigin>
 <script>try{var md=JSON.parse(localStorage.getItem('ohsee.mode')||'"auto"');if(md==='light'||md==='dark')document.documentElement.dataset.theme=md}catch(e){}</script>
 <script>try{var k=JSON.parse(localStorage.getItem('ohsee.skin')||'"manhattan"');if(k&&k!=='classic'){document.documentElement.dataset.skin=k;if(k==='regency'){var l=document.createElement('link');l.id='fRegency';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600;6..96,700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Pinyon+Script&display=swap';document.head.appendChild(l)}}}catch(e){}</script>
@@ -24,15 +25,17 @@
 @font-face{font-family:"DM Sans";font-style:normal;font-weight:100 1000;font-display:swap;src:url(fonts/dm-sans.woff2) format("woff2")}
 @font-face{font-family:"Playfair Display";font-style:normal;font-weight:400 900;font-display:swap;src:url(fonts/playfair.woff2) format("woff2")}
 @font-face{font-family:"Playfair Display";font-style:italic;font-weight:400 900;font-display:swap;src:url(fonts/playfair-italic.woff2) format("woff2")}
+@font-face{font-family:"Instrument Serif";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/instrument-serif.woff2) format("woff2")}
+@font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/instrument-serif-italic.woff2) format("woff2")}
 @font-face{font-family:"Pinyon Script";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/pinyon-script.woff2) format("woff2")}
 /* VOICE work tool with a storybook finish: calm, elegant, dense where it matters
-   IDEA a pastel high street at winter dusk; each tab a lit shopfront, Nova the shopkeeper
+   IDEA a pastel high street at winter dusk; each tab a lit shopfront, Meeks the shopkeeper
    PICTURE illustrated row of gabled townhouses (pink, lilac, sage) with gold-lit windows and falling gold dots
    COLOUR lilac-mist ground, moss green lead, loosestrife magenta accent, gold for light; night = pond at dusk
    TYPE Cormorant Garamond display + Jost text
    LAYOUT laptop: title left, street right, tabs beneath, then two-column home; phone: title, street strip, scrolling tabs, one column */
 :root{color-scheme:light dark;
---title:"Advercase","Playfair Display",Georgia,serif;
+--title:"Advercase","Instrument Serif","Playfair Display",Georgia,serif;
 --bg:light-dark(#f6f1f5,#11171c);
 --panel:light-dark(#fffdfe,#18212a);
 --tint:light-dark(#efe6f1,#212c36);
@@ -55,8 +58,8 @@
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:var(--title);font-weight:500;line-height:1.15;letter-spacing:-.005em;text-transform:none;margin:0}
-h2{font-size:26px}h3{font-size:19px}
+h1,h2,h3{font-family:var(--title);font-weight:400;line-height:1.1;letter-spacing:-.005em;text-transform:none;margin:0}
+h2{font-size:30px}h3{font-size:22px}
 a{color:var(--moss)}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
@@ -242,7 +245,7 @@ th{font-weight:600;color:var(--mute)}
 .src{font-size:13px}
 /* markdown */
 .md p{margin:0 0 10px}.md ul,.md ol{margin:0 0 10px;padding-left:20px}.md li{margin:3px 0}
-.md h4{font-family:var(--title);font-weight:600;font-size:18px;margin:12px 0 6px}
+.md h4{font-family:var(--title);font-weight:400;font-size:21px;margin:12px 0 6px}
 /* nova drawer */
 .nova-d{position:fixed;inset:0 0 0 auto;width:min(460px,100%);background:var(--panel);border-left:1px solid var(--line);z-index:50;display:flex;flex-direction:column;transform:translateX(105%);transition:transform .25s ease;box-shadow:-12px 0 40px rgba(40,20,50,.12)}
 .nova-d.open{transform:none}
@@ -317,7 +320,7 @@ html.app .nova-d{padding-top:28px}
 @media(prefers-reduced-motion:reduce){.btn,.tab,.chip,.pcard,.types button,.hist button,.fab,.jump,.cal button,.brand button.home{transition:none}.btn:hover,.tab:hover,.chip:hover,.pcard:hover,.types button:hover,.hist button:hover,.fab:hover,.jump:hover,.cal button:hover,.brand button.home:hover{transform:none}}
 
 
-/* ===================== redesign: navigation, Today, Nova studio, content calendar ===================== */
+/* ===================== redesign: navigation, Today, Meeks studio, content calendar ===================== */
 .minibar{display:none}
 body:not([data-view=home]) .topgrid{display:none}
 body:not([data-view=home]) .minibar{display:flex;align-items:center;min-height:64px;padding-top:2px;padding-bottom:6px}
@@ -370,7 +373,7 @@ body:not([data-view=home]) .minibar{display:flex;align-items:center;min-height:6
 .trc:first-of-type{border-top:0}
 .nudge{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between;background:var(--tint);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:0 0 14px}
 .nudge .chips{gap:6px}
-/* Nova studio */
+/* Meeks studio */
 .studio{display:grid;grid-template-columns:260px minmax(0,1fr) 300px;gap:16px;height:var(--sh,72vh);min-height:460px}
 .s-list,.s-side{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
 .s-main{background:var(--panel);border:1px solid var(--line);border-radius:16px;display:flex;flex-direction:column;min-height:0;overflow:hidden}
@@ -478,7 +481,7 @@ dialog.pndlg[open]{display:flex;flex-direction:column}
 dialog.pndlg::backdrop{background:rgba(8,8,20,.5)}
 .pn-top{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--panel)}
 .pn-top .sp{flex:1}
-#pnNova{white-space:nowrap}
+#pnMeeks{white-space:nowrap}
 .pn-body{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;padding:16px 20px 28px;overflow:auto;-webkit-overflow-scrolling:touch}
 .pn-body.mock{grid-template-columns:minmax(0,1fr) 340px}
 .pn-mock{display:none}.pn-body.mock .pn-mock{display:block}
@@ -581,7 +584,7 @@ dialog.pndlg::backdrop{background:rgba(8,8,20,.5)}
 .daybub .ia .btn{min-height:32px;padding:2px 10px;font-size:13px}
 .postform .fgrid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
 
-/* ---------- in-app Nova ---------- */
+/* ---------- in-app Meeks ---------- */
 .nrow{display:flex;gap:8px;align-items:center}
 .nrow[hidden]{display:none}
 .nrow .nsend{flex:1;justify-content:center}
@@ -746,10 +749,10 @@ dialog.set .nmrow label{flex:1}
 .tab.nova:hover{box-shadow:none;color:var(--mag)}
 .tab.nova[aria-current=page]{background:transparent;color:var(--mag)}
 .tab.nova[aria-current=page]::after{background:var(--mag)}
-.hello h2{font-style:italic;font-weight:400;font-size:38px}
+.hello h2{font-style:italic;font-weight:400;font-size:44px}
 .ask h2{font-style:italic;font-weight:400}
-.pcard2 b{font-family:var(--title);font-weight:500;font-size:19px}
-.pnote b{font-family:var(--title);font-weight:500;font-size:17px}
+.pcard2 b{font-family:var(--title);font-weight:400;font-size:23px}
+.pnote b{font-family:var(--title);font-weight:400;font-size:21px}
 :root[data-skin=regency] .brand button.home,:root[data-skin=regency] #landing .lbubble{padding:14px 30px}
 
 /* Today: one button per section */
@@ -762,7 +765,7 @@ dialog.set .nmrow label{flex:1}
 .htile .ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .htile .ey{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);font-weight:600;margin-top:16px}
 .htile .ey.warn{color:var(--red)}
-.htile b{font-family:var(--title);font-weight:500;font-size:26px;line-height:1.1;letter-spacing:-.01em}
+.htile b{font-family:var(--title);font-weight:400;font-size:31px;line-height:1.1;letter-spacing:-.01em}
 .htile .sm{font-size:14px;line-height:1.4;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .htile .ar{position:absolute;top:18px;right:18px;color:var(--mute);font-size:18px;transition:transform .18s ease}
 .htile:hover .ar{transform:translateX(3px);color:var(--ink)}
@@ -771,7 +774,7 @@ dialog.set .nmrow label{flex:1}
 .htile.hero .ey,.htile.hero .sm,.htile.hero .ar{color:rgba(255,248,240,.74)}
 :root[data-skin=regency] .htile{border:3px double var(--line);border-radius:6px}
 @media(max-width:980px){.hgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:700px){.hgrid{gap:10px;margin-top:14px}.htile{min-height:156px;padding:14px 14px 13px;border-radius:16px}.htile b{font-size:22px}.htile .ar{top:14px;right:14px}.htile .ic{width:38px;height:38px;border-radius:11px}.htile .ey{margin-top:12px;font-size:10.5px}.htile .sm{font-size:13px}}
+@media(max-width:700px){.hgrid{gap:10px;margin-top:14px}.htile{min-height:156px;padding:14px 14px 13px;border-radius:16px}.htile b{font-size:27px}.htile .ar{top:14px;right:14px}.htile .ic{width:38px;height:38px;border-radius:11px}.htile .ey{margin-top:12px;font-size:10.5px}.htile .sm{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.htile{animation:none;transition:none}.htile:hover{transform:none}}
 
 /* ---------- liquid glass buttons ---------- */
@@ -811,6 +814,103 @@ dialog.set .nmrow label{flex:1}
 .avopt:hover{background:var(--tint);color:var(--ink)}
 .avopt[aria-pressed=true]{border-color:var(--gl-edge);color:var(--ink);font-weight:600;background:linear-gradient(180deg,var(--gl-top),transparent),color-mix(in srgb,var(--moss) 10%,var(--panel));box-shadow:inset 0 1px 0 var(--gl-hi),0 0 0 2px var(--moss)}
 .avopt:focus-visible{outline:2px solid var(--mag);outline-offset:2px}
+
+/* ===================== Meeks 2: calm, short, one step at a time ===================== */
+@media(min-width:701px){.studio{grid-template-columns:240px minmax(0,1fr)}}
+.s-side{display:none}
+@media(min-width:701px){.studio.side .s-side{display:flex;position:fixed;top:96px;right:max(16px,calc((100vw - 1240px)/2 + 16px));bottom:24px;width:min(360px,calc(100vw - 32px));z-index:65;box-shadow:0 30px 70px -20px rgba(30,15,8,.45)}}
+.s-head{gap:6px;padding:10px 12px 10px 18px;min-height:60px}
+.s-head h3{font-size:24px}
+.hicon{all:unset;box-sizing:border-box;cursor:pointer;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--ink);border:1px solid var(--gl-edge);background:linear-gradient(180deg,var(--gl-top),var(--gl-mid) 50%,transparent),color-mix(in srgb,var(--panel) 60%,transparent);box-shadow:inset 0 1px 0 var(--gl-hi),0 6px 14px -8px var(--glow2)}
+.hicon svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.hicon:hover{color:var(--moss)}.hicon:focus-visible{outline:2px solid var(--mag);outline-offset:2px}
+.s-head .hicon.pbtn{display:none}
+.studio .nbody{position:relative;gap:18px;padding:24px max(16px,calc((100% - 700px)/2)) 16px}
+.msg.u{font-size:16px;line-height:1.5;max-width:min(560px,86%);padding:10px 15px;border-radius:18px 18px 4px 18px}
+.rep{display:grid;gap:12px;font-size:16.5px;line-height:1.62;min-width:0}
+.rep .md p{margin:.35em 0}
+.rep .rmain>p:first-child{font-size:18.5px;line-height:1.45;margin-top:0}
+.rep .md ul,.rep .md ol{padding-left:1.15em;margin:.4em 0}
+.rep .md li{margin:.42em 0;padding-left:.15em}
+.rep .md li::marker{color:var(--moss)}
+.rep .md h4{margin:.8em 0 .2em}
+.md blockquote{margin:.5em 0;padding:12px 16px;border-left:3px solid var(--gold);background:color-mix(in srgb,var(--gold) 8%,var(--panel));border-radius:0 12px 12px 0}
+.md blockquote p{margin:.25em 0}
+.rstep{display:flex;align-items:center;gap:10px 12px;flex-wrap:wrap;padding:11px 12px 11px 14px;border-radius:16px;background:color-mix(in srgb,var(--gold) 11%,var(--panel));border:1px solid color-mix(in srgb,var(--gold) 34%,var(--line))}
+.rs-l{font-size:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:700;color:var(--gold);flex:none}
+.rs-t{flex:1;min-width:14ch;font-weight:500;line-height:1.4}
+.rstep .btn{min-height:36px}
+details.rmore,details.rsrc{border:1px solid var(--line);border-radius:14px;padding:0 14px;background:var(--panel)}
+details.rmore>summary,details.rsrc>summary{cursor:pointer;list-style:none;padding:10px 0;font-weight:600;font-size:14.5px;color:var(--moss)}
+details.rmore>summary::-webkit-details-marker,details.rsrc>summary::-webkit-details-marker{display:none}
+details.rmore>summary::before,details.rsrc>summary::before{content:"";display:inline-block;width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);margin:0 10px 2px 2px;transition:transform .2s ease}
+details[open].rmore>summary::before,details[open].rsrc>summary::before{transform:rotate(45deg)}
+details.rmore>.md{padding:0 0 12px}
+details.rsrc>summary{color:var(--mute);font-weight:500;font-size:13.5px}
+details.rsrc .md{font-size:13.5px;padding-bottom:8px}
+.rfoot{display:flex;gap:4px;align-items:center;margin-top:-4px}
+.ricon{all:unset;box-sizing:border-box;cursor:pointer;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:var(--mute)}
+.ricon svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6}
+.ricon[data-macts] svg{fill:currentColor;stroke:none}
+.ricon:hover,.ricon[aria-expanded=true]{background:var(--tint);color:var(--ink)}
+.ricon:focus-visible,.rchip:focus-visible,.rlink:focus-visible{outline:2px solid var(--mag);outline-offset:2px}
+.rchip{all:unset;cursor:pointer;font-size:13px;font-weight:600;color:var(--mag);padding:6px 12px;border-radius:999px;border:1px solid color-mix(in srgb,var(--mag) 40%,var(--line));margin-right:4px}
+.rlink{all:unset;cursor:pointer;font-size:13px;color:var(--mute);text-decoration:underline;text-underline-offset:3px;justify-self:start}
+.rep .macts{margin:0}
+.rnext{display:flex;flex-wrap:wrap;gap:8px;margin-top:-6px}
+.rnext .chip{font-size:14.5px;min-height:40px;padding:8px 14px}
+.nsaved{font-size:14px}
+/* composer */
+.studio .nfoot{border-top:0;padding:8px max(12px,calc((100% - 724px)/2)) 12px;gap:6px}
+.ncomp{display:flex;align-items:flex-end;gap:6px;padding:6px;border-radius:28px;border:1px solid var(--gl-edge);background:linear-gradient(180deg,var(--gl-top),var(--gl-mid) 50%,transparent),color-mix(in srgb,var(--panel) 75%,transparent);box-shadow:inset 0 1px 0 var(--gl-hi),0 12px 30px -16px var(--glow2)}
+.ncomp:focus-within{border-color:color-mix(in srgb,var(--moss) 45%,var(--gl-edge));box-shadow:inset 0 1px 0 var(--gl-hi),0 0 0 3px color-mix(in srgb,var(--moss) 14%,transparent),0 12px 30px -16px var(--glow2)}
+.studio .nfoot .ncomp textarea{flex:1;border:0;background:transparent;min-height:40px;max-height:180px;padding:9px 4px;resize:none;font-size:16px;line-height:1.4;box-shadow:none}
+.ncomp textarea:focus{outline:none}
+.nplus,.nsend{all:unset;box-sizing:border-box;cursor:pointer;flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.nplus svg,.nsend svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nplus{color:var(--ink);background:var(--tint)}.nplus.on{transform:rotate(45deg)}
+.nsend{color:#fff8f1;background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0) 55%),var(--btn,var(--moss));box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 6px 14px -6px color-mix(in srgb,var(--btn,var(--moss)) 70%,transparent)}
+.nplus:focus-visible,.nsend:focus-visible,.nctx:focus-visible{outline:2px solid var(--mag);outline-offset:2px}
+.nsend:active,.nplus:active{transform:scale(.92)}
+.nctx{all:unset;cursor:pointer;font-size:12.5px;color:var(--mute);padding:2px 14px;justify-self:start}
+.nctx:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.nmenu{display:grid;gap:10px;padding:12px 14px;border-radius:18px;border:1px solid var(--line);background:var(--panel);box-shadow:0 18px 40px -20px var(--glow2)}
+.nmenu[hidden]{display:none}
+.nm-row{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap}
+.nm-l{width:64px;font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--mute);font-weight:700;flex:none}
+.nmenu select{width:auto;min-width:180px;padding:8px 10px}
+.nmenu .chip{min-height:34px}
+.nova-live .ngo{display:none}
+/* welcome */
+.nwel{display:grid;gap:20px;padding:6px 0 10px}
+.nwel h2{font-size:38px;font-style:italic}
+.nstart{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.nst{all:unset;box-sizing:border-box;cursor:pointer;display:grid;align-content:start;gap:2px;padding:14px 14px 13px;border-radius:18px;border:1px solid var(--gl-edge);background:linear-gradient(180deg,var(--gl-top),transparent 45%),var(--panel);box-shadow:inset 0 1px 0 var(--gl-hi),0 12px 26px -20px var(--glow2);transition:transform .3s cubic-bezier(.3,1.6,.5,1),box-shadow .2s ease}
+.nst:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 var(--gl-hi),0 16px 30px -18px var(--glow2)}
+.nst:active{transform:scale(.96)}
+.nst:focus-visible{outline:2px solid var(--mag);outline-offset:2px}
+.nst .ic{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:var(--tint);color:var(--moss);margin-bottom:8px}
+.nst .ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.nst b{font-family:var(--title);font-weight:400;font-size:24px;line-height:1.1}
+.nst .d{font-size:13.5px;color:var(--mute);line-height:1.35}
+.nrecent{display:grid;gap:2px}
+.nrecent button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px}
+.nrecent button:hover{background:var(--tint)}
+.nrecent b{flex:1;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nrecent .w{font-size:12.5px;color:var(--mute)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--c,var(--mute));flex:none}
+/* chat list */
+.s-list{gap:6px;padding:12px}
+.hgrp{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);font-weight:700;margin:12px 6px 4px}
+.s-list .hist{display:grid;gap:0}
+.s-list .hist button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:9px;width:100%;padding:9px 10px;border-radius:12px;min-height:40px}
+.s-list .hist button b{flex:1;font-weight:500;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.s-list .hist button:hover{background:var(--tint)}
+.s-list .hist button.on{background:color-mix(in srgb,var(--moss) 10%,var(--panel));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--moss) 30%,transparent)}
+.s-list .hist button:focus-visible{outline:2px solid var(--mag);outline-offset:-2px}
+.hgw[hidden]{display:none}
+@media(max-width:1000px){.nstart{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.s-head .hicon.pbtn{display:grid}.studio .nbody{padding:16px 14px 10px}.nwel h2{font-size:32px}.rep{font-size:16px}.rep .rmain>p:first-child{font-size:17.5px}.nst b{font-size:21px}.studio .nfoot{padding:6px 8px 8px}}
 
 /* ---------- themes ---------- */
 /* manhattan: brownstone, warm window light, holiday red and gilt; film grain */
@@ -903,7 +1003,7 @@ dialog.set .nmrow label{flex:1}
  <img class="lglobe" src="icon-512.png" alt="" width="168" height="168">
  <div class="lstreet" aria-hidden="true"><svg id="landSvg" viewBox="0 0 560 210" preserveAspectRatio="xMidYMax meet"></svg></div>
  <div class="brand"><div class="lbubble"><h1>Oh-See</h1></div></div>
- <p class="ltag">Trends, plans, posting times and Nova, all in one place.</p>
+ <p class="ltag">Trends, plans, posting times and Meeks, all in one place.</p>
  <p class="lwait" role="status">Opening Oh‑See…</p>
  <div class="card lcard">
   <h2 style="margin:0">Welcome back</h2>
@@ -940,7 +1040,7 @@ dialog.set .nmrow label{flex:1}
 <nav class="tabs" aria-label="Sections">
  <div class="wrap">
   <button class="tab" data-v="home">Today</button>
-  <button class="tab nova" data-v="nova"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0l1.8 6.2L16 8l-6.2 1.8L8 16l-1.8-6.2L0 8l6.2-1.8z" fill="currentColor"/></svg>Nova</button>
+  <button class="tab nova" data-v="nova"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0l1.8 6.2L16 8l-6.2 1.8L8 16l-1.8-6.2L0 8l6.2-1.8z" fill="currentColor"/></svg>Meeks</button>
   <button class="tab" data-v="projects">Projects</button>
   <button class="tab" data-v="calendar">Calendar</button>
   <button class="tab" data-v="todo">To Do</button>
@@ -963,19 +1063,29 @@ dialog.set .nmrow label{flex:1}
  <!-- NOVA STUDIO -->
  <section class="view" id="v-nova">
   <div class="studio" id="studio">
-   <aside class="s-list" id="sList" aria-label="Your chats with Nova"></aside>
+   <aside class="s-list" id="sList" aria-label="Your chats with Meeks"></aside>
    <section class="s-main" aria-label="Conversation">
     <div class="s-head" id="sHead"></div>
     <div class="nbody" id="nbody"></div>
     <div class="nfoot">
-     <div class="frow"><div class="modes" id="modes" role="group" aria-label="How Nova should answer"></div><label class="focus"><span>For</span> <select id="nFocus" aria-label="Which project this is for"></select></label></div>
      <div class="nimgs" id="nImgs"></div>
-     <textarea id="nIn" rows="2" placeholder="Ask, brainstorm, or drop in a half-formed idea…" aria-label="Message for Nova"></textarea>
-     <div class="nrow" id="nRow" hidden><label class="btn ghost nattach" title="Add screenshots"><input type="file" id="nFile" accept="image/*" multiple hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13.5 6.5l-6 6a1.8 1.8 0 002.5 2.5l6.5-6.5a3.5 3.5 0 00-5-5L5 10a5 5 0 007 7l5.5-5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Screenshots</span></label><button class="btn mag nsend" id="nSend" type="button">Send</button></div>
-     <a class="btn mag ngo" id="nGo" href="https://claude.ai/new" target="_blank" rel="noopener">Ask Nova in Claude ↗</a>
+     <div class="nmenu" id="nMenu" hidden>
+      <div class="nm-row"><span class="nm-l">Style</span><div class="modes" id="modes" role="group" aria-label="How Meeks should answer"></div></div>
+      <div class="nm-row"><span class="nm-l">Length</span><div class="modes" id="nLen" role="group" aria-label="How long replies are"></div></div>
+      <div class="nm-row"><span class="nm-l">Project</span><select id="nFocus" aria-label="Which project this is for"></select></div>
+      <div class="nm-row"><span class="nm-l">Add</span><label class="chip nattach"><input type="file" id="nFile" accept="image/*" multiple hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13.5 6.5l-6 6a1.8 1.8 0 002.5 2.5l6.5-6.5a3.5 3.5 0 00-5-5L5 10a5 5 0 007 7l5.5-5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Screenshots</label></div>
+     </div>
+     <div class="ncomp">
+      <button class="nplus" id="nPlus" type="button" aria-label="Options: style, length, project and screenshots" aria-expanded="false" aria-controls="nMenu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></button>
+      <textarea id="nIn" rows="1" placeholder="Message Meeks…" aria-label="Message for Meeks"></textarea>
+      <button class="nsend" id="nSend" type="button" aria-label="Send"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V4M5 9l5-5 5 5"/></svg></button>
+     </div>
+     <button type="button" class="nctx" id="nCtx" aria-label="Change project, style or length"></button>
+     <div id="nRow" hidden></div>
+     <a class="btn mag ngo" id="nGo" href="https://claude.ai/new" target="_blank" rel="noopener">Ask Meeks in Claude ↗</a>
     </div>
    </section>
-   <aside class="s-side" id="sSide" aria-label="Ideas and what Nova remembers"></aside>
+   <aside class="s-side" id="sSide" aria-label="Ideas and what Meeks remembers"></aside>
   </div>
  </section>
 
@@ -995,7 +1105,7 @@ dialog.set .nmrow label{flex:1}
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <nav class="bnav" aria-label="Sections">
- <button data-v="nova" class="bnova"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0l1.8 6.2L16 8l-6.2 1.8L8 16l-1.8-6.2L0 8l6.2-1.8z" fill="currentColor"/></svg><span>Nova</span></button>
+ <button data-v="nova" class="bnova"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0l1.8 6.2L16 8l-6.2 1.8L8 16l-1.8-6.2L0 8l6.2-1.8z" fill="currentColor"/></svg><span>Meeks</span></button>
  <button data-v="projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>Projects</span></button>
  <button data-v="home" class="bhome" aria-label="Home"><span class="lg"><img src="icon-192.png" alt="" width="52" height="52"></span><span>Home</span></button>
  <button data-v="calendar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Calendar</span></button>
@@ -1310,12 +1420,13 @@ const brief=()=>briefSel?S.briefs.find(b=>b.id===briefSel)||S.briefs[0]:S.briefs
 function md(t){
  const lines=esc(t).split('\n');let html='',list=null;
  const inline=s=>s.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
- const close=()=>{if(list){html+=list==='table'?'</tbody></table></div>':`</${list}>`;list=null}};
+ const close=()=>{if(list){html+=list==='table'?'</tbody></table></div>':list==='bq'?'</blockquote>':`</${list}>`;list=null}};
  for(const ln of lines){
   let m;
   if(/^\s*\|.*\|\s*$/.test(ln)){const cells=ln.trim().slice(1,-1).split('|').map(c=>c.trim());if(cells.every(c=>/^:?-{2,}:?$/.test(c)))continue;
    if(list!=='table'){close();html+='<div class="scroll"><table class="mdt">';list='table';html+=`<thead><tr>${cells.map(c=>`<th>${inline(c)}</th>`).join('')}</tr></thead><tbody>`}
    else html+=`<tr${/Best pick/.test(ln)?' class="best"':''}>${cells.map(c=>`<td>${inline(c)}</td>`).join('')}</tr>`;continue}
+  if(m=ln.match(/^\s*&gt;\s?(.*)/)){if(list!=='bq'){close();html+='<blockquote>';list='bq'}html+=m[1].trim()?`<p>${inline(m[1])}</p>`:'';continue}
   if(m=ln.match(/^#{1,4}\s+(.*)/)){close();html+=`<h4>${inline(m[1])}</h4>`}
   else if(m=ln.match(/^\s*[-*•]\s+(.*)/)){if(list!=='ul'){close();html+='<ul>';list='ul'}html+=`<li>${inline(m[1])}</li>`}
   else if(m=ln.match(/^\s*\d+[.)]\s+(.*)/)){if(list!=='ol'){close();html+='<ol>';list='ol'}html+=`<li>${inline(m[1])}</li>`}
@@ -1382,14 +1493,14 @@ function homeTiles(){const t=iso(new Date()),b=brief(),ps=todoProjects();
  let fol=0,dW=null;S.accounts.forEach(a=>{const st=stats(a);if(st.followers!=null)fol+=st.followers;if(st.dW!=null)dW=(dW||0)+st.dW});
  const plan=S.plans.filter(p=>p.keyDate&&p.keyDate>=t).sort((a,c)=>a.keyDate<c.keyDate?-1:1)[0]||S.plans[0];
  return [
-  {k:'nova',t:'Nova',ey:'Ask · brainstorm · write',sm:chat?'Pick up “'+(chat.title||'your last chat')+'”':'Ask anything, or drop in a half-formed idea'},
+  {k:'nova',t:'Meeks',ey:'Ask · brainstorm · write',sm:chat?'Pick up “'+(chat.title||'your last chat')+'”':'Ask anything, or drop in a half-formed idea'},
   {k:'projects',t:'Projects',ey:ps.length+' project'+(ps.length===1?'':'s'),sm:ps.map(p=>p.n).join(' · ')},
   {k:'calendar',t:'Calendar',ey:wkPosts+' post'+(wkPosts===1?'':'s')+' this week',sm:next?'Next: '+next.title+' · '+nextWhen:'Nothing scheduled yet'},
   {k:'todo',t:'To Do',ey:due.length?due.length+' due today'+(late?' · '+late+' late':''):open+' open',sm:due[0]?.text||'All clear for today',warn:late>0},
-  {k:'ideas',t:'Post ideas',ey:picksBusy?'Nova is writing…':pk.length?pk.length+' fresh from Nova':'From today’s briefing',sm:pk[0]?.idea||'Ideas tied to today’s trends and your dates'},
+  {k:'ideas',t:'Post ideas',ey:picksBusy?'Meeks is writing…':pk.length?pk.length+' fresh from Meeks':'From today’s briefing',sm:pk[0]?.idea||'Ideas tied to today’s trends and your dates'},
   {k:'trends',t:'Trends',ey:b?'Briefing · '+fmtD(b.date,{month:'short',day:'numeric'}):'Daily briefing',sm:b?((b.trends||[]).slice(0,2).map(x=>x.name).join(' · ')||b.headline||''):'Arrives each morning'},
   {k:'analytics',t:'Analytics',ey:fol?fmtN(fol)+' followers':'Your numbers',sm:dW!=null?(dW>=0?'+':'')+dW.toLocaleString()+' this week across your pages':'Drop in an insights screenshot to track growth'},
-  {k:'plans',t:'Plans',ey:S.plans.length+' plan'+(S.plans.length===1?'':'s'),sm:plan?plan.title+(plan.keyDate?' · '+fmtD(plan.keyDate,{month:'short',day:'numeric'}):''):'Build a campaign plan with Nova'}]}
+  {k:'plans',t:'Plans',ey:S.plans.length+' plan'+(S.plans.length===1?'':'s'),sm:plan?plan.title+(plan.keyDate?' · '+fmtD(plan.keyDate,{month:'short',day:'numeric'}):''):'Build a campaign plan with Meeks'}]}
 function renderHome(){const b=brief();renderTicker(b);
  $('#hHello').textContent=greet()+(session&&firstName()?', '+firstName():'');
  $('#hDate').textContent=new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
@@ -1403,34 +1514,34 @@ function focusCard(){const today=iso(new Date()),tom=iso(new Date(Date.now()+864
  return `<div class="sec"><h2>Today's focus</h2><span class="tag">${n?n+' thing'+(n>1?'s':''):'All clear'}</span></div>
  ${!S.db?'<div class="empty">Sign in to see your to-dos and posts here.</div>':n?`<ul class="focus-list">${todos.map(t=>{const late=todoLate(t,today);return `<li style="--c:${esc(t.color||todoDefColor(t.project))}"><input type="checkbox" data-tdone="${esc(t.id)}" aria-label="Done: ${esc(t.text)}"><div><div>${esc(t.text)}</div><div class="meta">${esc(todoProj(t.project))} · <span class="${late?'late':''}">${late?'Overdue · ':''}${esc(todoWhen(t,today))}</span></div></div><span></span></li>`}).join('')}
  ${posts.map(p=>`<li style="--c:${esc(postColor(p))}"><span aria-hidden="true" style="font-size:18px;line-height:1">▦</span><div><div><b>${esc(PSH[p.platform]||p.platform)}${p.format?' '+esc(p.format):''}</b> · ${esc(p.idea)}</div><div class="meta">${esc(todoProj(p.project))} · ${p.date===today?'Today':p.date===tom?'Tomorrow':'<span class="late">Was due '+esc(fmtD(p.date))+'</span>'}${p.time?' · '+esc(fmtTime(p.time)):''} · ${esc(postStatus(p.status))}</div></div><button class="btn ghost small" data-pnext="${esc(p.id)}">${p.status==='ready'?'Mark posted':p.status==='draft'?'Mark ready':'Start draft'}</button></li>`).join('')}</ul>`
- :`<div class="empty">Nothing due today. Add a to-do below, or let Nova suggest posts.</div>`}
+ :`<div class="empty">Nothing due today. Add a to-do below, or let Meeks suggest posts.</div>`}
  ${S.db?`<form class="quick" id="qTodo"><input type="text" id="qTodoT" placeholder="Add a to-do for today…" aria-label="Add a to-do for today"><button class="btn" type="submit">Add</button></form>`:''}`}
 function weekCard(){const days=[];for(let i=0;i<7;i++){const d=new Date(Date.now()+i*864e5);days.push(iso(d))}
  const all=allDates();const by={};all.forEach(x=>{if(days.includes(x.date))(by[x.date]=by[x.date]||[]).push(x)});
  return `<div class="sec"><h2>This week</h2><button class="btn ghost small" data-go="calendar">Calendar</button></div>
  <div class="agenda">${days.map((k,i)=>{const it=(by[k]||[]).sort((a,b)=>(a.src==='post'?0:a.src==='todo'?1:2)-(b.src==='post'?0:b.src==='todo'?1:2));return `<div class="day"><b>${i===0?'Today':i===1?'Tomorrow':esc(fmtD(k,{weekday:'long'}))} <span class="tiny muted">${esc(fmtD(k))}</span></b>${it.length?it.slice(0,6).map(x=>`<div class="it"><i style="background:${xc(x)}"></i><span>${esc(x.title)}</span>${x.src==='post'?`<span class="k">${esc(postStatus(x.status))}</span>`:''}</div>`).join('')+(it.length>6?`<div class="tiny muted">+${it.length-6} more</div>`:''):'<div class="tiny muted">Nothing planned</div>'}</div>`}).join('')}</div>`}
 function trendCard(b){return `<div class="sec"><h2>Trending now</h2><button class="btn ghost small" data-go="trends">All trends &amp; tips</button></div>${briefHead(b)}
- ${b?`${b.headline?`<p style="font-size:17px;margin:8px 0 6px">${esc(b.headline)}</p>`:''}${(b.trends||[]).slice(0,3).map(t=>`<div class="trc"><div class="sec" style="margin:0"><b>${esc(t.name)}</b><span class="tag">${esc(t.platform)}${t.stage?' · '+esc(t.stage):''}</span></div><div class="small">${esc(t.what)}</div><div class="chips" style="margin-top:4px"><button class="chip" data-trendnova="${esc(t.name)}">Brainstorm with Nova</button></div></div>`).join('')}`:emptyBrief()}`}
-/* Nova's post ideas: written once a day from the briefing, your calendar and memory, so the week is never blank. */
+ ${b?`${b.headline?`<p style="font-size:17px;margin:8px 0 6px">${esc(b.headline)}</p>`:''}${(b.trends||[]).slice(0,3).map(t=>`<div class="trc"><div class="sec" style="margin:0"><b>${esc(t.name)}</b><span class="tag">${esc(t.platform)}${t.stage?' · '+esc(t.stage):''}</span></div><div class="small">${esc(t.what)}</div><div class="chips" style="margin-top:4px"><button class="chip" data-trendnova="${esc(t.name)}">Brainstorm with Meeks</button></div></div>`).join('')}`:emptyBrief()}`}
+/* Meeks's post ideas: written once a day from the briefing, your calendar and memory, so the week is never blank. */
 let picksBusy=false,picksErr='';
 const picksDoc=()=>cache.get('picks/'+TODAY);
 function picksCard(){const d=picksDoc();const items=(d?.items||[]).filter(x=>!x.skip);
  const head=`<div class="sec"><h2>Post ideas for this week</h2>${d&&!picksBusy?`<button class="btn ghost small" id="pkMore">New ideas</button>`:''}</div>`;
- if(!S.db)return head+'<div class="empty">Sign in and Nova suggests posts here each morning.</div>';
- if(picksBusy)return head+`<div class="stat"><span class="typing"><i></i><i></i><i></i></span> Nova is reading today's briefing and your calendar…</div>`;
+ if(!S.db)return head+'<div class="empty">Sign in and Meeks suggests posts here each morning.</div>';
+ if(picksBusy)return head+`<div class="stat"><span class="typing"><i></i><i></i><i></i></span> Meeks is reading today's briefing and your calendar…</div>`;
  if(picksErr&&!d)return head+`<div class="empty">${esc(picksErr)} <button class="btn small" id="pkMore">Try again</button></div>`;
- if(!d)return head+`<div class="empty">${novaLive===false?'Turn on in-app Nova to get post ideas here every morning.':'Nova suggests posts here each morning.'}</div>`;
- return head+`<p class="small muted" style="margin:0 0 4px">From today's trends, your dates and what's already on your calendar.</p>`+(items.length?items.map(x=>`<div class="pick ${x.added?'done':''}"><div class="pf"><i style="background:${esc(projColor(x.project))}"></i>${esc(todoProj(projKind(x.project)))} · ${esc(PLAB[x.platform]||x.platform)} ${esc(x.format||'')} · ${esc(x.date?fmtD(x.date,{weekday:'short',month:'short',day:'numeric'}):'')}${x.time?' '+esc(fmtTime(x.time)):''}</div><div><b>${esc(x.idea)}</b></div>${x.why?`<div class="small muted">${esc(x.why)}</div>`:''}<div class="acts">${x.added?'<span class="tag">On your calendar</span>':`<button class="btn pri" data-pkadd="${esc(x.id)}">Add to calendar</button>`}<button class="btn" data-pknova="${esc(x.id)}">Develop with Nova</button>${x.added?'':`<button class="btn ghost" data-pkskip="${esc(x.id)}">Skip</button>`}</div></div>`).join(''):'<div class="empty">You\'ve gone through today\'s ideas. Tap New ideas for more.</div>')}
+ if(!d)return head+`<div class="empty">${novaLive===false?'Turn on in-app Meeks to get post ideas here every morning.':'Meeks suggests posts here each morning.'}</div>`;
+ return head+`<p class="small muted" style="margin:0 0 4px">From today's trends, your dates and what's already on your calendar.</p>`+(items.length?items.map(x=>`<div class="pick ${x.added?'done':''}"><div class="pf"><i style="background:${esc(projColor(x.project))}"></i>${esc(todoProj(projKind(x.project)))} · ${esc(PLAB[x.platform]||x.platform)} ${esc(x.format||'')} · ${esc(x.date?fmtD(x.date,{weekday:'short',month:'short',day:'numeric'}):'')}${x.time?' '+esc(fmtTime(x.time)):''}</div><div><b>${esc(x.idea)}</b></div>${x.why?`<div class="small muted">${esc(x.why)}</div>`:''}<div class="acts">${x.added?'<span class="tag">On your calendar</span>':`<button class="btn pri" data-pkadd="${esc(x.id)}">Add to calendar</button>`}<button class="btn" data-pknova="${esc(x.id)}">Develop with Meeks</button>${x.added?'':`<button class="btn ghost" data-pkskip="${esc(x.id)}">Skip</button>`}</div></div>`).join(''):'<div class="empty">You\'ve gone through today\'s ideas. Tap New ideas for more.</div>')}
 async function ensurePicks(force){if(picksBusy||!S.db||!S.ok||!S.briefs.length)return;if(!force&&(picksDoc()||picksErr))return;
- if(!(await checkNova()))return;picksBusy=true;picksErr='';if(view==='home'||view==='trends')render();
+ if(!(await checkMeeks()))return;picksBusy=true;picksErr='';if(view==='home'||view==='trends')render();
  const b=S.briefs[0],prev=(picksDoc()?.items||[]).map(x=>x.idea);
- const sys=`You are Nova, the marketing partner in the Oh-See app for a Marketing Director who runs social for ${projName('church')} (a church in Honolulu; times in Hawaii time) and the film ${projName('film')} (a mystery thriller). Today is ${TODAY} (${DOW[NOW.getDay()]}).
+ const sys=`You are Meeks, the marketing partner in the Oh-See app for a Marketing Director who runs social for ${projName('church')} (a church in Honolulu; times in Hawaii time) and the film ${projName('film')} (a mystery thriller). Today is ${TODAY} (${DOW[NOW.getDay()]}).
 Suggest 4 specific posts for the next 7 days that tie into today's trends and upcoming dates, fill gaps in the calendar (don't duplicate posts already planned) and are easy to make or hand off. Mix the two projects. Use the best posting times.${prev.length?' Avoid repeating these: '+JSON.stringify(prev):''}
 Return ONLY a JSON code block: {"posts":[{"project":"church|film","platform":"instagram|tiktok|facebook|x|youtube","date":"YYYY-MM-DD","time":"HH:MM","format":"Reel|Carousel|Story|Post|Short","idea":"the post in one sentence","hook":"opening line or caption hook","why":"why now, in under 15 words"}]}`;
  const ctx={projects:S.projects.map(p=>({kind:p.kind,name:p.name,handles:p.handles,dates:p.dates,notes:p.notes})),memory:novaMem().slice(0,25).map(x=>x.t),trends:(b.trends||[]).map(t=>({name:t.name,platform:t.platform,what:t.what,use:t.use})),events:(b.events||[]).map(e=>e.date+' '+e.title),upcoming:upcoming(20,21).filter(d=>d.src!=='post').map(d=>d.date+' '+d.title),planned:S.posts.filter(p=>p.date&&p.date>=TODAY).slice(0,30).map(p=>p.date+' '+p.project+' '+p.platform+': '+p.idea),bestTimes:timesBrief()};
  try{const res=await novaStream({system:sys,search:false,max_tokens:1800,messages:[{role:'user',content:'MY DATA:\n'+JSON.stringify(ctx)}]});
   const j=jsonFrom(res.text);const items=(j?.posts||[]).filter(x=>x&&x.idea).slice(0,5).map((x,i)=>({...x,project:projKind(x.project),id:'p'+Date.now().toString(36)+i}));
-  if(!items.length)throw new Error('Nova didn\'t send any ideas this time.');
+  if(!items.length)throw new Error('Meeks didn\'t send any ideas this time.');
   await S.db.doc('picks/'+TODAY).set({items,at:Date.now()});
   for(const k of [...cache.keys()])if(k.startsWith('picks/')&&k!=='picks/'+TODAY)S.db.doc(k).delete().catch(()=>{})}
  catch(e){picksErr=e.message||String(e)}
@@ -1499,8 +1610,8 @@ function postForm(){const p=postEdit&&postEdit!=='new'?S.posts.find(x=>x.id===po
    <label class="f">Format<input type="text" id="poFm" list="poFmL" value="${esc(d.format)}" placeholder="Reel"><datalist id="poFmL">${['Reel','Carousel','Story','Post','Short','Video','Live'].map(x=>`<option value="${x}">`).join('')}</datalist></label></div>
   <div class="fgrid"><label class="f">Date<input type="date" id="poD" value="${esc(d.date)}" required></label><label class="f">Time<input type="time" id="poT" value="${esc(d.time)}"></label>
    <label class="f">Status<select id="poS">${POST_ST.map(([k,n])=>`<option value="${k}" ${k===(d.status||'idea')?'selected':''}>${n}</option>`).join('')}</select></label></div>
-  <label class="f">Caption<textarea id="poC" maxlength="2200" placeholder="Optional. Draft it here, or ask Nova." style="min-height:70px">${esc(d.caption)}</textarea></label>
-  <div class="chips"><button class="btn pri" type="submit">${p?'Save changes':'Add to calendar'}</button>${novaLive?`<button class="btn" type="button" id="poNova">${p&&p.caption?'Improve caption with Nova':'Write caption with Nova'}</button>`:''}${p||postEdit==='new'?'<button class="btn ghost" type="button" id="poX">Cancel</button>':''}</div>
+  <label class="f">Caption<textarea id="poC" maxlength="2200" placeholder="Optional. Draft it here, or ask Meeks." style="min-height:70px">${esc(d.caption)}</textarea></label>
+  <div class="chips"><button class="btn pri" type="submit">${p?'Save changes':'Add to calendar'}</button>${novaLive?`<button class="btn" type="button" id="poMeeks">${p&&p.caption?'Improve caption with Meeks':'Write caption with Meeks'}</button>`:''}${p||postEdit==='new'?'<button class="btn ghost" type="button" id="poX">Cancel</button>':''}</div>
   <div id="poM" class="small" role="status"></div></form></div>`}
 function renderCalendar(){
  const ps=todoProjects();
@@ -1511,7 +1622,7 @@ function renderCalendar(){
     <label class="f">What<input type="text" id="evT" required placeholder="e.g. Choir rehearsal shoot"></label>
     <div class="fgrid"><label class="f">Date<input type="date" id="evD" value="${esc(cal.sel)}" required></label><label class="f">Type<select id="evC">${Object.keys(CAT).filter(k=>k!=='todo').map(k=>`<option value="${k}" ${k==='mine'?'selected':''}>${esc(catL(k))}</option>`).join('')}</select></label></div>
     <label class="f">Note<input type="text" id="evN" placeholder="Optional"></label><button class="btn" type="submit">Add</button><div id="evMsg" class="small"></div></form></details></div>
-  <div class="card"><div class="sec"><h2>Posts · next 14 days</h2>${novaLive?`<button class="btn ghost small" id="calNova">Fill gaps with Nova</button>`:''}</div>${postAgenda()}</div></div>`;
+  <div class="card"><div class="sec"><h2>Posts · next 14 days</h2>${novaLive?`<button class="btn ghost small" id="calMeeks">Fill gaps with Meeks</button>`:''}</div>${postAgenda()}</div></div>`;
  $('#evForm').onsubmit=async e=>{e.preventDefault();if(!S.db){$('#evMsg').textContent='Sign in to save.';return}
   const id=uid();try{await S.db.doc('events/'+id).set({date:$('#evD').value,title:$('#evT').value.trim(),cat:$('#evC').value,note:$('#evN').value.trim(),created:Date.now()});cal.sel=$('#evD').value}catch(err){$('#evMsg').textContent='Could not save: '+(err.message||err.code)}};
  const f=$('#poF');const p=postEdit&&postEdit!=='new'?S.posts.find(x=>x.id===postEdit):null;
@@ -1520,10 +1631,10 @@ function renderCalendar(){
   try{if(p)await S.db.doc('posts/'+p.id).update(d);else await addPost(d);postEdit=null;postNewDate=null;postNewProj=null;cal.sel=d.date;const dd=parse(d.date);cal.y=dd.getFullYear();cal.m=dd.getMonth();document.activeElement?.blur?.();render();alertMsg(p?'Post saved':'Added to your calendar')}
   catch(err){$('#poM').textContent='Could not save: '+(err.message||err);btn.disabled=false}};
  if($('#poX'))$('#poX').onclick=()=>{postEdit=null;postNewDate=null;postNewProj=null;render()};
- if($('#poNova'))$('#poNova').onclick=()=>{const idea=$('#poIdea').value.trim();if(!idea){$('#poM').textContent='Describe the post first.';return}
+ if($('#poMeeks'))$('#poMeeks').onclick=()=>{const idea=$('#poIdea').value.trim();if(!idea){$('#poM').textContent='Describe the post first.';return}
   askNow(`Write 3 caption options for this ${PLAB[$('#poPl').value]} ${$('#poFm').value||'post'} for ${todoProj($('#poP').value)} on ${$('#poD').value}: ${idea}${$('#poC').value?'\nMy current draft: '+$('#poC').value:''}`,'write')};
  if(postScroll){postScroll=false;requestAnimationFrame(()=>{const pf=$('#ca .postform');if(!pf)return;pf.scrollIntoView({block:'start',behavior:'smooth'});pf.classList.remove('flash');void pf.offsetWidth;pf.classList.add('flash');$('#poIdea')?.focus({preventScroll:true})})}
- if($('#calNova'))$('#calNova').onclick=()=>askNow('Look at my content calendar for the next 14 days and find the gaps. Suggest posts to fill them for both projects, tied to current trends and my key dates, and put the best ones on my calendar.','ask');}
+ if($('#calMeeks'))$('#calMeeks').onclick=()=>askNow('Look at my content calendar for the next 14 days and find the gaps. Suggest posts to fill them for both projects, tied to current trends and my key dates, and put the best ones on my calendar.','ask');}
 
 /* ---------- to do ---------- */
 const TODO_COLORS=['#2a6c86','#9b7fd1','#b8327a','#c99a2e','#a3364a','#4f8fd0','#5e8f6c','#5d6470'];
@@ -1604,7 +1715,7 @@ function renderProjects(){const ps=todoProjects();if(!ps.some(p=>p.k===projSel))
  <div id="pjBody">${projNew?projForm(null):projPage(k,d)}</div>`;
  bindProjects(k,d);const sw=$('#pj .pswitch'),onc=sw?.querySelector('.pcard2.on');if(sw&&onc&&sw.scrollWidth>sw.clientWidth&&(onc.offsetLeft<sw.scrollLeft||onc.offsetLeft+onc.offsetWidth>sw.scrollLeft+sw.clientWidth))sw.scrollLeft=onc.offsetLeft-sw.offsetLeft-4}
 function projForm(d){const col=d?.color||(d?.kind?projColor(d.kind):PCOL[2]);
- return `<div class="card"><div class="sec"><h2>${d?'Edit '+esc(d.name):'New project'}</h2></div><p class="small muted" style="margin-top:0">Nova reads this before every answer, so the more you fill in, the sharper its ideas.</p>
+ return `<div class="card"><div class="sec"><h2>${d?'Edit '+esc(d.name):'New project'}</h2></div><p class="small muted" style="margin-top:0">Meeks reads this before every answer, so the more you fill in, the sharper its ideas.</p>
  <form id="pjF" class="stack" style="gap:12px">
   <div class="fgrid"><label class="f">Name<input type="text" name="name" required maxlength="80" value="${esc(d?.name||'')}" placeholder="e.g. Sunset Film Festival"></label><label class="f">What it is (genre, tone, style)<input type="text" name="about" maxlength="160" value="${esc(d?.about||'')}" placeholder="e.g. Indie drama, warm and hopeful"></label></div>
   <div class="fgrid"><label class="f">Handles<input type="text" name="handles" value="${esc(d?.handles||'')}" placeholder="@…"></label><label class="f">Audience<input type="text" name="audience" value="${esc(d?.audience||'')}"></label></div>
@@ -1660,13 +1771,13 @@ function assetsTab(k,name){const all=projAssets(k),q=assetQ.trim().toLowerCase()
    <div class="acts">${novaLive&&!aNoUse(a.type)?`<button class="chip" data-anova="${esc(a.id)}" title="Post ideas using this">Ideas</button>`:''}<button class="chip" data-aedit="${esc(a.id)}">Edit</button><button class="chip" data-adel="${esc(a.id)}" aria-label="Remove ${esc(a.name)}">✕</button></div></div></div></li>`;
  return `<div class="stack">
   <div class="card"><div class="sec"><h2>What you have</h2><span class="tag">${all.length} item${all.length===1?'':'s'}</span></div>
-   <p class="small muted" style="margin-top:0">Footage, photos, graphics, apps and people you can draw on for ${esc(name)}. Nova reads this list, so its ideas use what you already have.</p>
+   <p class="small muted" style="margin-top:0">Footage, photos, graphics, apps and people you can draw on for ${esc(name)}. Meeks reads this list, so its ideas use what you already have.</p>
    ${assetNote?`<div class="note small" role="status" style="margin-bottom:10px">${esc(assetNote.msg)}${assetNote.undo?.length?' <button class="btn ghost small" id="aUndo">Undo</button>':''}</div>`:''}
-   ${S.db?`<div class="chips"><button class="btn pri" id="aNew">+ Add asset</button>${novaLive?'<button class="btn mag" id="aTellB">Tell Nova what you have</button>':''}</div>
+   ${S.db?`<div class="chips"><button class="btn pri" id="aNew">+ Add asset</button>${novaLive?'<button class="btn mag" id="aTellB">Tell Meeks what you have</button>':''}</div>
    ${novaLive?`<form id="aTell" class="stack" style="gap:8px;margin-top:12px" hidden><label class="f">Describe it like you'd tell a teammate<textarea id="aTellT" rows="4" placeholder="e.g. We have the full movie, about 3 hours of BTS on the Google Drive, 200 stills from the shoot (OK to post), the poster files, and I edit in Premiere and CapCut."></textarea></label><div class="chips"><button class="btn mag" type="submit" id="aTellGo">Sort it into my list</button><button class="btn ghost" type="button" id="aTellX">Cancel</button></div></form>`:''}
    ${assetAdd?`<div style="margin-top:14px">${assetForm(null,k,assetAdd)}</div>`:''}`:''}
    ${all.length>5?`<input type="text" inputmode="search" id="aQ" value="${esc(assetQ)}" placeholder="Search assets…" aria-label="Search assets" style="margin-top:12px">`:''}</div>
-  ${by.length?`<div class="agrid">${by.map(([t,l,g])=>`<div class="card"><div class="sec"><h2>${esc(l)}</h2><span class="tag">${g.length}</span></div><ul class="alist">${g.map(item).join('')}</ul></div>`).join('')}</div>`:`<div class="card"><div class="empty">${q?'No assets match that search.':`Nothing listed for ${esc(name)} yet. Add what you have, or tell Nova and it will sort it for you.`}</div></div>`}
+  ${by.length?`<div class="agrid">${by.map(([t,l,g])=>`<div class="card"><div class="sec"><h2>${esc(l)}</h2><span class="tag">${g.length}</span></div><ul class="alist">${g.map(item).join('')}</ul></div>`).join('')}</div>`:`<div class="card"><div class="empty">${q?'No assets match that search.':`Nothing listed for ${esc(name)} yet. Add what you have, or tell Meeks and it will sort it for you.`}</div></div>`}
   ${S.db&&!q&&missing.length&&all.length?`<div class="card"><div class="amiss"><span class="small muted">Not listed yet:</span>${missing.map(([t,l])=>`<button class="chip" data-aaddt="${t}">+ ${esc(l)}</button>`).join('')}</div></div>`:''}
  </div>`}
 function bindAssets(k){const v=$('#pj');
@@ -1684,7 +1795,7 @@ function bindAssets(k){const v=$('#pj');
    try{const have=projAssets(k).map(a=>a.name).join('; ');
     const res=await novaStream({search:false,max_tokens:3000,system:`You organize a Marketing Director's creative assets in the Oh-See app. Turn what they describe into a tidy asset list. Return ONLY a JSON code block: {"assets":[{"type":"video|photo|graphic|brand|audio|doc|tool|people|other","name":"short name, 2-7 words","details":"what it is or how to use it, one sentence, or empty","where":"where it lives if they said, or empty","link":"a URL only if they gave one, or empty","use":"ok|ask|no or empty","project":"${k}|all"}]}. One item per distinct thing: split "Canva and Adobe" into two items. Apps and software are type tool and project "all" unless they say they're only for this project. use: "ok" when they say it can be posted, "no" for private or spoiler material, "ask" when rights are unclear, empty if they didn't say. Never invent items or details. Skip anything already listed here: ${have||'(nothing yet)'}.`,messages:[{role:'user',content:`Project: ${todoProj(k)||'Personal'}\n\n${text.slice(0,6000)}`}]});
     const j=jsonFrom(res.text)||{};const undo=[];for(const a of (j.assets||[]).slice(0,40)){const pth=await addAsset({...a,project:a.project==='all'?'all':k},k,{source:'nova'});if(pth)undo.push(pth)}
-    assetNote={msg:undo.length?`Added ${undo.length} item${undo.length>1?'s':''} to ${todoProj(k)||'Personal'}'s assets.`:'Nova didn\'t find anything new to add.',undo};render()}
+    assetNote={msg:undo.length?`Added ${undo.length} item${undo.length>1?'s':''} to ${todoProj(k)||'Personal'}'s assets.`:'Meeks didn\'t find anything new to add.',undo};render()}
    catch(err){go.disabled=false;go.textContent='Sort it into my list';alertMsg('Couldn\'t sort that: '+(err.message||err))}}}
  const f=$('#aForm');if(f){const tsel=f.querySelector('[name=type]');tsel.onchange=()=>{f.querySelector('[data-ause]').hidden=aNoUse(tsel.value);f.querySelector('[name=name]').placeholder=aType(tsel.value)[2]};
   $('#aX').onclick=()=>{assetAdd=null;assetEdit=null;render()};
@@ -1773,7 +1884,7 @@ function openNote(id,k,mock){const p=id&&id!=='new'?S.posts.find(x=>x.id===id):n
  const d=pnDialog();pnPaint();if(!d.open)d.showModal();if(!p&&!mock)setTimeout(()=>$('#pnIdea')?.focus(),40);mediaSigned(PN.d.media).then(()=>{pnMock();fillMedia(d)})}
 function pnPaint(){const d=pnDialog(),x=PN.d,k=PN.k,ps=todoProjects();
  d.innerHTML=`<div class="pn-top"><button type="button" class="btn ghost small" id="pnDone">‹ Done</button><span class="tiny muted" id="pnSaved" role="status">${PN.id?'Saved':''}</span><span class="sp"></span>
-  <button type="button" class="btn ${PN.mock?'pri':''} small" id="pnMk" aria-pressed="${PN.mock}">${PN.mock?'‹ Note':'Mock up'}</button>${novaLive?'<button type="button" class="btn mag small" id="pnNova">✦ Fill in</button>':''}</div>
+  <button type="button" class="btn ${PN.mock?'pri':''} small" id="pnMk" aria-pressed="${PN.mock}">${PN.mock?'‹ Note':'Mock up'}</button>${novaLive?'<button type="button" class="btn mag small" id="pnMeeks">✦ Fill in</button>':''}</div>
  <div class="pn-body ${PN.mock?'mock':''}"><div class="pn-edit stack" style="gap:14px">
   <textarea id="pnIdea" class="pn-idea" placeholder="Post idea…&#10;e.g. Clue 2: supporting actor clip that ends on the evidence bag" aria-label="Post idea">${esc(x.idea)}</textarea>
   <div class="pn-plats" role="group" aria-label="App">${Object.entries(PLAB).map(([v,l])=>`<button type="button" class="chip" data-pnpl="${v}" aria-pressed="${x.platform===v}">${esc(l)}</button>`).join('')}</div>
@@ -1782,12 +1893,12 @@ function pnPaint(){const d=pnDialog(),x=PN.d,k=PN.k,ps=todoProjects();
    <label class="f">Status<select id="pnS">${POST_ST.map(([v,l])=>`<option value="${v}" ${v===x.status?'selected':''}>${l}</option>`).join('')}</select></label></div>
   <label class="f">On-screen text or headline<input type="text" id="pnH" maxlength="140" value="${esc(x.hook)}" placeholder="The words on the video or graphic, e.g. Something was found."></label>
   <label class="f">What we see<textarea id="pnV" maxlength="1200" placeholder="Shots, slides or the design, e.g. Close-up of the evidence bag, then the actor turns to camera.">${esc(x.visual)}</textarea></label>
-  <label class="f">Caption<textarea id="pnC" maxlength="2200" placeholder="Optional. Draft it here or let Nova write it.">${esc(x.caption)}</textarea></label>
+  <label class="f">Caption<textarea id="pnC" maxlength="2200" placeholder="Optional. Draft it here or let Meeks write it.">${esc(x.caption)}</textarea></label>
   <div class="fgrid"><label class="f">Post date (optional)<input type="date" id="pnD" value="${esc(x.date)}"></label><label class="f">Time<input type="time" id="pnT" value="${esc(x.time)}"></label></div>
   <div><div class="small" style="margin-bottom:6px">Photos for the mockup <span class="tiny muted">(optional; a still works as a video cover)</span></div>
    <div class="pn-thumbs" id="pnThumbs">${x.media.map((m,j)=>`<figure><img data-mpath="${esc(m)}" src="${esc(mUrl(m))}" alt="Photo ${j+1}"><button type="button" data-pnrm="${j}" aria-label="Remove photo ${j+1}">✕</button></figure>`).join('')}
    ${S.db&&x.media.length<10?`<label class="pn-addimg"><span>+ Add<br>photos</span><input type="file" id="pnFile" accept="image/*" multiple></label>`:''}</div></div>
-  <div id="pnMsg" class="small" role="status">${PN.undo?'Nova filled it in. <button type="button" class="btn ghost small" id="pnUndo">Undo</button>':''}</div>
+  <div id="pnMsg" class="small" role="status">${PN.undo?'Meeks filled it in. <button type="button" class="btn ghost small" id="pnUndo">Undo</button>':''}</div>
   <div class="chips" id="pnFoot">${PN.id?'<button type="button" class="btn ghost small" id="pnDel">Delete this post</button>':''}</div>
  </div><div class="pn-mock" id="pnMock" aria-label="Mockup preview"></div></div>`;
  pnMock();pnBind()}
@@ -1824,7 +1935,7 @@ function pnBind(){const d=pnDialog();
    PN.dirty=true;await pnFlush();await mediaSigned(PN.d.media);if(!PN.mock&&matchMedia('(min-width:761px)').matches)PN.mock=true;pnPaint()}
   catch(e){msg.textContent='Couldn\'t upload: '+(e.message||e)}};
  if($('#pnUndo'))$('#pnUndo').onclick=()=>{Object.assign(PN.d,PN.undo);PN.undo=null;PN.dirty=true;pnFlush();pnPaint()};
- const nb=$('#pnNova');if(nb)nb.onclick=async()=>{pnRead();const x=PN.d;if(!x.idea.trim()&&!x.hook){$('#pnMsg').textContent='Jot the idea first, even one line.';return}
+ const nb=$('#pnMeeks');if(nb)nb.onclick=async()=>{pnRead();const x=PN.d;if(!x.idea.trim()&&!x.hook){$('#pnMsg').textContent='Jot the idea first, even one line.';return}
   nb.disabled=true;nb.textContent='Writing…';const k=PN.k,pd=projDoc(k);
   try{const res=await novaStream({search:false,max_tokens:1800,system:`You turn a Marketing Director's rough social post idea into a post that's ready to make. Project: ${todoProj(k)||'Personal'}${pd?.about?' ('+pd.about+')':''}. Handles: ${pd?.handles||handleFor(k,x.platform)}. Today is ${TODAY}.${assetContext(k)}
 Return ONLY a JSON code block: {"platform":"instagram|tiktok|facebook|x|youtube","format":"Reel|Carousel|Post|Story|Short|Video","hook":"on-screen text or headline, 8 words max","visual":"what we see, 2-5 short lines (shots, slides or layout), naming my assets and the app to make it in","caption":"a ready-to-post caption with line breaks, a clear call to action and 3-6 relevant hashtags"}.
@@ -1833,7 +1944,7 @@ Keep the idea's intent and anything I've already written. Respect assets marked 
    for(const f of ['hook','visual','caption'])if(j[f]&&(!empty||!String(x[f]).trim()))x[f]=String(j[f]).trim();
    if(!x.format&&j.format)x.format=j.format;if(PLAB[j.platform]&&!x.caption&&!before.caption)x.platform=j.platform;
    PN.undo=before;PN.dirty=true;PN.mock=true;await pnFlush();pnPaint()}
-  catch(e){nb.disabled=false;nb.textContent='✦ Fill in';$('#pnMsg').textContent='Nova couldn\'t do that: '+(e.message||e)}};
+  catch(e){nb.disabled=false;nb.textContent='✦ Fill in';$('#pnMsg').textContent='Meeks couldn\'t do that: '+(e.message||e)}};
  fillMedia(d)}
 function bindPosts(k){const v=$('#pj');
  v.querySelectorAll('[data-pnf]').forEach(b=>b.onclick=()=>{pnFilter=b.dataset.pnf;render()});
@@ -1849,7 +1960,7 @@ function projPage(k,d){const s=projStats(k),name=todoProj(k)||'Personal',t=iso(n
  const stc=s.month.reduce((o,p)=>{o[p.status||'idea']=(o[p.status||'idea']||0)+1;return o},{});
  const when=x=>x?new Date(x).toLocaleDateString(undefined,{month:'short',day:'numeric'}):'';
  return `<div class="card phead" style="--c:${esc(projColor(k))}"><div class="sec" style="align-items:flex-start"><div><h2>${esc(name)}</h2>${d?.about?`<div class="small" style="margin-top:4px">${esc(d.about)}</div>`:''}${d?.handles||d?.audience?`<div class="small muted" style="margin-top:2px">${esc([d.handles,d.audience].filter(Boolean).join(' · '))}</div>`:''}</div>${d?`<button class="btn ghost small" id="pjEdit">Edit details</button>`:''}</div>
-  <div class="chips" style="margin-top:12px"><button class="btn mag" id="pjNova">Ask Nova about ${esc(name)}</button><button class="btn" id="pjPost">+ Plan a post</button>${d?`<button class="btn" id="pjPlan">+ New plan</button>`:''}</div>
+  <div class="chips" style="margin-top:12px"><button class="btn mag" id="pjMeeks">Ask Meeks about ${esc(name)}</button><button class="btn" id="pjPost">+ Plan a post</button>${d?`<button class="btn" id="pjPlan">+ New plan</button>`:''}</div>
   ${s.dates.length?`<div class="pdates">${s.dates.map(x=>`<span class="pdate"><b>${esc(dTitle(x.title,name))}</b><span>${esc(fmtD(x.date,{month:'short',day:'numeric'}))} · ${esc(inDays(x.date))}</span></span>`).join('')}</div>`:''}
   ${S.db?`<details style="margin-top:10px"><summary class="small">Add a key date</summary><form id="pjDate" class="quick" style="flex-wrap:wrap"><input type="date" id="pjDD" required style="flex:0 1 170px"><input type="text" id="pjDT" required placeholder="e.g. Cast interview airs"><button class="btn" type="submit">Add</button></form></details>`:''}
   <div class="ptabs" role="tablist" aria-label="${esc(name)} sections">${[['overview','Overview',''],['posts','Posts',projPosts(k).filter(p=>p.status!=='posted').length],['assets','Assets',s.assets.length]].map(([v,l,n])=>`<button role="tab" data-ptab="${v}" aria-selected="${projTab===v}">${l}${n!==''?`<span class="n">${n}</span>`:''}</button>`).join('')}</div></div>
@@ -1860,18 +1971,18 @@ function projPage(k,d){const s=projStats(k),name=todoProj(k)||'Personal',t=iso(n
     ${S.db?`<form class="quick" id="pjTodo"><input type="text" id="pjTT" placeholder="Add a to-do…" aria-label="Add a to-do for ${esc(name)}"><input type="date" id="pjTD" aria-label="Due date" style="flex:0 1 160px"><button class="btn" type="submit">Add</button></form>`:''}</div>
    <div class="card"><div class="sec"><h2>Content</h2><div class="chips" style="gap:6px"><button class="btn ghost small" data-ptab="posts">Post ideas</button><button class="btn ghost small" data-go="calendar">Calendar</button></div></div>
     <div class="chips" style="margin:0 0 10px">${POST_ST.map(([v,l])=>`<span class="pstat ${v}">${l}: ${stc[v]||0}</span>`).join('')}<span class="tiny muted" style="align-self:center">next 30 days</span></div>
-    ${s.posts.length?`<div class="agenda">${s.posts.map(p=>`<div class="it"><i style="background:${esc(postColor(p))}"></i><span><b>${esc(fmtD(p.date,{weekday:'short',month:'short',day:'numeric'}))}${p.time?' '+esc(fmtTime(p.time)):''}</b> · ${esc(PSH[p.platform]||p.platform)}${p.format?' '+esc(p.format):''}: ${esc(p.idea)}</span><span class="pstat ${esc(p.status||'idea')}">${esc(postStatus(p.status))}</span><button class="btn ghost small" data-pnote="${esc(p.id)}" style="min-height:30px;padding:2px 8px">Open</button></div>`).join('')}</div>`:`<div class="empty">No posts planned for the next two weeks.${novaLive?' <button class="btn small" id="pjFill">Ask Nova for posts</button>':''}</div>`}</div>
+    ${s.posts.length?`<div class="agenda">${s.posts.map(p=>`<div class="it"><i style="background:${esc(postColor(p))}"></i><span><b>${esc(fmtD(p.date,{weekday:'short',month:'short',day:'numeric'}))}${p.time?' '+esc(fmtTime(p.time)):''}</b> · ${esc(PSH[p.platform]||p.platform)}${p.format?' '+esc(p.format):''}: ${esc(p.idea)}</span><span class="pstat ${esc(p.status||'idea')}">${esc(postStatus(p.status))}</span><button class="btn ghost small" data-pnote="${esc(p.id)}" style="min-height:30px;padding:2px 8px">Open</button></div>`).join('')}</div>`:`<div class="empty">No posts planned for the next two weeks.${novaLive?' <button class="btn small" id="pjFill">Ask Meeks for posts</button>':''}</div>`}</div>
   </div>
   <div class="stack">
    <div class="card"><div class="sec"><h2>Plans</h2>${S.plans.length?`<button class="btn ghost small" data-go="plans">All plans</button>`:''}</div>
-    ${s.plans.length?`<div class="stack" style="gap:8px">${s.plans.map(p=>{const prog=planProgress(p).split('/');const dd=p.keyDate?daysTo(p.keyDate):null;return `<button class="pcard" data-plan="${esc(p.id)}"><b>${esc(p.title)}</b><span class="small muted">${p.keyDate?esc(fmtD(p.keyDate,{month:'long',day:'numeric'}))+(dd!=null?` · ${dd>0?dd+' days to go':dd===0?'today':'done'}`:''):''}</span><div class="pbar"><i style="width:${+prog[1]?prog[0]/prog[1]*100:0}%"></i></div><span class="tiny muted">${prog[0]} of ${prog[1]} tasks done</span></button>`}).join('')}</div>`:`<div class="empty">No plans for ${esc(name)} yet.${d?' <button class="btn small" id="pjPlan2">Build one with Nova</button>':''}</div>`}</div>
+    ${s.plans.length?`<div class="stack" style="gap:8px">${s.plans.map(p=>{const prog=planProgress(p).split('/');const dd=p.keyDate?daysTo(p.keyDate):null;return `<button class="pcard" data-plan="${esc(p.id)}"><b>${esc(p.title)}</b><span class="small muted">${p.keyDate?esc(fmtD(p.keyDate,{month:'long',day:'numeric'}))+(dd!=null?` · ${dd>0?dd+' days to go':dd===0?'today':'done'}`:''):''}</span><div class="pbar"><i style="width:${+prog[1]?prog[0]/prog[1]*100:0}%"></i></div><span class="tiny muted">${prog[0]} of ${prog[1]} tasks done</span></button>`}).join('')}</div>`:`<div class="empty">No plans for ${esc(name)} yet.${d?' <button class="btn small" id="pjPlan2">Build one with Meeks</button>':''}</div>`}</div>
    <div class="card"><div class="sec"><h2>Assets</h2><button class="btn ghost small" data-ptab="assets">Open</button></div>
-    ${s.assets.length?`<div class="chips" style="gap:6px">${ATYPE.map(([t,l])=>{const n=s.assets.filter(a=>a.type===t).length;return n?`<span class="pstat">${esc(l)}: ${n}</span>`:''}).join('')}</div>`:`<div class="small muted">List the footage, photos, graphics and apps you have, so Nova plans with them.</div>`}</div>
+    ${s.assets.length?`<div class="chips" style="gap:6px">${ATYPE.map(([t,l])=>{const n=s.assets.filter(a=>a.type===t).length;return n?`<span class="pstat">${esc(l)}: ${n}</span>`:''}).join('')}</div>`:`<div class="small muted">List the footage, photos, graphics and apps you have, so Meeks plans with them.</div>`}</div>
    <div class="card"><div class="sec"><h2>Ideas</h2><span class="tag">${s.ideas.length}</span></div>
     ${S.db?`<form class="quick" id="pjIdea" style="margin:0 0 8px"><input type="text" id="pjIT" placeholder="Jot an idea…" aria-label="New idea for ${esc(name)}"><button class="btn" type="submit">Save</button></form>`:''}
-    ${s.ideas.length?s.ideas.slice(0,8).map(i=>`<div class="idea"><div><div class="small">${esc(i.text)}</div><div class="tiny muted">${esc(when(i.ts))}${i.by==='nova'?' · from Nova':''}</div></div><div style="display:grid;gap:4px"><button class="chip" data-ideanova="${esc(i.id)}">Develop</button><button class="chip" data-delidea="${esc(i.id)}" aria-label="Remove idea">✕</button></div></div>`).join('')+(s.ideas.length>8?`<p class="small muted">+${s.ideas.length-8} more in Nova's Ideas panel.</p>`:''):'<div class="small muted">No ideas saved yet.</div>'}</div>
-   <div class="card"><div class="sec"><h2>Nova chats</h2><span class="tag">${s.chats.length}</span></div>
-    ${s.chats.length?`<div class="hist">${s.chats.slice(0,6).map(c=>`<button data-openchat="${esc(c.id)}"><b>${esc(c.title||'Chat')}</b><div class="tiny muted">${esc(when(c.updated))} · ${(c.msgs||[]).length} messages</div></button>`).join('')}</div>`:`<div class="small muted">Chats you have with Nova about ${esc(name)} show up here.</div>`}</div>
+    ${s.ideas.length?s.ideas.slice(0,8).map(i=>`<div class="idea"><div><div class="small">${esc(i.text)}</div><div class="tiny muted">${esc(when(i.ts))}${i.by==='nova'?' · from Meeks':''}</div></div><div style="display:grid;gap:4px"><button class="chip" data-ideanova="${esc(i.id)}">Develop</button><button class="chip" data-delidea="${esc(i.id)}" aria-label="Remove idea">✕</button></div></div>`).join('')+(s.ideas.length>8?`<p class="small muted">+${s.ideas.length-8} more in Meeks's Ideas panel.</p>`:''):'<div class="small muted">No ideas saved yet.</div>'}</div>
+   <div class="card"><div class="sec"><h2>Meeks chats</h2><span class="tag">${s.chats.length}</span></div>
+    ${s.chats.length?`<div class="hist">${s.chats.slice(0,6).map(c=>`<button data-openchat="${esc(c.id)}"><b>${esc(c.title||'Chat')}</b><div class="tiny muted">${esc(when(c.updated))} · ${(c.msgs||[]).length} messages</div></button>`).join('')}</div>`:`<div class="small muted">Chats you have with Meeks about ${esc(name)} show up here.</div>`}</div>
    ${s.pages.length?`<div class="card"><div class="sec"><h2>Pages</h2><button class="btn ghost small" data-go="analytics">Analytics</button></div><ul class="list">${s.pages.map(a=>{const st=stats(a);return `<li><b>${esc(a.name)}</b><div class="small muted">${st.followers!=null?st.followers.toLocaleString()+' followers'+(st.dW!=null?` · ${st.dW>=0?'+':''}${st.dW.toLocaleString()} this week`:''):'No numbers yet'}</div></li>`}).join('')}</ul></div>`:''}
   </div></div>`}`}
 function bindProjects(k,d){const v=$('#pj');
@@ -1893,7 +2004,7 @@ function bindProjects(k,d){const v=$('#pj');
  if(projTab==='assets')bindAssets(k);if(projTab==='posts')bindPosts(k);
  v.querySelectorAll('[data-pnote]').forEach(b=>b.onclick=e=>{const m=e.target.closest('[data-pmock]');openNote(b.dataset.pnote,k,!!m)});
  if($('#pjEdit'))$('#pjEdit').onclick=()=>{projEdit=true;render()};
- $('#pjNova').onclick=()=>{novaFocus=k;ls.set('novaFocus',k);openNova(true)};
+ $('#pjMeeks').onclick=()=>{novaFocus=k;ls.set('novaFocus',k);openMeeks(true)};
  $('#pjPost').onclick=e=>{e.stopPropagation();if(!S.db){alertMsg('Sign in at the top of Oh-See to save posts.');return}if(projTab!=='posts'){projTab='posts';ls.set('projTab',projTab);render()}openNote('new',k)};
  const np=()=>{W={step:1,type:'',project:d?.id||'',f:{platforms:['instagram','tiktok','facebook','x']},q:[],a:{}};go('plans')};
  if($('#pjPlan'))$('#pjPlan').onclick=np;if($('#pjPlan2'))$('#pjPlan2').onclick=np;
@@ -1901,7 +2012,7 @@ function bindProjects(k,d){const v=$('#pj');
  const td=$('#pjTodo');if(td)td.onsubmit=async e=>{e.preventDefault();const tx=$('#pjTT').value.trim();if(!tx)return;const due=$('#pjTD').value;$('#pjTT').value='';try{await addTodo({text:tx,project:k,due})}catch(err){alertMsg(err.message)}};
  const id=$('#pjIdea');if(id)id.onsubmit=async e=>{e.preventDefault();const tx=$('#pjIT').value.trim();if(!tx)return;$('#pjIT').value='';try{await saveIdea(tx,ideaKey(k),[],'me')}catch(err){alertMsg(err.message)}};
  const dt=$('#pjDate');if(dt)dt.onsubmit=async e=>{e.preventDefault();try{await S.db.doc('events/'+uid()).set({date:$('#pjDD').value,title:$('#pjDT').value.trim(),cat:k==='church'||k==='film'?k:'mine',proj:k,created:Date.now()});alertMsg('Key date added')}catch(err){alertMsg(err.message)}};
- v.querySelectorAll('[data-openchat]').forEach(b=>b.onclick=()=>{curChat=b.dataset.openchat;pasteNote='';novaFocus=k;openNova(false)})}
+ v.querySelectorAll('[data-openchat]').forEach(b=>b.onclick=()=>{curChat=b.dataset.openchat;pasteNote='';novaFocus=k;openMeeks(false)})}
 
 /* ---------- trends, tips, best times (one place for keeping up) ---------- */
 function briefPicker(){return S.briefs.length>1?`<label class="f" style="max-width:240px">Briefing day<select id="bSel">${S.briefs.map(b=>`<option value="${esc(b.id)}" ${b===brief()?'selected':''}>${esc(fmtD(b.date,{weekday:'short',month:'short',day:'numeric'}))}</option>`).join('')}</select></label>`:''}
@@ -1914,7 +2025,7 @@ function timesTable(){const t=S.times;return `<div class="sec"><h2>Best times to
 function renderTrends(){const b=brief();if(!TRSUB.some(x=>x[0]===trSub))trSub='trends';
  const list=b?.tips?.[tipPlat]||[];
  let body='';
- if(trSub==='trends')body=`<p class="small muted">Each trend comes with a way to use it for each project. Tap Brainstorm and Nova adapts it with you.</p>${b?`<ul class="list">${(b.trends||[]).map(t=>trendLi(t).replace(/<\/li>$/,`<div class="chips" style="margin-top:6px"><button class="chip" data-trendnova="${esc(t.name)}">Brainstorm with Nova</button></div></li>`)).join('')}</ul>`:emptyBrief()}`;
+ if(trSub==='trends')body=`<p class="small muted">Each trend comes with a way to use it for each project. Tap Brainstorm and Meeks adapts it with you.</p>${b?`<ul class="list">${(b.trends||[]).map(t=>trendLi(t).replace(/<\/li>$/,`<div class="chips" style="margin-top:6px"><button class="chip" data-trendnova="${esc(t.name)}">Brainstorm with Meeks</button></div></li>`)).join('')}</ul>`:emptyBrief()}`;
  if(trSub==='tips')body=`<div class="chips" style="margin:4px 0 10px">${Object.keys(PLAT).map(p=>`<button class="chip" data-tp="${p}" aria-pressed="${p===tipPlat}">${PLAT[p]}</button>`).join('')}</div>
   ${b?(list.length?list.map(t=>`<div class="tipc"><div style="font-size:17px">${esc(t.t)}</div>${t.how?`<div class="small muted" style="margin-top:4px">${esc(t.how)}</div>`:''}<div class="src" style="margin-top:4px">Source: ${link(t.src,t.srcName||host(t.src))}</div></div>`).join(''):`<div class="empty">No ${PLAT[tipPlat]} tips that day.</div>`):emptyBrief()}
   <p class="small muted" style="margin-top:12px">New tips arrive every morning. Pick an earlier day to see past tips.</p>`;
@@ -1935,7 +2046,7 @@ function stats(a){const e=(a.entries||[]).slice().sort((x,y)=>x.d<y.d?-1:1);cons
 function anSnapshot(){
  const acc=S.accounts;const smp=acc.some(a=>a.sample);
  return `<div class="sec"><h2>Your pages</h2><button class="btn ghost small" data-go="analytics">Analytics</button></div>${smp?`<div class="sample" style="margin-bottom:8px">Sample numbers: replace with yours</div>`:''}
- ${acc.length?acc.map(a=>{const s=stats(a);return `<div class="acct"><div><b>${esc(a.name)}</b><div class="tiny muted">${esc(PLAB[a.platform]||a.platform)}</div></div><svg class="spark" data-acct="${esc(a.id)}" aria-hidden="true"></svg><div class="n">${fmtN(s.followers)}<div class="tiny ${s.dW>=0?'up1':'dn1'}">${s.dW==null?'':(s.dW>=0?'▲ ':'▼ ')+fmtN(Math.abs(s.dW))+' wk'}</div></div></div>`}).join(''):`<div class="empty">Add your pages in Analytics.</div>`}${acc.length&&acc.every(a=>!(a.entries||[]).length)?`<div class="note" style="margin-top:8px">No numbers yet. Drop your Insights screenshots in Analytics and Nova fills these in.</div>`:''}`;}
+ ${acc.length?acc.map(a=>{const s=stats(a);return `<div class="acct"><div><b>${esc(a.name)}</b><div class="tiny muted">${esc(PLAB[a.platform]||a.platform)}</div></div><svg class="spark" data-acct="${esc(a.id)}" aria-hidden="true"></svg><div class="n">${fmtN(s.followers)}<div class="tiny ${s.dW>=0?'up1':'dn1'}">${s.dW==null?'':(s.dW>=0?'▲ ':'▼ ')+fmtN(Math.abs(s.dW))+' wk'}</div></div></div>`}).join(''):`<div class="empty">Add your pages in Analytics.</div>`}${acc.length&&acc.every(a=>!(a.entries||[]).length)?`<div class="note" style="margin-top:8px">No numbers yet. Drop your Insights screenshots in Analytics and Meeks fills these in.</div>`:''}`;}
 function drawSparks(){document.querySelectorAll('svg.spark').forEach(s=>{const a=S.accounts.find(x=>x.id===s.dataset.acct);if(!a)return;const e=stats(a).e;if(e.length<2){s.innerHTML='';return}
  const W=s.clientWidth||92,H=s.clientHeight||30;const v=e.map(x=>x.followers);const mn=Math.min(...v),mx=Math.max(...v)||1;const pts=v.map((y,i)=>`${(i/(v.length-1)*(W-4)+2).toFixed(1)},${(H-3-(y-mn)/((mx-mn)||1)*(H-6)).toFixed(1)}`);
  s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML=`<polyline points="${pts.join(' ')}" fill="none" stroke="var(--moss)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${pts[pts.length-1].split(',')[0]}" cy="${pts[pts.length-1].split(',')[1]}" r="3" fill="var(--moss)"/>`})}
@@ -1975,18 +2086,18 @@ function importCard(){
  const ages=S.accounts.map(a=>lastDate(a)).filter(Boolean).sort();const oldest=ages[0];
  const status=!S.accounts.length?'':!ages.length?'<span class="tag">No numbers yet</span>':`<span class="tag">Oldest update ${daysTo(oldest)===0?'today':Math.abs(daysTo(oldest))+' days ago'}</span>`;
  return `<div class="card"><div class="sec"><h2>Update your numbers</h2>${status}</div>
- <p class="small muted" style="margin-bottom:10px">Once a week, Nova reads your insights screenshots and turns them into numbers. You check them before anything is saved.</p>
- ${novaLive?`<div class="drop"><b>1. Screenshot each page's insights (last 7 days).</b><b>2. Add them here. Nova reads the numbers, and you check them before anything is saved.</b><label class="btn pri" style="cursor:pointer">Choose screenshots<input type="file" id="shotIn" accept="image/*" multiple hidden></label></div>`:`<div class="drop"><b>1. Screenshot each page's insights (last 7 days).</b><b>2. Open Nova, attach the screenshots, and send.</b><a class="btn pri" href="${esc(NOVA_LINK(numbersPrompt()))}" target="_blank" rel="noopener">Read my screenshots with Nova ↗</a><b>3. Copy Nova's reply and paste it here.</b><textarea id="impPaste" placeholder="NUMBERS: ol-ig | 2026-12-06 | 1738 | 9600 | 655 | 6 | …"></textarea><button class="btn" id="impGo" type="button">Check the numbers</button></div>`}
- ${IMP?.busy?`<div class="note" style="margin-top:10px">Nova is reading ${IMP.n} file${IMP.n>1?'s':''}…</div>`:''}${IMP?.err?`<div class="err small" style="margin-top:10px">${esc(IMP.err)}</div>`:''}${IMP?.rows?reviewTable():''}
+ <p class="small muted" style="margin-bottom:10px">Once a week, Meeks reads your insights screenshots and turns them into numbers. You check them before anything is saved.</p>
+ ${novaLive?`<div class="drop"><b>1. Screenshot each page's insights (last 7 days).</b><b>2. Add them here. Meeks reads the numbers, and you check them before anything is saved.</b><label class="btn pri" style="cursor:pointer">Choose screenshots<input type="file" id="shotIn" accept="image/*" multiple hidden></label></div>`:`<div class="drop"><b>1. Screenshot each page's insights (last 7 days).</b><b>2. Open Meeks, attach the screenshots, and send.</b><a class="btn pri" href="${esc(NOVA_LINK(numbersPrompt()))}" target="_blank" rel="noopener">Read my screenshots with Meeks ↗</a><b>3. Copy Meeks's reply and paste it here.</b><textarea id="impPaste" placeholder="NUMBERS: ol-ig | 2026-12-06 | 1738 | 9600 | 655 | 6 | …"></textarea><button class="btn" id="impGo" type="button">Check the numbers</button></div>`}
+ ${IMP?.busy?`<div class="note" style="margin-top:10px">Meeks is reading ${IMP.n} file${IMP.n>1?'s':''}…</div>`:''}${IMP?.err?`<div class="err small" style="margin-top:10px">${esc(IMP.err)}</div>`:''}${IMP?.rows?reviewTable():''}
  <details style="margin-top:12px"><summary class="small">Where to find the numbers</summary><div class="how">
  <div><b>Instagram</b><br>Profile → Professional dashboard → Insights → Last 7 days. Screenshot the overview.</div>
  <div><b>Facebook</b><br>Meta Business Suite → Insights → Overview, last 7 days. Or Export to CSV.</div>
  <div><b>YouTube</b><br>YouTube Studio app → Analytics → Last 7 days.</div>
  <div><b>TikTok</b><br>Profile → menu → TikTok Studio → Analytics → Last 7 days.</div></div></details></div>`}
-function reviewTable(){const R=IMP.rows;if(!R.length)return `<div class="note" style="margin-top:10px">Nova couldn't find numbers in those files. Try a clearer screenshot of the insights overview.</div>`;
+function reviewTable(){const R=IMP.rows;if(!R.length)return `<div class="note" style="margin-top:10px">Meeks couldn't find numbers in those files. Try a clearer screenshot of the insights overview.</div>`;
  return `<div class="scroll" style="margin-top:12px"><table class="rv"><thead><tr><th>Save</th><th>Page</th><th>Week of</th><th>Followers</th><th>Views</th><th>Engagements</th><th>Posts</th></tr></thead><tbody>${R.map((r,i)=>`<tr><td><input type="checkbox" data-rv="${i}" data-k="keep" ${r.keep?'checked':''} aria-label="Save row"></td><td><select data-rv="${i}" data-k="acct"><option value="">Choose page…</option>${S.accounts.map(a=>`<option value="${esc(a.id)}" ${a.id===r.acct?'selected':''}>${esc(a.name)}</option>`).join('')}</select>${r.note?`<div class="tiny muted">${esc(r.note)}</div>`:''}${r.confidence==='low'?`<div class="tiny err">Low confidence: double-check</div>`:''}</td><td><input type="date" data-rv="${i}" data-k="d" value="${esc(r.d)}"></td>${['followers','views','eng','posts'].map(k=>`<td><input type="number" data-rv="${i}" data-k="${k}" value="${r[k]==null?'':esc(r[k])}"></td>`).join('')}</tr>`).join('')}</tbody></table></div>
  <div class="chips" style="margin-top:10px"><button class="btn pri" id="rvSave">Save checked rows</button><button class="btn ghost" id="rvCancel">Discard</button></div>`}
-function numbersPrompt(){return `You are Nova, the marketing partner in my Oh-See hub. I'm attaching screenshots (or exports) of my social media insights. Today is ${TODAY}.
+function numbersPrompt(){return `You are Meeks, the marketing partner in my Oh-See hub. I'm attaching screenshots (or exports) of my social media insights. Today is ${TODAY}.
 My pages (id | name | app | handle):
 ${S.accounts.map(a=>`${a.id} | ${a.name} | ${a.platform} | ${a.handle||''}`).join('\n')}
 
@@ -2001,11 +2112,11 @@ async function saveReview(){if(!S.db){alertMsg('Sign in at the top of Oh-See to 
   rows.forEach(r=>{const prev=m[r.d]||{};m[r.d]={d:r.d,followers:r.followers??prev.followers??last?.followers??0,views:r.views??prev.views??0,eng:r.eng??prev.eng??0,posts:r.posts??prev.posts??0}});
   await S.db.doc('accounts/'+id).update({entries:Object.values(m)}).catch(err=>alertMsg(err.message))}
  IMP=null;alertMsg('Numbers saved.');render()}
-function bindImport(){const g=$('#impGo');if(g)g.onclick=()=>{const r=parseNova($('#impPaste').value);IMP={rows:r.numbers};render()};
+function bindImport(){const g=$('#impGo');if(g)g.onclick=()=>{const r=parseMeeks($('#impPaste').value);IMP={rows:r.numbers};render()};
  const si=$('#shotIn');if(si)si.onchange=async()=>{const files=[...si.files].slice(0,8);if(!files.length)return;IMP={busy:true,n:files.length};render();
   try{const imgs=[];for(const f of files)imgs.push(await shrink(f));
    const {data,error}=await sb.functions.invoke('nova',{body:{system:'You read social media insights screenshots precisely.',search:false,max_tokens:1500,messages:apiMsgs([{r:'u',c:numbersPrompt()}],imgs)}});
-   if(error)throw new Error(await fnErr(error));IMP={rows:parseNova(String(data&&data.text||'')).numbers}}
+   if(error)throw new Error(await fnErr(error));IMP={rows:parseMeeks(String(data&&data.text||'')).numbers}}
   catch(e){IMP={err:e.message||String(e)}}render()};
  document.querySelectorAll('[data-rv]').forEach(el=>{const h=()=>{const r=IMP.rows[+el.dataset.rv];const k=el.dataset.k;r[k]=el.type==='checkbox'?el.checked:el.type==='number'?(el.value===''?null:+el.value):el.value};el.onchange=h;el.oninput=h});
  const sv=$('#rvSave');if(sv)sv.onclick=saveReview;const cn=$('#rvCancel');if(cn)cn.onclick=()=>{IMP=null;render()}}
@@ -2024,21 +2135,21 @@ function alertMsg(t){$('#status').textContent=t;setTimeout(()=>{if($('#status').
 /* ---------- ideas ---------- */
 function projName(k){const p=S.projects.find(x=>x.kind===k||(!x.kind&&x.id===k));return p?.name||(k==='other'||k==='personal'?'Personal':PJ[k]||'Other')}
 function ideasList(n,edit){const xs=S.ideas.slice(0,n||999);
- if(!xs.length)return `<div class="empty">Tell Nova an idea ("note this: …") or add one here, and it lands in this notebook.</div>`;
- return `<div>${xs.map(i=>`<div class="idea"><div><div>${esc(i.text)}</div><div class="tiny muted">${esc(projName(i.project))}${(i.tags||[]).length?' · '+i.tags.map(esc).join(', '):''} · ${esc(new Date(i.ts||0).toLocaleDateString('en-US',{month:'short',day:'numeric'}))}${i.source==='nova'?' · saved by Nova':''}</div></div>${edit?`<div class="chips"><button class="chip" data-ideanova="${esc(i.id)}">Develop with Nova</button><button class="chip" data-delidea="${esc(i.id)}">Remove</button></div>`:''}</div>`).join('')}</div>`}
+ if(!xs.length)return `<div class="empty">Tell Meeks an idea ("note this: …") or add one here, and it lands in this notebook.</div>`;
+ return `<div>${xs.map(i=>`<div class="idea"><div><div>${esc(i.text)}</div><div class="tiny muted">${esc(projName(i.project))}${(i.tags||[]).length?' · '+i.tags.map(esc).join(', '):''} · ${esc(new Date(i.ts||0).toLocaleDateString('en-US',{month:'short',day:'numeric'}))}${i.source==='nova'?' · saved by Meeks':''}</div></div>${edit?`<div class="chips"><button class="chip" data-ideanova="${esc(i.id)}">Develop with Meeks</button><button class="chip" data-delidea="${esc(i.id)}">Remove</button></div>`:''}</div>`).join('')}</div>`}
 async function saveIdea(text,project,tags,source){if(!S.db)throw new Error('Sign in at the top of Oh-See to save.');const id=uid();
  const d={text:String(text).slice(0,2000),project:['church','film','other'].includes(project)?project:'other',tags:Array.isArray(tags)?tags.slice(0,6).map(String):[],source:source||'me',ts:Date.now()};
  S.ideas.unshift({id,...d});await S.db.doc('ideas/'+id).set(d);return id}
 
 /* ---------- plans ---------- */
-const TYPES=[['event','Promote an event','Christmas Eve service, concert, fundraiser'],['film','Film release & premiere','Social, premiere night, creators, press'],['weekly','Weekly services or series','Keep Sundays fresh week after week'],['brand','New personal brand','Someone starting from zero'],['launch','Product or business launch','Opening, new offering, campaign'],['other','Something else','Describe it and Nova will shape it']];
+const TYPES=[['event','Promote an event','Christmas Eve service, concert, fundraiser'],['film','Film release & premiere','Social, premiere night, creators, press'],['weekly','Weekly services or series','Keep Sundays fresh week after week'],['brand','New personal brand','Someone starting from zero'],['launch','Product or business launch','Opening, new offering, campaign'],['other','Something else','Describe it and Meeks will shape it']];
 function renderPlans(){
  dedupePlans();
  if(W){renderWizard();return}
  if(planSel){const p=S.plans.find(x=>x.id===planSel);if(p){renderPlan(p);return}planSel=null}
  const pr=S.projects;
  $('#pl').innerHTML=`<div class="card"><div class="sec"><h2>Plans</h2><button class="btn pri" id="newPlan">New plan</button></div>
- <p class="small muted">Pick what you're promoting and give the details. Nova builds the full plan (phases, a posting calendar, creators to pitch, a budget and a task list you can hand off), then puts the posts on your calendar and the tasks in your To Do list.</p>
+ <p class="small muted">Pick what you're promoting and give the details. Meeks builds the full plan (phases, a posting calendar, creators to pitch, a budget and a task list you can hand off), then puts the posts on your calendar and the tasks in your To Do list.</p>
  ${S.plans.length?`<div class="fgrid" style="margin-top:12px">${S.plans.slice().sort((a,b)=>(a.keyDate||'9')<(b.keyDate||'9')?-1:1).map(p=>{const t=p.linked?S.todos.filter(x=>x.planId===p.id):p.plan?.tasks||[];const dn=p.linked?t.filter(x=>x.done).length:t.filter(x=>p.done?.[x.id]).length;const dd=p.keyDate?daysTo(p.keyDate):null;return `<button class="pcard" data-plan="${esc(p.id)}"><span class="tag">${esc(TYPES.find(x=>x[0]===p.type)?.[1]||'Plan')}${p.sample?' · sample':''}</span><b style="font-size:18px">${esc(p.title)}</b><span class="small muted">${p.keyDate?esc(fmtD(p.keyDate,{month:'long',day:'numeric'}))+(dd!=null?` · ${dd>0?dd+' days to go':dd===0?'today':'done'}`:''):''}</span><div class="pbar"><i style="width:${t.length?dn/t.length*100:0}%"></i></div><span class="tiny muted">${dn} of ${t.length} tasks done</span></button>`}).join('')}</div>`:`<div class="empty" style="margin-top:12px">No plans yet.</div>`}</div>
  <div class="card"><div class="sec"><h2>Ideas notebook</h2><span class="tag">${S.ideas.length} saved</span></div>
  <form id="idForm" class="fgrid" style="margin:8px 0 12px;align-items:end"><label class="f" style="grid-column:span 2">New idea<input type="text" id="idT" placeholder="e.g. Cast members read lines from the script at a beach at sunset"></label><label class="f">For<select id="idP">${todoProjects().map(p=>`<option value="${esc(ideaKey(p.k))}">${esc(p.n)}</option>`).join('')}</select></label><button class="btn pri" type="submit">Save idea</button></form>
@@ -2049,7 +2160,7 @@ function renderPlans(){
 }
 
 function renderWizard(){
- const st=['What','Details','Build with Nova'];
+ const st=['What','Details','Build with Meeks'];
  let body='';
  if(W.step===1)body=`<h3>What are you promoting?</h3><div class="types" style="margin-top:10px">${TYPES.map(([k,l,d])=>`<button type="button" data-ty="${k}" aria-pressed="${W.type===k}"><b>${l}</b><span class="small muted">${d}</span></button>`).join('')}</div>
  <h3 style="margin-top:18px">For which project?</h3><div class="chips" style="margin-top:8px">${S.projects.map(p=>`<button type="button" class="chip" data-pj="${esc(p.id)}" aria-pressed="${W.project===p.id}">${esc(p.name)}</button>`).join('')}<button type="button" class="chip" data-pj="new" aria-pressed="${W.project==='new'}">Something new</button></div>
@@ -2059,28 +2170,28 @@ function renderWizard(){
  <div><div class="small" style="font-weight:500;margin-bottom:6px">Channels</div><div class="chips">${['instagram','tiktok','facebook','x','youtube','email','press','print'].map(p=>`<label class="chip"><input type="checkbox" name="pl" value="${p}" ${f.platforms?.includes(p)?'checked':''}> ${PLAT[p]||p[0].toUpperCase()+p.slice(1)}</label>`).join('')}</div></div>
  <div class="fgrid"><label class="f">Budget (USD)<input type="text" name="budget" value="${esc(f.budget)}" placeholder="e.g. $500, or none"></label><label class="f">Who can help<input type="text" name="team" value="${esc(f.team)}" placeholder="e.g. 3 volunteer creators, 1 designer"></label></div>
  <label class="f">Assets you have<input type="text" name="assets" value="${esc(f.assets)}" placeholder="trailer, stills, choir footage…"></label>
- <label class="f">Anything else Nova should know<textarea name="notes">${esc(f.notes)}</textarea></label>
+ <label class="f">Anything else Meeks should know<textarea name="notes">${esc(f.notes)}</textarea></label>
  <div><button class="btn pri" type="submit">Next</button> <button class="btn ghost" type="button" id="wBack">Back</button></div><div id="wMsg" class="small"></div></form>`}
- if(W.step===3)body=novaLive?(W.busy?`<div class="stat" role="status"><span class="typing"><i></i><i></i><i></i></span> <span id="wProg">Nova is researching and writing your plan. This takes a minute or two, and you can keep using Oh-See.</span></div>`
-  :`<p>Nova researches current tactics and prices, then writes the full plan. When it's done, the posts go on your calendar and the tasks go in your To Do list automatically.</p>${W.err?`<div class="msg a err" style="max-width:none">${esc(W.err)}</div>`:''}
+ if(W.step===3)body=novaLive?(W.busy?`<div class="stat" role="status"><span class="typing"><i></i><i></i><i></i></span> <span id="wProg">Meeks is researching and writing your plan. This takes a minute or two, and you can keep using Oh-See.</span></div>`
+  :`<p>Meeks researches current tactics and prices, then writes the full plan. When it's done, the posts go on your calendar and the tasks go in your To Do list automatically.</p>${W.err?`<div class="msg a err" style="max-width:none">${esc(W.err)}</div>`:''}
   <div style="margin-top:10px"><button class="btn pri" id="wBuild" type="button">Build my plan</button> <button class="btn ghost" type="button" id="wBack">Back</button></div>`)
- :`<p>Nova builds the plan in Claude, where it can search the web and ask you a few questions first. When it gives you the finished plan, copy its whole reply and paste it here.</p>
- <a class="btn pri ngo" style="max-width:360px" href="${esc(NOVA_LINK(planPrompt()))}" target="_blank" rel="noopener">Build my plan with Nova ↗</a>
- <label class="f" style="margin-top:14px">Nova's finished plan<textarea id="wPaste" placeholder="Paste Nova's reply with the plan…"></textarea></label>
+ :`<p>Meeks builds the plan in Claude, where it can search the web and ask you a few questions first. When it gives you the finished plan, copy its whole reply and paste it here.</p>
+ <a class="btn pri ngo" style="max-width:360px" href="${esc(NOVA_LINK(planPrompt()))}" target="_blank" rel="noopener">Build my plan with Meeks ↗</a>
+ <label class="f" style="margin-top:14px">Meeks's finished plan<textarea id="wPaste" placeholder="Paste Meeks's reply with the plan…"></textarea></label>
  <div style="margin-top:10px"><button class="btn pri" id="wSave" type="button">Save plan</button> <button class="btn ghost" type="button" id="wBack">Back</button></div><div id="wMsg" class="small"></div>`;
  $('#pl').innerHTML=`<div class="card"><div class="sec"><h2>New plan</h2></div><div class="steps">${st.map((s,i)=>`<span class="${i+1===W.step?'on':''}">${s}</span>`).join('')}</div>${body}</div>`;
  const bk=$('#wBack');if(bk)bk.onclick=()=>{W.step--;render()};
  const cn=$('#wCancel');if(cn)cn.onclick=()=>{W=null;render()};
  if(W.step===1){document.querySelectorAll('[data-ty]').forEach(b=>b.onclick=()=>{W.type=b.dataset.ty;render()});document.querySelectorAll('[data-pj]').forEach(b=>b.onclick=()=>{W.project=b.dataset.pj;render()});$('#wNext').onclick=()=>{W.step=2;render()}}
  if(W.step===2)$('#wF').onsubmit=e=>{e.preventDefault();const fd=new FormData(e.target);W.f={...Object.fromEntries(fd),platforms:fd.getAll('pl')};W.step=3;render()};
- if(W.step===3&&$('#wSave'))$('#wSave').onclick=async e=>{const r=parseNova($('#wPaste').value);if(!r.plan){$('#wMsg').textContent='I couldn\'t find a finished plan in that text. Make sure you copied Nova\'s whole reply, including the part in the code box.';return}
+ if(W.step===3&&$('#wSave'))$('#wSave').onclick=async e=>{const r=parseMeeks($('#wPaste').value);if(!r.plan){$('#wMsg').textContent='I couldn\'t find a finished plan in that text. Make sure you copied Meeks\'s whole reply, including the part in the code box.';return}
   e.target.disabled=true;try{const id=await savePlan(r.plan,{type:W.type,project:projOf(W.project).key||'other',keyDate:W.f.keyDate,inputs:W.f});await linkPlan(id);W=null;planSel=id;render()}catch(err){e.target.disabled=false;$('#wMsg').textContent=err.message}};
  if(W.step===3&&$('#wBuild'))$('#wBuild').onclick=()=>buildPlan();}
-/* Nova writes the plan in the app, then its posts and tasks are filed automatically. */
+/* Meeks writes the plan in the app, then its posts and tasks are filed automatically. */
 async function buildPlan(){const w=W;if(!w||w.busy)return;w.busy=true;w.err='';render();let n=0;
- try{const res=await novaStream({system:'You are Nova, a senior marketing strategist inside the Oh-See app. Reply with the finished plan only.',max_tokens:9000,messages:[{role:'user',content:planPrompt(true)}],
-   onText:t=>{n=t.length;const el=$('#wProg');if(el)el.textContent=`Nova is writing your plan… ${Math.min(99,Math.round(n/90))}%`}});
-  const r=parseNova(res.text);if(!r.plan)throw new Error('Nova\'s plan didn\'t come through complete. Try again.');
+ try{const res=await novaStream({system:'You are Meeks, a senior marketing strategist inside the Oh-See app. Reply with the finished plan only.',max_tokens:9000,messages:[{role:'user',content:planPrompt(true)}],
+   onText:t=>{n=t.length;const el=$('#wProg');if(el)el.textContent=`Meeks is writing your plan… ${Math.min(99,Math.round(n/90))}%`}});
+  const r=parseMeeks(res.text);if(!r.plan)throw new Error('Meeks\'s plan didn\'t come through complete. Try again.');
   const id=await savePlan(r.plan,{type:w.type,project:projOf(w.project).key||'other',keyDate:w.f.keyDate,inputs:w.f});await linkPlan(id);
   if(W===w){W=null;planSel=id}alertMsg('Your plan is ready. Its posts are on your calendar and its tasks are in To Do.')}
  catch(e){w.err=e.message||String(e)}w.busy=false;if(view==='plans')render()}
@@ -2096,7 +2207,7 @@ function planProgress(p){if(p.linked){const t=S.todos.filter(x=>x.planId===p.id)
 function dedupePlans(){const seen=new Map();for(const p of S.plans.slice().sort((a,b)=>(a.created||0)-(b.created||0))){const k=JSON.stringify(p.plan||{});if(seen.has(k)&&!p.linked){S.db?.doc('plans/'+p.id).delete().catch(()=>{})}else seen.set(k,p.id)}}
 function projOf(id){const p=S.projects.find(x=>x.id===id);return p?{key:p.kind||p.id,name:p.name,kind:p.kind,about:p.about,handles:p.handles,dates:p.dates,audience:p.audience,notes:p.notes}:{name:'New project'}}
 function planPrompt(inApp){const b=brief();
- return `You are Nova, a senior marketing strategist for a Marketing Director who is stretched thin and needs work they can delegate. Today is ${TODAY}. Help me build a complete, specific marketing plan. Use web search for current tactics, trends, prices and examples, and tie ideas to the trends and events below where they genuinely fit. Never invent statistics, past results, or named people as confirmed partners; suggest creator types or well-known public accounts only as "to pitch". Dates run from today to the key date, plus a short follow-up phase. Budget in US dollars and within my budget.
+ return `You are Meeks, a senior marketing strategist for a Marketing Director who is stretched thin and needs work they can delegate. Today is ${TODAY}. Help me build a complete, specific marketing plan. Use web search for current tactics, trends, prices and examples, and tie ideas to the trends and events below where they genuinely fit. Never invent statistics, past results, or named people as confirmed partners; suggest creator types or well-known public accounts only as "to pitch". Dates run from today to the key date, plus a short follow-up phase. Budget in US dollars and within my budget.
 
 ${inApp?'Don\'t ask me questions: where something is missing, make a sensible assumption and note it in "summary". Keep the research quick (2-3 searches at most). Reply with the finished plan as ONE json code block in exactly this shape and nothing else:':'First, if something important is missing, ask me up to 3 short questions and wait. When you\'re ready, reply with the finished plan as ONE json code block in exactly this shape (I\'ll paste it into my Oh-See app):'}
 {"title":"","project":"church|film|other","keyDate":"YYYY-MM-DD","summary":"2-3 sentences","bigIdea":"","keyMessage":"","kpis":[{"metric":"","target":""}],"audience":[""],"phases":[{"name":"","dates":"e.g. Dec 2-8","focus":"","actions":[""]}],"content":[{"date":"YYYY-MM-DD","platform":"","format":"","idea":"","time":""}],"partners":[{"who":"","type":"creator|press|community|partner","ask":""}],"budget":[{"item":"","amount":0}],"tasks":[{"id":"t1","task":"","owner":"you|delegate role","due":"YYYY-MM-DD"}],"risks":[{"risk":"","fix":""}],"measure":""}
@@ -2128,7 +2239,7 @@ function renderPlan(p){const x=p.plan||{};const tasks=x.tasks||[];const dn=tasks
  <div class="use"><div><b>Big idea</b>${esc(x.bigIdea)}</div><div><b>Key message</b>${esc(x.keyMessage)}</div></div>
  <div class="kpis">${(x.kpis||[]).map(k=>`<div class="kpi"><div class="l">${esc(k.metric)}</div><div style="font-weight:600;font-size:18px">${esc(k.target)}</div></div>`).join('')}</div>
  ${p.linked?`<div class="note small" style="margin:10px 0">${lp.length} post${lp.length===1?'':'s'} on your calendar · ${lt.length} task${lt.length===1?'':'s'} in To Do</div>`:`<div class="nudge" style="margin:10px 0"><span class="small">Put this plan's posts on your calendar and its tasks in your To Do list?</span><button class="btn pri" id="pLink">Do it</button></div>`}
- <div class="chips"><button class="btn" id="pCopy">Copy as text</button><button class="btn" id="pAsk">Ask Nova about this plan</button><button class="btn ghost" id="pDel">Delete plan</button></div></div>
+ <div class="chips"><button class="btn" id="pCopy">Copy as text</button><button class="btn" id="pAsk">Ask Meeks about this plan</button><button class="btn ghost" id="pDel">Delete plan</button></div></div>
  <div class="grid2"><div class="stack"><div class="card"><h2>Phases</h2>${(x.phases||[]).map(ph=>`<div class="phase"><b>${esc(ph.name)}</b> <span class="tag">${esc(ph.dates)}</span><div class="small muted">${esc(ph.focus)}</div><ul class="small">${(ph.actions||[]).map(a=>`<li>${esc(a)}</li>`).join('')}</ul></div>`).join('')}</div>
  <div class="card"><h2>Posting calendar</h2><div class="scroll"><table><thead><tr><th>Date</th><th>App</th><th>Post</th></tr></thead><tbody>${(x.content||[]).map(c=>`<tr><td style="white-space:nowrap">${esc(fmtD(c.date))}${c.time?`<div class="tiny muted">${esc(c.time)}</div>`:''}</td><td>${esc(c.platform)}<div class="tiny muted">${esc(c.format)}</div></td><td>${esc(c.idea)}</td></tr>`).join('')}</tbody></table></div></div></div>
  <div class="stack"><div class="card">${p.linked?`<div class="sec"><h2>Tasks</h2><span class="tag">${lt.filter(t=>t.done).length}/${lt.length} done</span></div><div class="pbar" style="margin-bottom:8px"><i style="width:${lt.length?lt.filter(t=>t.done).length/lt.length*100:0}%"></i></div>${lt.map(t=>`<label class="task ${t.done?'done':''}"><input type="checkbox" data-tdone="${esc(t.id)}" ${t.done?'checked':''}><div><div class="tx">${esc(t.text)}</div><div class="who">${t.due?'Due '+esc(fmtD(t.due)):'No due date'}</div></div></label>`).join('')||'<div class="small muted">The tasks were moved or deleted in To Do.</div>'}`:`<div class="sec"><h2>Tasks</h2><span class="tag">${dn}/${tasks.length} done</span></div><div class="pbar" style="margin-bottom:8px"><i style="width:${tasks.length?dn/tasks.length*100:0}%"></i></div>${tasks.map(t=>`<label class="task ${p.done?.[t.id]?'done':''}"><input type="checkbox" data-tk="${esc(t.id)}" ${p.done?.[t.id]?'checked':''}><div><div class="tx">${esc(t.task)}</div><div class="who">${/^you$/i.test(t.owner)?'You':`Hand off to <b>${esc(t.owner)}</b>`}${t.due?' · due '+esc(fmtD(t.due)):''}</div></div></label>`).join('')}`}</div>
@@ -2142,61 +2253,62 @@ function renderPlan(p){const x=p.plan||{};const tasks=x.tasks||[];const dn=tasks
  const del=$('#pDel');del.onclick=()=>{if(del.dataset.sure){S.db?.doc('plans/'+p.id).delete();lt.filter(t=>!t.done).forEach(t=>S.db?.doc('todos/'+t.id).delete());lp.filter(q=>q.status!=='posted').forEach(q=>S.db?.doc('posts/'+q.id).delete());planSel=null;render()}else{del.dataset.sure=1;del.textContent=p.linked?'Tap again: deletes the plan and its unfinished posts and tasks':'Tap again to delete'}};
  document.querySelectorAll('[data-tk]').forEach(c=>c.onchange=()=>{const done={...(p.done||{}),[c.dataset.tk]:c.checked};S.db?.doc('plans/'+p.id).update({done}).catch(err=>alertMsg(err.message))});}
 
-/* ---------- Nova studio: a full-page place to think out loud with Nova ---------- */
+/* ---------- Meeks studio: a full-page place to think out loud with Meeks ---------- */
 let novaPlan=null,mode='ask',curChat=null,pasteNote='',sPanel='';
 let novaFocus=ls.get('novaFocus','auto');
-const MODES={ask:['Ask','Answer directly and concretely.'],
- brainstorm:['Brainstorm','Brainstorm: give 8-12 varied, specific ideas (mix safe bets and bold swings), each one line with the platform and why it fits, then pick your top 2 and say why. End by asking which ones I want to develop.'],
- critique:['Critique','Critique the idea I share: what works, what will fall flat and why, and how to make it stronger. Be candid.'],
- write:['Write copy','Write ready-to-post copy: captions, hooks, scripts or emails in my voice, with 2-3 variations and suggested posting times.']};
+const MODES={ask:['Quick answer','Answer directly and concretely.'],
+ brainstorm:['Ideas','Give 5 ideas as a numbered list, one line each (under 12 words) with the platform. Mark your favorite with ★ and say why in 6 words. Put 5 more ideas under MORE.'],
+ write:['Write','Give the single best version first, ready to paste, as a > quote. Put 2 alternatives and the best posting time under MORE.'],
+ critique:['Make it better','What works (1 bullet), what to fix (up to 3 bullets), then the improved version as a > quote.'],
+ dump:['Brain dump','I am unloading a messy brain dump. Sort it, don\'t lecture. Use these bold labels with short items under each (under 10 words each): **Do today** (max 3, smallest first), **This week**, **Park it**, **Hand off** (say who could do it). Skip empty labels. These labels override the 5-bullet limit. NEXT bullets: "Add today\'s to my list", "Break the first one down", "I forgot something".'],
+ next:['What next?','Pick ONE thing for me to do right now from my to-dos, calendar and deadlines. Bold first line: the task. One bullet: why now. One bullet: how long it takes. The Next step is a 5-minute first move. No alternatives unless I ask. NEXT bullets: "Break it down", "Something else", "Done! What\'s next?"'],
+ week:['Plan my week','A day-by-day plan for the next 7 days: one bullet per day like "**Mon** · post X · do Y", max 2 items per day. This overrides the 5-bullet limit. Put extra detail under MORE.']};
 const NOVA_LINK=q=>'https://claude.ai/new?q='+encodeURIComponent(String(q).slice(0,13000));
 const novaOpen=()=>view==='nova';
-function openNova(fresh){if(fresh){curChat=null;pasteNote=''}sPanel='';checkNova();if(view!=='nova')go('nova');else renderNova();setTimeout(()=>$('#nIn')?.focus(),150)}
-function closeNova(){}
-function setMode(m){if(!MODES[m])return;mode=m;document.querySelectorAll('[data-mode]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.mode===m?'true':'false'))}
-function novaSend(q,m){openNova(true);if(m)setMode(m);$('#nIn').value=q;autoGrow();updLink();setTimeout(()=>$('#nIn').focus(),160)}
-document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openNova()}});
-$('#modes').innerHTML=Object.entries(MODES).map(([k,[l]])=>`<button class="chip" type="button" data-mode="${k}" aria-pressed="${k===mode}">${l}</button>`).join('');
-$('#modes').onclick=e=>{const b=e.target.closest('[data-mode]');if(b){setMode(b.dataset.mode);updLink()}};
+function openMeeks(fresh){if(fresh){curChat=null;pasteNote=''}sPanel='';checkMeeks();if(view!=='nova')go('nova');else renderMeeks();setTimeout(()=>$('#nIn')?.focus(),150)}
+function closeMeeks(){}
+function setMode(m){if(!MODES[m])return;mode=m;document.querySelectorAll('#modes [data-mode]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.mode===m?'true':'false'))}
+function novaSend(q,m){openMeeks(true);if(m)setMode(m);$('#nIn').value=q;autoGrow();updLink();setTimeout(()=>$('#nIn').focus(),160)}
+document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openMeeks()}});
 function fillFocus(){const o=[['auto','Any project'],...todoProjects().map(p=>[p.k,p.n])];if(!o.some(x=>x[0]===novaFocus))novaFocus='auto';
  $('#nFocus').innerHTML=o.map(([k,n])=>`<option value="${esc(k)}" ${k===novaFocus?'selected':''}>${esc(n)}</option>`).join('')}
-$('#nFocus').onchange=e=>{novaFocus=e.target.value;ls.set('novaFocus',novaFocus);const c=chatOf(curChat);if(c&&S.db)S.db.doc('chats/'+c.id).update({project:novaFocus}).catch(()=>{});renderSide();updLink()};
+$('#nFocus').onchange=e=>{novaFocus=e.target.value;ls.set('novaFocus',novaFocus);const c=chatOf(curChat);if(c&&S.db)S.db.doc('chats/'+c.id).update({project:novaFocus}).catch(()=>{});renderSide();updLink();paintMenu()};
 const novaTyping=()=>{const a=document.activeElement;return !!a&&((a.id==='nPaste'&&!!a.value)||a.id==='nFind'||a.id==='sIdeaT')};
 const chatOf=id=>S.chats.find(c=>c.id===id);
 function transcript(c){if(!c||!c.msgs||!c.msgs.length)return '';let out=[],n=0;
- for(const m of c.msgs.slice().reverse()){const t=(m.r==='u'?'Me: ':'Nova: ')+String(m.c).slice(0,1800);if(n+t.length>6000)break;out.unshift(t);n+=t.length}
+ for(const m of c.msgs.slice().reverse()){const t=(m.r==='u'?'Me: ':'Meeks: ')+String(m.c).slice(0,1800);if(n+t.length>6000)break;out.unshift(t);n+=t.length}
  return '\n\n---\nOur conversation so far (saved in my Oh-See app, continue from here):\n'+out.join('\n\n')}
 function novaPrompt(q){const c=chatOf(curChat);const tail=transcript(c)+'\n\n---\nMy message:\n'+q;return novaPreamble().slice(0,Math.max(2000,12900-tail.length))+tail}
 async function logAsk(q){if(!S.db||!q)return null;const now=Date.now();const c=chatOf(curChat);
- if(c){const msgs=[...(c.msgs||[]),{r:'u',c:q}];await S.db.doc('chats/'+c.id).set({title:c.title,project:c.project||novaFocus,msgs,updated:now}).catch(()=>{});return msgs}
- const id=uid(),msgs=[{r:'u',c:q}];curChat=id;await S.db.doc('chats/'+id).set({title:q.replace(/\s+/g,' ').replace(/\[\d+ screenshots? attached\]/,'').trim().slice(0,80)||'Screenshots',project:novaFocus,msgs,updated:now}).catch(()=>{});return msgs}
+ if(c){const msgs=[...(c.msgs||[]),{r:'u',c:q}];await S.db.doc('chats/'+c.id).set({...c,id:undefined,title:c.title,project:c.project||novaFocus,mode:c.mode||mode,msgs,updated:now}).catch(()=>{});return msgs}
+ const id=uid(),msgs=[{r:'u',c:q}];curChat=id;await S.db.doc('chats/'+id).set({title:q.replace(/\s+/g,' ').replace(/\[\d+ screenshots? attached\]/,'').trim().slice(0,80)||'Screenshots',project:novaFocus,mode,msgs,updated:now}).catch(()=>{});return msgs}
 async function logReply(text){if(!S.db)return null;const now=Date.now();
  let c=chatOf(curChat)||S.chats.find(x=>x.msgs&&x.msgs.length&&x.msgs[x.msgs.length-1].r==='u');
  if(c){curChat=c.id;await S.db.doc('chats/'+c.id).set({title:c.title,project:c.project,msgs:[...(c.msgs||[]),{r:'a',c:text}],updated:now});return c.id}
- const id=uid();curChat=id;await S.db.doc('chats/'+id).set({title:'Nova reply, '+new Date().toLocaleDateString(undefined,{month:'short',day:'numeric'}),msgs:[{r:'a',c:text}],updated:now});return id}
+ const id=uid();curChat=id;await S.db.doc('chats/'+id).set({title:'Meeks reply, '+new Date().toLocaleDateString(undefined,{month:'short',day:'numeric'}),msgs:[{r:'a',c:text}],updated:now});return id}
 function updLink(){const q=$('#nIn').value.trim();$('#nGo').href=NOVA_LINK(novaPrompt(q||'Say hi and ask what I need help with today.'))}
 function autoGrow(){const t=$('#nIn');if(!t)return;t.style.height='auto';t.style.height=Math.min(220,t.scrollHeight+2)+'px'}
 $('#nIn').addEventListener('input',()=>{updLink();autoGrow()});
 /* Claude fallback: save the question the moment it's tapped (iPhone sleeps Oh-See as soon as Claude opens). */
-$('#nGo').addEventListener('click',()=>{updLink();const q=$('#nIn').value.trim();if(q)logAsk(q).then(()=>{if(novaOpen())renderNova()});setTimeout(()=>{$('#nIn').value='';autoGrow();novaPlan=null;pasteNote=''},400)});
+$('#nGo').addEventListener('click',()=>{updLink();const q=$('#nIn').value.trim();if(q)logAsk(q).then(()=>{if(novaOpen())renderMeeks()});setTimeout(()=>{$('#nIn').value='';autoGrow();novaPlan=null;pasteNote=''},400)});
 
 /* ---------- talking to the "nova" server function ---------- */
 let novaLive=null,novaChecked=0,novaImgs=[];const novaBusy={},novaErr={},novaNote={},novaDraft={},novaStat={};
-async function checkNova(force){if(!sb||!session){novaLive=false;applyNovaUI();return false}
+async function checkMeeks(force){if(!sb||!session){novaLive=false;applyMeeksUI();return false}
  if(!force&&novaLive!==null&&(novaLive||Date.now()-novaChecked<60000))return novaLive;novaChecked=Date.now();
  try{const {data,error}=await sb.functions.invoke('nova',{body:{ping:true}});novaLive=!error&&data&&data.ok===true}catch(e){novaLive=false}
- applyNovaUI();return novaLive}
-function applyNovaUI(){const on=!!novaLive;document.body.classList.toggle('nova-live',on);$('#nRow').hidden=!on;
- $('#nGo').textContent=on?'Open this chat in Claude instead ↗':'Ask Nova in Claude ↗';$('#nGo').classList.toggle('alt',on);
- if(novaOpen()&&!novaTyping())renderNova();soon()}
-const ERRS={sign_in:'Sign in again to use Nova.',not_allowed:'Your email isn\'t on Nova\'s allowed list yet (ALLOWED_EMAILS in Supabase).',not_configured:'Nova\'s Anthropic key isn\'t set yet.',no_devices:'This device isn\'t signed up for notifications yet.',forbidden:'Not allowed.'};
+ applyMeeksUI();return novaLive}
+function applyMeeksUI(){const on=!!novaLive;document.body.classList.toggle('nova-live',on);$('#nRow').hidden=!on;
+ $('#nGo').textContent=on?'Open this chat in Claude instead ↗':'Ask Meeks in Claude ↗';$('#nGo').classList.toggle('alt',on);
+ if(novaOpen()&&!novaTyping())renderMeeks();soon()}
+const ERRS={sign_in:'Sign in again to use Meeks.',not_allowed:'Your email isn\'t on Meeks\'s allowed list yet (ALLOWED_EMAILS in Supabase).',not_configured:'Meeks\'s Anthropic key isn\'t set yet.',no_devices:'This device isn\'t signed up for notifications yet.',forbidden:'Not allowed.'};
 const errText=j=>j?.error==='api'?'Claude said: '+(j.detail||'something went wrong'):(ERRS[j?.error]||j?.detail||j?.error||'Something went wrong.');
-async function fnErr(error){try{return errText(await error.context.json())}catch(e){return /fetch|network|relay/i.test(String(error?.name||error?.message))?'Couldn\'t reach Nova. Check your connection and try again.':(error?.message||'Something went wrong.')}}
+async function fnErr(error){try{return errText(await error.context.json())}catch(e){return /fetch|network|relay/i.test(String(error?.name||error?.message))?'Couldn\'t reach Meeks. Check your connection and try again.':(error?.message||'Something went wrong.')}}
 async function fnFetch(name,body){const {data}=await sb.auth.getSession();const tok=data?.session?.access_token||session?.access_token||'';
  let r;try{r=await fetch(SUPA_URL+'/functions/v1/'+name,{method:'POST',headers:{'Content-Type':'application/json',apikey:SUPA_KEY,Authorization:'Bearer '+tok},body:JSON.stringify(body)})}
  catch(e){throw new Error('Couldn\'t reach Oh-See\'s server. Check your connection and try again.')}
  if(!r.ok){let j={};try{j=await r.json()}catch(e){}throw new Error(errText(j))}return r}
-/** Streams an answer from Nova. onText gets the whole text so far; onStatus gets "searching"/"reading". */
+/** Streams an answer from Meeks. onText gets the whole text so far; onStatus gets "searching"/"reading". */
 async function novaStream({system,messages,search=true,max_tokens,onText,onStatus}){
  const r=await fnFetch('nova',{system,messages,search,max_tokens,stream:true});
  if(!(r.headers.get('content-type')||'').includes('event-stream')){const j=await r.json();onText?.(j.text||'');return {text:j.text||'',sources:j.sources||[]}}
@@ -2241,7 +2353,7 @@ function recallContext(curId,q){const others=S.chats.filter(c=>c.id!==curId&&c.m
  const scored=others.map(c=>{const hay=(c.title+' '+c.msgs.map(m=>m.c).join(' ')).toLowerCase();return {c,s:words.reduce((n,w)=>n+(hay.includes(w)?1:0),0)}}).filter(x=>x.s>=1).sort((a,b)=>b.s-a.s).slice(0,2);
  let out='\n\n## My earlier chats with you (newest first)\n'+others.slice(0,20).map(c=>{const u=[...c.msgs].reverse().find(m=>m.r==='u'),a=[...c.msgs].reverse().find(m=>m.r==='a');
   return `- ${when(c.updated)} · "${String(c.title||'').slice(0,80)}": I asked "${String(u?u.c:'').replace(/\s+/g,' ').slice(0,160)}"${a?` and you said: ${String(a.c).replace(/\s+/g,' ').slice(0,380)}`:''}`}).join('\n');
- for(const {c} of scored){let t=c.msgs.map(m=>(m.r==='u'?'Me: ':'Nova: ')+String(m.c).replace(/\n{3,}/g,'\n\n')).join('\n\n');if(t.length>5000)t='…'+t.slice(-5000);
+ for(const {c} of scored){let t=c.msgs.map(m=>(m.r==='u'?'Me: ':'Meeks: ')+String(m.c).replace(/\n{3,}/g,'\n\n')).join('\n\n');if(t.length>5000)t='…'+t.slice(-5000);
   out+=`\n\n## Earlier chat that looks related: "${String(c.title||'').slice(0,80)}" (${when(c.updated)})\n${t}`}
  return out.slice(0,16000)}
 function todoContext(){const o=S.todos.filter(t=>!t.done).sort((a,b)=>((a.due||'9999')+(a.time||''))<((b.due||'9999')+(b.time||''))?-1:1).slice(0,30);return o.length?'\n\n## My open to-do list\n'+o.map(t=>`- [${todoProj(t.project)||'Other'}] ${t.text}${t.due?' (due '+t.due+(t.time?' '+fmtTime(t.time):'')+')':''}`).join('\n'):''}
@@ -2282,86 +2394,158 @@ function apiMsgs(msgs,imgs){const out=[];for(const m of (msgs||[]).slice(-16)){c
  if(out.length&&imgs&&imgs.length){const last=out[out.length-1];if(last.role==='user')last.content=[...imgs.map(x=>({type:'image',source:{type:'base64',media_type:'image/jpeg',data:x.b64}})),{type:'text',text:last.content||'Here are my screenshots.'}]}
  return out}
 
-/* ---------- saving what Nova makes ---------- */
+/* ---------- saving what Meeks makes ---------- */
 const projKind=k=>k==='church'||k==='film'||S.projects.some(p=>!p.kind&&p.id===k)?k:'personal';
 async function addTodo(t,extra){const id=uid();await S.db.doc('todos/'+id).set({text:String(t.text||'').slice(0,300),project:projKind(t.project),due:t.due||'',time:t.due?(t.time||''):'',note:String(t.note||'').slice(0,300),color:t.color||todoDefColor(projKind(t.project)),done:false,doneAt:null,created:Date.now(),...(extra||{})});return 'todos/'+id}
 async function addPost(p,extra){const id=uid();await S.db.doc('posts/'+id).set({project:projKind(p.project),platform:PLAB[String(p.platform||'').toLowerCase()]?String(p.platform).toLowerCase():'instagram',date:/^\d{4}-\d{2}-\d{2}$/.test(p.date||'')?p.date:'',time:p.time||'',format:String(p.format||'').slice(0,40),idea:String(p.idea||'').slice(0,600),caption:String(p.caption||'').slice(0,2200),status:POST_ST.some(x=>x[0]===p.status)?p.status:'idea',created:Date.now(),...(extra||{})});return 'posts/'+id}
 async function undoPaths(paths){for(const p of paths||[])await S.db.doc(p).delete().catch(()=>{})}
-async function autoSave(raw,sp){const r=parseNova(raw);const out={msg:[],plan:null,numbers:false,undo:[]};
+async function autoSave(raw,sp){const r=parseMeeks(raw);const out={msg:[],plan:null,numbers:false,undo:[]};
  try{for(const i of r.ideas){const id=await saveIdea(i.text,i.project,[],'nova');out.undo.push('ideas/'+id)}if(r.ideas.length)out.msg.push(`Saved ${r.ideas.length} idea${r.ideas.length>1?'s':''} to your notebook.`);
   for(const t of sp.todos)out.undo.push(await addTodo(t,{source:'nova'}));if(sp.todos.length)out.msg.push(`Added ${sp.todos.length} to-do${sp.todos.length>1?'s':''}.`);
   for(const p of sp.posts)out.undo.push(await addPost(p,{source:'nova'}));if(sp.posts.length)out.msg.push(`Put ${sp.posts.length} post${sp.posts.length>1?'s':''} on your calendar.`);
   let na=0;for(const a of sp.assets||[]){const pth=await addAsset(a,a.project,{source:'nova'});if(pth){out.undo.push(pth);na++}}if(na)out.msg.push(`Added ${na} asset${na>1?'s':''} to your library.`);
   if(r.plan){out.plan=await savePlan(r.plan,null);out.msg.push('Saved the plan.')}
   if(r.numbers.length){IMP={rows:r.numbers};out.numbers=true;out.msg.push(`Found ${r.numbers.length} row${r.numbers.length>1?'s':''} of numbers to check.`)}
-  const n=await remember(sp.remember);if(n)out.msg.push(`Nova will remember ${n} new thing${n>1?'s':''}.`)}
+  const n=await remember(sp.remember);if(n)out.msg.push(`Meeks will remember ${n} new thing${n>1?'s':''}.`)}
  catch(e){out.msg.push('Couldn\'t save everything: '+e.message)}
  return out.msg.length?out:null}
 const EXTRACT={
  todos:['Make to-dos','Turn the text into concrete to-dos for me. Return ONLY a JSON code block: {"todos":[{"text":"","project":"church|film|personal","due":"YYYY-MM-DD or empty","time":"HH:MM or empty"}]}. 2-10 items, each a single action that starts with a verb. Use dates mentioned in the text; otherwise leave due empty. If a task suits someone else, start it with "Hand off to <role>:".'],
  posts:['Add to calendar','Turn the text into planned social posts for my content calendar. Return ONLY a JSON code block: {"posts":[{"project":"church|film|personal","platform":"instagram|tiktok|facebook|x|youtube","date":"YYYY-MM-DD","time":"HH:MM","format":"Reel|Carousel|Story|Post|Short|Video|Live","idea":"what the post is, 1-2 sentences","caption":"a draft caption or empty"}]}. 1-12 posts. Use dates in the text; otherwise spread them over the next 14 days on the best posting days and times below. Never put two posts for the same project on the same day unless the text says so.'],
+ steps:['Break into steps','Break the main task in this text into 3-6 tiny steps for someone with ADHD. Each step starts with a verb, is under 10 words and takes 5-15 minutes; the first takes under 5 minutes. Return ONLY a JSON code block: {"todos":[{"text":"","project":"church|film|personal","due":"YYYY-MM-DD or empty","time":""}]}. Give the first step today\'s date.'],
  ideas:['Save as idea','Capture the distinct ideas in this text as short notes for my ideas notebook. Return ONLY a JSON code block: {"ideas":[{"text":"one or two clear sentences","project":"church|film|other"}]}. 1-6 items.']};
 async function novaAct(act,cid,idx){const c=chatOf(cid);const m=c&&c.msgs&&c.msgs[idx];if(!m)return;
- if(act==='copy'){navigator.clipboard.writeText(String(m.c).replace(/\n\n\*\*Sources\*\*[\s\S]*$/,'')).then(()=>alertMsg('Copied'),()=>alertMsg('Copy was blocked here.'));return}
- if(!novaLive){alertMsg('In-app Nova isn\'t on yet.');return}
+ if(act==='copy'){const r=parseReply(m.tldr||m.c);navigator.clipboard.writeText([r.main,r.step?'Next step: '+r.step:'',r.more].filter(Boolean).join('\n\n')).then(()=>alertMsg('Copied'),()=>alertMsg('Copy was blocked here.'));return}
+ if(act==='tldr'){if(!novaLive)return;novaNote[cid]={msg:['Making it short…'],busy:true};renderThread();
+  try{const res=await novaStream({search:false,max_tokens:900,system:`Rewrite this reply for someone with ADHD. Keep every important fact, date, name, number and link; drop filler. Today is ${TODAY}.\n${fmtRules()}\nDo not add IDEAS, REMEMBER, TODOS, POSTS or ASSETS blocks.`,messages:[{role:'user',content:'REPLY:\n'+String(m.c).slice(0,12000)}]});
+   const t=String(res.text||'').trim();if(!t)throw new Error('Meeks sent nothing back.');const c2=chatOf(cid);const msgs=(c2.msgs||[]).map((x,j)=>j===idx?{...x,tldr:t}:x);await S.db.doc('chats/'+cid).update({msgs});novaNote[cid]={msg:['Here’s the short version. The original is one tap away.']}}
+  catch(e){novaNote[cid]={msg:['Couldn\'t shorten it: '+(e.message||e)]}}renderThread();return}
+ if(!novaLive){alertMsg('In-app Meeks isn\'t on yet.');return}
  const [lbl,ins0]=EXTRACT[act];const ins=ins0+` Valid project values: ${projKeys()}.`;novaNote[cid]={msg:[lbl+'…'],busy:true};renderThread();
  try{const res=await novaStream({search:false,max_tokens:2500,system:`You help organize a Marketing Director's work in the Oh-See app. Today is ${TODAY} (${DOW[NOW.getDay()]}). Projects: church = ${projName('church')} (Honolulu, times in Hawaii time), film = ${projName('film')}. Best posting times: ${JSON.stringify(timesBrief())}. ${ins}`,messages:[{role:'user',content:'TEXT:\n'+String(m.c).slice(0,12000)}]});
   const j=jsonFrom(res.text)||{};const out={msg:[],undo:[]};
-  if(act==='todos'){for(const t of (j.todos||[]).slice(0,12))if(t.text)out.undo.push(await addTodo(t,{source:'nova'}));out.msg.push(out.undo.length?`Added ${out.undo.length} to-do${out.undo.length>1?'s':''}.`:'Nova didn\'t find any to-dos in that reply.');out.go=out.undo.length?'todo':''}
-  if(act==='posts'){for(const p of (j.posts||[]).slice(0,14))if(p.idea)out.undo.push(await addPost(p,{source:'nova'}));out.msg.push(out.undo.length?`Put ${out.undo.length} post${out.undo.length>1?'s':''} on your calendar.`:'Nova didn\'t find any posts in that reply.');out.go=out.undo.length?'calendar':''}
-  if(act==='ideas'){for(const i of (j.ideas||[]).slice(0,6))if(i.text)out.undo.push('ideas/'+await saveIdea(i.text,i.project,[],'nova'));out.msg.push(out.undo.length?`Saved ${out.undo.length} idea${out.undo.length>1?'s':''}.`:'Nova didn\'t find an idea to save.')}
+  if(act==='todos'||act==='steps'){for(const t of (j.todos||[]).slice(0,12))if(t.text)out.undo.push(await addTodo(t,{source:'nova'}));out.msg.push(out.undo.length?(act==='steps'?`Added ${out.undo.length} tiny steps to your To Do.`:`Added ${out.undo.length} to-do${out.undo.length>1?'s':''}.`):'Meeks didn\'t find any to-dos in that reply.');out.go=out.undo.length?'todo':''}
+  if(act==='posts'){for(const p of (j.posts||[]).slice(0,14))if(p.idea)out.undo.push(await addPost(p,{source:'nova'}));out.msg.push(out.undo.length?`Put ${out.undo.length} post${out.undo.length>1?'s':''} on your calendar.`:'Meeks didn\'t find any posts in that reply.');out.go=out.undo.length?'calendar':''}
+  if(act==='ideas'){for(const i of (j.ideas||[]).slice(0,6))if(i.text)out.undo.push('ideas/'+await saveIdea(i.text,i.project,[],'nova'));out.msg.push(out.undo.length?`Saved ${out.undo.length} idea${out.undo.length>1?'s':''}.`:'Meeks didn\'t find an idea to save.')}
   novaNote[cid]=out}
  catch(e){novaNote[cid]={msg:['Couldn\'t do that: '+e.message]}}
- renderThread();scrollNova()}
+ renderThread();scrollMeeks()}
 
 /* ---------- sending ---------- */
-async function sendNova(q){q=String(q||'').trim();const imgs=novaImgs.slice();if(!q&&!imgs.length)return;
- if(!S.db){alertMsg('Sign in to use Nova.');return}
+async function sendMeeks(q){q=String(q||'').trim();const imgs=novaImgs.slice();if(!q&&!imgs.length)return;
+ if(!S.db){alertMsg('Sign in to use Meeks.');return}
  const label=(q||'Read these screenshots.')+(imgs.length?`\n[${imgs.length} screenshot${imgs.length>1?'s':''} attached]`:'');
  const cur=chatOf(curChat);if(cur&&novaBusy[cur.id])return;
- novaImgs=[];renderImgs();$('#nIn').value='';autoGrow();updLink();pasteNote='';
+ novaImgs=[];renderImgs();$('#nIn').value='';$('#nIn').placeholder='Message Meeks…';autoGrow();updLink();pasteNote='';nMenu(false);nActsOpen='';
  const msgs=await logAsk(label);const id=curChat;if(!id||!msgs)return;
- if(!novaLive){renderNova();return}
- runNova(id,imgs,msgs)}
-async function runNova(id,imgs,saved){novaBusy[id]=true;novaDraft[id]='';novaStat[id]='';delete novaErr[id];delete novaNote[id];renderNova();scrollNova(true);
+ if(!novaLive){renderMeeks();return}
+ runMeeks(id,imgs,msgs)}
+async function runMeeks(id,imgs,saved){novaBusy[id]=true;novaDraft[id]='';novaStat[id]='';delete novaErr[id];delete novaNote[id];renderMeeks();pinBottom=true;scrollMeeks(true);
  try{saved=(saved||(chatOf(id)||{}).msgs||[]).slice();
   while(saved.length&&saved[saved.length-1].r!=='u')saved.pop();
   if(!saved.length)throw new Error('There\'s no question waiting for an answer in this chat. Type one below.');
   const lastText=saved[saved.length-1].c;const msgs=apiMsgs(saved,imgs);
   const res=await novaStream({system:novaSystem(),messages:msgs,onText:t=>{novaDraft[id]=t;paintDraft(id)},onStatus:st=>{novaStat[id]=st;paintDraft(id)}});
-  const sp=splitBlocks(res.text.trim());const raw=sp.text||'Nova didn\'t send an answer. Try asking again.';
+  const sp=splitBlocks(res.text.trim());const raw=sp.text||'Meeks didn\'t send an answer. Try asking again.';
   const src=(res.sources||[]).filter(x=>/^https:\/\//.test(x.url)).slice(0,8);
   const text=raw.replace(/^[ \t]*\**IDEAS:?\**[ \t]*$/im,'**Saved to your Ideas notebook**').replace(/^(\s*[-*•]\s*)\[(church|film|other|personal)\]\s*/gim,'$1')+(src.length?'\n\n**Sources**\n'+src.map(x=>`- [${String(x.title||x.url).replace(/[\[\]]/g,'')}](${x.url})`).join('\n'):'');
-  const cc=chatOf(id);await S.db.doc('chats/'+id).set({title:cc&&cc.title||String(lastText).slice(0,80),project:cc&&cc.project||novaFocus,msgs:[...saved,{r:'a',c:text}],updated:Date.now()});
+  const cc=chatOf(id);await S.db.doc('chats/'+id).set({title:cc&&cc.title||String(lastText).slice(0,80),project:cc&&cc.project||novaFocus,mode:cc&&cc.mode||mode,msgs:[...saved,{r:'a',c:text}],updated:Date.now()});
   novaNote[id]=await autoSave(raw,sp)}
  catch(e){novaErr[id]=e.message||String(e)}
- finally{delete novaBusy[id];delete novaDraft[id];delete novaStat[id];novaPlan=null;if(novaOpen())renderNova();scrollNova()}}
-async function askNow(q,m){if(await checkNova()){curChat=null;if(m)setMode(m);openNova();sendNova(q);return}
+ finally{delete novaBusy[id];delete novaDraft[id];delete novaStat[id];novaPlan=null;if(novaOpen()){renderMeeks();if(curChat===id)scrollToLast()}}}
+async function askNow(q,m){if(await checkMeeks()){curChat=null;if(m)setMode(m);openMeeks();sendMeeks(q);return}
  const w=window.open(NOVA_LINK(novaPrompt(q)),'_blank');if(w){try{w.opener=null}catch(e){}}else novaSend(q)}
-$('#nSend').onclick=()=>sendNova($('#nIn').value);
-$('#nIn').addEventListener('keydown',e=>{if(novaLive&&e.key==='Enter'&&!e.isComposing&&((!e.shiftKey&&matchMedia('(pointer:fine)').matches)||e.metaKey||e.ctrlKey)){e.preventDefault();sendNova($('#nIn').value)}});
+$('#nSend').onclick=()=>sendMeeks($('#nIn').value);
+$('#nIn').addEventListener('keydown',e=>{if(novaLive&&e.key==='Enter'&&!e.isComposing&&((!e.shiftKey&&matchMedia('(pointer:fine)').matches)||e.metaKey||e.ctrlKey)){e.preventDefault();sendMeeks($('#nIn').value)}});
 
+/* ---------- Meeks 2: short answers first, details on tap, one next step ---------- */
+const NLEN=[['short','Short'],['normal','Normal'],['deep','Detailed']];
+let novaLen=ls.get('novaLen','short');if(!NLEN.some(x=>x[0]===novaLen))novaLen='short';
+const STYLE_KEYS=['ask','brainstorm','write','critique'];
+const NIC={dump:'<path d="M7 18a4 4 0 0 1-.6-8A5.5 5.5 0 0 1 17 8.2 3.9 3.9 0 0 1 17.5 18Z"/><path d="M9 13h6M10 15.5h4"/>',next:'<circle cx="12" cy="12" r="8.5"/><path d="M10 8.5l4 3.5-4 3.5"/>',
+ brainstorm:'<path d="M9.5 18h5M10.5 21h3M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/>',write:'<path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',
+ week:'<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/>',critique:'<path d="M12 3l1.9 4.6 4.9.4-3.7 3.2 1.1 4.8L12 13.5 7.8 16l1.1-4.8L5.2 8l4.9-.4z"/><path d="M5 20h14"/>'};
+function starts(){const f=novaFocus&&novaFocus!=='auto'?todoProj(novaFocus):'';const p=f||'my projects';
+ return [{m:'dump',t:'Brain dump',d:'Unload it all. I’ll sort it.',pre:'',ph:'Type everything on your mind. Messy is fine…'},
+  {m:'next',t:'What’s next?',d:'One thing to do right now.',q:'What should I do next? Pick one thing.'},
+  {m:'brainstorm',t:'Post ideas',d:'Five quick ideas.',q:`Give me 5 post ideas for ${p} this week.`},
+  {m:'write',t:'Write a caption',d:'Tell me the post.',pre:'Write a caption for: ',ph:'What is the post about?'},
+  {m:'week',t:'Plan my week',d:'A simple day-by-day.',q:`Plan my week for ${p}.`},
+  {m:'critique',t:'Make it better',d:'Paste it. I’ll improve it.',pre:'Make this better: ',ph:'Paste your caption, plan or idea…'}]}
+function fmtRules(){const cap=novaLen==='short'?'Keep the visible part under 80 words.':novaLen==='normal'?'Keep the visible part under 150 words.':'The visible part can run to 250 words; put everything else under MORE.';
+ return `FORMAT (I have ADHD. Walls of text lose me, so this format matters more than anything else):
+- Line 1: the answer in one bold sentence, under 20 words. No greeting. Don't restate my question.
+- Then at most 5 short bullets, under 12 words each, one idea per bullet. Bold the key word. No paragraphs longer than 2 lines. No headings unless there are separate sections.
+- Then one line that starts "**Next step:**" with a single concrete action I can do in under 15 minutes.
+- ${cap}
+- Anything longer (full scripts, full captions, tables, research, reasoning, vendor comparisons, extra ideas) goes after a line that says exactly MORE: on its own. I'll open it when I want it.
+- Then a line that says exactly NEXT: on its own, with 2-3 bullets I might tap next, each under 6 words, written in my voice (e.g. "Write the caption", "Make it shorter", "Add to my calendar").
+- If you need something from me first, make the bold first line ONE short question and put the likely answers as the NEXT bullets.
+- Put any IDEAS, REMEMBER, TODOS, POSTS or ASSETS blocks at the very end, after NEXT.`}
+/* split a stored reply into its parts; older replies without markers get folded so only the start shows */
+function parseReply(t){const L=String(t||'').split('\n');let st='main';const P={main:[],more:[],next:[],src:[],saved:[]};
+ for(const ln of L){const s=ln.trim();
+  if(/^\**MORE:?\**$/i.test(s)){st='more';continue}
+  if(/^\**NEXT:?\**$/i.test(s)){st='next';continue}
+  if(/^\*\*Sources\*\*$/i.test(s)){st='src';continue}
+  if(/^\*\*Saved to your Ideas notebook\*\*$/i.test(s)){st='saved';continue}
+  if(st==='next'){const m=s.match(/^[-*•\d.)]+\s*(.+)/);if(m){P.next.push(m[1].replace(/\*\*/g,'').replace(/^"|"$/g,'').trim());continue}if(!s)continue;st='more'}
+  P[st].push(ln)}
+ let main=P.main.join('\n').trim(),more=P.more.join('\n').trim(),step='',legacy=false;
+ const sm=main.match(/(^|\n)\s*[-*•]?\s*\**Next step:?\**:?\**\s*(.+)\s*$/i);if(sm){step=sm[2].replace(/^\*\*|\*\*$/g,'').trim();main=main.slice(0,sm.index).trim()}
+ if(!more&&!P.next.length&&!step&&main.length>650){legacy=true;const blocks=main.split(/\n\s*\n/);let keep=[],n=0;
+  for(const b of blocks){if(keep.length&&(n>=260||/^#{1,4}\s/.test(b.trim())))break;keep.push(b);n+=b.length}
+  if(keep.length<blocks.length){more=blocks.slice(keep.length).join('\n\n');main=keep.join('\n\n')}}
+ return {main,more,step,next:P.next.slice(0,3),src:P.src.join('\n').trim(),legacy}}
+const stripMd=s=>String(s||'').replace(/\*\*(.+?)\*\*/g,'$1').replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').trim();
+function replyHTML(m,i,isLast,c){const useT=m.tldr&&!nShowOrig[c.id+':'+i];const r=parseReply(useT?m.tldr:m.c);const busy=!!novaBusy[c.id];
+ const srcN=(r.src.match(/^\s*[-*•]/gm)||[]).length;const added=nStepAdded[c.id+':'+i];
+ return `<article class="rep${isLast?' last':''}" data-i="${i}"><div class="rmain md">${md(r.main||'…')}</div>
+  ${r.step?`<div class="rstep"><span class="rs-l">Next step</span><span class="rs-t">${md(r.step).replace(/^<p>|<\/p>$/g,'')}</span>${S.db?`<button type="button" class="btn small ${added?'ghost':'pri'}" data-addstep="${i}" ${added?'disabled':''}>${added?'✓ On your list':'+ To Do'}</button>`:''}</div>`:''}
+  ${r.more?`<details class="rmore"${nOpen[c.id+':'+i]?' open':''} data-more="${i}"><summary>${r.legacy?'Show the full reply':'Show more'}</summary><div class="md">${md(r.more)}</div></details>`:''}
+  ${r.src?`<details class="rsrc"><summary>Sources${srcN?' ('+srcN+')':''}</summary><div class="md">${md(r.src)}</div></details>`:''}
+  ${m.tldr?`<button type="button" class="rlink" data-orig="${i}">${useT?'See the original reply':'Back to the short version'}</button>`:''}
+  <div class="rfoot">${novaLive&&!busy&&r.legacy&&!m.tldr?`<button type="button" class="rchip" data-act="tldr" data-i="${i}">✦ Make it short</button>`:''}<button type="button" class="ricon" data-act="copy" data-i="${i}" aria-label="Copy reply" title="Copy"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="6.5" y="6.5" width="10" height="10" rx="2"/><path d="M13.5 6.5V5a1.5 1.5 0 0 0-1.5-1.5H5A1.5 1.5 0 0 0 3.5 5v7A1.5 1.5 0 0 0 5 13.5h1.5"/></svg></button>${novaLive&&!busy?`<button type="button" class="ricon" data-macts="${i}" aria-expanded="${nActsOpen===c.id+':'+i}" aria-label="More things to do with this reply" title="More"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="5" cy="10" r="1.3"/><circle cx="10" cy="10" r="1.3"/><circle cx="15" cy="10" r="1.3"/></svg></button>`:''}</div>
+  ${nActsOpen===c.id+':'+i?`<div class="macts" role="group" aria-label="Do something with this reply"><button data-act="steps" data-i="${i}">Break into tiny steps</button><button data-act="todos" data-i="${i}">Make to-dos</button><button data-act="posts" data-i="${i}">Add to calendar</button><button data-act="ideas" data-i="${i}">Save as idea</button></div>`:''}
+ </article>${isLast&&!busy&&r.next.length?`<div class="rnext" role="group" aria-label="Suggested replies">${r.next.map(x=>`<button type="button" class="chip" data-nx="${esc(x)}">${esc(x)}</button>`).join('')}</div>`:''}`}
+const nShowOrig={},nOpen={},nStepAdded={};let nActsOpen='';
+function ctxLabel(){const p=novaFocus&&novaFocus!=='auto'?todoProj(novaFocus):'Any project';return `${p} · ${MODES[mode]?.[0]||'Quick answer'} · ${(NLEN.find(x=>x[0]===novaLen)||NLEN[0])[1]}`}
+function paintMenu(){const m=$('#nMenu');if(!m)return;$('#nCtx').textContent=ctxLabel();
+ $('#modes').innerHTML=STYLE_KEYS.map(k=>`<button class="chip" type="button" data-mode="${k}" aria-pressed="${k===mode}">${MODES[k][0]}</button>`).join('');
+ $('#nLen').innerHTML=NLEN.map(([k,l])=>`<button class="chip" type="button" data-len="${k}" aria-pressed="${k===novaLen}">${l}</button>`).join('')}
+function nMenu(open){const m=$('#nMenu');if(!m)return;m.hidden=!open;$('#nPlus').setAttribute('aria-expanded',open?'true':'false');$('#nPlus').classList.toggle('on',open);if(open)paintMenu()}
+function chatGroups(){const now=new Date(),t0=new Date(now.getFullYear(),now.getMonth(),now.getDate()).getTime(),G=[['Today',[]],['Yesterday',[]],['This week',[]],['Earlier',[]]];
+ S.chats.forEach(c=>{const u=c.updated||0;(u>=t0?G[0]:u>=t0-864e5?G[1]:u>=t0-6*864e5?G[2]:G[3])[1].push(c)});return G.filter(g=>g[1].length)}
+function scrollToLast(){const nb=$('#nbody');if(!nb)return;requestAnimationFrame(()=>{const reps=nb.querySelectorAll('.rep');const r=reps[reps.length-1];
+ if(!r){nb.scrollTop=nb.scrollHeight;return}const q=r.previousElementSibling&&r.previousElementSibling.classList.contains('u')?r.previousElementSibling:null;const top=(q||r).offsetTop-10;
+ nb.scrollTop=(nb.scrollHeight-top>nb.clientHeight)?top:nb.scrollHeight;pinBottom=false})}
+function followDraft(){const nb=$('#nbody'),el=$('#nDraft');if(!nb||!el)return;const top=el.offsetTop-10,want=el.offsetTop+el.offsetHeight-nb.clientHeight+20;nb.scrollTop=Math.max(nb.scrollTop,Math.min(top,want))}
+function setChatMode(m){setMode(m);const c=chatOf(curChat);if(c&&S.db&&c.mode!==m)S.db.doc('chats/'+c.id).update({mode:m}).catch(()=>{})}
+$('#nPlus').onclick=()=>nMenu($('#nMenu').hidden);$('#nCtx').onclick=()=>nMenu($('#nMenu').hidden);
+$('#modes').onclick=e=>{const b=e.target.closest('[data-mode]');if(b){setChatMode(b.dataset.mode);paintMenu();updLink()}};
+$('#nLen').onclick=e=>{const b=e.target.closest('[data-len]');if(b){novaLen=b.dataset.len;ls.set('novaLen',novaLen);paintMenu()}};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#nMenu').hidden)nMenu(false)});
 /* ---------- drawing the studio ---------- */
 let pinBottom=true;
-function scrollNova(force){const nb=$('#nbody');if(nb&&(force||pinBottom))requestAnimationFrame(()=>nb.scrollTop=nb.scrollHeight)}
+function scrollMeeks(force){const nb=$('#nbody');if(nb&&(force||pinBottom))requestAnimationFrame(()=>nb.scrollTop=nb.scrollHeight)}
 $('#nbody').addEventListener('scroll',()=>{const nb=$('#nbody');pinBottom=nb.scrollHeight-nb.scrollTop-nb.clientHeight<80},{passive:true});
-function sizeStudio(){const st=$('#studio');if(!st||view!=='nova')return;const top=st.getBoundingClientRect().top+scrollY;const bn=$('.bnav');const bh=bn&&getComputedStyle(bn).display!=='none'?bn.offsetHeight:0;
- st.style.setProperty('--sh',Math.max(460,innerHeight-top-bh-16)+'px')}
+function sizeStudio(){const st=$('#studio');if(!st||view!=='nova'||document.body.classList.contains('locked'))return;const top=st.getBoundingClientRect().top+scrollY;const bn=$('.bnav');let bh=0;if(bn&&getComputedStyle(bn).display!=='none')bh=innerHeight-bn.getBoundingClientRect().top+(bn.querySelector('.bhome .lg')?30:0);
+ st.style.setProperty('--sh',Math.max(380,innerHeight-top-bh-12)+'px')}
 addEventListener('resize',sizeStudio);
 function paintPanels(){const st=$('#studio');st.classList.toggle('list',sPanel==='list');st.classList.toggle('side',sPanel==='side')}
 const statLabel=s=>s==='searching'?'Searching the web…':s==='reading'?'Reading what it found…':'Thinking…';
 function paintDraft(id){if(!novaOpen()||curChat!==id)return;const el=$('#nDraft');if(!el)return;const t=novaDraft[id]||'';
- el.innerHTML=(t?`<div class="md">${md(t.replace(/\n\s*[*_]*(REMEMBER|TODOS|POSTS|ASSETS):?[*_]*[^\n]*\n[\s\S]*$/i,''))}</div>`:'')+`<div class="stat"><span class="typing"><i></i><i></i><i></i></span>${statLabel(t&&novaStat[id]!=='searching'?'':novaStat[id])}</div>`;scrollNova()}
-function renderNova(){if(!novaOpen())return;fillFocus();renderSList();renderThread();renderSide();paintPanels();sizeStudio()}
+ el.innerHTML=(t?`<div class="md">${md(t.replace(/\n\s*[*_]*(MORE|NEXT|IDEAS|REMEMBER|TODOS|POSTS|ASSETS):?[*_]*[^\n]*(\n[\s\S]*)?$/i,'').replace(/\n\s*\**Next step:?\**:?\**[\s\S]*$/i,''))}</div>`:'')+`<div class="stat"><span class="typing"><i></i><i></i><i></i></span>${statLabel(t&&novaStat[id]!=='searching'?'':novaStat[id])}</div>`;followDraft()}
+function renderMeeks(){if(!novaOpen())return;fillFocus();renderSList();renderThread();renderSide();paintPanels();sizeStudio();$('#nCtx').textContent=ctxLabel()}
+function openChat(id){curChat=id;pasteNote='';sPanel='';nActsOpen='';const c=chatOf(curChat);if(c?.project&&c.project!=='auto'){novaFocus=c.project}setMode(c?.mode||'ask');renderMeeks();updLink();scrollToLast()}
 function renderSList(){const box=$('#sList');const f=$('#nFind'),fv=f?f.value:'',ff=document.activeElement===f;
- const when=t=>t?new Date(t).toLocaleDateString(undefined,{month:'short',day:'numeric'}):'';
  box.innerHTML=`<button class="btn mag new" id="nNew" type="button">+ New chat</button>
  ${S.chats.length>3?`<input id="nFind" type="text" placeholder="Search chats" aria-label="Search past chats" autocomplete="off" value="${esc(fv)}">`:''}
- <div class="hist" id="nHist">${S.chats.length?S.chats.map(x=>`<button data-chat="${esc(x.id)}" class="${x.id===curChat?'on':''}"><b>${esc(x.title||'Untitled')}</b>${novaBusy[x.id]?'<span class="bz" aria-label="Nova is answering"></span>':''}<div class="tiny muted">${when(x.updated)}${x.project&&x.project!=='auto'?' · '+esc(todoProj(x.project)):''} · ${(x.msgs||[]).length} message${(x.msgs||[]).length===1?'':'s'}</div></button>`).join(''):`<p class="small muted" style="margin:0">${S.db?'Your chats with Nova will be listed here.':'Sign in to see your chats.'}</p>`}</div>
+ <div class="hist" id="nHist">${S.chats.length?chatGroups().map(([g,cs])=>`<div class="hgw"><div class="hgrp">${g}</div>${cs.map(x=>`<button data-chat="${esc(x.id)}" class="${x.id===curChat?'on':''}" title="${esc(x.title||'Untitled')}"><span class="dot" style="--c:${esc(projColor(x.project))}"></span><b>${esc(x.title||'Untitled')}</b>${novaBusy[x.id]?'<span class="bz" aria-label="Meeks is answering"></span>':''}</button>`).join('')}</div>`).join(''):`<p class="small muted" style="margin:0">${S.db?'Your chats with Meeks will be listed here.':'Sign in to see your chats.'}</p>`}</div>
  <p class="tiny muted" id="nNoHit" hidden>No chats match that.</p>`;
- const nf=$('#nFind');if(nf){const run=()=>{const q=nf.value.trim().toLowerCase();let hits=0;box.querySelectorAll('#nHist [data-chat]').forEach(b=>{const c=chatOf(b.dataset.chat);const ok=!q||((c.title||'')+' '+(c.msgs||[]).map(m=>m.c).join(' ')).toLowerCase().includes(q);b.hidden=!ok;if(ok)hits++});$('#nNoHit').hidden=hits>0};nf.oninput=run;if(fv)run();if(ff){nf.focus();nf.setSelectionRange(fv.length,fv.length)}}
- $('#nNew').onclick=()=>{curChat=null;pasteNote='';sPanel='';renderNova();$('#nIn').focus()};
- box.querySelectorAll('[data-chat]').forEach(b=>b.onclick=()=>{curChat=b.dataset.chat;pasteNote='';sPanel='';const c=chatOf(curChat);if(c?.project&&c.project!=='auto'){novaFocus=c.project}renderNova();updLink();scrollNova(true)})}
+ const nf=$('#nFind');if(nf){const run=()=>{const q=nf.value.trim().toLowerCase();let hits=0;box.querySelectorAll('#nHist [data-chat]').forEach(b=>{const c=chatOf(b.dataset.chat);const ok=!q||((c.title||'')+' '+(c.msgs||[]).map(m=>m.c).join(' ')).toLowerCase().includes(q);b.hidden=!ok;if(ok)hits++});box.querySelectorAll('.hgw').forEach(g=>g.hidden=![...g.querySelectorAll('[data-chat]')].some(b=>!b.hidden));$('#nNoHit').hidden=hits>0};nf.oninput=run;if(fv)run();if(ff){nf.focus();nf.setSelectionRange(fv.length,fv.length)}}
+ $('#nNew').onclick=()=>{curChat=null;pasteNote='';sPanel='';setMode('ask');renderMeeks();$('#nIn').focus()};
+ box.querySelectorAll('[data-chat]').forEach(b=>b.onclick=()=>openChat(b.dataset.chat))}
 function starters(){const b=S.briefs[0];const t=(b?.trends||[]).slice(0,2).map(x=>String(x.name||'').replace(/["“”]/g,''));
  const f=novaFocus==='church'?projName('church'):novaFocus==='film'?projName('film'):'';
  return [[`Brainstorm 10 posts for ${f||projName('church')} this week that don't feel like announcements`,'brainstorm'],
@@ -2370,45 +2554,53 @@ function starters(){const b=S.briefs[0];const t=(b?.trends||[]).slice(0,2).map(x
   ['Critique my current plan and tell me what to hand off','critique'],
   [`Write 3 caption options for ${f||projName('church')}'s next post`,'write']].filter(Boolean)}
 function renderThread(){const nb=$('#nbody'),c=chatOf(curChat);
- const pb=(id,l,k)=>`<button class="btn ghost pbtn ${k||''}" id="${id}" type="button">${l}</button>`;
- $('#sHead').innerHTML=`${pb('sOpenList','☰ Chats')}<h3>${esc(c?c.title||'Chat':'New chat')}</h3>${c?`<button class="btn ghost" id="sNew2" type="button" title="Start a new chat">New</button>`:''}${pb('sOpenSide','Ideas','sidebtn')}`;
- $('#sOpenList').onclick=()=>{sPanel=sPanel==='list'?'':'list';paintPanels()};$('#sOpenSide').onclick=()=>{sPanel=sPanel==='side'?'':'side';paintPanels()};
- if($('#sNew2'))$('#sNew2').onclick=()=>{curChat=null;pasteNote='';renderNova();$('#nIn').focus()};
- if(!c){nb.innerHTML=`<div class="welcome"><div class="msg a md"><p><b>Hi${firstName()?', '+esc(firstName()):''}. Let's think it through together.</b></p><p>I know ${esc(projName('church'))} and ${esc(projName('film'))}, your plans, to-dos, calendar and today's briefing, and I remember what we decided in past chats. I can search the web, and when we land on something I can put the to-dos and posts straight onto your lists.</p></div>
-  <div class="small muted">Try one of these, or type your own below:</div><div class="chips">${starters().map(([q,m])=>`<button class="chip" type="button" data-start="${esc(m)}">${esc(q)}</button>`).join('')}</div>
-  ${novaLive===false&&S.db?`<div class="note small">In-app Nova isn't connected, so questions open in Claude and you paste the reply back here.</div>`:''}</div>`;
-  nb.querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>{setMode(b.dataset.start);if(novaLive)sendNova(b.textContent);else{$('#nIn').value=b.textContent;autoGrow();updLink();$('#nIn').focus()}});
+ $('#sHead').innerHTML=`<button class="hicon pbtn" id="sOpenList" type="button" aria-label="Your chats" title="Your chats"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 5.5h13M3.5 10h13M3.5 14.5h13"/></svg></button><h3>${esc(c?c.title||'Chat':'Meeks')}</h3><button class="hicon" id="sOpenSide" type="button" aria-label="Notebook: ideas and what Meeks remembers" title="Notebook"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3.5h9.5a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H5a1.5 1.5 0 0 1-1.5-1.5v-10A1.5 1.5 0 0 1 5 3.5z"/><path d="M7 3.5v13M9.5 7.5h3.5"/></svg></button>${c?`<button class="hicon" id="sNew2" type="button" aria-label="New chat" title="New chat"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg></button>`:''}`;
+ $('#sOpenList').onclick=()=>{sPanel=sPanel==='list'?'':'list';paintPanels()};$('#sOpenSide').onclick=()=>{sPanel=sPanel==='side'?'':'side';paintPanels();renderSide()};
+ if($('#sNew2'))$('#sNew2').onclick=()=>{curChat=null;pasteNote='';setMode('ask');renderMeeks();$('#nIn').focus()};
+ if(!c){const recent=S.chats.filter(x=>x.msgs&&x.msgs.length).slice(0,3);const when=t=>t?new Date(t).toLocaleDateString(undefined,{month:'short',day:'numeric'}):'';
+  nb.innerHTML=`<div class="nwel"><h2>${firstName()?'Hi '+esc(firstName())+'. ':''}What do you need?</h2>
+  <div class="nstart">${starts().map((x,i)=>`<button type="button" class="nst" data-st="${i}"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${NIC[x.m]}</svg></span><b>${esc(x.t)}</b><span class="d">${esc(x.d)}</span></button>`).join('')}</div>
+  ${recent.length?`<div class="nrecent"><div class="hgrp">Pick up where you left off</div>${recent.map(x=>`<button type="button" data-chat="${esc(x.id)}"><span class="dot" style="--c:${esc(projColor(x.project))}"></span><b>${esc(x.title||'Chat')}</b><span class="w">${esc(when(x.updated))}</span></button>`).join('')}</div>`:''}
+  ${novaLive===false&&S.db?`<div class="note small">In-app Meeks isn't connected, so questions open in Claude and you paste the reply back here.</div>`:''}</div>`;
+  nb.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{const x=starts()[+b.dataset.st];setMode(x.m);$('#nCtx').textContent=ctxLabel();
+   if(x.q&&novaLive)sendMeeks(x.q);else{const t=$('#nIn');t.value=x.q||x.pre||'';if(x.ph)t.placeholder=x.ph;autoGrow();updLink();t.focus();t.setSelectionRange(t.value.length,t.value.length)}});
+  nb.querySelectorAll('[data-chat]').forEach(b=>b.onclick=()=>openChat(b.dataset.chat));
   return}
- const waiting=c.msgs&&c.msgs.length&&c.msgs[c.msgs.length-1].r==='u';const busy=!!novaBusy[c.id];
- const paste=(lbl)=>`<div class="note small" style="display:grid;gap:8px"><b>${lbl}</b><span class="muted">Copy Nova's whole reply in Claude and paste it here. Ideas, plans and numbers in it are saved too.</span><textarea id="nPaste" placeholder="Paste Nova's reply…"></textarea><div><button class="btn pri" id="nPasteGo" type="button">Save to Oh-See</button></div><div id="nPasteMsg" class="small" role="status">${esc(pasteNote)}</div></div>`;
- const acts=i=>novaLive&&!busy?`<div class="macts" role="group" aria-label="Do something with this reply"><button data-act="todos" data-i="${i}">✓ Make to-dos</button><button data-act="posts" data-i="${i}">▦ Add to calendar</button><button data-act="ideas" data-i="${i}">✦ Save as idea</button><button data-act="copy" data-i="${i}">Copy</button></div>`:'';
+ const msgs=c.msgs||[];const waiting=msgs.length&&msgs[msgs.length-1].r==='u';const busy=!!novaBusy[c.id];let lastA=-1;msgs.forEach((m,i)=>{if(m.r==='a')lastA=i});
+ const paste=(lbl)=>`<div class="note small" style="display:grid;gap:8px"><b>${lbl}</b><span class="muted">Copy Meeks's whole reply in Claude and paste it here. Ideas, plans and numbers in it are saved too.</span><textarea id="nPaste" placeholder="Paste Meeks's reply…"></textarea><div><button class="btn pri" id="nPasteGo" type="button">Save to Oh-See</button></div><div id="nPasteMsg" class="small" role="status">${esc(pasteNote)}</div></div>`;
  const n=novaNote[c.id];
- nb.innerHTML=(c.msgs||[]).map((m,i)=>m.r==='u'?`<div class="msg u">${esc(m.c)}</div>`:`<div class="msg a md">${md(m.c)}</div>${acts(i)}`).join('')
+ nb.innerHTML=msgs.map((m,i)=>m.r==='u'?`<div class="msg u">${esc(m.c)}</div>`:replyHTML(m,i,i===lastA&&!waiting,c)).join('')
   +(busy&&waiting?`<div class="msg a" id="nDraft" role="status" aria-live="polite"></div>`:'')
   +(novaErr[c.id]?`<div class="msg a err"><p style="margin:0 0 8px">${esc(novaErr[c.id])}</p><button class="btn small" id="nRetry" type="button">Try again</button></div>`:'')
   +(n?`<div class="nsaved" role="status">${esc(n.msg.join(' '))}${n.busy?' <span class="typing"><i></i><i></i><i></i></span>':''}${n.undo&&n.undo.length?`<button class="btn small ghost" id="nUndo" type="button">Undo</button>`:''}${n.go?`<button class="btn small" id="nGoTo" type="button">Open ${n.go==='todo'?'To Do':'Calendar'}</button>`:''}${n.numbers?`<button class="btn small" id="nNums" type="button">Review numbers</button>`:''}${n.plan?`<button class="btn small" id="nPlan" type="button">Open plan</button>`:''}</div>`:'')
   +(!novaLive&&S.db?(waiting?paste('Paste the reply here'):paste('Add a reply')):'');
  if(busy&&waiting)paintDraft(c.id);
- nb.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>novaAct(b.dataset.act,c.id,+b.dataset.i));
- if($('#nRetry'))$('#nRetry').onclick=()=>runNova(c.id,[],null);
+ nb.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{nActsOpen='';novaAct(b.dataset.act,c.id,+b.dataset.i)});
+ nb.querySelectorAll('[data-macts]').forEach(b=>b.onclick=()=>{const k=c.id+':'+b.dataset.macts;nActsOpen=nActsOpen===k?'':k;renderThread()});
+ nb.querySelectorAll('[data-orig]').forEach(b=>b.onclick=()=>{const k=c.id+':'+b.dataset.orig;nShowOrig[k]=!nShowOrig[k];renderThread()});
+ nb.querySelectorAll('details[data-more]').forEach(d=>d.ontoggle=()=>{nOpen[c.id+':'+d.dataset.more]=d.open});
+ nb.querySelectorAll('[data-nx]').forEach(b=>b.onclick=()=>{const q=b.dataset.nx;if(novaLive)sendMeeks(q);else{$('#nIn').value=q;autoGrow();updLink();$('#nIn').focus()}});
+ nb.querySelectorAll('[data-addstep]').forEach(b=>b.onclick=async()=>{const i=+b.dataset.addstep,m=msgs[i];const r=parseReply(m.tldr||m.c);if(!r.step)return;b.disabled=true;
+  try{const pj=c.project&&c.project!=='auto'?c.project:(novaFocus&&novaFocus!=='auto'?novaFocus:'personal');await addTodo({text:stripMd(r.step).slice(0,300),project:pj,due:iso(new Date())},{source:'nova'});nStepAdded[c.id+':'+i]=true;alertMsg('Added to today’s to-dos');renderThread()}catch(e){b.disabled=false;alertMsg(e.message)}});
+ if($('#nRetry'))$('#nRetry').onclick=()=>runMeeks(c.id,[],null);
  if($('#nUndo'))$('#nUndo').onclick=async()=>{const u=n.undo;novaNote[c.id]={msg:['Undone.']};renderThread();await undoPaths(u)};
  if($('#nGoTo'))$('#nGoTo').onclick=()=>go(n.go);
  if($('#nNums'))$('#nNums').onclick=()=>go('analytics');
  if($('#nPlan'))$('#nPlan').onclick=()=>{planSel=n.plan;W=null;go('plans')};
- if($('#nPasteGo'))$('#nPasteGo').onclick=()=>importNova($('#nPaste').value,$('#nPasteMsg'))}
+ if($('#nPasteGo'))$('#nPasteGo').onclick=()=>importMeeks($('#nPaste').value,$('#nPasteMsg'))}
 function renderSide(){const box=$('#sSide');const t=$('#sIdeaT'),tv=t?t.value:'',tf=document.activeElement===t;
  const f=novaFocus==='auto'?null:novaFocus==='personal'?'other':novaFocus;const ideas=S.ideas.filter(i=>!f||i.project===f).slice(0,40);
  box.innerHTML=`<div class="sec" style="margin:0"><h3>Ideas${f?' · '+esc(projName(f==='other'?'personal':f)):''}</h3><button class="btn ghost small pbtn" id="sCloseSide" type="button" style="display:${sPanel==='side'?'inline-flex':'none'}">Close</button></div>
  <form id="sIdeaF" class="quick" style="margin:0"><input type="text" id="sIdeaT" placeholder="Jot an idea…" aria-label="New idea" value="${esc(tv)}"><button class="btn" type="submit">Save</button></form>
- ${ideas.length?ideas.map(i=>`<div class="idea"><div><div class="small">${esc(i.text)}</div><div class="tiny muted">${esc(projName(i.project))} · ${esc(new Date(i.ts||0).toLocaleDateString('en-US',{month:'short',day:'numeric'}))}</div></div><div style="display:grid;gap:4px"><button class="chip" data-ideanova="${esc(i.id)}" title="Develop with Nova">Develop</button><button class="chip" data-delidea="${esc(i.id)}" aria-label="Remove idea">✕</button></div></div>`).join(''):`<p class="small muted" style="margin:0">Ideas you jot here or that Nova saves land in this notebook.</p>`}
- <h3>Nova remembers</h3>${novaMem().length?`<ul class="mem">${novaMem().map((x,i)=>`<li><span class="small">${esc(x.t)}</span><button type="button" class="btn ghost small" data-forget="${i}" aria-label="Forget: ${esc(x.t)}">Forget</button></li>`).join('')}</ul>`:'<p class="small muted" style="margin:0">Decisions and facts from your chats show up here, and Nova uses them in every chat.</p>'}`;
+ ${ideas.length?ideas.map(i=>`<div class="idea"><div><div class="small">${esc(i.text)}</div><div class="tiny muted">${esc(projName(i.project))} · ${esc(new Date(i.ts||0).toLocaleDateString('en-US',{month:'short',day:'numeric'}))}</div></div><div style="display:grid;gap:4px"><button class="chip" data-ideanova="${esc(i.id)}" title="Develop with Meeks">Develop</button><button class="chip" data-delidea="${esc(i.id)}" aria-label="Remove idea">✕</button></div></div>`).join(''):`<p class="small muted" style="margin:0">Ideas you jot here or that Meeks saves land in this notebook.</p>`}
+ <h3>Meeks remembers</h3>${novaMem().length?`<ul class="mem">${novaMem().map((x,i)=>`<li><span class="small">${esc(x.t)}</span><button type="button" class="btn ghost small" data-forget="${i}" aria-label="Forget: ${esc(x.t)}">Forget</button></li>`).join('')}</ul>`:'<p class="small muted" style="margin:0">Decisions and facts from your chats show up here, and Meeks uses them in every chat.</p>'}`;
  $('#sIdeaF').onsubmit=async e=>{e.preventDefault();const v=$('#sIdeaT').value.trim();if(!v)return;$('#sIdeaT').value='';try{await saveIdea(v,f||'other',[],'me')}catch(err){alertMsg(err.message)}};
  if($('#sCloseSide'))$('#sCloseSide').onclick=()=>{sPanel='';paintPanels();renderSide()};
  if(tf){const n=$('#sIdeaT');n.focus();n.setSelectionRange(tv.length,tv.length)}
  box.querySelectorAll('[data-forget]').forEach(b=>b.onclick=()=>forget(+b.dataset.forget).catch(e=>alertMsg(e.message)))}
 
-/* ---------- reading Nova's replies (also used when pasting from Claude) ---------- */
-function parseNova(t){t=String(t||'');const ideas=[],numbers=[];let plan=null;
+/* ---------- reading Meeks's replies (also used when pasting from Claude) ---------- */
+function parseMeeks(t){t=String(t||'');const ideas=[],numbers=[];let plan=null;
  const im=t.match(/^[ \t]*\**IDEAS:?\**[ \t]*$/im);
  if(im){for(const ln of t.slice(im.index+im[0].length).split('\n')){const m=ln.match(/^\s*[-*•]\s*(?:\[(church|film|other|personal)\]\s*)?(.+)/i);if(m)ideas.push({project:(m[1]||'other').toLowerCase().replace('personal','other'),text:m[2].replace(/\*\*/g,'').trim()});else if(ln.trim()&&ideas.length)break}}
  const num=v=>{v=String(v??'').replace(/[,\s$]/g,'');if(!v||v==='-'||v==='—')return null;const k=/k$/i.test(v)?1e3:/m$/i.test(v)?1e6:1;const n=parseFloat(v);return isNaN(n)?null:Math.round(n*k)};
@@ -2417,10 +2609,10 @@ function parseNova(t){t=String(t||'');const ideas=[],numbers=[];let plan=null;
  const blocks=[...t.matchAll(/```(?:json)?\s*([\s\S]*?)```/gi)].map(m=>m[1]);if(!blocks.length&&t.includes('"phases"'))blocks.push(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1));
  for(const raw of blocks){try{const o=JSON.parse(raw);if(o&&o.title&&(o.phases||o.tasks)){plan=o;break}}catch(e){}}
  return {ideas,numbers,plan}}
-async function importNova(text,el){text=String(text||'').trim();if(!text){el.textContent='Paste Nova\'s reply first.';return}const sp=splitBlocks(text);const r=parseNova(sp.text);
+async function importMeeks(text,el){text=String(text||'').trim();if(!text){el.textContent='Paste Meeks\'s reply first.';return}const sp=splitBlocks(text);const r=parseMeeks(sp.text);
  if(!S.db){el.textContent='Sign in to save.';return}
  try{await logReply(sp.text);const note=await autoSave(sp.text,sp);pasteNote=el.textContent='Saved the reply'+(note?'. '+note.msg.join(' '):'.');
-  if(r.numbers.length)go('analytics');else if(note&&note.plan){planSel=note.plan;W=null;go('plans')}else renderNova()}
+  if(r.numbers.length)go('analytics');else if(note&&note.plan){planSel=note.plan;W=null;go('plans')}else renderMeeks()}
  catch(err){el.textContent='Not saved: '+err.message}}
 function novaPreamble(){const b=brief();const cl=(v,n)=>String(v||'').slice(0,n);
  const ctx={today:TODAY+' ('+DOW[NOW.getDay()]+')',projects:S.projects.map(p=>({name:p.name,kind:p.kind,about:p.about,handles:p.handles,dates:p.dates,audience:p.audience,notes:cl(p.notes,500)})),
@@ -2431,7 +2623,7 @@ function novaPreamble(){const b=brief();const cl=(v,n)=>String(v||'').slice(0,n)
   upcoming:upcoming(15,60).filter(d=>d.src!=='todo'&&d.src!=='post').map(d=>d.date+' · '+d.title),
   bestTimes:timesBrief(),
   pages:S.accounts.map(a=>{const s=stats(a);return {name:a.name,followers:s.followers,weekChange:s.dW,engagementRate:s.er?.toFixed(1)}})};
- return `You are Nova, the marketing partner built into "Oh-See", my Marketing Hub. I'm a Marketing Director. I run marketing for One Love Ministries (a church in Honolulu: weekly services plus Christmas events, where I need fresh ideas) and for the film "Found" (a mystery thriller: social media, premiere planning, influencer outreach and buzz), and I advise on other film promotions. I'm overloaded, so favor ideas I can hand off to volunteers or freelancers, and keep me moving: end with the next step.
+ return `You are Meeks, the marketing partner built into "Oh-See", my Marketing Hub. I'm a Marketing Director. I run marketing for One Love Ministries (a church in Honolulu: weekly services plus Christmas events, where I need fresh ideas) and for the film "Found" (a mystery thriller: social media, premiere planning, influencer outreach and buzz), and I advise on other film promotions. I'm overloaded, so favor ideas I can hand off to volunteers or freelancers, and keep me moving: end with the next step.
 
 How to work with me:
 - Mode: ${MODES[mode][1]}
@@ -2439,12 +2631,13 @@ How to work with me:
 - If my request is ambiguous or missing a fact that changes the answer (which project, date, budget, audience, platform), ask 1-3 short questions first. If a useful partial answer is possible, give it and then ask.
 - Check my premises: if I state a wrong fact (studio, title, date), say so politely first.
 - Use web search for anything current: news, trends, prices, vendors, availability, and what other campaigns actually did. Link your sources. Never invent facts, numbers, quotes or campaign details; label estimates.
-- For anything to buy, print, rent, hire or book: include a comparison table (Vendor | Price at my quantity, total and per unit | Minimum order | Turnaround | Shipping | Arrives in time? | Link) with 3-6 real vendors, mark the cheapest on-time option "**Best pick**", and end with 2-3 things to confirm on the quote. If I don't give a quantity or deadline, assume a sensible one, say so, and use the matching project date.
+- For anything to buy, print, rent, hire or book: put a comparison table under MORE (Vendor | Price at my quantity, total and per unit | Minimum order | Turnaround | Shipping | Arrives in time? | Link) with 3-6 real vendors, mark the cheapest on-time option "**Best pick**", and end with 2-3 things to confirm on the quote. If I don't give a quantity or deadline, assume a sensible one, say so, and use the matching project date.
 - When you explain what other campaigns did, separate what worked from what didn't and why, then say exactly how to adapt it for me.
 - Saving ideas: whenever I share an idea or ask you to note or save one, end your reply with a block exactly like this (one line per idea; tag church, film or other), and Oh-See saves them automatically:
 IDEAS:
 - [film] the idea as a clean one-to-two-sentence note
-- Be warm, direct and specific. Short markdown: a one-line answer first, then headings and bullets, under 350 words unless I ask for more. Money in US dollars.
+- Be warm, direct and specific, never preachy. Money in US dollars.
+${fmtRules()}
 
 MY OH-SEE DATA (JSON):
 ${JSON.stringify(ctx)}`}
@@ -2490,11 +2683,11 @@ document.addEventListener('change',async e=>{const t=e.target.closest('[data-tdo
  const {id,...rest}=x;await S.db.doc('todos/'+id).set({...rest,done:t.checked,doneAt:t.checked?Date.now():null}).catch(err=>alertMsg(err.message))});
 /* ---------- render ---------- */
 function render(){hidePop();try{
- if(view==='home')renderHome();else if(view==='nova')renderNova();else if(view==='analytics')renderAnalytics();else if(view==='trends')renderTrends();else if(view==='plans')renderPlans();else if(view==='todo')renderTodo();else if(view==='projects')renderProjects();else if(view==='calendar')renderCalendar();
+ if(view==='home')renderHome();else if(view==='nova')renderMeeks();else if(view==='analytics')renderAnalytics();else if(view==='trends')renderTrends();else if(view==='plans')renderPlans();else if(view==='todo')renderTodo();else if(view==='projects')renderProjects();else if(view==='calendar')renderCalendar();
  requestAnimationFrame(placeBubbles);
  if(S.ok)$('#status').textContent=$('#status').textContent.startsWith('Can')?'':$('#status').textContent;
 }catch(err){console.error(err);$('#status').textContent='Display error: '+err.message}}
-let rq=0;function soon(){cancelAnimationFrame(rq);rq=requestAnimationFrame(()=>{if(view==='plans'&&W)return;if(view==='nova'){if(!novaTyping())renderNova();return}if(view==='analytics'&&IMP&&IMP.rows)return;const a=document.activeElement;if(a&&a.closest&&a.closest('main')&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&a.type!=='checkbox')return;render()})}
+let rq=0;function soon(){cancelAnimationFrame(rq);rq=requestAnimationFrame(()=>{if(view==='plans'&&W)return;if(view==='nova'){if(!novaTyping())renderMeeks();return}if(view==='analytics'&&IMP&&IMP.rows)return;const a=document.activeElement;if(a&&a.closest&&a.closest('main')&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&a.type!=='checkbox')return;render()})}
 
 /* ---------- 8 am alert ---------- */
 let AC=null;
@@ -2585,7 +2778,7 @@ function lock(on){document.body.classList.toggle('locked',on);if(on){$('#landing
 let splashT0=performance.now(),revealT=0;
 function splash(){const L=$('#landing');L.classList.remove('leaving');L.dataset.state='wait';document.body.classList.add('locked');splashT0=performance.now()}
 function reveal(after){const L=$('#landing');clearTimeout(revealT);
- revealT=setTimeout(()=>{L.classList.add('leaving');revealT=setTimeout(()=>{after&&after();lock(false);L.classList.remove('leaving');setTimeout(checkAlert,600)},matchMedia('(prefers-reduced-motion:reduce)').matches?0:450)},Math.max(0,1600-(performance.now()-splashT0)))}
+ revealT=setTimeout(()=>{L.classList.add('leaving');revealT=setTimeout(()=>{after&&after();lock(false);L.classList.remove('leaving');setTimeout(sizeStudio,60);setTimeout(checkAlert,600)},matchMedia('(prefers-reduced-motion:reduce)').matches?0:450)},Math.max(0,1600-(performance.now()-splashT0)))}
 function goHome(){if(location.hash)history.replaceState(null,'',location.pathname+location.search);route();window.scrollTo(0,0)}
 function bindLanding(){const msg=t=>$('#lnM').textContent=t;
  $('#lnF').onsubmit=async e=>{e.preventDefault();msg('Signing in…');const {error}=await sb.auth.signInWithPassword({email:$('#lnE').value.trim(),password:$('#lnP').value});if(error)msg(error.message==='Invalid login credentials'?'That email and password don\'t match. Try again, or create an account.':error.message)};
@@ -2593,8 +2786,8 @@ function bindLanding(){const msg=t=>$('#lnM').textContent=t;
 async function initAuth(){renderAuth();if(!/^https:/.test(SUPA_URL)||!window.supabase){authChecked=true;reveal();return}
  sb=window.supabase.createClient(SUPA_URL,SUPA_KEY,{auth:{persistSession:true,autoRefreshToken:true}});bindLanding();
  const {data}=await sb.auth.getSession();session=data.session;authChecked=true;renderAuth();
- if(session){reveal();bindData();pull(true);checkNova(true);syncPush()}else setTimeout(()=>{if(!session)lock(true)},Math.max(0,1600-(performance.now()-splashT0)));
- sb.auth.onAuthStateChange((_e,sess)=>{const was=!!session;session=sess;renderAuth();if(sess&&!was){splash();reveal(goHome);bindData();pull(true);checkNova(true);syncPush()}else if(!sess&&was){lock(true)}soon()});
+ if(session){reveal();bindData();pull(true);checkMeeks(true);syncPush()}else setTimeout(()=>{if(!session)lock(true)},Math.max(0,1600-(performance.now()-splashT0)));
+ sb.auth.onAuthStateChange((_e,sess)=>{const was=!!session;session=sess;renderAuth();if(sess&&!was){splash();reveal(goHome);bindData();pull(true);checkMeeks(true);syncPush()}else if(!sess&&was){lock(true)}soon()});
  setInterval(()=>{if(document.visibilityState==='visible')pull()},60000);
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')pull()})}
 
@@ -2706,7 +2899,7 @@ function bindMe(){$('#meAv').innerHTML=avatarSVG(avatar);$('#meAvBig').innerHTML
   else if(e.key==='ArrowDown'&&$('#meMenu').classList.contains('on')){e.preventDefault();items[(i+1)%items.length].focus()}
   else if(e.key==='ArrowUp'&&$('#meMenu').classList.contains('on')){e.preventDefault();items[(i-1+items.length)%items.length].focus()}});
  $('#meMenu').querySelectorAll('[data-me]').forEach(b=>b.onclick=async()=>{meMenu(false);const a=b.dataset.me;if(a==='pic'){openSettings();setTimeout(()=>$('#avSec')?.scrollIntoView({block:'start',behavior:'smooth'}),60);return}
-  if(a==='chats'){openNova(false);sPanel=innerWidth<=700?'list':'';paintPanels()}
+  if(a==='chats'){openMeeks(false);sPanel=innerWidth<=700?'list':'';paintPanels()}
   else if(a==='settings')openSettings();
   else if(a==='out'){b.disabled=true;await signOutAll();b.disabled=false}});
  const d=$('#setD');$('#setX').onclick=()=>d.close?d.close():d.removeAttribute('open');
