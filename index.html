@@ -1167,6 +1167,85 @@ body,.card,.s-main,.s-list,.s-side,.me-menu,.sheet,dialog.set,dialog.pndlg,.nmen
 :root[data-skin=space] .ask input{background:#fff}
 #sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;display:none}
 :root[data-skin=space] #sky{display:block}
+
+/* ---------- Trends & Tips: scannable briefing, colored app tags, tap-to-open project uses ---------- */
+.plat{display:inline-flex;align-items:center;gap:5px;padding:3px 9px 3px 8px;border-radius:7px;font-size:12.5px;font-weight:700;letter-spacing:.01em;color:#fff;background:var(--pc,#555);white-space:nowrap;line-height:1.3;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 1px 2px rgba(0,0,0,.12)}
+.plat em{font-style:normal;font-weight:500;opacity:.88}
+.plat.p-tiktok{--pc:#0f0f10;text-shadow:-1px 0 #25f4ee,1px 0 #fe2c55}
+.plat.p-instagram{background:linear-gradient(60deg,#f6a13b 0%,#e8336f 45%,#8a3ab9 100%)}
+.plat.p-facebook{--pc:#1877f2}
+.plat.p-youtube{--pc:#e5001d}
+.plat.p-x{--pc:#56606b}
+.plat.p-threads{--pc:#3a3a3c}
+.plat.p-pinterest{--pc:#c8102e}
+.plat.p-linkedin{--pc:#0a66c2}
+.plat.p-other{--pc:color-mix(in srgb,var(--ink) 55%,var(--panel))}
+.plats{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.stage{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--mute);white-space:nowrap}
+.stage::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--sc,var(--mute))}
+.stage.st-fresh{--sc:#2f9e5f}.stage.st-rising{--sc:#e29a1e}.stage.st-peaking{--sc:#e0482d}.stage.st-fading{--sc:#9a9a9a}.stage.st-seasonal{--sc:#3f7fd6}.stage.st-ongoing{--sc:#8d7bc2}
+/* briefing */
+.bcard .sec{align-items:center;margin-bottom:2px}.bcard h2{margin:0}
+.bsel{width:auto!important;max-width:55%;flex:none;font:inherit;font-size:14px;padding:6px 30px 6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);min-height:36px}
+.bbul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:11px}
+.bbul li{display:grid;grid-template-columns:10px minmax(0,1fr);gap:12px;align-items:start;font-size:17px;line-height:1.38;font-weight:700;color:var(--ink)}
+.bbul li::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--moss);margin-top:.55em;transform:rotate(45deg)}
+/* section tabs: one swipeable row */
+.trtabs{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding:2px 2px 4px;margin:-2px -2px 0;-webkit-overflow-scrolling:touch}
+.trtabs::-webkit-scrollbar{display:none}
+.trtabs .chip{flex:none;scroll-snap-align:start;font-weight:600}
+.trintro{margin:2px 4px 0}
+/* trend cards */
+.tcard{display:grid;gap:10px;padding:18px 16px}
+.tmeta{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.tname{font-family:"DM Sans",system-ui,sans-serif;font-size:19.5px;font-weight:700;line-height:1.25;letter-spacing:-.01em;margin:0}
+.twhat{margin:0;font-size:15.5px;line-height:1.5;color:color-mix(in srgb,var(--ink) 84%,var(--mute))}
+.tuse{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tub{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:6px;min-height:44px;padding:8px 10px 8px 14px;border-radius:12px;font-weight:600;font-size:14.5px;white-space:nowrap;box-shadow:inset 3px 0 0 var(--c);color:var(--ink);border:1px solid color-mix(in srgb,var(--c) 40%,var(--line));background:linear-gradient(180deg,var(--gl-top,rgba(255,255,255,.4)),transparent 60%),color-mix(in srgb,var(--c) 9%,var(--panel))}
+.tub span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.tub svg{width:16px;height:16px;flex:none;transition:transform .25s ease;opacity:.7}
+.tub[aria-expanded=true]{background:color-mix(in srgb,var(--c) 18%,var(--panel));border-color:color-mix(in srgb,var(--c) 70%,var(--line))}
+.tub[aria-expanded=true] svg{transform:rotate(180deg)}
+.tub:focus-visible{outline:2px solid var(--mag);outline-offset:2px}
+.tpanel{border-left:4px solid var(--c);background:color-mix(in srgb,var(--c) 8%,var(--panel));border-radius:4px 12px 12px 4px;padding:10px 14px 12px;animation:tpIn .26s ease}
+.tpanel[hidden]{display:none}
+.tpanel .tpl{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:color-mix(in srgb,var(--c) 75%,var(--ink));margin-bottom:3px}
+.tpanel p{margin:0;font-size:15.5px;line-height:1.5}
+.tpanel .tpact{margin-top:8px}
+@keyframes tpIn{from{opacity:0;transform:translateY(-4px)}}
+.tfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding-top:4px;border-top:1px solid var(--line)}
+.tfoot .btn{display:inline-flex;align-items:center;gap:6px;min-height:36px}
+.tfoot .btn svg{width:17px;height:17px}
+.tfoot .src{color:var(--mute)}
+/* tips */
+.tpick{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px;margin:-2px -2px 12px}
+.tpick::-webkit-scrollbar{display:none}
+.pbtn{all:unset;box-sizing:border-box;cursor:pointer;flex:none;display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:10px;font-weight:700;font-size:14px;min-height:38px;color:var(--ink);border:1.5px solid var(--line);background:var(--panel)}
+.pbtn i{width:10px;height:10px;border-radius:3px;background:var(--pc)}
+.pbtn.p-instagram i{background:linear-gradient(60deg,#f6a13b,#e8336f 45%,#8a3ab9)}
+.pbtn[aria-pressed=true]{color:#fff;border-color:transparent;background:var(--pc);box-shadow:0 4px 12px -6px var(--pc)}
+.pbtn.p-instagram[aria-pressed=true]{background:linear-gradient(60deg,#f6a13b 0%,#e8336f 45%,#8a3ab9 100%)}
+.pbtn[aria-pressed=true] i{background:rgba(255,255,255,.85)}
+.pbtn.p-tiktok[aria-pressed=true]{text-shadow:-1px 0 #25f4ee,1px 0 #fe2c55}
+.pbtn:focus-visible{outline:2px solid var(--mag);outline-offset:2px}
+.pbtn.p-tiktok{--pc:#0f0f10}.pbtn.p-facebook{--pc:#1877f2}.pbtn.p-x{--pc:#56606b}.pbtn.p-youtube{--pc:#e5001d}
+.tiplist{list-style:none;margin:0;padding:0;display:grid}
+.tiplist li{display:grid;grid-template-columns:10px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.tiplist li:first-child{border-top:0;padding-top:2px}
+.tiplist li::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--moss);margin-top:.55em;transform:rotate(45deg)}
+.tiplist .tt{font-size:16px;line-height:1.45}.tiplist .tt b{font-weight:700}
+.tiplist .how{font-size:14.5px;color:var(--mute);margin-top:3px;line-height:1.45}
+.tiplist .src{margin-top:4px;color:var(--mute)}
+/* post ideas meta row */
+.pf{flex-wrap:wrap;gap:4px 10px}
+.tgrid{display:grid;gap:16px;align-items:start}
+@media(min-width:900px){.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bbul.mini{margin:6px 0 2px;gap:5px}.bbul.mini li{font-size:14.5px;grid-template-columns:8px minmax(0,1fr);gap:9px}.bbul.mini li::before{width:6px;height:6px}
+.pf .pj{display:inline-flex;align-items:center;gap:6px}
+.trow .plat{justify-self:start;align-self:center}
+:root .tcard h3.tname{font-variant:normal;letter-spacing:-.005em;text-transform:none}
+@media(max-width:380px){.tuse{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.tpanel{animation:none}.tub svg{transition:none}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -1709,7 +1788,7 @@ function picksCard(){const d=picksDoc();const items=(d?.items||[]).filter(x=>!x.
  if(picksBusy)return head+`<div class="stat"><span class="typing"><i></i><i></i><i></i></span> Meeks is reading today's briefing and your calendar…</div>`;
  if(picksErr&&!d)return head+`<div class="empty">${esc(picksErr)} <button class="btn small" id="pkMore">Try again</button></div>`;
  if(!d)return head+`<div class="empty">${novaLive===false?'Turn on in-app Meeks to get post ideas here every morning.':'Meeks suggests posts here each morning.'}</div>`;
- return head+`<p class="small muted" style="margin:0 0 4px">From today's trends, your dates and what's already on your calendar.</p>`+(items.length?items.map(x=>`<div class="pick ${x.added?'done':''}"><div class="pf"><i style="background:${esc(projColor(x.project))}"></i>${esc(todoProj(projKind(x.project)))} · ${esc(PLAB[x.platform]||x.platform)} ${esc(x.format||'')} · ${esc(x.date?fmtD(x.date,{weekday:'short',month:'short',day:'numeric'}):'')}${x.time?' '+esc(fmtTime(x.time)):''}</div><div><b>${esc(x.idea)}</b></div>${x.why?`<div class="small muted">${esc(x.why)}</div>`:''}<div class="acts">${x.added?'<span class="tag">On your calendar</span>':`<button class="btn pri" data-pkadd="${esc(x.id)}">Add to calendar</button>`}<button class="btn" data-pknova="${esc(x.id)}">Develop with Meeks</button>${x.added?'':`<button class="btn ghost" data-pkskip="${esc(x.id)}">Skip</button>`}</div></div>`).join(''):'<div class="empty">You\'ve gone through today\'s ideas. Tap New ideas for more.</div>')}
+ return head+`<p class="small muted" style="margin:0 0 4px">From today's trends, your dates and what's already on your calendar.</p>`+(items.length?items.map(x=>`<div class="pick ${x.added?'done':''}"><div class="pf">${platChip((PLAB[x.platform]||x.platform||'')+(x.format?' '+x.format:''))}<span class="pj"><i style="background:${esc(projColor(x.project))}"></i>${esc(todoProj(projKind(x.project)))}</span>${x.date?`<span>${esc(fmtD(x.date,{weekday:'short',month:'short',day:'numeric'}))}${x.time?' · '+esc(fmtTime(x.time)):''}</span>`:''}</div><div><b>${esc(x.idea)}</b></div>${x.why?`<div class="small muted">${esc(x.why)}</div>`:''}<div class="acts">${x.added?'<span class="tag">On your calendar</span>':`<button class="btn pri" data-pkadd="${esc(x.id)}">Add to calendar</button>`}<button class="btn" data-pknova="${esc(x.id)}">Develop with Meeks</button>${x.added?'':`<button class="btn ghost" data-pkskip="${esc(x.id)}">Skip</button>`}</div></div>`).join(''):'<div class="empty">You\'ve gone through today\'s ideas. Tap New ideas for more.</div>')}
 async function ensurePicks(force){if(picksBusy||!S.db||!S.ok||!S.briefs.length)return;if(!force&&(picksDoc()||picksErr))return;
  if(!(await checkMeeks()))return;picksBusy=true;picksErr='';if(view==='home'||view==='trends')render();
  const b=S.briefs[0],prev=(picksDoc()?.items||[]).map(x=>x.idea);
@@ -1732,6 +1811,44 @@ async function pickAct(kind,id){const d=picksDoc();if(!d)return;const items=d.it
 function bindHome(){const q=$('#qTodo');if(q)q.onsubmit=async e=>{e.preventDefault();const v=$('#qTodoT').value.trim();if(!v)return;$('#qTodoT').value='';
   const p=/found|film|trailer|premiere/i.test(v)?'film':/church|one love|service|sunday|worship/i.test(v)?'church':'personal';try{await addTodo({text:v,project:p,due:iso(new Date())})}catch(err){alertMsg(err.message)}};
  const m=$('#pkMore');if(m)m.onclick=()=>{picksErr='';ensurePicks(true)}}
+
+/* ---------- Trends & Tips helpers ---------- */
+const PLATRE=[['tiktok',/tik\s*tok/i,'TikTok'],['instagram',/instagram|\binsta\b|\bIG\b/i,'Instagram'],['facebook',/facebook|\bFB\b/i,'Facebook'],['youtube',/you\s*tube|\bshorts\b/i,'YouTube'],['threads',/threads/i,'Threads'],['x',/^\s*x\b|twitter/i,'X'],['pinterest',/pinterest/i,'Pinterest'],['linkedin',/linked\s*in/i,'LinkedIn']];
+function platKey(seg){const h=PLATRE.find(([,re])=>re.test(seg));return h?h[0]:''}
+function platChip(seg){seg=String(seg||'').trim();if(!seg)return'';const h=PLATRE.find(([,re])=>re.test(seg));
+ if(!h)return `<span class="plat p-other">${esc(seg)}</span>`;
+ const extra=seg.replace(h[1],'').replace(/^[\s·:-]+|[\s·:-]+$/g,'').trim();
+ return `<span class="plat p-${h[0]}">${h[2]}${extra?`<em>${esc(extra)}</em>`:''}</span>`}
+function platChips(str){return String(str||'').split(/\s*(?:,|\/|&|\+|\band\b)\s*/i).filter(Boolean).map(platChip).join('')}
+function stageTag(st){return st?`<span class="stage st-${esc(String(st).toLowerCase().replace(/[^a-z]/g,''))}">${esc(st)}</span>`:''}
+const curly=t=>String(t||'').replace(/"([^"]*)"/g,'“$1”').replace(/(^|\s)'([^']+)'(?=[\s.,!?]|$)/g,'$1‘$2’');
+/* the briefing as short bullets: the research run writes b.bullets; older briefings split their headline sentence */
+function briefBullets(b){if(!b)return[];if(Array.isArray(b.bullets)&&b.bullets.length)return b.bullets.map(x=>String(x).trim().replace(/\.$/,'')).filter(Boolean);
+ const h=String(b.headline||'').trim().replace(/\.$/,'');if(!h)return[];
+ const parts=[];let cur='',d=0;for(let i=0;i<h.length;i++){const c=h[i];if(c==='(')d++;if(c===')')d=Math.max(0,d-1);
+  if(!d&&(c===','||c===';')&&h[i+1]===' '&&!/\d$/.test(cur)){parts.push(cur);cur='';i++;continue}cur+=c}parts.push(cur);
+ const clean=parts.map(x=>x.trim().replace(/^(and|plus|while|with)\s+/i,'')).filter(Boolean);
+ const out=[];for(let i=0;i<clean.length;i++){let x=clean[i];while(x.split(/\s+/).length<4&&i+1<clean.length)x+=', '+clean[++i];out.push(x)}
+ return out.map(x=>x[0].toUpperCase()+x.slice(1))}
+function leadBold(t){const m=String(t).match(/^(.{12,}?[.!?])\s+(?=[A-Z‘“'"(])(.*)$/s);return m?`<b>${esc(m[1])}</b> ${esc(m[2])}`:`<b>${esc(t)}</b>`}
+const trOpen=new Set();
+const trendIdea=(t,side)=>`${curly(t.name)} trend: ${t.use?.[side]||''}`.slice(0,600);
+const CHEV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+const BULB=()=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">${HIC.nova}</svg>`;
+function trendCardFull(t,i,b){const id=(b?.date||'d')+'-'+i;
+ const sides=[['film','For the film'],['church','For the church']].filter(([k])=>t.use?.[k]);
+ return `<article class="card tcard">
+ <div class="tmeta"><div class="plats">${platChips(t.platform)}</div>${stageTag(t.stage)}</div>
+ <h3 class="tname">${esc(curly(t.name))}</h3>
+ ${t.what?`<p class="twhat">${esc(curly(t.what))}</p>`:''}
+ ${sides.length?`<div class="tuse">${sides.map(([k,l])=>{const on=trOpen.has(id+'|'+k);return `<button type="button" class="tub" data-tuse="${id}|${k}" aria-expanded="${on}" aria-controls="tu-${id}-${k}" style="--c:${esc(projColor(k))}"><span>${l}</span>${CHEV}</button>`}).join('')}</div>
+ ${sides.map(([k,l])=>`<div class="tpanel" id="tu-${id}-${k}" style="--c:${esc(projColor(k))}" ${trOpen.has(id+'|'+k)?'':'hidden'}><div class="tpl">${esc(projName(k))}</div><p>${esc(curly(t.use[k]))}</p>${S.db?`<div class="tpact">${S.posts.some(p=>p.idea===trendIdea(t,k))?`<span class="tag">✓ Saved to ${esc(projName(k))} post ideas</span>`:`<button type="button" class="btn ghost small" data-tusave="${i}|${k}">+ Save as ${esc(projName(k))} post idea</button>`}</div>`:''}</div>`).join('')}`:''}
+ <div class="tfoot"><button type="button" class="btn ghost small" data-trendnova="${esc(t.name)}">${BULB()}Brainstorm with Meeks</button>${t.src?`<span class="src">${link(t.src,host(t.src))}</span>`:''}</div>
+ </article>`}
+function bindTrendCards(b){$('#tr').querySelectorAll('[data-tuse]').forEach(btn=>btn.onclick=()=>{const k=btn.dataset.tuse,[id,side]=k.split('|');const pn=$('#tu-'+id+'-'+side);if(!pn)return;
+  const open=btn.getAttribute('aria-expanded')!=='true';btn.setAttribute('aria-expanded',open);pn.hidden=!open;open?trOpen.add(k):trOpen.delete(k)});
+ $('#tr').querySelectorAll('[data-tusave]').forEach(btn=>btn.onclick=async()=>{const [i,side]=btn.dataset.tusave.split('|');const t=(b?.trends||[])[+i];if(!t||!S.db)return;
+  btn.disabled=true;try{await addPost({project:side,platform:platKey(String(t.platform).split(/[,/&]/)[0])||'instagram',idea:trendIdea(t,side),status:'idea'},{source:'trend'});btn.textContent='✓ Saved to '+projName(side)+' post ideas';alertMsg('Saved to '+projName(side)+' post ideas')}catch(e){btn.disabled=false;alertMsg(e.message||String(e))}})}
 function trendLi(t){return `<li><div class="sec" style="margin:0"><b>${esc(t.name)}</b><span class="tag">${esc(t.platform)}${t.stage?' · '+esc(t.stage):''}</span></div><div class="small">${esc(t.what)}</div>${t.use?`<div class="use"><div><b>For the church</b>${esc(t.use.church)}</div><div><b>For the film</b>${esc(t.use.film)}</div></div>`:''}${t.src?`<div class="src muted" style="margin-top:4px">${link(t.src,'Source: '+host(t.src))}</div>`:''}</li>`}
 function evLi(e){return `<li><div class="sec" style="margin:0"><b>${esc(e.title)}</b>${e.date?`<span class="tag">${esc(fmtD(e.date))}</span>`:''}</div><div class="small">${esc(e.why)}</div>${e.src?`<div class="src">${link(e.src,host(e.src))}</div>`:''}</li>`}
 function relLi(r){const [lab,col]=relLabel(r.score);return `<li class="rel"><div><b>${esc(r.title)}</b> <span class="tag">${esc(r.kind)}</span><div class="tiny muted">${esc(r.date?fmtD(r.date,{month:'short',day:'numeric'}):'')}${r.where?' · '+esc(r.where):''}</div><div class="small" style="margin-top:4px">${esc(r.buzz)}</div>${r.takeaway?`<div class="small" style="margin-top:4px;color:var(--moss)"><b>Takeaway:</b> ${esc(r.takeaway)}</div>`:''}${r.src?`<div class="src">${link(r.src,host(r.src))}</div>`:''}</div><div class="v"><div class="meter"><i style="width:${r.score==null?0:Math.max(4,Math.min(100,r.score))}%;background:${col}"></i></div><span style="color:${col};font-weight:600">${esc(lab)}</span></div></li>`}
@@ -1741,7 +1858,7 @@ function timesToday(){
  if(!t)return `<h2>Best time to post today</h2>${emptyBrief()}`;
  return `<div class="sec"><h2>Best time to post today</h2><span class="tag">${dk}, your audience's local time</span></div>
  <div class="chips" style="margin-bottom:8px">${Object.keys(PROF).map(p=>`<button class="chip" data-prof="${p}" aria-pressed="${p===prof}">${PROF[p]}</button>`).join('')}</div>
- <div class="today">${Object.keys(PLAT).map(p=>{const r=t.platforms?.[p]?.[prof];return `<div class="trow"><b>${PLAT[p]}</b><div><div class="t">${esc(r?.days?.[dk]||'–')}</div>${r?.avoid?`<div class="tiny muted">Avoid: ${esc(r.avoid)}</div>`:''}</div></div>`}).join('')}</div>
+ <div class="today">${Object.keys(PLAT).map(p=>{const r=t.platforms?.[p]?.[prof];return `<div class="trow">${platChip(PLAT[p])}<div><div class="t">${esc(r?.days?.[dk]||'–')}</div>${r?.avoid?`<div class="tiny muted">Avoid: ${esc(r.avoid)}</div>`:''}</div></div>`}).join('')}</div>
  ${t.profNotes?.[prof]?`<div class="note" style="margin-top:10px">${esc(t.profNotes[prof])}</div>`:''}
  <button class="btn ghost small" data-go="trends" style="margin-top:8px">Full week, every app</button>`;}
 
@@ -2243,24 +2360,30 @@ function briefPicker(){return S.briefs.length>1?`<label class="f" style="max-wid
 const TRSUB=[['trends','Trends'],['picks','Post ideas'],['tips','Tips by app'],['times','Best times'],['releases','Movies & shows'],['events','Events & culture']];
 function timesTable(){const t=S.times;return `<div class="sec"><h2>Best times to post</h2><span class="tag">Updated ${esc(t?.updated?fmtD(t.updated,{month:'short',day:'numeric',year:'numeric'}):'–')}</span></div>
  <div class="chips" style="margin:6px 0 12px">${Object.keys(PROF).map(p=>`<button class="chip" data-prof="${p}" aria-pressed="${p===prof}">${PROF[p]}</button>`).join('')}</div>
- ${t?`<div class="scroll"><table><thead><tr><th>App</th>${DOW.slice(1).concat('Sun').map(d=>`<th>${d}</th>`).join('')}</tr></thead><tbody>${Object.keys(PLAT).map(p=>{const r=t.platforms?.[p]?.[prof]||{};return `<tr><td><b>${PLAT[p]}</b><div class="tiny muted">${esc(r.best||'')}</div></td>${DOW.slice(1).concat('Sun').map(d=>`<td style="${d===DOW[new Date().getDay()]?'background:var(--moss2)':''}">${esc(r.days?.[d]||'–')}</td>`).join('')}</tr>`}).join('')}</tbody></table></div>
+ ${t?`<div class="scroll"><table><thead><tr><th>App</th>${DOW.slice(1).concat('Sun').map(d=>`<th>${d}</th>`).join('')}</tr></thead><tbody>${Object.keys(PLAT).map(p=>{const r=t.platforms?.[p]?.[prof]||{};return `<tr><td>${platChip(PLAT[p])}<div class="tiny muted" style="margin-top:4px">${esc(r.best||'')}</div></td>${DOW.slice(1).concat('Sun').map(d=>`<td style="${d===DOW[new Date().getDay()]?'background:var(--moss2)':''}">${esc(r.days?.[d]||'–')}</td>`).join('')}</tr>`}).join('')}</tbody></table></div>
  ${t.profNotes?.[prof]?`<div class="note" style="margin-top:12px">${esc(t.profNotes[prof])}</div>`:''}
  <p class="small muted" style="margin-top:12px">${esc(t.note||'')}</p><div class="src">${(t.sources||[]).map(s=>link(s.url,s.name)).join(' · ')}</div>`:emptyBrief()}`}
 function renderTrends(){const b=brief();if(!TRSUB.some(x=>x[0]===trSub))trSub='trends';
  const list=b?.tips?.[tipPlat]||[];
  let body='';
- if(trSub==='trends')body=`<p class="small muted">Each trend comes with a way to use it for each project. Tap Brainstorm and Meeks adapts it with you.</p>${b?`<ul class="list">${(b.trends||[]).map(t=>trendLi(t).replace(/<\/li>$/,`<div class="chips" style="margin-top:6px"><button class="chip" data-trendnova="${esc(t.name)}">Brainstorm with Meeks</button></div></li>`)).join('')}</ul>`:emptyBrief()}`;
- if(trSub==='tips')body=`<div class="chips" style="margin:4px 0 10px">${Object.keys(PLAT).map(p=>`<button class="chip" data-tp="${p}" aria-pressed="${p===tipPlat}">${PLAT[p]}</button>`).join('')}</div>
-  ${b?(list.length?list.map(t=>`<div class="tipc"><div style="font-size:17px">${esc(t.t)}</div>${t.how?`<div class="small muted" style="margin-top:4px">${esc(t.how)}</div>`:''}<div class="src" style="margin-top:4px">Source: ${link(t.src,t.srcName||host(t.src))}</div></div>`).join(''):`<div class="empty">No ${PLAT[tipPlat]} tips that day.</div>`):emptyBrief()}
-  <p class="small muted" style="margin-top:12px">New tips arrive every morning. Pick an earlier day to see past tips.</p>`;
+ if(trSub==='tips')body=`<div class="tpick" role="group" aria-label="App">${Object.keys(PLAT).map(p=>`<button type="button" class="pbtn p-${p}" data-tp="${p}" aria-pressed="${p===tipPlat}"><i></i>${PLAT[p]}</button>`).join('')}</div>
+  ${b?(list.length?`<ul class="tiplist">${list.map(t=>`<li><div><div class="tt">${leadBold(curly(t.t))}</div>${t.how?`<div class="how">${esc(curly(t.how))}</div>`:''}${t.src?`<div class="src">${link(t.src,t.srcName||host(t.src))}</div>`:''}</div></li>`).join('')}</ul>`:`<div class="empty">No ${PLAT[tipPlat]} tips that day.</div>`):emptyBrief()}`;
  if(trSub==='picks')body=picksCard();
  if(trSub==='times')body=timesTable();
- if(trSub==='releases')body=b?`<ul class="list">${(b.releases||[]).map(relLi).join('')}</ul>`:emptyBrief();
- if(trSub==='events')body=b?`<h3>Events to know</h3><ul class="list" style="margin-bottom:16px">${(b.events||[]).map(evLi).join('')}</ul><h3>Celebrity &amp; culture</h3><ul class="list">${(b.celeb||[]).map(evLi).join('')}</ul>`:emptyBrief();
- $('#tr').innerHTML=`<div class="card"><div class="sec"><h2>Keeping up</h2>${briefPicker()}</div>${briefHead(b)}${b?.headline?`<p style="font-size:17px;margin:8px 0 4px">${esc(b.headline)}</p>`:''}
- <div class="cfil" role="tablist" aria-label="Sections" style="margin-top:12px">${TRSUB.map(([k,n])=>`<button class="chip" role="tab" data-trsub="${k}" aria-selected="${k===trSub}" aria-pressed="${k===trSub}">${n}</button>`).join('')}</div></div>
- <div class="card">${body}</div>`;
+ if(trSub==='releases')body=b?`<h2>Movies &amp; shows</h2><ul class="list">${(b.releases||[]).map(relLi).join('')}</ul>`:emptyBrief();
+ if(trSub==='events')body=b?`<h2>Events to know</h2><ul class="list" style="margin-bottom:18px">${(b.events||[]).map(evLi).join('')}</ul><h3>Celebrity &amp; culture</h3><ul class="list">${(b.celeb||[]).map(evLi).join('')}</ul>`:emptyBrief();
+ const bul=briefBullets(b),isToday=b&&b.date===TODAY;
+ const sel=S.briefs.length>1?`<select class="bsel" id="bSel" aria-label="Briefing day">${S.briefs.map(x=>`<option value="${esc(x.id)}" ${x===b?'selected':''}>${esc(x.date===TODAY?'Today':fmtD(x.date,{weekday:'short',month:'short',day:'numeric'}))}</option>`).join('')}</select>`:'';
+ const tr=b?.trends||[];
+ const main=trSub==='trends'?(b?(tr.length?`<p class="small muted trintro">${tr.length} trends · tap a project to see how to use it</p><div class="tgrid">${tr.map((t,i)=>trendCardFull(t,i,b)).join('')}</div>`:`<div class="card"><div class="empty">No trends in this briefing.</div></div>`):`<div class="card">${emptyBrief()}</div>`):`<div class="card">${body}</div>`;
+ $('#tr').innerHTML=`<div class="card bcard"><div class="sec"><h2>${isToday?'Today’s briefing':'Briefing'}</h2>${sel}</div>
+ ${b?`<div class="small muted">${esc(fmtD(b.date,{weekday:'long',month:'long',day:'numeric'}))}${b.date!==TODAY&&b===S.briefs[0]?' · today’s refresh is on its way':''}</div>`:''}
+ ${bul.length?`<ul class="bbul">${bul.map(x=>`<li>${esc(curly(x))}</li>`).join('')}</ul>`:b?'':emptyBrief()}</div>
+ <div class="trtabs" role="tablist" aria-label="Sections">${TRSUB.map(([k,n])=>`<button type="button" class="chip" role="tab" data-trsub="${k}" aria-selected="${k===trSub}" aria-pressed="${k===trSub}">${n}</button>`).join('')}</div>
+ ${main}`;
+ const on=$('#tr .trtabs [aria-selected=true]');if(on){const row=on.parentElement;row.scrollLeft=Math.max(0,on.offsetLeft-row.offsetLeft-16)}
  const bs=$('#bSel');if(bs)bs.onchange=()=>{briefSel=bs.value;render()};
+ if(trSub==='trends')bindTrendCards(b);
  if(trSub==='picks'){const m=$('#pkMore');if(m)m.onclick=()=>{picksErr='';ensurePicks(true)};ensurePicks()}}
 
 /* ---------- analytics ---------- */
@@ -2924,7 +3047,7 @@ function ding(){if(!AC||!ls.get('alertSound',true))return;try{AC.resume&&AC.resu
  [[1318.5,.11],[2637,.03],[1975.5,.025]].forEach(([f,v])=>{const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f;const s0=t+.42;g.gain.setValueAtTime(.0001,s0);g.gain.exponentialRampToValueAtTime(v,s0+.012);g.gain.exponentialRampToValueAtTime(.0001,s0+1.8);o.connect(g).connect(AC.destination);o.start(s0);o.stop(s0+1.85)})}catch(e){}}
 function showToast(b){const el=$('#toast');
  el.innerHTML=`<svg viewBox="0 0 84 60" aria-hidden="true"><g class="trail"><line x1="2" y1="22" x2="22" y2="22"/><line x1="8" y1="32" x2="26" y2="32"/><line x1="0" y1="42" x2="18" y2="42"/></g><g class="env"><rect x="22" y="12" width="56" height="38" rx="5" fill="var(--h3)" stroke="var(--mag)" stroke-width="2"/><path d="M23 14 L50 34 L77 14" fill="none" stroke="var(--mag)" stroke-width="2" stroke-linejoin="round"/><path d="M23 49 L42 31 M77 49 L58 31" stroke="var(--mag)" stroke-width="1.5" opacity=".5"/><circle cx="50" cy="34" r="6" fill="var(--gold)"/><path d="M50 31.5l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2-1.45-1.4 2-.3z" fill="var(--panel)"/></g></svg>
- <div><b style="font-size:17px">Your daily briefing is in</b><div class="small muted">${esc(b?.headline||'Today\'s briefing and tips are ready.')}</div><div class="chips" style="margin-top:8px"><button class="btn small pri" data-go="trends">See what's new</button><button class="btn small ghost" id="tClose">Later</button></div></div>`;
+ <div><b style="font-size:17px">Your daily briefing is in</b>${(()=>{const x=briefBullets(b).slice(0,3);return x.length?`<ul class="bbul mini">${x.map(y=>`<li>${esc(curly(y))}</li>`).join('')}</ul>`:`<div class="small muted">Today's briefing and tips are ready.</div>`})()}<div class="chips" style="margin-top:8px"><button class="btn small pri" data-go="trends">See what's new</button><button class="btn small ghost" id="tClose">Later</button></div></div>`;
  el.classList.remove('on');void el.offsetWidth;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),15000);
  $('#tClose').onclick=()=>el.classList.remove('on')}
 function fireAlert(b,test){showToast(b);ding();
