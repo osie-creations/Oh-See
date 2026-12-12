@@ -1284,6 +1284,7 @@ body,.card,.s-main,.s-list,.s-side,.me-menu,.sheet,dialog.set,dialog.pndlg,.nmen
 .cmp-sec p{margin:0;font-size:15.5px;line-height:1.5}
 .cmp-notes{white-space:pre-wrap}
 .bbul.cmp-bul{margin:4px 0 0;gap:7px}.bbul.cmp-bul li{font-size:15.5px;font-weight:600}
+.cmp-busy{margin:12px 0 2px;font-size:15px;line-height:1.5;color:color-mix(in srgb,var(--ink) 80%,var(--mute))}.cmp-busy em{font-style:italic}.cmp-busy .typing{display:inline-flex;vertical-align:middle;margin:0 4px}
 .cmp-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--c) 10%,var(--panel))}
 .cmp-steps{list-style:none;margin:0;padding:0;display:grid}
 .cmp-steps li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:start;padding:9px 0;border-top:1px solid var(--line)}
@@ -2420,7 +2421,7 @@ async function unzipEntries(blob,want){const buf=new Uint8Array(await blob.array
   if(bytes)out.push({name,text:td.decode(bytes)})}
  return out}
 async function docContent(blob,name){const x=extOf(name),label=`DOCUMENT "${name}"`;
- if(x==='pdf'){if(blob.size>4.5*1048576)throw new Error(`${name} is too big for Meeks to read (over 4.5 MB). It's still saved here.`);
+ if(x==='pdf'){if(blob.size>10*1048576)throw new Error(`${name} is over 10 MB, too big for Meeks to read. It's still saved here; export a smaller PDF (under 10 MB) and attach that.`);
   const b64=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=no;r.readAsDataURL(blob)});
   return [{type:'document',source:{type:'base64',media_type:'application/pdf',data:b64},title:String(name).slice(0,200)}]}
  if(/^(png|jpe?g|webp|gif)$/.test(x)){const small=await shrinkImg(blob);const b64=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=no;r.readAsDataURL(small)});
@@ -2442,15 +2443,19 @@ function campSystem(k,from){const ks=k?[k]:todoProjects().map(p=>p.k);
 ${k?'The campaign is for this project':'Projects'}:
 ${about}
 Best posting times: ${JSON.stringify(timesBrief())}.
-${from==='doc'?'Turn the attached document into the campaign. Keep its names, dates and numbers exactly as written. If the document doesn\'t say something, leave that field empty (or the list empty) instead of guessing. Steps come from the document\'s plan or timeline.':'Turn the idea into a campaign plan with 6-14 steps in date order across three phases: tease, launch, keep it going. Dates fall between start and end and never before today unless the text gives them. Use real dates from the text and the key dates above. Write targets as goals; never invent numbers.'}
-Return ONLY a JSON code block in this shape: ${k?CAMP_JSON:CAMP_JSON.replace('{"name"','{"project":"one of: '+ks.join(', ')+'","name"')}`}
+${from==='doc'?'Turn the attached document into the campaign. Keep its names, dates and numbers exactly as written. If the document doesn\'t say something, leave that field empty (or the list empty) instead of guessing. Steps come from the document\'s plan or timeline: at most 25, in date order, one short line each; if it covers many weeks, keep the milestones and the main weekly beats. Years: dates without a year fall on or after today unless the document says otherwise.':'Turn the idea into a campaign plan with 6-14 steps in date order across three phases: tease, launch, keep it going. Dates fall between start and end and never before today unless the text gives them. Use real dates from the text and the key dates above. Write targets as goals; never invent numbers.'}
+Reply with ONLY a JSON code block (no words before or after it) in this shape: ${k?CAMP_JSON:CAMP_JSON.replace('{"name"','{"project":"one of: '+ks.join(', ')+'","name"')}`}
 function cleanCamp(j){const dt=v=>/^\d{4}-\d{2}-\d{2}$/.test(v||'')?v:'';const list=(a,n,m)=>(Array.isArray(a)?a:[]).map(x=>String(x||'').trim().slice(0,m)).filter(Boolean).slice(0,n);
  return {name:String(j.name||'').trim().slice(0,120),goal:String(j.goal||'').trim().slice(0,600),audience:String(j.audience||'').trim().slice(0,400),start:dt(j.start),end:dt(j.end),
   channels:[...new Set((Array.isArray(j.channels)?j.channels:[]).map(x=>String(x).toLowerCase().trim()).filter(x=>CCH[x]))].slice(0,7),
   messages:list(j.messages,6,200),kpis:list(j.kpis,6,200),notes:String(j.notes||'').trim().slice(0,2000),
   steps:(Array.isArray(j.steps)?j.steps:[]).filter(x=>x&&x.t).slice(0,30).map(x=>({id:uid(),date:dt(x.date),platform:CCH[String(x.platform||'').toLowerCase()]?String(x.platform).toLowerCase():'',t:String(x.t).trim().slice(0,240),done:false})).sort(stepSort)}}
-async function askCampaign(k,content,from){const res=await novaStream({search:false,max_tokens:3500,system:campSystem(k,from),messages:[{role:'user',content}]});
- const j=jsonFrom(res.text);if(!j||!j.name&&!(j.steps||[]).length)throw new Error('Meeks didn\'t send a campaign back. Try again.');
+const campOK=j=>!!j&&typeof j==='object'&&!!(j.name||j.goal||(Array.isArray(j.steps)&&j.steps.length));
+async function askCampaign(k,content,from,onProg){const system=campSystem(k,from),first=[{role:'user',content}];
+ const run=async msgs=>(await novaStream({search:false,max_tokens:from==='doc'?12000:7000,system,messages:msgs,onText:t=>onProg?.((t.match(/"t"\s*:/g)||[]).length)})).text||'';
+ let text=await run(first),j=jsonFrom(text);
+ if(!campOK(j)){onProg?.(0,true);const t2=await run([...first,{role:'assistant',content:text.trim().slice(0,30000)||'…'},{role:'user',content:'I need that as the JSON plan. Reply with ONLY the JSON code block in the shape described, nothing else, and keep it to 20 steps or fewer.'}]);const j2=jsonFrom(t2);if(campOK(j2)){j=j2;text=t2}}
+ if(!campOK(j)){const said=String(text).replace(/```[\s\S]*$/,'').replace(/[*#>`]/g,'').replace(/\s+/g,' ').trim().slice(0,180);throw new Error('Meeks couldn\'t turn that into a plan.'+(said?` It said: “${said}${said.length>=180?'…':''}”`:' Try again in a minute.'))}
  const pk=k||(todoProjects().some(p=>p.k===j.project)?j.project:'personal');return {k:pk,c:cleanCamp(j)}}
 async function saveCampaign(k,c,extra){const id=uid();await S.db.doc('campaigns/'+id).set({project:k,status:'planning',...c,name:c.name||'New campaign',docs:[],created:Date.now(),updated:Date.now(),...(extra||{})});return id}
 function openCampaign(k,id){projSel=k;ls.set('projSel',k);projOpen=true;projNew=false;projEdit=false;projCh='campaigns';if(id)campOpen.add(id);campGo=id||null;if(view!=='projects')go('projects');else render()}
@@ -2466,32 +2471,34 @@ async function uploadCampDocs(files,cid){if(!sb||!session)throw new Error('Sign 
   const {error}=await sb.storage.from(docBucket).upload(path,f,{contentType:f.type||mimeFor(f.name),upsert:false});if(error)throw new Error(error.message);
   const d={path,name:String(f.name).slice(0,160),type:f.type||mimeFor(f.name),size:f.size,ts:Date.now()};docs.push(d);added.push(d)}
  await S.db.doc('campaigns/'+cid).update({docs,updated:Date.now()});return added}
-async function campFillFromDoc(cid,i,file){const c=S.campaigns.find(x=>x.id===cid);const d=c&&(c.docs||[])[i];if(!c||!d)return;
+let campProg='';
+function setCampProg(n,retry){campProg=retry?'Tidying it up…':n?`${n} step${n>1?'s':''} so far`:'';document.querySelectorAll('[data-cmpprog]').forEach(e=>e.textContent=campProg)}
+async function campFillFromDoc(cid,idxs,files){const c=S.campaigns.find(x=>x.id===cid);if(!c)return;idxs=[].concat(idxs);const docs=idxs.map(i=>(c.docs||[])[i]).filter(Boolean);if(!docs.length)return;
  if(!novaLive){alertMsg('In-app Meeks isn\'t on yet.');return}
- campBusy='read:'+cid;campMsg='';render();
- try{let blob=file;if(!blob){const {data,error}=await sb.storage.from(docBucket).download(d.path);if(error)throw new Error(error.message);blob=data}
-  const content=[...await docContent(blob,d.name),{type:'text',text:`Turn this document into the campaign for ${projName(c.project)}.`}];
-  const r=await askCampaign(c.project,content,'doc');const n=r.c,cur=S.campaigns.find(x=>x.id===cid)||c,up={};
+ campBusy='read:'+cid;campMsg='';campProg='';campOpen.add(cid);render();
+ try{const content=[];const skipped=[];let total=0;
+  for(let n=0;n<docs.length&&n<4;n++){const d=docs[n];try{let blob=files?.[n];if(!blob){const {data,error}=await sb.storage.from(docBucket).download(d.path);if(error)throw new Error(error.message);blob=data}
+    if(extOf(d.name)==='pdf'&&total+blob.size>14*1048576){skipped.push(d.name);continue}total+=blob.size;content.push(...await docContent(blob,d.name))}catch(e){skipped.push(e.message||d.name)}}
+  if(!content.length)throw new Error(skipped[0]||'Meeks couldn\'t open that doc.');
+  content.push({type:'text',text:`Turn ${docs.length>1?'these documents':'this document'} into the campaign for ${projName(c.project)}.`});
+  const r=await askCampaign(c.project,content,'doc',setCampProg);const n=r.c,cur=S.campaigns.find(x=>x.id===cid)||c,up={};
   for(const f of ['goal','audience','start','end','notes'])if(!cur[f]&&n[f])up[f]=n[f];
   for(const f of ['channels','messages','kpis'])if(!(cur[f]||[]).length&&n[f].length)up[f]=n[f];
   if(!(cur.steps||[]).length&&n.steps.length)up.steps=n.steps;
-  if(n.name&&(!cur.name||cur.name===cur.autoName))up.name=n.name;
+  if(n.name&&(!cur.name||cur.name===cur.autoName||cur.name==='New campaign'))up.name=n.name;
   const nf=Object.keys(up).length;if(nf)await S.db.doc('campaigns/'+cid).update({...up,updated:Date.now()});
-  campBusy='';campMsg=nf?`Meeks read ${d.name} and filled in ${nf} part${nf>1?'s':''} of the campaign. Anything you'd already written stayed as it was.`:`Meeks read ${d.name}, but everything it found was already filled in.`;campOpen.add(cid);render()}
- catch(e){campBusy='';campMsg=e.message||String(e);render()}}
-
+  campBusy='';campProg='';const what=docs.length>1?`your ${docs.length} docs`:docs[0].name;
+  campMsg=(nf?`Done. Meeks read ${what} and built out the plan${n.steps.length&&up.steps?` with ${n.steps.length} steps`:''}. Check the dates, then make it yours.`:`Meeks read ${what}, but everything it found was already filled in.`)+(skipped.length?` (Skipped: ${skipped.join('; ')})`:'');campOpen.add(cid);render()}
+ catch(e){campBusy='';campProg='';campMsg=e.message||String(e);render()}}
 function campaignsTab(k,name){const list=projCamps(k).sort(campSort);const ideas=S.ideas.filter(i=>i.project===ideaKeyFor(k)).slice(0,8);const busyB=campBusy==='build';
  return `<div class="card cmp-top">
-  <div class="cmp-acts">${novaLive&&S.db?`<button type="button" class="btn pri" id="cmpBuild" aria-expanded="${campBuild}">${BULB()}Build with Meeks</button>`:''}${S.db?`<button type="button" class="btn" id="cmpUp" aria-expanded="${campUp}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg>Upload a doc</button><button type="button" class="btn ghost" id="cmpNew">+ Blank</button>`:''}</div>
+  <div class="cmp-acts">${novaLive&&S.db?`<button type="button" class="btn pri" id="cmpBuild" aria-expanded="${campBuild}">${BULB()}Build with Meeks</button>`:''}${S.db?`<label class="btn cmp-file" id="cmpUp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg>${campBusy==='up'?'Uploading…':'Upload a doc'}<input type="file" id="cmpUpF" multiple accept="${DOC_ACCEPT}" hidden ${campBusy==='up'?'disabled':''}></label><button type="button" class="btn ghost" id="cmpNew">+ Blank</button>`:''}</div>
   ${campBuild?`<form class="cmp-form" id="cmpBF"><label class="f">What's the idea?<textarea id="cmpBI" rows="3" placeholder="e.g. A 3-week countdown to the trailer drop with cast behind-the-scenes clips" ${busyB?'disabled':''}>${esc(campDraft)}</textarea></label>
    ${ideas.length&&!busyB?`<div class="tiny muted">Or start from a saved idea</div><div class="cmp-ideas">${ideas.map(i=>`<button type="button" class="chip" data-cmpidea="${esc(i.id)}">${esc(String(i.text).length>70?String(i.text).slice(0,68)+'…':i.text)}</button>`).join('')}</div>`:''}
-   <div class="cmp-row">${busyB?`<span class="small">Meeks is building your campaign <span class="typing"><i></i><i></i><i></i></span></span>`:`<button class="btn pri" type="submit">✦ Build the campaign</button><button type="button" class="btn ghost" id="cmpBX">Cancel</button>`}</div></form>`:''}
-  ${campUp?`<div class="cmp-form"><label class="f">Add it to<select id="cmpUpTo"><option value="__new">A new campaign</option>${list.map(c=>`<option value="${esc(c.id)}">${esc(c.name||'Untitled')}</option>`).join('')}</select></label>
-   <div class="cmp-row"><label class="btn pri cmp-file">${campBusy==='up'?'Uploading…':'Choose files'}<input type="file" id="cmpUpF" multiple accept="${DOC_ACCEPT}" hidden ${campBusy==='up'?'disabled':''}></label><button type="button" class="btn ghost" id="cmpUX">Cancel</button></div>
-   <p class="tiny muted" style="margin:0">PDF, Word, PowerPoint, Excel, Keynote, Pages, pictures or text · up to 50 MB each. Meeks can read PDFs, Word, PowerPoint, Excel and pictures.</p></div>`:''}
+   <div class="cmp-row">${busyB?`<p class="cmp-busy"><em>Meeks is building your campaign</em> <span class="typing"><i></i><i></i><i></i></span> <span class="tiny muted" data-cmpprog>${esc(campProg)}</span></p>`:`<button class="btn pri" type="submit">✦ Build the campaign</button><button type="button" class="btn ghost" id="cmpBX">Cancel</button>`}</div></form>`:''}
   ${campMsg?`<p class="cmp-msg small" role="status">${esc(campMsg)}</p>`:''}
  </div>
- ${list.length?list.map(c=>campCard(c,k)).join(''):`<div class="card"><div class="empty">No campaigns for ${esc(name)} yet.<br>Build one from an idea with Meeks, or upload a campaign doc you already have.</div></div>`}`}
+ ${list.length?list.map(c=>campCard(c,k)).join(''):`<div class="card"><div class="empty">No campaigns for ${esc(name)} yet.<br>Build one from an idea with Meeks, or upload a plan you already have and Meeks will build it out.</div></div>`}`}
 function campCard(c,k){const open=campOpen.has(c.id)||campEdit===c.id;const steps=(c.steps||[]).slice().sort(stepSort);const done=steps.filter(s=>s.done).length;const st=CST.find(x=>x[0]===c.status)||CST[1];const rg=campRange(c);
  return `<article class="card cmp-card" id="cmp-${esc(c.id)}" style="--c:${esc(projColor(k))}">
   <div class="cmp-head" data-cmpopen="${esc(c.id)}">
@@ -2504,7 +2511,7 @@ function campCard(c,k){const open=campOpen.has(c.id)||campEdit===c.id;const step
  </article>`}
 function campDetail(c,k,steps){const busyR=campBusy==='read:'+c.id;const docs=c.docs||[];const blank=!c.goal&&!(c.steps||[]).length&&!(c.messages||[]).length;
  const sect=(h,b)=>`<section class="cmp-sec"><h4>${h}</h4>${b}</section>`;
- return `${blank&&docs.length&&novaLive&&docs.some(d=>READABLE.test(extOf(d.name)))?`<div class="cmp-cta">${busyR?`<span class="small">Meeks is reading your doc <span class="typing"><i></i><i></i><i></i></span></span>`:`<span class="small">Want Meeks to fill in the plan from your doc?</span><button type="button" class="btn small pri" data-cmpread="${esc(c.id)}|${docs.findIndex(d=>READABLE.test(extOf(d.name)))}">✦ Fill it in</button>`}</div>`:''}
+ return `${busyR?`<p class="cmp-busy"><em>Meeks is reading your doc and building the plan</em> <span class="typing"><i></i><i></i><i></i></span> <span class="tiny muted" data-cmpprog>${esc(campProg)}</span></p>`:blank&&docs.length&&novaLive&&docs.some(d=>READABLE.test(extOf(d.name)))?`<div class="cmp-cta"><span class="small">Let Meeks build out the plan from your doc.</span><button type="button" class="btn small pri" data-cmpread="${esc(c.id)}|all">✦ Build the plan</button></div>`:''}
   ${c.goal?sect('Goal',`<p>${esc(c.goal)}</p>`):''}
   ${c.audience?sect('Who it’s for',`<p>${esc(c.audience)}</p>`):''}
   ${(c.messages||[]).length?sect('Key messages',`<ul class="bbul cmp-bul">${c.messages.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`):''}
@@ -2513,7 +2520,6 @@ function campDetail(c,k,steps){const busyR=campBusy==='read:'+c.id;const docs=c.
   ${(c.kpis||[]).length?sect('How you’ll know it worked',`<ul class="bbul cmp-bul">${c.kpis.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`):''}
   ${c.notes?sect('Notes',`<p class="cmp-notes">${esc(c.notes)}</p>`):''}
   ${sect('Docs',`${docs.length?`<ul class="cmp-docs">${docs.map((d,i)=>`<li><span class="cmp-ext">${esc((extOf(d.name)||'file').slice(0,4))}</span><div class="cmp-dn"><a href="#" data-dpath="${esc(d.path)}" target="_blank" rel="noopener" aria-disabled="true">${esc(d.name)}</a><span class="tiny muted">${esc(fmtSize(d.size||0))} · ${esc(new Date(d.ts||0).toLocaleDateString('en-US',{month:'short',day:'numeric'}))}</span></div>${novaLive&&READABLE.test(extOf(d.name))&&!busyR?`<button type="button" class="btn small ghost" data-cmpread="${esc(c.id)}|${i}" title="Meeks reads this doc and fills in empty parts of the campaign">✦ Read</button>`:''}${S.db?`<button type="button" class="ricon" data-cmpddel="${esc(c.id)}|${i}" aria-label="Remove ${esc(d.name)}" title="Remove"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></svg></button>`:''}</li>`).join('')}</ul>`:''}
-   ${busyR&&!blank?`<p class="small">Meeks is reading your doc <span class="typing"><i></i><i></i><i></i></span></p>`:''}
    ${S.db?`<label class="btn ghost small cmp-file">${campBusy==='att:'+c.id?'Uploading…':'+ Attach a doc'}<input type="file" data-cmpatt="${esc(c.id)}" multiple accept="${DOC_ACCEPT}" hidden></label>`:''}`)}
   <div class="cmp-foot">${S.db?`<button type="button" class="btn small" data-cmpedit="${esc(c.id)}">Edit details</button>`:''}${novaLive?`<button type="button" class="btn small ghost" data-cmpask="${esc(c.id)}">${BULB()}Ask Meeks</button>`:''}${S.db&&steps.some(s=>PLAB[s.platform]&&!s.post)?`<button type="button" class="btn small ghost" data-cmpcalall="${esc(c.id)}">Put posts on calendar</button>`:''}${S.db?`<button type="button" class="btn small ghost cmp-del" data-cmpdel="${esc(c.id)}">Delete</button>`:''}</div>`}
 function campForm(c){const ch=new Set(c.channels||[]);
@@ -2532,16 +2538,16 @@ function campForm(c){const ch=new Set(c.channels||[]);
 function bindCampaigns(k){const v=$('#pj');if(!v)return;const cdoc=id=>S.campaigns.find(x=>x.id===id);const upd=(id,d)=>S.db.doc('campaigns/'+id).update({...d,updated:Date.now()});
  const err=e=>{campBusy='';campMsg=e.message||String(e);render()};
  const b=$('#cmpBuild');if(b)b.onclick=()=>{campBuild=!campBuild;campUp=false;campMsg='';render();if(campBuild)setTimeout(()=>$('#cmpBI')?.focus(),60)};
- const u=$('#cmpUp');if(u)u.onclick=()=>{campUp=!campUp;campBuild=false;campMsg='';render()};
- if($('#cmpBX'))$('#cmpBX').onclick=()=>{campBuild=false;campDraft='';render()};
- if($('#cmpUX'))$('#cmpUX').onclick=()=>{campUp=false;render()};
+  if($('#cmpBX'))$('#cmpBX').onclick=()=>{campBuild=false;campDraft='';render()};
  v.querySelectorAll('[data-cmpidea]').forEach(x=>x.onclick=()=>{const i=S.ideas.find(y=>y.id===x.dataset.cmpidea);if(i){campDraft=i.text;$('#cmpBI').value=i.text;$('#cmpBI').focus()}});
  const bf=$('#cmpBF');if(bf){$('#cmpBI').oninput=e=>{campDraft=e.target.value};bf.onsubmit=e=>{e.preventDefault();const t=$('#cmpBI').value.trim();if(!t){$('#cmpBI').focus();return}campFromText(k,t)}}
  const nw=$('#cmpNew');if(nw)nw.onclick=async()=>{try{const id=await saveCampaign(k,{name:'New campaign',status:'idea'},{source:'me'});campOpen.add(id);campEdit=id;campBuild=false;campUp=false;render();setTimeout(()=>{const el=$('#cmp-'+id);el?.scrollIntoView({block:'start',behavior:'smooth'});el?.querySelector('[name=name]')?.select()},80)}catch(e){err(e)}};
- const uf=$('#cmpUpF');if(uf)uf.onchange=async()=>{const files=[...uf.files];if(!files.length)return;let to=$('#cmpUpTo').value;campBusy='up';campMsg='';render();
-  try{let isNew=false;if(to==='__new'){const nm=files[0].name.replace(/\.[^.]+$/,'').replace(/[_-]+/g,' ').replace(/\s+/g,' ').trim().slice(0,100)||'New campaign';to=await saveCampaign(k,{name:nm,status:'planning'},{source:'upload',autoName:nm});isNew=true}
-   const added=await uploadCampDocs(files,to);campBusy='';campUp=false;campOpen.add(to);
-   campMsg=`Uploaded ${added.length} doc${added.length>1?'s':''}.`+(isNew&&novaLive&&added.some(d=>READABLE.test(extOf(d.name)))?' Meeks can read it and fill in the plan: tap ✦ Fill it in.':'');render();setTimeout(()=>$('#cmp-'+to)?.scrollIntoView({block:'start',behavior:'smooth'}),80)}
+ const autoRead=(id,added,files,startIdx)=>{if(!novaLive)return false;const pick=added.map((d,j)=>[startIdx+j,files[j],d]).filter(x=>READABLE.test(extOf(x[2].name)));if(!pick.length)return false;
+  campFillFromDoc(id,pick.map(x=>x[0]),pick.map(x=>x[1]));return true};
+ const uf=$('#cmpUpF');if(uf)uf.onchange=async()=>{const files=[...uf.files];uf.value='';if(!files.length)return;campBusy='up';campMsg='';campBuild=false;render();
+  try{const nm=files[0].name.replace(/\.[^.]+$/,'').replace(/[_-]+/g,' ').replace(/\s+/g,' ').trim().slice(0,100)||'New campaign';const to=await saveCampaign(k,{name:nm,status:'planning'},{source:'upload',autoName:nm});
+   const added=await uploadCampDocs(files,to);campBusy='';campOpen.add(to);campGo=to;
+   if(!autoRead(to,added,files,0)){campMsg=`Uploaded ${added.length} doc${added.length>1?'s':''}.`+(novaLive?' Meeks can\'t read this kind of file; export a PDF to have it build the plan.':'');render()}}
   catch(e){err(e)}};
  v.querySelectorAll('[data-cmpopen]').forEach(h=>h.onclick=e=>{if(e.target.closest('a,input,select,textarea,label')&&!e.target.closest('.cmp-name'))return;const id=h.dataset.cmpopen;if(campEdit===id)return;campOpen.has(id)?campOpen.delete(id):campOpen.add(id);render()});
  v.querySelectorAll('[data-cmpstep]').forEach(x=>x.onchange=()=>{const [id,sid]=x.dataset.cmpstep.split('|');const c=cdoc(id);if(!c)return;upd(id,{steps:(c.steps||[]).map(s=>s.id===sid?{...s,done:x.checked}:s)}).catch(err)});
@@ -2565,9 +2571,9 @@ function bindCampaigns(k){const v=$('#pj');if(!v)return;const cdoc=id=>S.campaig
   const paths=(c.docs||[]).map(d=>d.path);if(paths.length&&sb)await sb.storage.from(docBucket).remove(paths).catch(()=>{});await S.db.doc('campaigns/'+c.id).delete();campOpen.delete(c.id);alertMsg('Campaign deleted')});
  v.querySelectorAll('[data-cmpddel]').forEach(x=>x.onclick=async()=>{const [id,i]=x.dataset.cmpddel.split('|');const c=cdoc(id);const d=c&&(c.docs||[])[+i];if(!d||!confirm(`Remove ${d.name}?`))return;
   if(sb)await sb.storage.from(docBucket).remove([d.path]).catch(()=>{});upd(id,{docs:(c.docs||[]).filter((_,j)=>j!==+i)}).catch(err)});
- v.querySelectorAll('[data-cmpatt]').forEach(x=>x.onchange=async()=>{const files=[...x.files];if(!files.length)return;const id=x.dataset.cmpatt;campBusy='att:'+id;render();
-  try{const a=await uploadCampDocs(files,id);campBusy='';campMsg=`Attached ${a.length} doc${a.length>1?'s':''}.`;render()}catch(e){err(e)}});
- v.querySelectorAll('[data-cmpread]').forEach(x=>x.onclick=()=>{const [id,i]=x.dataset.cmpread.split('|');campFillFromDoc(id,+i)});
+ v.querySelectorAll('[data-cmpatt]').forEach(x=>x.onchange=async()=>{const files=[...x.files];x.value='';if(!files.length)return;const id=x.dataset.cmpatt;const before=(cdoc(id)?.docs||[]).length;const c0=cdoc(id);const blank=c0&&!c0.goal&&!(c0.steps||[]).length;campBusy='att:'+id;render();
+  try{const a=await uploadCampDocs(files,id);campBusy='';if(!(blank&&autoRead(id,a,files,before))){campMsg=`Attached ${a.length} doc${a.length>1?'s':''}.`;render()}}catch(e){err(e)}});
+ v.querySelectorAll('[data-cmpread]').forEach(x=>x.onclick=()=>{const [id,i]=x.dataset.cmpread.split('|');const c=cdoc(id);campFillFromDoc(id,i==='all'?(c.docs||[]).map((d,j)=>READABLE.test(extOf(d.name))?j:-1).filter(j=>j>=0):+i)});
  fillDocLinks(v);
  if(campGo){const id=campGo;campGo=null;requestAnimationFrame(()=>$('#cmp-'+id)?.scrollIntoView({block:'start',behavior:'smooth'}))}}
 
@@ -2933,7 +2939,16 @@ async function novaStream({system,messages,search=true,max_tokens,onText,onStatu
    if(ev.t){text+=ev.t;onText?.(text)}if(ev.status)onStatus?.(ev.status);if(ev.done)sources=ev.sources||[];if(ev.error)err=ev}}
  if(err&&!text)throw new Error(errText(err));
  return {text,sources}}
-const jsonFrom=t=>{t=String(t||'');const m=t.match(/```(?:json)?\s*([\s\S]*?)```/i);const raw=m?m[1]:t.slice(t.indexOf('{'),t.lastIndexOf('}')+1);try{return JSON.parse(raw)}catch(e){return null}};
+/* Meeks's JSON, even when the answer was cut off part-way: close it at the last complete item */
+function repairJSON(t){const st=t.indexOf('{');if(st<0)return null;const s=t.slice(st);const cands=[];const stack=[];let inStr=false,es=false;
+ for(let i=0;i<s.length;i++){const ch=s[i];if(inStr){if(es)es=false;else if(ch==='\\')es=true;else if(ch==='"')inStr=false;continue}
+  if(ch==='"'){inStr=true;continue}if(ch==='{'||ch==='['){stack.push(ch==='{'?'}':']');continue}
+  if(ch==='}'||ch===']'){stack.pop();if(!stack.length){try{return JSON.parse(s.slice(0,i+1))}catch(e){return null}}cands.push([i+1,stack.join('')]);continue}
+  if(ch===',')cands.push([i,stack.join('')])}
+ for(let k=cands.length-1;k>=0&&k>=cands.length-400;k--){const [c,stk]=cands[k];try{return JSON.parse(s.slice(0,c).replace(/[\s,]+$/,'')+stk.split('').reverse().join(''))}catch(e){}}
+ return null}
+const jsonFrom=t=>{t=String(t||'');const m=t.match(/```(?:json)?\s*([\s\S]*?)```/i);const raw=m?m[1]:t.slice(t.indexOf('{'),t.lastIndexOf('}')+1);try{return JSON.parse(raw)}catch(e){}
+ const open=t.match(/```(?:json)?\s*([\s\S]*)$/i);return repairJSON(open?open[1]:t)};
 
 /* ---------- screenshots ---------- */
 function shrink(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),i=new Image();i.onload=()=>{const k=Math.min(1,1568/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);const d=c.toDataURL('image/jpeg',.85);res({b64:d.split(',')[1],thumb:d})};i.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('That file isn\'t an image Oh-See can read.'))};i.src=u})}
