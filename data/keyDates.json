@@ -1,471 +1,489 @@
 {
-  "items": [
-    {
-      "cat": "industry",
-      "date": "2026-12-02",
-      "note": "Year-in-review posts flood feeds for ~2 weeks",
-      "title": "Spotify Wrapped + YouTube Recap live"
-    },
-    {
-      "cat": "release",
-      "date": "2026-12-02",
-      "title": "Bad Monkey S2 (Apple TV)"
-    },
-    {
-      "cat": "release",
-      "date": "2026-12-02",
-      "title": "The Man with the Bag (Prime Video)"
-    },
-    {
-      "cat": "release",
-      "date": "2026-12-03",
-      "note": "Period-romance conversation peaks",
-      "title": "Pride and Prejudice (Netflix)"
-    },
-    {
-      "cat": "holiday",
-      "date": "2026-12-04",
-      "title": "Hanukkah (through Dec 12)"
-    },
-    {
-      "cat": "release",
-      "date": "2026-12-04",
-      "note": "DuVernay doc; criticized for AI-animated archival photos",
-      "title": "14th (Netflix)"
-    },
-    {
-      "cat": "release",
-      "date": "2026-12-04",
-      "note": "Ray Gunn streams on Netflix Dec 18",
-      "title": "Behemoth! + Ray Gunn (select theaters)"
-    },
-    {
-      "cat": "release",
-      "date": "2026-12-04",
-      "title": "Spider-Man: Brand New Day extended cut (theaters)",
-      "note": "Spider-Verse teaser shown in theaters first"
-    },
-    {
-      "cat": "release",
-      "date": "2026-12-04",
-      "title": "Violent Night 2 in theaters"
-    },
-    {
-      "cat": "church",
-      "date": "2026-12-05",
-      "title": "One Love: Saturday service 5:30 pm"
-    },
-    {
-      "cat": "holiday",
-      "date": "2026-12-05",
-      "note": "Block party 4 pm, Electric Light Parade 6 pm; overlaps the 5:30 service; downtown traffic",
-      "title": "Honolulu City Lights opening night"
-    },
-    {
-      "cat": "holiday",
-      "date": "2026-12-05",
-      "note": "9 am outside the Outrigger Waikiki",
-      "title": "Santa arrives in Waikiki by canoe"
-    },
-    {
-      "cat": "church",
-      "date": "2026-12-06",
-      "title": "Jingle Rock Run, Kaka'ako Waterfront Park",
-      "note": "3–6:30 pm; keiki sprint 4 pm, sunset stroll 5 pm"
-    },
-    {
-      "cat": "church",
-      "date": "2026-12-06",
-      "title": "One Love: Sunday 8:00 & 10:30 am · 2nd Sunday of Advent"
-    },
-    {
-      "cat": "holiday",
-      "date": "2026-12-06",
-      "title": "Toys for Tots motorcycle caravan",
-      "note": "11 am–noon on Kalakaua Ave; detours"
-    },
-    {
-      "cat": "holiday",
-      "date": "2026-12-07",
-      "note": "Ceremony 7:50–9 am HST, theme \"Courage of Commitment\", livestreamed; evening opening 4:15 pm Fort DeRussy, parade 6 pm on Kalakaua; respectful post only",
-      "title": "Pearl Harbor 85th anniversary"
-    },
-    {
-      "cat": "industry",
-      "date": "2026-12-07",
-      "note": "Cara Delevingne & Mike Colter; CBS Mornings from 8:15 am ET (3:15 am HST); X and TikTok reaction spike",
-      "title": "Golden Globe nominations"
-    },
-    {
-      "cat": "industry",
-      "date": "2026-12-07",
-      "title": "Spider-Verse full trailer online",
-      "note": "Same morning as Globe nominations"
-    },
-    {
-      "cat": "release",
-      "date": "2026-12-08",
-      "title": "Only Murders in London (S6, Hulu)",
-      "note": "Two episodes, then weekly Tuesdays to a Jan 26 finale; mystery chatter"
-    },
-    {
-      "date": "2026-12-09",
-      "title": "Chanukah Car Menorah Parade",
-      "cat": "holiday",
-      "note": "5:30 pm, Kaimuki HS to King Kalakaua Park; menorah lighting 7 pm"
-    },
-    {
-      "date": "2026-12-09",
-      "title": "Dune: Part Three reviews drop",
-      "cat": "industry",
-      "note": "78% on Rotten Tomatoes from 76 reviews, the trilogy's lowest; critics praise visuals, call it chilly. Keep Found's big posts off Wednesday"
-    },
-    {
-      "date": "2026-12-10",
-      "title": "Kapahulu-Mo'ili'ili Christmas Parade",
-      "cat": "holiday",
-      "note": "Street closures from 6:30 pm, King St to Beretania St"
-    },
-    {
-      "cat": "industry",
-      "date": "2026-12-10",
-      "note": "GTA VI won Game of the Year and 7 of 8 categories; Resident Evil film won Best Adaptation",
-      "title": "The Game Awards"
-    },
-    {
-      "date": "2026-12-10",
-      "title": "Permafrost (Netflix)",
-      "cat": "release",
-      "note": "Swedish crime thriller set around the Nobel Banquet"
-    },
-    {
-      "date": "2026-12-11",
-      "title": "HOT Holiday Concert, Kawaiaha'o Church",
-      "cat": "holiday",
-      "note": "6 pm, free"
-    },
-    {
-      "date": "2026-12-11",
-      "title": "Hale'iwa Town Christmas Parade",
-      "cat": "holiday",
-      "note": "6:30 pm, Weed Circle to Hale'iwa Beach Park"
-    },
-    {
-      "date": "2026-12-11",
-      "title": "Avengers: Doomsday soundtrack out",
-      "cat": "industry",
-      "note": "Led by Sienna Spiro's 'The End of the World' cover, already a top TikTok sound"
-    },
-    {
-      "date": "2026-12-11",
-      "title": "Bad Day (Netflix)",
-      "cat": "release",
-      "note": "Cameron Diaz action comedy; one-day ticking-clock premise"
-    },
-    {
-      "date": "2026-12-11",
-      "title": "George Michael: The Faith Tour (IMAX)",
-      "cat": "release",
-      "note": "1988 concert film, ~$3.3M forecast; event-screening model"
-    },
-    {
-      "date": "2026-12-11",
-      "title": "Proxies (Netflix)",
-      "cat": "release",
-      "note": "Spanish Christmas Eve confession mystery from Oriol Paulo; genre comp for Found"
-    },
-    {
-      "date": "2026-12-11",
-      "title": "The Debut, Elsinore + Ink in theaters",
-      "cat": "release",
-      "note": "The Debut (A24): 91% on RT from 133 reviews, Julianne Moore; expands Christmas Day. Ink streams on Netflix Jan 8"
-    },
-    {
-      "cat": "release",
-      "date": "2026-12-11",
-      "note": "Faith film (Angel), 50% on RT from 18 reviews; forecast ~$14.8M on ~3,346 screens, may end Hunger Games' No. 1 run; church group outing idea",
-      "title": "Zero A.D.: The Birth of Christ in theaters"
-    },
-    {
-      "cat": "church",
-      "date": "2026-12-12",
-      "title": "One Love: Saturday service 5:30 pm"
-    },
-    {
-      "date": "2026-12-12",
-      "title": "Waimanalo Christmas Parade",
-      "cat": "church",
-      "note": "9 am, Humunuiki St to Waimanalo Beach Park; Windward campus outreach chance"
-    },
-    {
-      "date": "2026-12-12",
-      "title": "Ballet Hawaii's Nutcracker (Blaisdell)",
-      "cat": "holiday",
-      "note": "Sat 4 pm, Sun 2 pm; Honolulu-set, with hula"
-    },
-    {
-      "date": "2026-12-12",
-      "title": "Downtown Family Christmas Parade + Kalakaua Merrie Mile",
-      "cat": "holiday",
-      "note": "Parade 10 am downtown (hosted by New Life Church Honolulu); Merrie Mile 7 am in Waikiki; also 'Aiea 9 am, 'Ewa Beach 10 am, Nanakuli 4 pm"
-    },
-    {
-      "cat": "holiday",
-      "date": "2026-12-12",
-      "title": "Mele Kalikimaka Marketplace (Blaisdell)",
-      "note": "Dec 12–13, ticketed"
-    },
-    {
-      "cat": "church",
-      "date": "2026-12-13",
-      "note": "35,000+ runners, Ala Moana to Hawaii Kai to Waikiki; Sunday road closures: post driving/parking guidance for services by Saturday evening",
-      "title": "Honolulu Marathon (5 am start)"
-    },
-    {
-      "cat": "church",
-      "date": "2026-12-13",
-      "title": "One Love: Sunday 8:00 & 10:30 am · 3rd Sunday of Advent"
-    },
-    {
-      "date": "2026-12-13",
-      "title": "Na Koa Ali'i All-State Marching Band mahalo show",
-      "cat": "holiday",
-      "note": "6 pm, Royal Hawaiian Center, free; ~80 hula dancers"
-    },
-    {
-      "date": "2026-12-13",
-      "title": "O'ahu Civic Orchestra Christmas Concert",
-      "cat": "holiday",
-      "note": "4 pm, McKinley HS Auditorium, free"
-    },
-    {
-      "cat": "industry",
-      "date": "2026-12-14",
-      "title": "Avengers: Doomsday world premiere (Intuit Dome, LA)"
-    },
-    {
-      "cat": "industry",
-      "date": "2026-12-14",
-      "note": "Check volunteer admins use main profiles",
-      "title": "Meta deletes extra Facebook profiles"
-    },
-    {
-      "cat": "release",
-      "date": "2026-12-14",
-      "note": "8 pm ET/PT on Fox; Hulu and The Chosen app Dec 15; Taye Diggs as Balthasar; One Love watch-night idea",
-      "title": "The Chosen: The Three Kings (FOX)"
-    },
-    {
-      "date": "2026-12-14",
-      "title": "The Strangers: Chapter 3 (Prime Video)",
-      "cat": "release",
-      "note": "Horror-thriller streaming debut"
-    },
-    {
-      "cat": "industry",
-      "date": "2026-12-15",
-      "note": "Not confirmed by Marvel; keep Found posts off this day",
-      "title": "Avengers: Doomsday reviews (reported 6 pm ET)"
-    },
-    {
-      "date": "2026-12-16",
-      "title": "Avengers: Doomsday Canadian premiere (Toronto)",
-      "cat": "industry"
-    },
-    {
-      "date": "2026-12-17",
-      "title": "Hide and See (Netflix)",
-      "cat": "release",
-      "note": "Turkish crime mystery; genre comp for Found"
-    },
-    {
-      "date": "2026-12-18",
-      "title": "Washington Place Christmas Open House",
-      "cat": "holiday",
-      "note": "5 pm, 320 S. Beretania St, free"
-    },
-    {
-      "cat": "release",
-      "date": "2026-12-18",
-      "note": "Doomsday presales pacing toward $400M+ (projections $375M–$425M); Dune 77% on RT, tracking $85M–$115M; loudest week of the year, one week before Found's trailer; Ray Gunn also hits Netflix",
-      "title": "Dunesday: Avengers: Doomsday + Dune: Part Three"
-    },
-    {
-      "cat": "church",
-      "date": "2026-12-19",
-      "title": "One Love: Saturday service 5:30 pm"
-    },
-    {
-      "date": "2026-12-19",
-      "title": "Whitmore, Moanalua + Olomana Christmas parades",
-      "cat": "church",
-      "note": "Whitmore 5 pm, Moanalua 6:30 pm; Olomana (Maunawili, Windward) lane closures from 2 pm; same day as the 5:30 service"
-    },
-    {
-      "date": "2026-12-19",
-      "title": "Elf in Concert (Hawaii Symphony, Blaisdell)",
-      "cat": "holiday",
-      "note": "Sat 7 pm, Sun 2 pm; Kalani Pe'a Hawaiian Christmas Show also Dec 19 at Hawaii Theatre"
-    },
-    {
-      "cat": "holiday",
-      "date": "2026-12-19",
-      "note": "Same day as the 5:30 service",
-      "title": "Hawaii Kai Festival of Lights boat parade"
-    },
-    {
-      "date": "2026-12-19",
-      "title": "Hawaii State Ballet's Nutcracker (Kaimuki HS)",
-      "cat": "holiday",
-      "note": "Dec 19–20"
-    },
-    {
-      "cat": "church",
-      "date": "2026-12-20",
-      "title": "One Love: Sunday 8:00 & 10:30 am · 4th Sunday of Advent"
-    },
-    {
-      "date": "2026-12-20",
-      "title": "The Åre Murders S2 (Netflix)",
-      "cat": "release",
-      "note": "Swedish crime mystery"
-    },
-    {
-      "date": "2026-12-22",
-      "title": "Mo'olelo Studios Christmas Spectacular ends",
-      "cat": "holiday",
-      "note": "Sacred Hearts Academy, Kaimuki; free nightly snow and light shows"
-    },
-    {
-      "cat": "release",
-      "date": "2026-12-23",
-      "title": "The Angry Birds Movie 3"
-    },
-    {
-      "cat": "release",
-      "date": "2026-12-23",
-      "title": "The Further Mis-Adventures of Cliff Booth (Netflix)",
-      "note": "After an IMAX-only run; premiere-then-stream model like Found's"
-    },
-    {
-      "cat": "church",
-      "date": "2026-12-24",
-      "note": "Kaka'ako 4:30 & 6:30 pm · Windward 5:30 pm",
-      "title": "One Love: Christmas Eve services"
-    },
-    {
-      "cat": "holiday",
-      "date": "2026-12-24",
-      "note": "Emily in Paris final season (Netflix)",
-      "title": "Christmas Eve"
-    },
-    {
-      "cat": "film",
-      "date": "2026-12-25",
-      "note": "Same day as HBO Max's Harry Potter, Jumanji: Open World and Werwulf",
-      "title": "Found: trailer drop"
-    },
-    {
-      "cat": "holiday",
-      "date": "2026-12-25",
-      "note": "Harry Potter series (HBO Max) · Jumanji: Open World · Werwulf · Artificial (select theaters) · Mr. Irrelevant",
-      "title": "Christmas Day"
-    },
-    {
-      "cat": "release",
-      "date": "2026-12-25",
-      "note": "Dark genre competitor on Found's trailer day",
-      "title": "Werwulf in theaters"
-    },
-    {
-      "cat": "church",
-      "date": "2026-12-26",
-      "title": "One Love: Saturday service 5:30 pm"
-    },
-    {
-      "cat": "church",
-      "date": "2026-12-27",
-      "title": "One Love: Sunday 8:00 & 10:30 am · 1st Sunday after Christmas"
-    },
-    {
-      "cat": "holiday",
-      "date": "2026-12-31",
-      "title": "New Year's Eve",
-      "note": "Waikiki fireworks at midnight"
-    },
-    {
-      "cat": "holiday",
-      "date": "2027-01-01",
-      "title": "New Year's Day"
-    },
-    {
-      "cat": "church",
-      "date": "2027-01-02",
-      "title": "One Love: Saturday service 5:30 pm"
-    },
-    {
-      "cat": "church",
-      "date": "2027-01-03",
-      "title": "One Love: Sunday 8:00 & 10:30 am · Epiphany Sunday"
-    },
-    {
-      "date": "2027-01-03",
-      "title": "'Twas the Light Before Christmas on Ice ends",
-      "cat": "holiday",
-      "note": "Light display + ice rink, Hawaii Convention Center"
-    },
-    {
-      "date": "2027-01-03",
-      "title": "Critics Choice Awards (E! and USA)",
-      "cat": "industry",
-      "note": "7–10 pm ET (2–5 pm HST); The Odyssey leads with a record 19 nominations, Dune: Part Three 11"
-    },
-    {
-      "cat": "holiday",
-      "date": "2027-01-06",
-      "title": "Epiphany"
-    },
-    {
-      "date": "2027-01-08",
-      "title": "Ink on Netflix; Artificial expands",
-      "cat": "release"
-    },
-    {
-      "cat": "church",
-      "date": "2027-01-09",
-      "title": "One Love: Saturday service 5:30 pm"
-    },
-    {
-      "cat": "church",
-      "date": "2027-01-10",
-      "note": "Golden Globes ceremony tonight (CBS)",
-      "title": "One Love: Sunday 8:00 & 10:30 am · Baptism of the Lord"
-    },
-    {
-      "cat": "industry",
-      "date": "2027-01-10",
-      "note": "Nikki Glaser hosts",
-      "title": "Golden Globes ceremony (CBS)"
-    },
-    {
-      "cat": "film",
-      "date": "2027-01-15",
-      "title": "Found: premiere"
-    },
-    {
-      "date": "2027-01-16",
-      "title": "One Love: Saturday service 5:30 pm",
-      "cat": "church"
-    },
-    {
-      "date": "2027-01-17",
-      "title": "One Love: Sunday 8:00 & 10:30 am · 2nd Sunday after Epiphany",
-      "cat": "church"
-    },
-    {
-      "cat": "film",
-      "date": "2027-01-27",
-      "title": "Found: online release (to confirm)"
-    }
-  ]
+ "items": [
+  {
+   "cat": "industry",
+   "date": "2026-12-02",
+   "note": "Year-in-review posts flood feeds for ~2 weeks",
+   "title": "Spotify Wrapped + YouTube Recap live"
+  },
+  {
+   "cat": "release",
+   "date": "2026-12-02",
+   "title": "Bad Monkey S2 (Apple TV)"
+  },
+  {
+   "cat": "release",
+   "date": "2026-12-02",
+   "title": "The Man with the Bag (Prime Video)"
+  },
+  {
+   "cat": "release",
+   "date": "2026-12-03",
+   "note": "Period-romance conversation peaks",
+   "title": "Pride and Prejudice (Netflix)"
+  },
+  {
+   "cat": "holiday",
+   "date": "2026-12-04",
+   "title": "Hanukkah (through Dec 12)"
+  },
+  {
+   "cat": "release",
+   "date": "2026-12-04",
+   "note": "DuVernay doc; criticized for AI-animated archival photos",
+   "title": "14th (Netflix)"
+  },
+  {
+   "cat": "release",
+   "date": "2026-12-04",
+   "note": "Ray Gunn streams on Netflix Dec 18",
+   "title": "Behemoth! + Ray Gunn (select theaters)"
+  },
+  {
+   "cat": "release",
+   "date": "2026-12-04",
+   "title": "Spider-Man: Brand New Day extended cut (theaters)",
+   "note": "Spider-Verse teaser shown in theaters first"
+  },
+  {
+   "cat": "release",
+   "date": "2026-12-04",
+   "title": "Violent Night 2 in theaters"
+  },
+  {
+   "cat": "church",
+   "date": "2026-12-05",
+   "title": "One Love: Saturday service 5:30 pm"
+  },
+  {
+   "cat": "holiday",
+   "date": "2026-12-05",
+   "note": "Block party 4 pm, Electric Light Parade 6 pm; overlaps the 5:30 service; downtown traffic",
+   "title": "Honolulu City Lights opening night"
+  },
+  {
+   "cat": "holiday",
+   "date": "2026-12-05",
+   "note": "9 am outside the Outrigger Waikiki",
+   "title": "Santa arrives in Waikiki by canoe"
+  },
+  {
+   "cat": "church",
+   "date": "2026-12-06",
+   "title": "Jingle Rock Run, Kaka'ako Waterfront Park",
+   "note": "3–6:30 pm; keiki sprint 4 pm, sunset stroll 5 pm"
+  },
+  {
+   "cat": "church",
+   "date": "2026-12-06",
+   "title": "One Love: Sunday 8:00 & 10:30 am · 2nd Sunday of Advent"
+  },
+  {
+   "cat": "holiday",
+   "date": "2026-12-06",
+   "title": "Toys for Tots motorcycle caravan",
+   "note": "11 am–noon on Kalakaua Ave; detours"
+  },
+  {
+   "cat": "holiday",
+   "date": "2026-12-07",
+   "note": "Ceremony 7:50–9 am HST, theme \"Courage of Commitment\", livestreamed; evening opening 4:15 pm Fort DeRussy, parade 6 pm on Kalakaua; respectful post only",
+   "title": "Pearl Harbor 85th anniversary"
+  },
+  {
+   "cat": "industry",
+   "date": "2026-12-07",
+   "note": "Cara Delevingne & Mike Colter; CBS Mornings from 8:15 am ET (3:15 am HST); X and TikTok reaction spike",
+   "title": "Golden Globe nominations"
+  },
+  {
+   "cat": "industry",
+   "date": "2026-12-07",
+   "title": "Spider-Verse full trailer online",
+   "note": "Same morning as Globe nominations"
+  },
+  {
+   "cat": "release",
+   "date": "2026-12-08",
+   "title": "Only Murders in London (S6, Hulu)",
+   "note": "Two episodes, then weekly Tuesdays to a Jan 26 finale; mystery chatter"
+  },
+  {
+   "date": "2026-12-09",
+   "title": "Chanukah Car Menorah Parade",
+   "cat": "holiday",
+   "note": "5:30 pm, Kaimuki HS to King Kalakaua Park; menorah lighting 7 pm"
+  },
+  {
+   "date": "2026-12-09",
+   "title": "Dune: Part Three reviews drop",
+   "cat": "industry",
+   "note": "78% on Rotten Tomatoes from 76 reviews, the trilogy's lowest; critics praise visuals, call it chilly. Keep Found's big posts off Wednesday"
+  },
+  {
+   "date": "2026-12-10",
+   "title": "Kapahulu-Mo'ili'ili Christmas Parade",
+   "cat": "holiday",
+   "note": "Street closures from 6:30 pm, King St to Beretania St"
+  },
+  {
+   "cat": "industry",
+   "date": "2026-12-10",
+   "note": "GTA VI won Game of the Year and 7 of 8 categories; Resident Evil film won Best Adaptation",
+   "title": "The Game Awards"
+  },
+  {
+   "date": "2026-12-10",
+   "title": "Permafrost (Netflix)",
+   "cat": "release",
+   "note": "Swedish crime thriller set around the Nobel Banquet"
+  },
+  {
+   "date": "2026-12-11",
+   "title": "HOT Holiday Concert, Kawaiaha'o Church",
+   "cat": "holiday",
+   "note": "6 pm, free"
+  },
+  {
+   "date": "2026-12-11",
+   "title": "Hale'iwa Town Christmas Parade",
+   "cat": "holiday",
+   "note": "6:30 pm, Weed Circle to Hale'iwa Beach Park"
+  },
+  {
+   "date": "2026-12-11",
+   "title": "Avengers: Doomsday soundtrack out",
+   "cat": "industry",
+   "note": "Led by Sienna Spiro's 'The End of the World' cover, already a top TikTok sound"
+  },
+  {
+   "date": "2026-12-11",
+   "title": "Bad Day (Netflix)",
+   "cat": "release",
+   "note": "Cameron Diaz action comedy; one-day ticking-clock premise"
+  },
+  {
+   "date": "2026-12-11",
+   "title": "George Michael: The Faith Tour (IMAX)",
+   "cat": "release",
+   "note": "1988 concert film, ~$3.3M forecast; event-screening model"
+  },
+  {
+   "date": "2026-12-11",
+   "title": "Proxies (Netflix)",
+   "cat": "release",
+   "note": "Spanish Christmas Eve confession mystery from Oriol Paulo; genre comp for Found"
+  },
+  {
+   "date": "2026-12-11",
+   "title": "The Debut, Elsinore + Ink in theaters",
+   "cat": "release",
+   "note": "The Debut (A24): 91% on RT from 133 reviews, Julianne Moore; expands Christmas Day. Ink streams on Netflix Jan 8"
+  },
+  {
+   "cat": "release",
+   "date": "2026-12-11",
+   "note": "Faith film (Angel), 50% on RT from 18 reviews; forecast ~$14.8M on ~3,346 screens, may end Hunger Games' No. 1 run; church group outing idea",
+   "title": "Zero A.D.: The Birth of Christ in theaters"
+  },
+  {
+   "date": "2026-12-11",
+   "title": "Timberlake docuseries (Apple TV)",
+   "cat": "release",
+   "note": "Parts 3 and 4 on Dec 18 and Dec 23; staggered-drop model"
+  },
+  {
+   "cat": "church",
+   "date": "2026-12-12",
+   "title": "One Love: Saturday service 5:30 pm"
+  },
+  {
+   "date": "2026-12-12",
+   "title": "Waimanalo Christmas Parade",
+   "cat": "church",
+   "note": "9 am, Humunuiki St to Waimanalo Beach Park; Windward campus outreach chance"
+  },
+  {
+   "date": "2026-12-12",
+   "title": "Ballet Hawaii's Nutcracker (Blaisdell)",
+   "cat": "holiday",
+   "note": "Sat 4 pm, Sun 2 pm; Honolulu-set, with hula"
+  },
+  {
+   "date": "2026-12-12",
+   "title": "Downtown Family Christmas Parade + Kalakaua Merrie Mile",
+   "cat": "holiday",
+   "note": "Parade 10 am downtown (hosted by New Life Church Honolulu); Merrie Mile 7 am in Waikiki; also 'Aiea 9 am, 'Ewa Beach 10 am, Nanakuli 4 pm"
+  },
+  {
+   "cat": "holiday",
+   "date": "2026-12-12",
+   "title": "Mele Kalikimaka Marketplace (Blaisdell)",
+   "note": "Dec 12–13, ticketed"
+  },
+  {
+   "date": "2026-12-12",
+   "title": "the eternal sunshine tour (Peacock)",
+   "cat": "release",
+   "note": "Ariana Grande concert special, a day after its making-of doc"
+  },
+  {
+   "cat": "church",
+   "date": "2026-12-13",
+   "note": "42,500+ signed up; rolling closures 12:30 am-5 pm, Ala Moana to Hawaii Kai to Waikiki; eastbound H-1 exits at Waialae/22nd 3:30-8:30 am; post driving/parking guidance for services by Saturday evening",
+   "title": "Honolulu Marathon (5 am start)"
+  },
+  {
+   "cat": "church",
+   "date": "2026-12-13",
+   "title": "One Love: Sunday 8:00 & 10:30 am · 3rd Sunday of Advent"
+  },
+  {
+   "date": "2026-12-13",
+   "title": "Na Koa Ali'i All-State Marching Band mahalo show",
+   "cat": "holiday",
+   "note": "6 pm, Royal Hawaiian Center, free; ~80 hula dancers"
+  },
+  {
+   "date": "2026-12-13",
+   "title": "O'ahu Civic Orchestra Christmas Concert",
+   "cat": "holiday",
+   "note": "4 pm, McKinley HS Auditorium, free"
+  },
+  {
+   "cat": "industry",
+   "date": "2026-12-14",
+   "title": "Avengers: Doomsday world premiere (Intuit Dome, LA)"
+  },
+  {
+   "cat": "industry",
+   "date": "2026-12-14",
+   "note": "Check volunteer admins use main profiles",
+   "title": "Meta deletes extra Facebook profiles"
+  },
+  {
+   "cat": "release",
+   "date": "2026-12-14",
+   "note": "8 pm ET/PT on Fox; Hulu and The Chosen app Dec 15; Taye Diggs as Balthasar; One Love watch-night idea",
+   "title": "The Chosen: The Three Kings (FOX)"
+  },
+  {
+   "date": "2026-12-14",
+   "title": "The Strangers: Chapter 3 (Prime Video)",
+   "cat": "release",
+   "note": "Horror-thriller streaming debut"
+  },
+  {
+   "cat": "industry",
+   "date": "2026-12-15",
+   "note": "Not confirmed by Marvel; keep Found posts off this day",
+   "title": "Avengers: Doomsday reviews (reported 6 pm ET)"
+  },
+  {
+   "date": "2026-12-16",
+   "title": "Avengers: Doomsday Canadian premiere (Toronto)",
+   "cat": "industry"
+  },
+  {
+   "date": "2026-12-17",
+   "title": "Hide and See (Netflix)",
+   "cat": "release",
+   "note": "Turkish crime mystery; genre comp for Found"
+  },
+  {
+   "date": "2026-12-18",
+   "title": "Washington Place Christmas Open House",
+   "cat": "holiday",
+   "note": "5 pm, 320 S. Beretania St, free"
+  },
+  {
+   "cat": "release",
+   "date": "2026-12-18",
+   "note": "Doomsday near $200M in domestic presales, needs $400M+ to beat the $360M record; Dune tracking $85M-$115M; loudest week of the year, one week before Found's trailer; Ray Gunn also hits Netflix",
+   "title": "Dunesday: Avengers: Doomsday + Dune: Part Three"
+  },
+  {
+   "cat": "church",
+   "date": "2026-12-19",
+   "title": "One Love: Saturday service 5:30 pm"
+  },
+  {
+   "date": "2026-12-19",
+   "title": "Whitmore, Moanalua + Olomana Christmas parades",
+   "cat": "church",
+   "note": "Whitmore 5 pm, Moanalua 6:30 pm; Olomana (Maunawili, Windward) lane closures from 2 pm; same day as the 5:30 service"
+  },
+  {
+   "date": "2026-12-19",
+   "title": "Elf in Concert (Hawaii Symphony, Blaisdell)",
+   "cat": "holiday",
+   "note": "Sat 7 pm, Sun 2 pm; Kalani Pe'a Hawaiian Christmas Show also Dec 19 at Hawaii Theatre"
+  },
+  {
+   "cat": "holiday",
+   "date": "2026-12-19",
+   "note": "Same day as the 5:30 service",
+   "title": "Hawaii Kai Festival of Lights boat parade"
+  },
+  {
+   "date": "2026-12-19",
+   "title": "Hawaii State Ballet's Nutcracker (Kaimuki HS)",
+   "cat": "holiday",
+   "note": "Dec 19–20"
+  },
+  {
+   "cat": "church",
+   "date": "2026-12-20",
+   "title": "One Love: Sunday 8:00 & 10:30 am · 4th Sunday of Advent"
+  },
+  {
+   "date": "2026-12-20",
+   "title": "The Åre Murders S2 (Netflix)",
+   "cat": "release",
+   "note": "Swedish crime mystery"
+  },
+  {
+   "date": "2026-12-22",
+   "title": "Mo'olelo Studios Christmas Spectacular ends",
+   "cat": "holiday",
+   "note": "Sacred Hearts Academy, Kaimuki; free nightly snow and light shows"
+  },
+  {
+   "cat": "release",
+   "date": "2026-12-23",
+   "title": "The Angry Birds Movie 3"
+  },
+  {
+   "cat": "release",
+   "date": "2026-12-23",
+   "title": "The Further Mis-Adventures of Cliff Booth (Netflix)",
+   "note": "After an IMAX-only run; premiere-then-stream model like Found's"
+  },
+  {
+   "cat": "church",
+   "date": "2026-12-24",
+   "note": "Kaka'ako 4:30 & 6:30 pm · Windward 5:30 pm",
+   "title": "One Love: Christmas Eve services"
+  },
+  {
+   "cat": "holiday",
+   "date": "2026-12-24",
+   "note": "Emily in Paris final season (Netflix)",
+   "title": "Christmas Eve"
+  },
+  {
+   "cat": "film",
+   "date": "2026-12-25",
+   "note": "Same day as HBO Max's Harry Potter, Jumanji: Open World and Werwulf",
+   "title": "Found: trailer drop"
+  },
+  {
+   "cat": "holiday",
+   "date": "2026-12-25",
+   "note": "Harry Potter series (HBO Max) · Jumanji: Open World (tracking $45M-$47M) · Werwulf · Artificial (select theaters) · Mr. Irrelevant",
+   "title": "Christmas Day"
+  },
+  {
+   "cat": "release",
+   "date": "2026-12-25",
+   "note": "Dark genre competitor on Found's trailer day",
+   "title": "Werwulf in theaters"
+  },
+  {
+   "cat": "church",
+   "date": "2026-12-26",
+   "title": "One Love: Saturday service 5:30 pm"
+  },
+  {
+   "cat": "church",
+   "date": "2026-12-27",
+   "title": "One Love: Sunday 8:00 & 10:30 am · 1st Sunday after Christmas"
+  },
+  {
+   "cat": "holiday",
+   "date": "2026-12-31",
+   "title": "New Year's Eve",
+   "note": "Waikiki fireworks at midnight"
+  },
+  {
+   "cat": "holiday",
+   "date": "2027-01-01",
+   "title": "New Year's Day"
+  },
+  {
+   "cat": "church",
+   "date": "2027-01-02",
+   "title": "One Love: Saturday service 5:30 pm"
+  },
+  {
+   "cat": "church",
+   "date": "2027-01-03",
+   "title": "One Love: Sunday 8:00 & 10:30 am · Epiphany Sunday"
+  },
+  {
+   "date": "2027-01-03",
+   "title": "'Twas the Light Before Christmas on Ice ends",
+   "cat": "holiday",
+   "note": "Light display + ice rink, Hawaii Convention Center"
+  },
+  {
+   "date": "2027-01-03",
+   "title": "Critics Choice Awards (E! and USA)",
+   "cat": "industry",
+   "note": "7–10 pm ET (2–5 pm HST); The Odyssey leads with a record 19 nominations, Dune: Part Three 11"
+  },
+  {
+   "cat": "holiday",
+   "date": "2027-01-06",
+   "title": "Epiphany"
+  },
+  {
+   "date": "2027-01-08",
+   "title": "Ink on Netflix; Artificial expands",
+   "cat": "release"
+  },
+  {
+   "cat": "church",
+   "date": "2027-01-09",
+   "title": "One Love: Saturday service 5:30 pm"
+  },
+  {
+   "cat": "church",
+   "date": "2027-01-10",
+   "note": "Golden Globes ceremony tonight (CBS)",
+   "title": "One Love: Sunday 8:00 & 10:30 am · Baptism of the Lord"
+  },
+  {
+   "cat": "industry",
+   "date": "2027-01-10",
+   "note": "Nikki Glaser hosts",
+   "title": "Golden Globes ceremony (CBS)"
+  },
+  {
+   "cat": "film",
+   "date": "2027-01-15",
+   "title": "Found: premiere"
+  },
+  {
+   "date": "2027-01-16",
+   "title": "One Love: Saturday service 5:30 pm",
+   "cat": "church"
+  },
+  {
+   "date": "2027-01-17",
+   "title": "One Love: Sunday 8:00 & 10:30 am · 2nd Sunday after Epiphany",
+   "cat": "church"
+  },
+  {
+   "date": "2027-01-21",
+   "title": "Sundance Film Festival in Boulder (through Jan 31)",
+   "cat": "industry",
+   "note": "First Boulder edition; overlaps Found's planned Jan 27 online release"
+  },
+  {
+   "cat": "film",
+   "date": "2027-01-27",
+   "title": "Found: online release (to confirm)"
+  }
+ ]
 }
