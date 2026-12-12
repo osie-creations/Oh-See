@@ -1220,21 +1220,21 @@ body,.card,.s-main,.s-list,.s-side,.me-menu,.sheet,dialog.set,dialog.pndlg,.nmen
 /* tips */
 .tpick{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px;margin:-2px -2px 12px}
 .tpick::-webkit-scrollbar{display:none}
-.pbtn{all:unset;box-sizing:border-box;cursor:pointer;flex:none;display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:10px;font-weight:700;font-size:14px;min-height:38px;color:var(--ink);border:1.5px solid var(--line);background:var(--panel)}
-.pbtn i{width:10px;height:10px;border-radius:3px;background:var(--pc)}
-.pbtn.p-instagram i{background:linear-gradient(60deg,#f6a13b,#e8336f 45%,#8a3ab9)}
-.pbtn[aria-pressed=true]{color:#fff;border-color:transparent;background:var(--pc);box-shadow:0 4px 12px -6px var(--pc)}
-.pbtn.p-instagram[aria-pressed=true]{background:linear-gradient(60deg,#f6a13b 0%,#e8336f 45%,#8a3ab9 100%)}
-.pbtn[aria-pressed=true] i{background:rgba(255,255,255,.85)}
-.pbtn.p-tiktok[aria-pressed=true]{text-shadow:-1px 0 #25f4ee,1px 0 #fe2c55}
-.pbtn:focus-visible{outline:2px solid var(--mag);outline-offset:2px}
-.pbtn.p-tiktok{--pc:#0f0f10}.pbtn.p-facebook{--pc:#1877f2}.pbtn.p-x{--pc:#56606b}.pbtn.p-youtube{--pc:#e5001d}
+.platb{all:unset;box-sizing:border-box;cursor:pointer;flex:none;display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:10px;font-weight:700;font-size:14px;min-height:38px;color:var(--ink);border:1.5px solid var(--line);background:var(--panel)}
+.platb i{width:10px;height:10px;border-radius:3px;background:var(--pc)}
+.platb.p-instagram i{background:linear-gradient(60deg,#f6a13b,#e8336f 45%,#8a3ab9)}
+.platb[aria-pressed=true]{color:#fff;border-color:transparent;background:var(--pc);box-shadow:0 4px 12px -6px var(--pc)}
+.platb.p-instagram[aria-pressed=true]{background:linear-gradient(60deg,#f6a13b 0%,#e8336f 45%,#8a3ab9 100%)}
+.platb[aria-pressed=true] i{background:rgba(255,255,255,.85)}
+.platb.p-tiktok[aria-pressed=true]{text-shadow:-1px 0 #25f4ee,1px 0 #fe2c55}
+.platb:focus-visible{outline:2px solid var(--mag);outline-offset:2px}
+.platb.p-tiktok{--pc:#0f0f10}.platb.p-facebook{--pc:#1877f2}.platb.p-x{--pc:#56606b}.platb.p-youtube{--pc:#e5001d}
 .tiplist{list-style:none;margin:0;padding:0;display:grid}
 .tiplist li{display:grid;grid-template-columns:10px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}
 .tiplist li:first-child{border-top:0;padding-top:2px}
 .tiplist li::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--moss);margin-top:.55em;transform:rotate(45deg)}
 .tiplist .tt{font-size:16px;line-height:1.45}.tiplist .tt b{font-weight:700}
-.tiplist .how{font-size:14.5px;color:var(--mute);margin-top:3px;line-height:1.45}
+.tiplist .thow{font-size:14.5px;color:var(--mute);margin-top:3px;line-height:1.45}
 .tiplist .src{margin-top:4px;color:var(--mute)}
 /* post ideas meta row */
 .pf{flex-wrap:wrap;gap:4px 10px}
@@ -1246,6 +1246,83 @@ body,.card,.s-main,.s-list,.s-side,.me-menu,.sheet,dialog.set,dialog.pndlg,.nmen
 :root .tcard h3.tname{font-variant:normal;letter-spacing:-.005em;text-transform:none}
 @media(max-width:380px){.tuse{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.tpanel{animation:none}.tub svg{transition:none}}
+/* ---------- Campaigns ---------- */
+.cmp-top{display:grid;gap:12px}
+.cmp-acts{display:flex;flex-wrap:wrap;gap:8px}
+.cmp-acts .btn{display:inline-flex;align-items:center;gap:7px}
+.cmp-acts .btn svg{width:18px;height:18px}
+.cmp-form{display:grid;gap:10px;padding:14px;border-radius:14px;border:1px solid var(--line);background:color-mix(in srgb,var(--panel) 70%,transparent)}
+.cmp-form textarea{min-height:76px}
+.cmp-ideas{display:flex;flex-wrap:wrap;gap:6px}
+.cmp-ideas .chip{text-align:left;white-space:normal;max-width:100%}
+.cmp-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.cmp-file{cursor:pointer;display:inline-flex;align-items:center}
+.cmp-msg{margin:0;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--moss) 10%,var(--panel));border-left:3px solid var(--moss)}
+.cmp-card{padding:0;overflow:hidden;border-top:4px solid var(--c)}
+.cmp-head{display:grid;gap:8px;padding:16px 16px 14px;cursor:pointer}
+.cmp-line{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.cmp-st{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:var(--tint);color:var(--ink)}
+.cmp-st::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.8}
+.cmp-st-idea{color:#7b68b5;background:color-mix(in srgb,#7b68b5 14%,var(--panel))}
+.cmp-st-planning{color:#b9761a;background:color-mix(in srgb,#e29a1e 16%,var(--panel))}
+.cmp-st-live{color:#24894f;background:color-mix(in srgb,#2f9e5f 16%,var(--panel))}
+.cmp-st-done{color:var(--mute);background:var(--tint)}
+:root .cmp-card h3.cmp-name{display:flex;align-items:center;gap:10px;margin:0;font-family:"DM Sans",system-ui,sans-serif;font-variant:normal;text-transform:none;letter-spacing:-.01em;font-size:20px;font-weight:700;line-height:1.25}
+.cmp-name button{all:unset;cursor:pointer;flex:1;min-width:0}
+.cmp-name button:focus-visible{outline:2px solid var(--mag);outline-offset:3px;border-radius:4px}
+.cmp-name svg{width:20px;height:20px;flex:none;opacity:.6;transition:transform .25s ease}
+.cmp-name button[aria-expanded=true]~svg{transform:rotate(180deg)}
+.cmp-goal{margin:0;font-size:15px;line-height:1.45;color:color-mix(in srgb,var(--ink) 82%,var(--mute));display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cmp-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.cmp-prog{width:72px;height:6px;border-radius:99px;background:var(--tint);overflow:hidden;margin-left:4px}
+.cmp-prog i{display:block;height:100%;background:var(--c);border-radius:inherit}
+.cmp-body{display:grid;gap:4px;padding:2px 16px 16px;border-top:1px solid var(--line);animation:tpIn .25s ease}
+.cmp-sec{padding:12px 0 6px}
+.cmp-sec+.cmp-sec{border-top:1px dashed var(--line)}
+.cmp-sec h4{margin:0 0 6px;font-family:"DM Sans",system-ui,sans-serif;font-size:12.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:color-mix(in srgb,var(--c) 70%,var(--ink));font-variant:normal}
+.cmp-sec h4 .tiny{text-transform:none;letter-spacing:0;font-weight:500;margin-left:6px}
+.cmp-sec p{margin:0;font-size:15.5px;line-height:1.5}
+.cmp-notes{white-space:pre-wrap}
+.bbul.cmp-bul{margin:4px 0 0;gap:7px}.bbul.cmp-bul li{font-size:15.5px;font-weight:600}
+.cmp-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--c) 10%,var(--panel))}
+.cmp-steps{list-style:none;margin:0;padding:0;display:grid}
+.cmp-steps li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:start;padding:9px 0;border-top:1px solid var(--line)}
+.cmp-steps li:first-child{border-top:0}
+.cmp-steps input[type=checkbox]{width:20px;height:20px;margin:2px 0 0;accent-color:var(--c)}
+.cmp-steps li.done .cmp-st-t>div:first-child{text-decoration:line-through;color:var(--mute)}
+.cmp-st-t>div:first-child{font-size:15.5px;line-height:1.4}
+.cmp-st-m{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:4px;font-size:13px;color:var(--mute)}
+.cmp-st-m .plat{font-size:11.5px;padding:2px 7px}
+.cmp-st-a{display:flex;gap:2px}
+.cmp-st-a .ricon svg,.cmp-docs .ricon svg{width:18px;height:18px}
+.cmp-add{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:6px;margin-top:8px}
+.cmp-add input,.cmp-add select{min-width:0}
+@media(max-width:620px){.cmp-add{grid-template-columns:1fr 1fr}.cmp-add input[name=t]{grid-column:1/-1}.cmp-add .btn{grid-column:1/-1}}
+.cmp-docs{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:8px}
+.cmp-docs li{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:8px 10px;border-radius:12px;border:1px solid var(--line);background:color-mix(in srgb,var(--panel) 80%,transparent)}
+.cmp-ext{display:grid;place-items:center;width:40px;height:46px;border-radius:6px 12px 6px 6px;background:color-mix(in srgb,var(--c) 18%,var(--panel));color:color-mix(in srgb,var(--c) 70%,var(--ink));font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.cmp-dn{display:grid;min-width:0}
+.cmp-dn a{font-weight:600;color:var(--ink);overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.3}
+.cmp-dn a[aria-disabled=true]{pointer-events:none;opacity:.7}
+.cmp-foot{display:flex;flex-wrap:wrap;gap:8px;padding-top:12px;margin-top:6px;border-top:1px solid var(--line)}
+.cmp-foot .btn{display:inline-flex;align-items:center;gap:6px}.cmp-foot .btn svg{width:16px;height:16px}
+.cmp-del{margin-left:auto;color:#b4442f}
+.cmp-edit{display:grid;gap:12px;padding:14px 0 4px}
+.cmp-edit .f>span:first-child{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+.cmp-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cmp-seg{display:flex;flex-wrap:wrap;gap:6px}
+.cmp-seg label{position:relative}
+.cmp-seg input{position:absolute;opacity:0;inset:0}
+.cmp-seg span{display:inline-block;padding:7px 14px;border-radius:999px;border:1px solid var(--line);font-weight:600;font-size:14px;background:var(--panel)}
+.cmp-seg input:checked+span{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.cmp-seg input:focus-visible+span{outline:2px solid var(--mag);outline-offset:2px}
+.cmp-chs{display:flex;flex-wrap:wrap;gap:8px}
+.cmp-ch{display:inline-flex;align-items:center;gap:6px;padding:4px 8px 4px 6px;border-radius:10px;border:1px solid var(--line);cursor:pointer}
+.cmp-ch input{width:16px;height:16px;margin:0}
+.cmp-ch:has(input:checked){border-color:var(--ink);background:var(--tint)}
+.nst.wide{grid-column:1/-1;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:center}
+.nst.wide .ic{grid-row:span 2;margin-bottom:0}
+@media(prefers-reduced-motion:reduce){.cmp-body{animation:none}.cmp-name svg{transition:none}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -1635,7 +1712,7 @@ const Scene=(()=>{
  return {paint(k){const fn=BY[k]||classic;const html=FADE+fn();[['#streetSvg','S'],['#landSvg','L']].forEach(([id,t])=>{const s=$(id);if(s){s.innerHTML=html.replaceAll('§',t);s.dataset.scene=BY[k]?k:'classic'}})}}})();
 
 /* ---------- state ---------- */
-const S={db:null,ok:false,briefs:[],times:null,keys:[],projects:[],plans:[],accounts:[],events:[],chats:[],asks:[],ideas:[],todos:[],posts:[],assets:[]};
+const S={db:null,ok:false,briefs:[],times:null,keys:[],projects:[],plans:[],accounts:[],events:[],chats:[],asks:[],ideas:[],todos:[],posts:[],assets:[],campaigns:[]};
 let view='home';
 let prof=ls.get('prof','general');
 let tipPlat=ls.get('tipPlat','instagram');
@@ -2005,6 +2082,7 @@ const ROMAN=['I','II','III','IV','V','VI','VII','VIII','IX','X'];
 let projOpen=false,projCh='';
 function chapters(k){const s=projStats(k),name=todoProj(k)||'Personal',openP=projPosts(k).filter(p=>p.status!=='posted').length,pl=(n,w)=>n+' '+w+(n===1?'':'s');
  const L=[['dates','Key dates & details',s.dates.length?'Next: '+dTitle(s.dates[0].title,name)+' · '+inDays(s.dates[0].date):'Add your key dates'],
+  ['campaigns','Campaigns',(()=>{const cs=projCamps(k),lv=cs.filter(c=>c.status==='live').length;return cs.length?pl(cs.length,'campaign')+(lv?' · '+lv+' live':''):'Plan your first one'})()],
   ['todo','To do',s.todos.length?s.todos.length+' open'+(s.late?' · '+s.late+' late':''):'All clear'],
   ['posts','Posts',openP?openP+' in progress':'Jot a post idea'],
   ['plans','Plans',s.plans.length?pl(s.plans.length,'plan'):'None yet'],
@@ -2306,10 +2384,198 @@ function bindPosts(k){const v=$('#pj');
   $('#pnQT').onkeydown=e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey))q.requestSubmit()};
   $('#pnFull').onclick=()=>{const tx=$('#pnQT').value;openNote('new',k);if(tx){$('#pnIdea').value=tx;PN.d.platform=$('#pnQP')?.value||'instagram';pnTouch()}}}
  fillMedia(v)}
+/* ---------- Campaigns: plans you build with Meeks or bring as docs ---------- */
+const docBucket='oh-docs',docUrl={};
+const CST=[['idea','Idea'],['planning','Planning'],['live','Live'],['done','Done']];
+const CCH={...PLAB,email:'Email'};
+const DOC_ACCEPT='.pdf,.doc,.docx,.ppt,.pptx,.key,.pages,.numbers,.xls,.xlsx,.csv,.txt,.md,.rtf,.png,.jpg,.jpeg,.webp,.heic,.gif,application/pdf,image/*';
+let campOpen=new Set(),campEdit=null,campBuild=false,campUp=false,campBusy='',campMsg='',campDraft='',campGo=null;
+const projCamps=k=>S.campaigns.filter(c=>c.project===k);
+const ideaKeyFor=k=>k==='personal'?'other':k;
+const campKeyFromIdea=p=>!p||p==='other'?'personal':p;
+const extOf=n=>(String(n).match(/\.([a-z0-9]+)$/i)||['',''])[1].toLowerCase();
+const MIME={pdf:'application/pdf',doc:'application/msword',docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',ppt:'application/vnd.ms-powerpoint',pptx:'application/vnd.openxmlformats-officedocument.presentationml.presentation',xls:'application/vnd.ms-excel',xlsx:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',csv:'text/csv',txt:'text/plain',md:'text/markdown',rtf:'application/rtf',png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',webp:'image/webp',gif:'image/gif',heic:'image/heic',key:'application/vnd.apple.keynote',pages:'application/vnd.apple.pages',numbers:'application/vnd.apple.numbers'};
+const mimeFor=n=>MIME[extOf(n)]||'application/octet-stream';
+const READABLE=/^(pdf|docx|pptx|xlsx|csv|txt|md|png|jpe?g|webp|gif)$/;
+const fmtSize=b=>b>=1048576?(b/1048576).toFixed(1)+' MB':Math.max(1,Math.round(b/1024))+' KB';
+const campSort=(a,b)=>{const o={live:0,planning:1,idea:2,done:3};return (o[a.status]??2)-(o[b.status]??2)||String(a.start||'9').localeCompare(String(b.start||'9'))||(b.created||0)-(a.created||0)};
+function campRange(c){const f=d=>fmtD(d,{month:'short',day:'numeric'});if(!c.start&&!c.end)return'';
+ const r=c.start&&c.end?`${f(c.start)} – ${f(c.end)}`:c.start?'From '+f(c.start):'Until '+f(c.end);
+ let w='';if(c.status!=='done'){if(c.start&&daysTo(c.start)>0)w=' · starts '+inDays(c.start);else if(c.end&&daysTo(c.end)>=0)w=' · ends '+inDays(c.end)}return r+w}
+const stepSort=(a,b)=>String(a.date||'9').localeCompare(String(b.date||'9'));
+async function signDocs(paths){paths=(paths||[]).filter(p=>p&&(!docUrl[p]||docUrl[p].exp<Date.now()));if(!paths.length||!sb)return;
+ try{const {data}=await sb.storage.from(docBucket).createSignedUrls(paths,3600);(data||[]).forEach(r=>{if(r.signedUrl)docUrl[r.path]={url:r.signedUrl,exp:Date.now()+3300e3}})}catch(e){}}
+async function fillDocLinks(root){const els=[...(root||document).querySelectorAll('a[data-dpath]')];if(!els.length)return;await signDocs(els.map(e=>e.dataset.dpath));
+ els.forEach(e=>{const u=docUrl[e.dataset.dpath]?.url;if(u){e.href=u;e.removeAttribute('aria-disabled')}})}
+
+/* reading a doc so Meeks can use it: PDFs and pictures go to Claude as they are; Word, PowerPoint and Excel are unzipped here */
+const xmlText=x=>x.replace(/<w:tab\/>/g,'\t').replace(/<\/(w:p|a:p|si|row)>/g,'\n').replace(/<[^>]+>/g,'').replace(/&(#x?[0-9a-f]+|amp|lt|gt|quot|apos);/gi,(m,c)=>c[0]==='#'?String.fromCodePoint(c[1].toLowerCase()==='x'?parseInt(c.slice(2),16):+c.slice(1)):({amp:'&',lt:'<',gt:'>',quot:'"',apos:"'"})[c.toLowerCase()]).replace(/\n{3,}/g,'\n\n').trim();
+async function unzipEntries(blob,want){const buf=new Uint8Array(await blob.arrayBuffer());const dv=new DataView(buf.buffer,buf.byteOffset,buf.byteLength);let e=-1;
+ for(let i=buf.length-22;i>=Math.max(0,buf.length-65558);i--)if(dv.getUint32(i,true)===0x06054b50){e=i;break}
+ if(e<0)throw new Error('That file looks damaged.');const n=dv.getUint16(e+10,true);let p=dv.getUint32(e+16,true);const out=[],td=new TextDecoder();
+ for(let k=0;k<n;k++){if(dv.getUint32(p,true)!==0x02014b50)break;const meth=dv.getUint16(p+10,true),cs=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),lho=dv.getUint32(p+42,true);
+  const name=td.decode(buf.subarray(p+46,p+46+nl));p+=46+nl+xl+cl;if(!want.test(name))continue;
+  const st=lho+30+dv.getUint16(lho+26,true)+dv.getUint16(lho+28,true),raw=buf.subarray(st,st+cs);let bytes=null;
+  if(meth===0)bytes=raw;else if(meth===8&&typeof DecompressionStream!=='undefined')bytes=new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
+  if(bytes)out.push({name,text:td.decode(bytes)})}
+ return out}
+async function docContent(blob,name){const x=extOf(name),label=`DOCUMENT "${name}"`;
+ if(x==='pdf'){if(blob.size>4.5*1048576)throw new Error(`${name} is too big for Meeks to read (over 4.5 MB). It's still saved here.`);
+  const b64=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=no;r.readAsDataURL(blob)});
+  return [{type:'document',source:{type:'base64',media_type:'application/pdf',data:b64},title:String(name).slice(0,200)}]}
+ if(/^(png|jpe?g|webp|gif)$/.test(x)){const small=await shrinkImg(blob);const b64=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=no;r.readAsDataURL(small)});
+  return [{type:'text',text:label+' (a picture):'},{type:'image',source:{type:'base64',media_type:'image/jpeg',data:b64}}]}
+ let text='';
+ if(/^(txt|md|csv)$/.test(x))text=await blob.text();
+ else if(x==='docx')text=(await unzipEntries(blob,/^word\/(document|footnotes)\.xml$/)).map(e=>xmlText(e.text)).join('\n\n');
+ else if(x==='pptx'){const sl=(await unzipEntries(blob,/^ppt\/(slides\/slide|notesSlides\/notesSlide)\d+\.xml$/)).sort((a,b)=>(+a.name.match(/(\d+)\.xml/)[1])-(+b.name.match(/(\d+)\.xml/)[1])||a.name.localeCompare(b.name));
+  text=sl.map(e=>(/notes/.test(e.name)?'Speaker notes: ':'Slide '+e.name.match(/(\d+)\.xml/)[1]+': ')+xmlText(e.text)).join('\n\n')}
+ else if(x==='xlsx')text=(await unzipEntries(blob,/^xl\/sharedStrings\.xml$/)).map(e=>xmlText(e.text)).join('\n');
+ else throw new Error(`Meeks can't read .${x||'this kind of'} files yet. Export it as a PDF and attach that.`);
+ text=text.trim();if(!text)throw new Error(`Meeks couldn't find any text in ${name}.`);
+ return [{type:'text',text:label+':\n'+text.slice(0,60000)}]}
+
+const CAMP_JSON='{"name":"short, catchy campaign name","goal":"one sentence: what success looks like","audience":"who it is for, one sentence","start":"YYYY-MM-DD","end":"YYYY-MM-DD","channels":["instagram|tiktok|facebook|x|youtube|email"],"messages":["3-4 key messages, each under 14 words"],"steps":[{"date":"YYYY-MM-DD","platform":"instagram|tiktok|facebook|x|youtube|email|other","t":"one action that starts with a verb, under 14 words"}],"kpis":["2-4 targets that show it worked"],"notes":"anything else worth keeping, or empty"}';
+function campSystem(k,from){const ks=k?[k]:todoProjects().map(p=>p.k);
+ const about=ks.map(x=>{const d=projDoc(x)||{},s=projStats(x);return `${x} = ${projName(x)}${d.about?' ('+d.about+')':''}${d.audience?'; audience: '+d.audience:''}${d.handles?'; handles: '+d.handles:''}; key dates: ${s.dates.slice(0,8).map(y=>y.date+' '+y.title).join('; ')||'none listed'}${x==='church'?'; in Honolulu, times are Hawaii time':''}`}).join('\n');
+ return `You plan marketing campaigns for a Marketing Director in the Oh-See app. Today is ${TODAY} (${DOW[NOW.getDay()]}).
+${k?'The campaign is for this project':'Projects'}:
+${about}
+Best posting times: ${JSON.stringify(timesBrief())}.
+${from==='doc'?'Turn the attached document into the campaign. Keep its names, dates and numbers exactly as written. If the document doesn\'t say something, leave that field empty (or the list empty) instead of guessing. Steps come from the document\'s plan or timeline.':'Turn the idea into a campaign plan with 6-14 steps in date order across three phases: tease, launch, keep it going. Dates fall between start and end and never before today unless the text gives them. Use real dates from the text and the key dates above. Write targets as goals; never invent numbers.'}
+Return ONLY a JSON code block in this shape: ${k?CAMP_JSON:CAMP_JSON.replace('{"name"','{"project":"one of: '+ks.join(', ')+'","name"')}`}
+function cleanCamp(j){const dt=v=>/^\d{4}-\d{2}-\d{2}$/.test(v||'')?v:'';const list=(a,n,m)=>(Array.isArray(a)?a:[]).map(x=>String(x||'').trim().slice(0,m)).filter(Boolean).slice(0,n);
+ return {name:String(j.name||'').trim().slice(0,120),goal:String(j.goal||'').trim().slice(0,600),audience:String(j.audience||'').trim().slice(0,400),start:dt(j.start),end:dt(j.end),
+  channels:[...new Set((Array.isArray(j.channels)?j.channels:[]).map(x=>String(x).toLowerCase().trim()).filter(x=>CCH[x]))].slice(0,7),
+  messages:list(j.messages,6,200),kpis:list(j.kpis,6,200),notes:String(j.notes||'').trim().slice(0,2000),
+  steps:(Array.isArray(j.steps)?j.steps:[]).filter(x=>x&&x.t).slice(0,30).map(x=>({id:uid(),date:dt(x.date),platform:CCH[String(x.platform||'').toLowerCase()]?String(x.platform).toLowerCase():'',t:String(x.t).trim().slice(0,240),done:false})).sort(stepSort)}}
+async function askCampaign(k,content,from){const res=await novaStream({search:false,max_tokens:3500,system:campSystem(k,from),messages:[{role:'user',content}]});
+ const j=jsonFrom(res.text);if(!j||!j.name&&!(j.steps||[]).length)throw new Error('Meeks didn\'t send a campaign back. Try again.');
+ const pk=k||(todoProjects().some(p=>p.k===j.project)?j.project:'personal');return {k:pk,c:cleanCamp(j)}}
+async function saveCampaign(k,c,extra){const id=uid();await S.db.doc('campaigns/'+id).set({project:k,status:'planning',...c,name:c.name||'New campaign',docs:[],created:Date.now(),updated:Date.now(),...(extra||{})});return id}
+function openCampaign(k,id){projSel=k;ls.set('projSel',k);projOpen=true;projNew=false;projEdit=false;projCh='campaigns';if(id)campOpen.add(id);campGo=id||null;if(view!=='projects')go('projects');else render()}
+async function campFromText(k,text){if(!novaLive){alertMsg('In-app Meeks isn\'t on yet.');return}
+ campBusy='build';campMsg='';campBuild=true;campDraft=text;render();
+ try{const r=await askCampaign(k,'IDEA:\n'+String(text).slice(0,8000),'idea');const id=await saveCampaign(r.k,r.c,{source:'nova',idea:String(text).slice(0,1000)});
+  campBusy='';campBuild=false;campDraft='';campMsg=`Meeks built “${r.c.name}”. Check the dates and steps, then make it yours.`;openCampaign(r.k,id)}
+ catch(e){campBusy='';campMsg='Couldn\'t build it: '+(e.message||e);render()}}
+async function uploadCampDocs(files,cid){if(!sb||!session)throw new Error('Sign in to upload.');const c=S.campaigns.find(x=>x.id===cid);const docs=[...(c?.docs||[])];const added=[];
+ for(const f of files){if(f.size>50*1048576)throw new Error(`${f.name} is over 50 MB.`);
+  const safe=String(f.name).normalize('NFKD').replace(/[^\w.\- ]+/g,'').trim().replace(/\s+/g,'-').slice(-80)||'doc';
+  const path=`${session.user.id}/campaigns/${cid}/${uid()}-${safe}`;
+  const {error}=await sb.storage.from(docBucket).upload(path,f,{contentType:f.type||mimeFor(f.name),upsert:false});if(error)throw new Error(error.message);
+  const d={path,name:String(f.name).slice(0,160),type:f.type||mimeFor(f.name),size:f.size,ts:Date.now()};docs.push(d);added.push(d)}
+ await S.db.doc('campaigns/'+cid).update({docs,updated:Date.now()});return added}
+async function campFillFromDoc(cid,i,file){const c=S.campaigns.find(x=>x.id===cid);const d=c&&(c.docs||[])[i];if(!c||!d)return;
+ if(!novaLive){alertMsg('In-app Meeks isn\'t on yet.');return}
+ campBusy='read:'+cid;campMsg='';render();
+ try{let blob=file;if(!blob){const {data,error}=await sb.storage.from(docBucket).download(d.path);if(error)throw new Error(error.message);blob=data}
+  const content=[...await docContent(blob,d.name),{type:'text',text:`Turn this document into the campaign for ${projName(c.project)}.`}];
+  const r=await askCampaign(c.project,content,'doc');const n=r.c,cur=S.campaigns.find(x=>x.id===cid)||c,up={};
+  for(const f of ['goal','audience','start','end','notes'])if(!cur[f]&&n[f])up[f]=n[f];
+  for(const f of ['channels','messages','kpis'])if(!(cur[f]||[]).length&&n[f].length)up[f]=n[f];
+  if(!(cur.steps||[]).length&&n.steps.length)up.steps=n.steps;
+  if(n.name&&(!cur.name||cur.name===cur.autoName))up.name=n.name;
+  const nf=Object.keys(up).length;if(nf)await S.db.doc('campaigns/'+cid).update({...up,updated:Date.now()});
+  campBusy='';campMsg=nf?`Meeks read ${d.name} and filled in ${nf} part${nf>1?'s':''} of the campaign. Anything you'd already written stayed as it was.`:`Meeks read ${d.name}, but everything it found was already filled in.`;campOpen.add(cid);render()}
+ catch(e){campBusy='';campMsg=e.message||String(e);render()}}
+
+function campaignsTab(k,name){const list=projCamps(k).sort(campSort);const ideas=S.ideas.filter(i=>i.project===ideaKeyFor(k)).slice(0,8);const busyB=campBusy==='build';
+ return `<div class="card cmp-top">
+  <div class="cmp-acts">${novaLive&&S.db?`<button type="button" class="btn pri" id="cmpBuild" aria-expanded="${campBuild}">${BULB()}Build with Meeks</button>`:''}${S.db?`<button type="button" class="btn" id="cmpUp" aria-expanded="${campUp}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg>Upload a doc</button><button type="button" class="btn ghost" id="cmpNew">+ Blank</button>`:''}</div>
+  ${campBuild?`<form class="cmp-form" id="cmpBF"><label class="f">What's the idea?<textarea id="cmpBI" rows="3" placeholder="e.g. A 3-week countdown to the trailer drop with cast behind-the-scenes clips" ${busyB?'disabled':''}>${esc(campDraft)}</textarea></label>
+   ${ideas.length&&!busyB?`<div class="tiny muted">Or start from a saved idea</div><div class="cmp-ideas">${ideas.map(i=>`<button type="button" class="chip" data-cmpidea="${esc(i.id)}">${esc(String(i.text).length>70?String(i.text).slice(0,68)+'…':i.text)}</button>`).join('')}</div>`:''}
+   <div class="cmp-row">${busyB?`<span class="small">Meeks is building your campaign <span class="typing"><i></i><i></i><i></i></span></span>`:`<button class="btn pri" type="submit">✦ Build the campaign</button><button type="button" class="btn ghost" id="cmpBX">Cancel</button>`}</div></form>`:''}
+  ${campUp?`<div class="cmp-form"><label class="f">Add it to<select id="cmpUpTo"><option value="__new">A new campaign</option>${list.map(c=>`<option value="${esc(c.id)}">${esc(c.name||'Untitled')}</option>`).join('')}</select></label>
+   <div class="cmp-row"><label class="btn pri cmp-file">${campBusy==='up'?'Uploading…':'Choose files'}<input type="file" id="cmpUpF" multiple accept="${DOC_ACCEPT}" hidden ${campBusy==='up'?'disabled':''}></label><button type="button" class="btn ghost" id="cmpUX">Cancel</button></div>
+   <p class="tiny muted" style="margin:0">PDF, Word, PowerPoint, Excel, Keynote, Pages, pictures or text · up to 50 MB each. Meeks can read PDFs, Word, PowerPoint, Excel and pictures.</p></div>`:''}
+  ${campMsg?`<p class="cmp-msg small" role="status">${esc(campMsg)}</p>`:''}
+ </div>
+ ${list.length?list.map(c=>campCard(c,k)).join(''):`<div class="card"><div class="empty">No campaigns for ${esc(name)} yet.<br>Build one from an idea with Meeks, or upload a campaign doc you already have.</div></div>`}`}
+function campCard(c,k){const open=campOpen.has(c.id)||campEdit===c.id;const steps=(c.steps||[]).slice().sort(stepSort);const done=steps.filter(s=>s.done).length;const st=CST.find(x=>x[0]===c.status)||CST[1];const rg=campRange(c);
+ return `<article class="card cmp-card" id="cmp-${esc(c.id)}" style="--c:${esc(projColor(k))}">
+  <div class="cmp-head" data-cmpopen="${esc(c.id)}">
+   <div class="cmp-line"><span class="cmp-st cmp-st-${st[0]}">${st[1]}</span>${rg?`<span class="small muted">${esc(rg)}</span>`:''}</div>
+   <h3 class="cmp-name"><button type="button" aria-expanded="${open}" aria-controls="cmpb-${esc(c.id)}">${esc(c.name||'Untitled campaign')}</button>${CHEV}</h3>
+   ${c.goal&&!open?`<p class="cmp-goal">${esc(c.goal)}</p>`:''}
+   ${(c.channels||[]).length||steps.length||(c.docs||[]).length?`<div class="cmp-meta">${(c.channels||[]).map(x=>platChip(CCH[x]||x)).join('')}${steps.length?`<span class="cmp-prog" title="${done} of ${steps.length} steps done"><i style="width:${Math.round(done/steps.length*100)}%"></i></span><span class="tiny muted">${done}/${steps.length} steps</span>`:''}${(c.docs||[]).length?`<span class="tiny muted cmp-clip">${(c.docs||[]).length} doc${c.docs.length>1?'s':''}</span>`:''}</div>`:''}
+  </div>
+  ${open?`<div class="cmp-body" id="cmpb-${esc(c.id)}">${campEdit===c.id?campForm(c):campDetail(c,k,steps)}</div>`:''}
+ </article>`}
+function campDetail(c,k,steps){const busyR=campBusy==='read:'+c.id;const docs=c.docs||[];const blank=!c.goal&&!(c.steps||[]).length&&!(c.messages||[]).length;
+ const sect=(h,b)=>`<section class="cmp-sec"><h4>${h}</h4>${b}</section>`;
+ return `${blank&&docs.length&&novaLive&&docs.some(d=>READABLE.test(extOf(d.name)))?`<div class="cmp-cta">${busyR?`<span class="small">Meeks is reading your doc <span class="typing"><i></i><i></i><i></i></span></span>`:`<span class="small">Want Meeks to fill in the plan from your doc?</span><button type="button" class="btn small pri" data-cmpread="${esc(c.id)}|${docs.findIndex(d=>READABLE.test(extOf(d.name)))}">✦ Fill it in</button>`}</div>`:''}
+  ${c.goal?sect('Goal',`<p>${esc(c.goal)}</p>`):''}
+  ${c.audience?sect('Who it’s for',`<p>${esc(c.audience)}</p>`):''}
+  ${(c.messages||[]).length?sect('Key messages',`<ul class="bbul cmp-bul">${c.messages.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`):''}
+  ${sect(`Plan${steps.length?` <span class="tiny muted">${steps.filter(s=>s.done).length} of ${steps.length} done</span>`:''}`,`${steps.length?`<ul class="cmp-steps">${steps.map(s=>`<li class="${s.done?'done':''}"><input type="checkbox" data-cmpstep="${esc(c.id)}|${esc(s.id)}" ${s.done?'checked':''} aria-label="Done: ${esc(s.t)}"><div class="cmp-st-t"><div>${esc(s.t)}</div><div class="cmp-st-m">${s.date?`<span>${esc(fmtD(s.date,{weekday:'short',month:'short',day:'numeric'}))}</span>`:''}${s.platform?platChip(CCH[s.platform]||s.platform):''}${s.post?'<span class="tiny muted">✓ on calendar</span>':''}</div></div><div class="cmp-st-a">${PLAB[s.platform]&&!s.post&&S.db?`<button type="button" class="ricon" data-cmpcal="${esc(c.id)}|${esc(s.id)}" aria-label="Add to calendar" title="Add to calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4M12 12.5v5M9.5 15h5"/></svg></button>`:''}${S.db?`<button type="button" class="ricon" data-cmpsdel="${esc(c.id)}|${esc(s.id)}" aria-label="Remove step" title="Remove step"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></svg></button>`:''}</div></li>`).join('')}</ul>`:'<p class="small muted" style="margin:0 0 8px">No steps yet.</p>'}
+   ${S.db?`<form class="cmp-add" data-cmpadd="${esc(c.id)}"><input type="text" name="t" placeholder="Add a step…" aria-label="New step" required><input type="date" name="date" aria-label="Date"><select name="platform" aria-label="Where"><option value="">Where?</option>${Object.entries(CCH).map(([v,l])=>`<option value="${v}">${l}</option>`).join('')}<option value="other">Other</option></select><button class="btn" type="submit">Add</button></form>`:''}`)}
+  ${(c.kpis||[]).length?sect('How you’ll know it worked',`<ul class="bbul cmp-bul">${c.kpis.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`):''}
+  ${c.notes?sect('Notes',`<p class="cmp-notes">${esc(c.notes)}</p>`):''}
+  ${sect('Docs',`${docs.length?`<ul class="cmp-docs">${docs.map((d,i)=>`<li><span class="cmp-ext">${esc((extOf(d.name)||'file').slice(0,4))}</span><div class="cmp-dn"><a href="#" data-dpath="${esc(d.path)}" target="_blank" rel="noopener" aria-disabled="true">${esc(d.name)}</a><span class="tiny muted">${esc(fmtSize(d.size||0))} · ${esc(new Date(d.ts||0).toLocaleDateString('en-US',{month:'short',day:'numeric'}))}</span></div>${novaLive&&READABLE.test(extOf(d.name))&&!busyR?`<button type="button" class="btn small ghost" data-cmpread="${esc(c.id)}|${i}" title="Meeks reads this doc and fills in empty parts of the campaign">✦ Read</button>`:''}${S.db?`<button type="button" class="ricon" data-cmpddel="${esc(c.id)}|${i}" aria-label="Remove ${esc(d.name)}" title="Remove"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></svg></button>`:''}</li>`).join('')}</ul>`:''}
+   ${busyR&&!blank?`<p class="small">Meeks is reading your doc <span class="typing"><i></i><i></i><i></i></span></p>`:''}
+   ${S.db?`<label class="btn ghost small cmp-file">${campBusy==='att:'+c.id?'Uploading…':'+ Attach a doc'}<input type="file" data-cmpatt="${esc(c.id)}" multiple accept="${DOC_ACCEPT}" hidden></label>`:''}`)}
+  <div class="cmp-foot">${S.db?`<button type="button" class="btn small" data-cmpedit="${esc(c.id)}">Edit details</button>`:''}${novaLive?`<button type="button" class="btn small ghost" data-cmpask="${esc(c.id)}">${BULB()}Ask Meeks</button>`:''}${S.db&&steps.some(s=>PLAB[s.platform]&&!s.post)?`<button type="button" class="btn small ghost" data-cmpcalall="${esc(c.id)}">Put posts on calendar</button>`:''}${S.db?`<button type="button" class="btn small ghost cmp-del" data-cmpdel="${esc(c.id)}">Delete</button>`:''}</div>`}
+function campForm(c){const ch=new Set(c.channels||[]);
+ return `<form class="cmp-edit" data-cmpform="${esc(c.id)}">
+  <label class="f">Name<input type="text" name="name" required value="${esc(c.name||'')}"></label>
+  <div class="f"><span>Status</span><div class="cmp-seg" role="radiogroup" aria-label="Status">${CST.map(([v,l])=>`<label><input type="radio" name="status" value="${v}" ${(c.status||'planning')===v?'checked':''}><span>${l}</span></label>`).join('')}</div></div>
+  <div class="cmp-two"><label class="f">Starts<input type="date" name="start" value="${esc(c.start||'')}"></label><label class="f">Ends<input type="date" name="end" value="${esc(c.end||'')}"></label></div>
+  <label class="f">Goal<textarea name="goal" rows="2" placeholder="What does success look like?">${esc(c.goal||'')}</textarea></label>
+  <label class="f">Who it’s for<textarea name="audience" rows="2">${esc(c.audience||'')}</textarea></label>
+  <div class="f"><span>Channels</span><div class="cmp-chs">${Object.entries(CCH).map(([v,l])=>`<label class="cmp-ch"><input type="checkbox" name="channels" value="${v}" ${ch.has(v)?'checked':''}>${platChip(l)}</label>`).join('')}</div></div>
+  <label class="f">Key messages <span class="tiny muted">one per line</span><textarea name="messages" rows="3">${esc((c.messages||[]).join('\n'))}</textarea></label>
+  <label class="f">How you’ll know it worked <span class="tiny muted">one per line</span><textarea name="kpis" rows="3">${esc((c.kpis||[]).join('\n'))}</textarea></label>
+  <label class="f">Notes<textarea name="notes" rows="3">${esc(c.notes||'')}</textarea></label>
+  <div class="cmp-row"><button class="btn pri" type="submit">Save</button><button class="btn ghost" type="button" data-cmpcancel="${esc(c.id)}">Cancel</button></div>
+ </form>`}
+function bindCampaigns(k){const v=$('#pj');if(!v)return;const cdoc=id=>S.campaigns.find(x=>x.id===id);const upd=(id,d)=>S.db.doc('campaigns/'+id).update({...d,updated:Date.now()});
+ const err=e=>{campBusy='';campMsg=e.message||String(e);render()};
+ const b=$('#cmpBuild');if(b)b.onclick=()=>{campBuild=!campBuild;campUp=false;campMsg='';render();if(campBuild)setTimeout(()=>$('#cmpBI')?.focus(),60)};
+ const u=$('#cmpUp');if(u)u.onclick=()=>{campUp=!campUp;campBuild=false;campMsg='';render()};
+ if($('#cmpBX'))$('#cmpBX').onclick=()=>{campBuild=false;campDraft='';render()};
+ if($('#cmpUX'))$('#cmpUX').onclick=()=>{campUp=false;render()};
+ v.querySelectorAll('[data-cmpidea]').forEach(x=>x.onclick=()=>{const i=S.ideas.find(y=>y.id===x.dataset.cmpidea);if(i){campDraft=i.text;$('#cmpBI').value=i.text;$('#cmpBI').focus()}});
+ const bf=$('#cmpBF');if(bf){$('#cmpBI').oninput=e=>{campDraft=e.target.value};bf.onsubmit=e=>{e.preventDefault();const t=$('#cmpBI').value.trim();if(!t){$('#cmpBI').focus();return}campFromText(k,t)}}
+ const nw=$('#cmpNew');if(nw)nw.onclick=async()=>{try{const id=await saveCampaign(k,{name:'New campaign',status:'idea'},{source:'me'});campOpen.add(id);campEdit=id;campBuild=false;campUp=false;render();setTimeout(()=>{const el=$('#cmp-'+id);el?.scrollIntoView({block:'start',behavior:'smooth'});el?.querySelector('[name=name]')?.select()},80)}catch(e){err(e)}};
+ const uf=$('#cmpUpF');if(uf)uf.onchange=async()=>{const files=[...uf.files];if(!files.length)return;let to=$('#cmpUpTo').value;campBusy='up';campMsg='';render();
+  try{let isNew=false;if(to==='__new'){const nm=files[0].name.replace(/\.[^.]+$/,'').replace(/[_-]+/g,' ').replace(/\s+/g,' ').trim().slice(0,100)||'New campaign';to=await saveCampaign(k,{name:nm,status:'planning'},{source:'upload',autoName:nm});isNew=true}
+   const added=await uploadCampDocs(files,to);campBusy='';campUp=false;campOpen.add(to);
+   campMsg=`Uploaded ${added.length} doc${added.length>1?'s':''}.`+(isNew&&novaLive&&added.some(d=>READABLE.test(extOf(d.name)))?' Meeks can read it and fill in the plan: tap ✦ Fill it in.':'');render();setTimeout(()=>$('#cmp-'+to)?.scrollIntoView({block:'start',behavior:'smooth'}),80)}
+  catch(e){err(e)}};
+ v.querySelectorAll('[data-cmpopen]').forEach(h=>h.onclick=e=>{if(e.target.closest('a,input,select,textarea,label')&&!e.target.closest('.cmp-name'))return;const id=h.dataset.cmpopen;if(campEdit===id)return;campOpen.has(id)?campOpen.delete(id):campOpen.add(id);render()});
+ v.querySelectorAll('[data-cmpstep]').forEach(x=>x.onchange=()=>{const [id,sid]=x.dataset.cmpstep.split('|');const c=cdoc(id);if(!c)return;upd(id,{steps:(c.steps||[]).map(s=>s.id===sid?{...s,done:x.checked}:s)}).catch(err)});
+ v.querySelectorAll('[data-cmpsdel]').forEach(x=>x.onclick=()=>{const [id,sid]=x.dataset.cmpsdel.split('|');const c=cdoc(id);if(!c)return;upd(id,{steps:(c.steps||[]).filter(s=>s.id!==sid)}).catch(err)});
+ v.querySelectorAll('[data-cmpadd]').forEach(f=>f.onsubmit=e=>{e.preventDefault();const c=cdoc(f.dataset.cmpadd);if(!c)return;const d=Object.fromEntries(new FormData(f));if(!String(d.t||'').trim())return;
+  upd(c.id,{steps:[...(c.steps||[]),{id:uid(),t:String(d.t).trim().slice(0,240),date:d.date||'',platform:d.platform||'',done:false}].sort(stepSort)}).catch(err)});
+ const toCal=async(c,s)=>{const path=await addPost({project:k,platform:s.platform,date:s.date,idea:`${c.name}: ${s.t}`,status:'idea'},{source:'campaign',campaign:c.id});return path.split('/')[1]};
+ v.querySelectorAll('[data-cmpcal]').forEach(x=>x.onclick=async()=>{const [id,sid]=x.dataset.cmpcal.split('|');const c=cdoc(id);const s=c&&(c.steps||[]).find(y=>y.id===sid);if(!s)return;x.disabled=true;
+  try{const pid=await toCal(c,s);await upd(id,{steps:(cdoc(id).steps||[]).map(y=>y.id===sid?{...y,post:pid}:y)});alertMsg('Added to your calendar')}catch(e){x.disabled=false;err(e)}});
+ v.querySelectorAll('[data-cmpcalall]').forEach(x=>x.onclick=async()=>{const c=cdoc(x.dataset.cmpcalall);if(!c)return;x.disabled=true;let n=0;
+  try{const steps=[];for(const s of c.steps||[]){if(PLAB[s.platform]&&!s.post){steps.push({...s,post:await toCal(c,s)});n++}else steps.push(s)}await upd(c.id,{steps});alertMsg(`Put ${n} post${n>1?'s':''} on your calendar`)}catch(e){x.disabled=false;err(e)}});
+ v.querySelectorAll('[data-cmpedit]').forEach(x=>x.onclick=()=>{campEdit=x.dataset.cmpedit;campOpen.add(campEdit);render();setTimeout(()=>$('#cmp-'+campEdit)?.querySelector('[name=name]')?.focus(),60)});
+ v.querySelectorAll('[data-cmpcancel]').forEach(x=>x.onclick=()=>{campEdit=null;render()});
+ v.querySelectorAll('[data-cmpform]').forEach(f=>f.onsubmit=async e=>{e.preventDefault();const id=f.dataset.cmpform;const fd=new FormData(f);const lines=n=>String(fd.get(n)||'').split('\n').map(x=>x.replace(/^\s*[-*•]\s*/,'').trim()).filter(Boolean).slice(0,12);
+  const d={name:String(fd.get('name')||'').trim().slice(0,120)||'Untitled campaign',status:fd.get('status')||'planning',start:fd.get('start')||'',end:fd.get('end')||'',goal:String(fd.get('goal')||'').trim(),audience:String(fd.get('audience')||'').trim(),channels:fd.getAll('channels'),messages:lines('messages'),kpis:lines('kpis'),notes:String(fd.get('notes')||'').trim()};
+  try{await upd(id,d);campEdit=null;alertMsg('Saved');render()}catch(e2){err(e2)}});
+ v.querySelectorAll('[data-cmpask]').forEach(x=>x.onclick=()=>{const c=cdoc(x.dataset.cmpask);if(!c)return;novaFocus=k;ls.set('novaFocus',k);
+  const sum=[`Campaign: ${c.name}`,c.goal&&'Goal: '+c.goal,c.audience&&'Audience: '+c.audience,(c.start||c.end)&&`Dates: ${c.start||'?'} to ${c.end||'?'}`,(c.channels||[]).length&&'Channels: '+c.channels.map(y=>CCH[y]||y).join(', '),(c.steps||[]).length&&'Plan:\n'+(c.steps||[]).slice().sort(stepSort).map(s=>`- ${s.date||'no date'} ${s.platform?'['+(CCH[s.platform]||s.platform)+'] ':''}${s.t}${s.done?' (done)':''}`).join('\n')].filter(Boolean).join('\n');
+  novaSend(`About my campaign "${c.name}" for ${projName(k)}:\n${sum}\n\nMy question: `)});
+ v.querySelectorAll('[data-cmpdel]').forEach(x=>x.onclick=async()=>{const c=cdoc(x.dataset.cmpdel);if(!c||!confirm(`Delete “${c.name}”${(c.docs||[]).length?' and its docs':''}? This can't be undone.`))return;
+  const paths=(c.docs||[]).map(d=>d.path);if(paths.length&&sb)await sb.storage.from(docBucket).remove(paths).catch(()=>{});await S.db.doc('campaigns/'+c.id).delete();campOpen.delete(c.id);alertMsg('Campaign deleted')});
+ v.querySelectorAll('[data-cmpddel]').forEach(x=>x.onclick=async()=>{const [id,i]=x.dataset.cmpddel.split('|');const c=cdoc(id);const d=c&&(c.docs||[])[+i];if(!d||!confirm(`Remove ${d.name}?`))return;
+  if(sb)await sb.storage.from(docBucket).remove([d.path]).catch(()=>{});upd(id,{docs:(c.docs||[]).filter((_,j)=>j!==+i)}).catch(err)});
+ v.querySelectorAll('[data-cmpatt]').forEach(x=>x.onchange=async()=>{const files=[...x.files];if(!files.length)return;const id=x.dataset.cmpatt;campBusy='att:'+id;render();
+  try{const a=await uploadCampDocs(files,id);campBusy='';campMsg=`Attached ${a.length} doc${a.length>1?'s':''}.`;render()}catch(e){err(e)}});
+ v.querySelectorAll('[data-cmpread]').forEach(x=>x.onclick=()=>{const [id,i]=x.dataset.cmpread.split('|');campFillFromDoc(id,+i)});
+ fillDocLinks(v);
+ if(campGo){const id=campGo;campGo=null;requestAnimationFrame(()=>$('#cmp-'+id)?.scrollIntoView({block:'start',behavior:'smooth'}))}}
+
 function chapterBody(key,k,d){const s=projStats(k),name=todoProj(k)||'Personal',t=iso(new Date());
  const when=x=>x?new Date(x).toLocaleDateString(undefined,{month:'short',day:'numeric'}):'';
  if(key==='posts')return postsTab(k,name);
  if(key==='assets')return assetsTab(k,name);
+ if(key==='campaigns')return campaignsTab(k,name);
  if(key==='dates')return `<div class="card">${s.dates.length?`<div class="pdates" style="margin-top:0">${s.dates.map(x=>`<span class="pdate" style="--c:${esc(projColor(k))}"><b>${esc(dTitle(x.title,name))}</b><span>${esc(fmtD(x.date,{month:'short',day:'numeric'}))} · ${esc(inDays(x.date))}</span></span>`).join('')}</div>`:`<div class="empty">No key dates yet.</div>`}
   ${S.db?`<form id="pjDate" class="quick" style="flex-wrap:wrap;margin-top:14px"><input type="date" id="pjDD" required style="flex:0 1 170px" aria-label="Date"><input type="text" id="pjDT" required placeholder="Add a key date, e.g. Cast interview airs" aria-label="What happens"><button class="btn" type="submit">Add</button></form>`:''}</div>
   ${d?`<div class="card"><div class="sec"><h3>Details Meeks reads</h3><button class="btn ghost small" id="pjEdit2">Edit</button></div><dl class="pdl">${[['What it is',d.about],['Handles',d.handles],['Audience',d.audience],['Key dates',d.dates],['Notes',d.notes]].filter(x=>x[1]).map(([l,v])=>`<dt>${l}</dt><dd>${esc(v)}</dd>`).join('')||'<dd class="muted">Add details so Meeks gives sharper ideas.</dd>'}</dl></div>`:''}`;
@@ -2319,7 +2585,7 @@ function chapterBody(key,k,d){const s=projStats(k),name=todoProj(k)||'Personal',
  if(key==='plans')return `<div class="card">${s.plans.length?`<div class="stack" style="gap:8px">${s.plans.map(p=>{const prog=planProgress(p).split('/');const dd=p.keyDate?daysTo(p.keyDate):null;return `<button class="pcard" data-plan="${esc(p.id)}"><b>${esc(p.title)}</b><span class="small muted">${p.keyDate?esc(fmtD(p.keyDate,{month:'long',day:'numeric'}))+(dd!=null?` · ${dd>0?dd+' days to go':dd===0?'today':'done'}`:''):''}</span><div class="pbar"><i style="width:${+prog[1]?prog[0]/prog[1]*100:0}%"></i></div><span class="tiny muted">${prog[0]} of ${prog[1]} tasks done</span></button>`}).join('')}</div>`:`<div class="empty">No plans for ${esc(name)} yet.${d?' <button class="btn small" id="pjPlan2">Build one with Meeks</button>':''}</div>`}
     ${S.plans.length?`<p style="margin:12px 0 0"><button class="btn ghost small" data-go="plans">All plans</button></p>`:''}</div>`;
  if(key==='ideas')return `<div class="card">${S.db?`<form class="quick" id="pjIdea" style="margin:0 0 8px"><input type="text" id="pjIT" placeholder="Jot an idea…" aria-label="New idea for ${esc(name)}"><button class="btn" type="submit">Save</button></form>`:''}
-    ${s.ideas.length?s.ideas.slice(0,30).map(i=>`<div class="idea"><div><div class="small">${esc(i.text)}</div><div class="tiny muted">${esc(when(i.ts))}${i.by==='nova'?' · from Meeks':''}</div></div><div style="display:grid;gap:4px"><button class="chip" data-ideanova="${esc(i.id)}">Develop</button><button class="chip" data-delidea="${esc(i.id)}" aria-label="Remove idea">✕</button></div></div>`).join(''):'<div class="small muted">No ideas saved yet.</div>'}</div>`;
+    ${s.ideas.length?s.ideas.slice(0,30).map(i=>`<div class="idea"><div><div class="small">${esc(i.text)}</div><div class="tiny muted">${esc(when(i.ts))}${i.by==='nova'?' · from Meeks':''}</div></div><div style="display:grid;gap:4px"><button class="chip" data-ideanova="${esc(i.id)}">Develop</button>${novaLive&&S.db?`<button class="chip" data-ideacamp="${esc(i.id)}" title="Meeks turns this idea into a campaign">Campaign</button>`:''}<button class="chip" data-delidea="${esc(i.id)}" aria-label="Remove idea">✕</button></div></div>`).join(''):'<div class="small muted">No ideas saved yet.</div>'}</div>`;
  if(key==='chats')return `<div class="card">${s.chats.length?`<div class="hist">${s.chats.slice(0,20).map(c=>`<button data-openchat="${esc(c.id)}"><b>${esc(c.title||'Chat')}</b><div class="tiny muted">${esc(when(c.updated))} · ${(c.msgs||[]).length} messages</div></button>`).join('')}</div>`:`<div class="small muted">Chats you have with Meeks about ${esc(name)} show up here.</div>`}</div>`;
  if(key==='pages')return `<div class="card"><ul class="list">${s.pages.map(a=>{const st=stats(a);return `<li><b>${esc(a.name)}</b><div class="small muted">${st.followers!=null?st.followers.toLocaleString()+' followers'+(st.dW!=null?` · ${st.dW>=0?'+':''}${st.dW.toLocaleString()} this week`:''):'No numbers yet'}</div></li>`}).join('')}</ul><p style="margin:12px 0 0"><button class="btn ghost small" data-go="analytics">Analytics</button></p></div>`;
  return ''}
@@ -2327,21 +2593,22 @@ function bindProjects(k,d){const v=$('#pj');
  const top=()=>requestAnimationFrame(()=>{const el=$('#pj');if(el&&el.getBoundingClientRect().top<0)scrollTo({top:scrollY+el.getBoundingClientRect().top-90,behavior:'smooth'})});
  v.querySelectorAll('[data-book]').forEach(b=>b.onclick=()=>{if(b.dataset.book==='__new'){projNew=true;projEdit=false}else{projSel=b.dataset.book;ls.set('projSel',projSel);projNew=false;projEdit=false;projOpen=true;projCh='';pageTurn=true;paperSound()}assetAdd=null;assetEdit=null;assetNote=null;assetQ='';render();pageTurn=false;top()});
  v.querySelectorAll('[data-lib]').forEach(b=>b.onclick=()=>{projOpen=false;projCh='';projNew=false;projEdit=false;render();top()});
- v.querySelectorAll('[data-pch]').forEach(b=>b.onclick=()=>{if(b.dataset.pch===projCh)return;projCh=b.dataset.pch;assetAdd=null;assetEdit=null;assetNote=null;pageTurn=true;paperSound();render();pageTurn=false;const tb=$('#pj .btab[aria-selected=true]');tb?.scrollIntoView?.({block:'nearest',inline:'center',behavior:'smooth'});top()});
+ v.querySelectorAll('[data-pch]').forEach(b=>b.onclick=()=>{if(b.dataset.pch===projCh)return;projCh=b.dataset.pch;campMsg='';campBuild=false;campUp=false;campEdit=null;assetAdd=null;assetEdit=null;assetNote=null;pageTurn=true;paperSound();render();pageTurn=false;const tb=$('#pj .btab[aria-selected=true]');tb?.scrollIntoView?.({block:'nearest',inline:'center',behavior:'smooth'});top()});
  const f=$('#pjF');if(f){const doc=projNew?null:d;
   f.querySelectorAll('[data-pcol]').forEach(b=>b.onclick=()=>{f.querySelectorAll('[data-pcol]').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));f.querySelector('[name=color]').value=b.dataset.pcol});
   f.onsubmit=async e=>{e.preventDefault();if(!S.db)return;const data=Object.fromEntries(new FormData(f));data.name=data.name.trim();if(!data.name)return;
    try{if(doc){await S.db.doc('projects/'+doc.id).update(data);projEdit=false}else{projOpen=true;projCh='';const id=uid();await S.db.doc('projects/'+id).set({...data,order:Math.max(0,...S.projects.map(p=>p.order||0))+1,created:Date.now()});projSel=id;ls.set('projSel',id);projNew=false}
     document.activeElement?.blur?.();render();alertMsg(doc?'Saved':'Project created')}catch(err){$('#pjM').textContent='Could not save: '+(err.message||err)}};
   $('#pjX').onclick=()=>{projNew=false;projEdit=false;render()};
-  if($('#pjDel'))$('#pjDel').onclick=async()=>{if(!confirm(`Delete "${doc.name}"? Its to-dos, posts, ideas and assets move to Personal.`))return;
+  if($('#pjDel'))$('#pjDel').onclick=async()=>{if(!confirm(`Delete "${doc.name}"? Its to-dos, posts, campaigns, ideas and assets move to Personal.`))return;
    for(const t of S.todos.filter(x=>x.project===doc.id))await S.db.doc('todos/'+t.id).update({project:'personal'}).catch(()=>{});
    for(const p of S.posts.filter(x=>x.project===doc.id))await S.db.doc('posts/'+p.id).update({project:'personal'}).catch(()=>{});
    for(const i of S.ideas.filter(x=>x.project===doc.id))await S.db.doc('ideas/'+i.id).update({project:'other'}).catch(()=>{});
    for(const a of S.assets.filter(x=>x.project===doc.id))await S.db.doc('assets/'+a.id).update({project:'personal'}).catch(()=>{});
+   for(const c of S.campaigns.filter(x=>x.project===doc.id))await S.db.doc('campaigns/'+c.id).update({project:'personal'}).catch(()=>{});
    await S.db.doc('projects/'+doc.id).delete();projSel='personal';ls.set('projSel',projSel);projEdit=false;projOpen=false;projCh='';render()};
   return}
- if(projCh==='assets')bindAssets(k);if(projCh==='posts')bindPosts(k);
+ if(projCh==='assets')bindAssets(k);if(projCh==='posts')bindPosts(k);if(projCh==='campaigns')bindCampaigns(k);
 
  v.querySelectorAll('[data-pnote]').forEach(b=>b.onclick=e=>{const m=e.target.closest('[data-pmock]');openNote(b.dataset.pnote,k,!!m)});
  ['#pjEdit','#pjEdit2'].forEach(id=>{if($(id))$(id).onclick=()=>{projEdit=true;render()}});
@@ -2366,8 +2633,8 @@ function timesTable(){const t=S.times;return `<div class="sec"><h2>Best times to
 function renderTrends(){const b=brief();if(!TRSUB.some(x=>x[0]===trSub))trSub='trends';
  const list=b?.tips?.[tipPlat]||[];
  let body='';
- if(trSub==='tips')body=`<div class="tpick" role="group" aria-label="App">${Object.keys(PLAT).map(p=>`<button type="button" class="pbtn p-${p}" data-tp="${p}" aria-pressed="${p===tipPlat}"><i></i>${PLAT[p]}</button>`).join('')}</div>
-  ${b?(list.length?`<ul class="tiplist">${list.map(t=>`<li><div><div class="tt">${leadBold(curly(t.t))}</div>${t.how?`<div class="how">${esc(curly(t.how))}</div>`:''}${t.src?`<div class="src">${link(t.src,t.srcName||host(t.src))}</div>`:''}</div></li>`).join('')}</ul>`:`<div class="empty">No ${PLAT[tipPlat]} tips that day.</div>`):emptyBrief()}`;
+ if(trSub==='tips')body=`<div class="tpick" role="group" aria-label="App">${Object.keys(PLAT).map(p=>`<button type="button" class="platb p-${p}" data-tp="${p}" aria-pressed="${p===tipPlat}"><i></i>${PLAT[p]}</button>`).join('')}</div>
+  ${b?(list.length?`<ul class="tiplist">${list.map(t=>`<li><div><div class="tt">${leadBold(curly(t.t))}</div>${t.how?`<div class="thow">${esc(curly(t.how))}</div>`:''}${t.src?`<div class="src">${link(t.src,t.srcName||host(t.src))}</div>`:''}</div></li>`).join('')}</ul>`:`<div class="empty">No ${PLAT[tipPlat]} tips that day.</div>`):emptyBrief()}`;
  if(trSub==='picks')body=picksCard();
  if(trSub==='times')body=timesTable();
  if(trSub==='releases')body=b?`<h2>Movies &amp; shows</h2><ul class="list">${(b.releases||[]).map(relLi).join('')}</ul>`:emptyBrief();
@@ -2609,6 +2876,7 @@ const MODES={ask:['Quick answer','Answer directly and concretely.'],
  critique:['Make it better','What works (1 bullet), what to fix (up to 3 bullets), then the improved version as a > quote.'],
  dump:['Brain dump','I am unloading a messy brain dump. Sort it, don\'t lecture. Use these bold labels with short items under each (under 10 words each): **Do today** (max 3, smallest first), **This week**, **Park it**, **Hand off** (say who could do it). Skip empty labels. These labels override the 5-bullet limit. NEXT bullets: "Add today\'s to my list", "Break the first one down", "I forgot something".'],
  next:['What next?','Pick ONE thing for me to do right now from my to-dos, calendar and deadlines. Bold first line: the task. One bullet: why now. One bullet: how long it takes. The Next step is a 5-minute first move. No alternatives unless I ask. NEXT bullets: "Break it down", "Something else", "Done! What\'s next?"'],
+ campaign:['Campaign','Turn my idea into a campaign plan. Bold first line: a campaign name and its goal in one line. Then one bullet each for: who it is for; dates; channels; tease; launch; keep it going (1-2 key moves each). These override the 5-bullet limit. Put the day-by-day plan under MORE. NEXT bullets: "Make it bigger", "Make it simpler", "What would it cost?"'],
  week:['Plan my week','A day-by-day plan for the next 7 days: one bullet per day like "**Mon** · post X · do Y", max 2 items per day. This overrides the 5-bullet limit. Put extra detail under MORE.']};
 const NOVA_LINK=q=>'https://claude.ai/new?q='+encodeURIComponent(String(q).slice(0,13000));
 const novaOpen=()=>view==='nova';
@@ -2768,6 +3036,13 @@ async function novaAct(act,cid,idx){const c=chatOf(cid);const m=c&&c.msgs&&c.msg
    const t=String(res.text||'').trim();if(!t)throw new Error('Meeks sent nothing back.');const c2=chatOf(cid);const msgs=(c2.msgs||[]).map((x,j)=>j===idx?{...x,tldr:t}:x);await S.db.doc('chats/'+cid).update({msgs});novaNote[cid]={msg:['Here’s the short version. The original is one tap away.']}}
   catch(e){novaNote[cid]={msg:['Couldn\'t shorten it: '+(e.message||e)]}}renderThread();return}
  if(!novaLive){alertMsg('In-app Meeks isn\'t on yet.');return}
+ if(act==='campaign'){novaNote[cid]={msg:['Turning it into a campaign…'],busy:true};renderThread();
+  try{const k0=c.project&&c.project!=='auto'&&todoProjects().some(p=>p.k===c.project)?c.project:(novaFocus&&novaFocus!=='auto'&&todoProjects().some(p=>p.k===novaFocus)?novaFocus:null);
+   const prev=(c.msgs||[]).slice(0,idx).reverse().find(x=>x.r==='u');
+   const r=await askCampaign(k0,`CONVERSATION:\n${prev?'Me: '+String(prev.c).slice(0,4000)+'\n\n':''}Meeks: ${String(m.c).slice(0,12000)}\n\nTurn this into a campaign.`,'idea');
+   const id=await saveCampaign(r.k,r.c,{source:'nova',chat:cid});novaNote[cid]={msg:[`Saved “${r.c.name}” to ${projName(r.k)} → Campaigns.`],undo:['campaigns/'+id],camp:{k:r.k,id}}}
+  catch(e){novaNote[cid]={msg:['Couldn\'t make a campaign: '+(e.message||e)]}}
+  renderThread();scrollMeeks();return}
  const [lbl,ins0]=EXTRACT[act];const ins=ins0+` Valid project values: ${projKeys()}.`;novaNote[cid]={msg:[lbl+'…'],busy:true};renderThread();
  try{const res=await novaStream({search:false,max_tokens:2500,system:`You help organize a Marketing Director's work in the Oh-See app. Today is ${TODAY} (${DOW[NOW.getDay()]}). Projects: church = ${projName('church')} (Honolulu, times in Hawaii time), film = ${projName('film')}. Best posting times: ${JSON.stringify(timesBrief())}. ${ins}`,messages:[{role:'user',content:'TEXT:\n'+String(m.c).slice(0,12000)}]});
   const j=jsonFrom(res.text)||{};const out={msg:[],undo:[]};
@@ -2808,8 +3083,8 @@ $('#nIn').addEventListener('keydown',e=>{if(novaLive&&e.key==='Enter'&&!e.isComp
 /* ---------- Meeks 2: short answers first, details on tap, one next step ---------- */
 const NLEN=[['short','Short'],['normal','Normal'],['deep','Detailed']];
 let novaLen=ls.get('novaLen','short');if(!NLEN.some(x=>x[0]===novaLen))novaLen='short';
-const STYLE_KEYS=['ask','brainstorm','write','critique'];
-const NIC={dump:'<path d="M7 18a4 4 0 0 1-.6-8A5.5 5.5 0 0 1 17 8.2 3.9 3.9 0 0 1 17.5 18Z"/><path d="M9 13h6M10 15.5h4"/>',next:'<circle cx="12" cy="12" r="8.5"/><path d="M10 8.5l4 3.5-4 3.5"/>',
+const STYLE_KEYS=['ask','brainstorm','write','critique','campaign'];
+const NIC={campaign:'<path d="M3.5 10.2v3.6c0 .4.3.7.7.7h2.8l9.5 5V4.5L7 9.5H4.2c-.4 0-.7.3-.7.7z"/><path d="M7.2 14.5l1.3 5.2h2.6l-1.2-4.6"/><path d="M19.3 9.3a3.6 3.6 0 0 1 0 5.4"/>',dump:'<path d="M7 18a4 4 0 0 1-.6-8A5.5 5.5 0 0 1 17 8.2 3.9 3.9 0 0 1 17.5 18Z"/><path d="M9 13h6M10 15.5h4"/>',next:'<circle cx="12" cy="12" r="8.5"/><path d="M10 8.5l4 3.5-4 3.5"/>',
  brainstorm:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 14.5l4.2-4 3.3 3.1 2.4-2.2L20 16"/><circle cx="15.5" cy="8.5" r="1.5"/>',write:'<path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',
  week:'<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/>',critique:'<path d="M12 3l1.9 4.6 4.9.4-3.7 3.2 1.1 4.8L12 13.5 7.8 16l1.1-4.8L5.2 8l4.9-.4z"/><path d="M5 20h14"/>'};
 function starts(){const f=novaFocus&&novaFocus!=='auto'?todoProj(novaFocus):'';const p=f||'my projects';
@@ -2818,7 +3093,8 @@ function starts(){const f=novaFocus&&novaFocus!=='auto'?todoProj(novaFocus):'';c
   {m:'brainstorm',t:'Post ideas',d:'Five quick ideas.',q:`Give me 5 post ideas for ${p} this week.`},
   {m:'write',t:'Write a caption',d:'Tell me the post.',pre:'Write a caption for: ',ph:'What is the post about?'},
   {m:'week',t:'Plan my week',d:'A simple day-by-day.',q:`Plan my week for ${p}.`},
-  {m:'critique',t:'Make it better',d:'Paste it. I’ll improve it.',pre:'Make this better: ',ph:'Paste your caption, plan or idea…'}]}
+  {m:'critique',t:'Make it better',d:'Paste it. I’ll improve it.',pre:'Make this better: ',ph:'Paste your caption, plan or idea…'},
+  {m:'campaign',t:'Turn an idea into a campaign',d:'Meeks plans it, then you save it to a project’s Campaigns.',pre:'Turn this idea into a campaign: ',ph:'What’s the idea? Add dates if you have them…',wide:1}]}
 function fmtRules(){const cap=novaLen==='short'?'Keep the visible part under 80 words.':novaLen==='normal'?'Keep the visible part under 150 words.':'The visible part can run to 250 words; put everything else under MORE.';
  return `FORMAT (I have ADHD. Walls of text lose me, so this format matters more than anything else):
 - Line 1: the answer in one bold sentence, under 20 words. No greeting. Don't restate my question.
@@ -2852,8 +3128,8 @@ function replyHTML(m,i,isLast,c){const useT=m.tldr&&!nShowOrig[c.id+':'+i];const
   ${r.more?`<details class="rmore"${nOpen[c.id+':'+i]?' open':''} data-more="${i}"><summary>${r.legacy?'Show the full reply':'Show more'}</summary><div class="md">${md(r.more)}</div></details>`:''}
   ${r.src?`<details class="rsrc"><summary>Sources${srcN?' ('+srcN+')':''}</summary><div class="md">${md(r.src)}</div></details>`:''}
   ${m.tldr?`<button type="button" class="rlink" data-orig="${i}">${useT?'See the original reply':'Back to the short version'}</button>`:''}
-  <div class="rfoot">${novaLive&&!busy&&r.legacy&&!m.tldr?`<button type="button" class="rchip" data-act="tldr" data-i="${i}">✦ Make it short</button>`:''}<button type="button" class="ricon" data-act="copy" data-i="${i}" aria-label="Copy reply" title="Copy"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="6.5" y="6.5" width="10" height="10" rx="2"/><path d="M13.5 6.5V5a1.5 1.5 0 0 0-1.5-1.5H5A1.5 1.5 0 0 0 3.5 5v7A1.5 1.5 0 0 0 5 13.5h1.5"/></svg></button>${novaLive&&!busy?`<button type="button" class="ricon" data-macts="${i}" aria-expanded="${nActsOpen===c.id+':'+i}" aria-label="More things to do with this reply" title="More"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="5" cy="10" r="1.3"/><circle cx="10" cy="10" r="1.3"/><circle cx="15" cy="10" r="1.3"/></svg></button>`:''}</div>
-  ${nActsOpen===c.id+':'+i?`<div class="macts" role="group" aria-label="Do something with this reply"><button data-act="steps" data-i="${i}">Break into tiny steps</button><button data-act="todos" data-i="${i}">Make to-dos</button><button data-act="posts" data-i="${i}">Add to calendar</button><button data-act="ideas" data-i="${i}">Save as idea</button></div>`:''}
+  <div class="rfoot">${isLast&&c.mode==='campaign'&&novaLive&&!busy&&S.db?`<button type="button" class="btn small pri" data-act="campaign" data-i="${i}">+ Save as campaign</button>`:''}${novaLive&&!busy&&r.legacy&&!m.tldr?`<button type="button" class="rchip" data-act="tldr" data-i="${i}">✦ Make it short</button>`:''}<button type="button" class="ricon" data-act="copy" data-i="${i}" aria-label="Copy reply" title="Copy"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="6.5" y="6.5" width="10" height="10" rx="2"/><path d="M13.5 6.5V5a1.5 1.5 0 0 0-1.5-1.5H5A1.5 1.5 0 0 0 3.5 5v7A1.5 1.5 0 0 0 5 13.5h1.5"/></svg></button>${novaLive&&!busy?`<button type="button" class="ricon" data-macts="${i}" aria-expanded="${nActsOpen===c.id+':'+i}" aria-label="More things to do with this reply" title="More"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="5" cy="10" r="1.3"/><circle cx="10" cy="10" r="1.3"/><circle cx="15" cy="10" r="1.3"/></svg></button>`:''}</div>
+  ${nActsOpen===c.id+':'+i?`<div class="macts" role="group" aria-label="Do something with this reply"><button data-act="steps" data-i="${i}">Break into tiny steps</button><button data-act="todos" data-i="${i}">Make to-dos</button><button data-act="posts" data-i="${i}">Add to calendar</button><button data-act="ideas" data-i="${i}">Save as idea</button><button data-act="campaign" data-i="${i}">Turn into campaign</button></div>`:''}
  </article>${isLast&&!busy&&r.next.length?`<div class="rnext" role="group" aria-label="Suggested replies">${r.next.map(x=>`<button type="button" class="chip" data-nx="${esc(x)}">${esc(x)}</button>`).join('')}</div>`:''}`}
 const nShowOrig={},nOpen={},nStepAdded={};let nActsOpen='';
 function ctxLabel(){const p=novaFocus&&novaFocus!=='auto'?todoProj(novaFocus):'Any project';return `${p} · ${MODES[mode]?.[0]||'Quick answer'} · ${(NLEN.find(x=>x[0]===novaLen)||NLEN[0])[1]}`}
@@ -2906,7 +3182,7 @@ function renderThread(){const nb=$('#nbody'),c=chatOf(curChat);
  if($('#sNew2'))$('#sNew2').onclick=()=>{curChat=null;pasteNote='';setMode('ask');renderMeeks();$('#nIn').focus()};
  if(!c){const recent=S.chats.filter(x=>x.msgs&&x.msgs.length).slice(0,3);const when=t=>t?new Date(t).toLocaleDateString(undefined,{month:'short',day:'numeric'}):'';
   nb.innerHTML=`<div class="nwel"><h2>${firstName()?'Hi '+esc(firstName())+'. ':''}What do you need?</h2>
-  <div class="nstart">${starts().map((x,i)=>`<button type="button" class="nst" data-st="${i}"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${NIC[x.m]}</svg></span><b>${esc(x.t)}</b><span class="d">${esc(x.d)}</span></button>`).join('')}</div>
+  <div class="nstart">${starts().map((x,i)=>`<button type="button" class="nst${x.wide?' wide':''}" data-st="${i}"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${NIC[x.m]}</svg></span><b>${esc(x.t)}</b><span class="d">${esc(x.d)}</span></button>`).join('')}</div>
   ${recent.length?`<div class="nrecent"><div class="hgrp">Pick up where you left off</div>${recent.map(x=>`<button type="button" data-chat="${esc(x.id)}"><span class="dot" style="--c:${esc(projColor(x.project))}"></span><b>${esc(x.title||'Chat')}</b><span class="w">${esc(when(x.updated))}</span></button>`).join('')}</div>`:''}
   ${novaLive===false&&S.db?`<div class="note small">In-app Meeks isn't connected, so questions open in Claude and you paste the reply back here.</div>`:''}</div>`;
   nb.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{const x=starts()[+b.dataset.st];setMode(x.m);$('#nCtx').textContent=ctxLabel();
@@ -2919,7 +3195,7 @@ function renderThread(){const nb=$('#nbody'),c=chatOf(curChat);
  nb.innerHTML=msgs.map((m,i)=>m.r==='u'?`<div class="msg u">${esc(m.c)}</div>`:replyHTML(m,i,i===lastA&&!waiting,c)).join('')
   +(busy&&waiting?`<div class="msg a" id="nDraft" role="status" aria-live="polite"></div>`:'')
   +(novaErr[c.id]?`<div class="msg a err"><p style="margin:0 0 8px">${esc(novaErr[c.id])}</p><button class="btn small" id="nRetry" type="button">Try again</button></div>`:'')
-  +(n?`<div class="nsaved" role="status">${esc(n.msg.join(' '))}${n.busy?' <span class="typing"><i></i><i></i><i></i></span>':''}${n.undo&&n.undo.length?`<button class="btn small ghost" id="nUndo" type="button">Undo</button>`:''}${n.go?`<button class="btn small" id="nGoTo" type="button">Open ${n.go==='todo'?'To Do':'Calendar'}</button>`:''}${n.numbers?`<button class="btn small" id="nNums" type="button">Review numbers</button>`:''}${n.plan?`<button class="btn small" id="nPlan" type="button">Open plan</button>`:''}</div>`:'')
+  +(n?`<div class="nsaved" role="status">${esc(n.msg.join(' '))}${n.busy?' <span class="typing"><i></i><i></i><i></i></span>':''}${n.undo&&n.undo.length?`<button class="btn small ghost" id="nUndo" type="button">Undo</button>`:''}${n.go?`<button class="btn small" id="nGoTo" type="button">Open ${n.go==='todo'?'To Do':'Calendar'}</button>`:''}${n.numbers?`<button class="btn small" id="nNums" type="button">Review numbers</button>`:''}${n.plan?`<button class="btn small" id="nPlan" type="button">Open plan</button>`:''}${n.camp?`<button class="btn small" id="nCamp" type="button">Open campaign</button>`:''}</div>`:'')
   +(!novaLive&&S.db?(waiting?paste('Paste the reply here'):paste('Add a reply')):'');
  if(busy&&waiting)paintDraft(c.id);
  nb.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{nActsOpen='';novaAct(b.dataset.act,c.id,+b.dataset.i)});
@@ -2933,13 +3209,14 @@ function renderThread(){const nb=$('#nbody'),c=chatOf(curChat);
  if($('#nUndo'))$('#nUndo').onclick=async()=>{const u=n.undo;novaNote[c.id]={msg:['Undone.']};renderThread();await undoPaths(u)};
  if($('#nGoTo'))$('#nGoTo').onclick=()=>go(n.go);
  if($('#nNums'))$('#nNums').onclick=()=>go('analytics');
+ if($('#nCamp'))$('#nCamp').onclick=()=>openCampaign(n.camp.k,n.camp.id);
  if($('#nPlan'))$('#nPlan').onclick=()=>{planSel=n.plan;W=null;go('plans')};
  if($('#nPasteGo'))$('#nPasteGo').onclick=()=>importMeeks($('#nPaste').value,$('#nPasteMsg'))}
 function renderSide(){const box=$('#sSide');const t=$('#sIdeaT'),tv=t?t.value:'',tf=document.activeElement===t;
  const f=novaFocus==='auto'?null:novaFocus==='personal'?'other':novaFocus;const ideas=S.ideas.filter(i=>!f||i.project===f).slice(0,40);
  box.innerHTML=`<div class="sec" style="margin:0"><h3>Ideas${f?' · '+esc(projName(f==='other'?'personal':f)):''}</h3><button class="btn ghost small pbtn" id="sCloseSide" type="button" style="display:${sPanel==='side'?'inline-flex':'none'}">Close</button></div>
  <form id="sIdeaF" class="quick" style="margin:0"><input type="text" id="sIdeaT" placeholder="Jot an idea…" aria-label="New idea" value="${esc(tv)}"><button class="btn" type="submit">Save</button></form>
- ${ideas.length?ideas.map(i=>`<div class="idea"><div><div class="small">${esc(i.text)}</div><div class="tiny muted">${esc(projName(i.project))} · ${esc(new Date(i.ts||0).toLocaleDateString('en-US',{month:'short',day:'numeric'}))}</div></div><div style="display:grid;gap:4px"><button class="chip" data-ideanova="${esc(i.id)}" title="Develop with Meeks">Develop</button><button class="chip" data-delidea="${esc(i.id)}" aria-label="Remove idea">✕</button></div></div>`).join(''):`<p class="small muted" style="margin:0">Ideas you jot here or that Meeks saves land in this notebook.</p>`}
+ ${ideas.length?ideas.map(i=>`<div class="idea"><div><div class="small">${esc(i.text)}</div><div class="tiny muted">${esc(projName(i.project))} · ${esc(new Date(i.ts||0).toLocaleDateString('en-US',{month:'short',day:'numeric'}))}</div></div><div style="display:grid;gap:4px"><button class="chip" data-ideanova="${esc(i.id)}" title="Develop with Meeks">Develop</button>${novaLive&&S.db?`<button class="chip" data-ideacamp="${esc(i.id)}" title="Meeks turns this idea into a campaign">Campaign</button>`:''}<button class="chip" data-delidea="${esc(i.id)}" aria-label="Remove idea">✕</button></div></div>`).join(''):`<p class="small muted" style="margin:0">Ideas you jot here or that Meeks saves land in this notebook.</p>`}
  <h3>Meeks remembers</h3>${novaMem().length?`<ul class="mem">${novaMem().map((x,i)=>`<li><span class="small">${esc(x.t)}</span><button type="button" class="btn ghost small" data-forget="${i}" aria-label="Forget: ${esc(x.t)}">Forget</button></li>`).join('')}</ul>`:'<p class="small muted" style="margin:0">Decisions and facts from your chats show up here, and Meeks uses them in every chat.</p>'}`;
  $('#sIdeaF').onsubmit=async e=>{e.preventDefault();const v=$('#sIdeaT').value.trim();if(!v)return;$('#sIdeaT').value='';try{await saveIdea(v,f||'other',[],'me')}catch(err){alertMsg(err.message)}};
  if($('#sCloseSide'))$('#sCloseSide').onclick=()=>{sPanel='';paintPanels();renderSide()};
@@ -3005,9 +3282,10 @@ window.addEventListener('resize',()=>{hidePop();placeBubbles()});
 function placeBubbles(){document.querySelectorAll('.daybub').forEach(b=>{const c=b.parentElement.querySelector(`.cal [data-day="${b.dataset.bub}"]`);if(!c){b.style.setProperty('--bx','24px');return}const br=b.getBoundingClientRect(),cr=c.getBoundingClientRect();b.style.setProperty('--bx',Math.max(18,Math.min(br.width-18,cr.left+cr.width/2-br.left))+'px')})}
 
 /* ---------- global clicks ---------- */
-document.addEventListener('click',e=>{const t=e.target.closest('[data-delidea],[data-ideanova],[data-go],[data-prof],[data-cal],[data-day],[data-tp],[data-acc],[data-plan],[data-delev],[data-delen],[data-pnext],[data-pkadd],[data-pknova],[data-pkskip],[data-trendnova],[data-postedit],[data-postdel],[data-newpost],[data-trsub],[data-cfil]');if(!t)return;
+document.addEventListener('click',e=>{const t=e.target.closest('[data-delidea],[data-ideanova],[data-ideacamp],[data-go],[data-prof],[data-cal],[data-day],[data-tp],[data-acc],[data-plan],[data-delev],[data-delen],[data-pnext],[data-pkadd],[data-pknova],[data-pkskip],[data-trendnova],[data-postedit],[data-postdel],[data-newpost],[data-trsub],[data-cfil]');if(!t)return;
  if(t.dataset.delidea){S.db?.doc('ideas/'+t.dataset.delidea).delete();S.ideas=S.ideas.filter(x=>x.id!==t.dataset.delidea);render()}
  if(t.dataset.ideanova){const i=S.ideas.find(x=>x.id===t.dataset.ideanova);if(i){if(i.project&&i.project!=='other'&&todoProjects().some(p=>p.k===i.project)){novaFocus=i.project;ls.set('novaFocus',novaFocus)}askNow('Help me develop this idea for '+projName(i.project)+': '+i.text,'brainstorm')}}
+ if(t.dataset.ideacamp){const i=S.ideas.find(x=>x.id===t.dataset.ideacamp);if(i){let k=campKeyFromIdea(i.project);if(!todoProjects().some(p=>p.k===k))k='personal';sPanel='';openCampaign(k);campFromText(k,i.text)}}
  if(t.dataset.go){go(t.dataset.go);if(t.closest('#toast'))$('#toast').classList.remove('on')}
  if(t.dataset.prof){prof=t.dataset.prof;ls.set('prof',prof);render()}
  if(t.dataset.cal){cal.m+=+t.dataset.cal;if(cal.m<0){cal.m=11;cal.y--}if(cal.m>11){cal.m=0;cal.y++}render()}
@@ -3115,6 +3393,7 @@ function bindData(){if(bound)return;bound=true;S.db=DB;
  list('chats','chats',()=>S.chats.sort((a,b)=>(b.updated||0)-(a.updated||0)));
  list('ideas','ideas',()=>S.ideas.sort((a,b)=>(b.ts||0)-(a.ts||0)));
  list('assets','assets',()=>S.assets.sort((a,b)=>(a.created||0)-(b.created||0)));
+ list('campaigns','campaigns',()=>S.campaigns.sort((a,b)=>(b.created||0)-(a.created||0)));
  list('posts','posts',()=>S.posts.sort((a,b)=>((a.date||'9')+(a.time||''))<((b.date||'9')+(b.time||''))?-1:1));
  DB.doc('picks/'+TODAY).onSnapshot(()=>{if(view==='home')soon()});
  DB.doc('prefs/ui').onSnapshot(d=>{const k=d.exists&&d.data()?.skin;if(k&&k!==skin)applySkin(k,false);const a=d.exists&&d.data()?.avatar;if(a&&a!==avatar)setAvatar(a,false);const lk=d.exists&&d.data()?.projLook;if(lk&&lk!==projLook)setProjLook(lk,false)})}
