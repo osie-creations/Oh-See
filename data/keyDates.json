@@ -183,7 +183,7 @@
   {
    "cat": "release",
    "date": "2026-12-11",
-   "note": "Faith film (Angel), 50% on RT from 18 reviews; forecast ~$14.8M on ~3,346 screens, may end Hunger Games' No. 1 run; church group outing idea",
+   "note": "Opened No. 1 with ~$15M est., Angel Studios' first No. 1; B+ CinemaScore, rotten with critics",
    "title": "Zero A.D.: The Birth of Christ in theaters"
   },
   {
@@ -253,7 +253,8 @@
   {
    "cat": "industry",
    "date": "2026-12-14",
-   "title": "Avengers: Doomsday world premiere (Intuit Dome, LA)"
+   "title": "Avengers: Doomsday world premiere (Intuit Dome, LA)",
+   "note": "Disney+ livestream from 6 pm PT (4 pm HST)"
   },
   {
    "cat": "industry",
@@ -264,7 +265,7 @@
   {
    "cat": "release",
    "date": "2026-12-14",
-   "note": "8 pm ET/PT on Fox; Hulu and The Chosen app Dec 15; Taye Diggs as Balthasar; One Love watch-night idea",
+   "note": "8 pm ET/PT on Fox; Hulu and The Chosen app Dec 15; Taye Diggs as Balthasar; One Love watch-night idea; early review calls it uneven",
    "title": "The Chosen: The Three Kings (FOX)"
   },
   {
@@ -276,8 +277,8 @@
   {
    "cat": "industry",
    "date": "2026-12-15",
-   "note": "Not confirmed by Marvel; keep Found posts off this day",
-   "title": "Avengers: Doomsday reviews (reported 6 pm ET)"
+   "note": "Social reactions 1 am ET; full reviews late Dec 15; keep Found posts off this day",
+   "title": "Avengers: Doomsday reactions + reviews"
   },
   {
    "date": "2026-12-16",
@@ -370,6 +371,12 @@
    "date": "2026-12-24",
    "note": "Emily in Paris final season (Netflix)",
    "title": "Christmas Eve"
+  },
+  {
+   "date": "2026-12-24",
+   "title": "Sheraton Hawaii Bowl (UH Manoa)",
+   "cat": "holiday",
+   "note": "2 pm kickoff; same day as Christmas Eve services, expect Manoa traffic"
   },
   {
    "cat": "film",
