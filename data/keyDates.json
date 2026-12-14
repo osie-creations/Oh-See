@@ -183,7 +183,7 @@
   {
    "cat": "release",
    "date": "2026-12-11",
-   "note": "Opened No. 1 with ~$15M est., Angel Studios' first No. 1; B+ CinemaScore, rotten with critics",
+   "note": "Opened No. 1 with $14.02M in 3,355 theaters, Angel Studios' first No. 1; B+ CinemaScore, rotten with critics",
    "title": "Zero A.D.: The Birth of Christ in theaters"
   },
   {
@@ -254,7 +254,7 @@
    "cat": "industry",
    "date": "2026-12-14",
    "title": "Avengers: Doomsday world premiere (Intuit Dome, LA)",
-   "note": "Disney+ livestream from 6 pm PT (4 pm HST)"
+   "note": "Disney+ livestream from 6 pm PT (4 pm HST); social reactions 10 pm PT / 1 am ET"
   },
   {
    "cat": "industry",
@@ -286,6 +286,18 @@
    "cat": "industry"
   },
   {
+   "date": "2026-12-16",
+   "title": "Avengers: Doomsday early fan screenings",
+   "cat": "industry",
+   "note": "Two days before opening; spoiler talk ramps up"
+  },
+  {
+   "date": "2026-12-16",
+   "title": "A Deadly Affair: The Pamela Smart Story (Netflix)",
+   "cat": "release",
+   "note": "True-crime title in the pre-Christmas slate"
+  },
+  {
    "date": "2026-12-17",
    "title": "Hide and See (Netflix)",
    "cat": "release",
@@ -310,9 +322,9 @@
   },
   {
    "date": "2026-12-19",
-   "title": "Whitmore, Moanalua + Olomana Christmas parades",
+   "title": "Whitmore + Moanalua Christmas parades",
    "cat": "church",
-   "note": "Whitmore 5 pm, Moanalua 6:30 pm; Olomana (Maunawili, Windward) lane closures from 2 pm; same day as the 5:30 service"
+   "note": "Moanalua 6:30–8 pm from Moanalua HS; Whitmore road closures ~7:30–9 pm; same evening as the 5:30 service"
   },
   {
    "date": "2026-12-19",
@@ -323,7 +335,7 @@
   {
    "cat": "holiday",
    "date": "2026-12-19",
-   "note": "Same day as the 5:30 service",
+   "note": "Boats pass Hawaii Kai Towne Center judges ~6 pm; viewing 4–7 pm at Marina Docks Courtyard; same evening as the 5:30 service",
    "title": "Hawaii Kai Festival of Lights boat parade"
   },
   {
@@ -342,6 +354,18 @@
    "title": "The Åre Murders S2 (Netflix)",
    "cat": "release",
    "note": "Swedish crime mystery"
+  },
+  {
+   "date": "2026-12-20",
+   "title": "Olomana Christmas Parade (Maunawili, Windward)",
+   "cat": "church",
+   "note": "Lane closures ~2–3 pm from Maunawili Elementary; Windward campus outreach chance"
+  },
+  {
+   "date": "2026-12-21",
+   "title": "Alien: Romulus streams on HBO Max",
+   "cat": "release",
+   "note": "Genre thriller in the week of Found's trailer"
   },
   {
    "date": "2026-12-22",
@@ -376,7 +400,7 @@
    "date": "2026-12-24",
    "title": "Sheraton Hawaii Bowl (UH Manoa)",
    "cat": "holiday",
-   "note": "2 pm kickoff; same day as Christmas Eve services, expect Manoa traffic"
+   "note": "UNLV vs. San Diego State, 2 pm kickoff; same day as Christmas Eve services, expect Manoa traffic"
   },
   {
    "cat": "film",
@@ -486,6 +510,16 @@
    "title": "Sundance Film Festival in Boulder (through Jan 31)",
    "cat": "industry",
    "note": "First Boulder edition; overlaps Found's planned Jan 27 online release"
+  },
+  {
+   "date": "2027-01-23",
+   "title": "One Love: Saturday service 5:30 pm",
+   "cat": "church"
+  },
+  {
+   "date": "2027-01-24",
+   "title": "One Love: Sunday 8:00 & 10:30 am · 3rd Sunday after Epiphany",
+   "cat": "church"
   },
   {
    "cat": "film",
