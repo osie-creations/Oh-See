@@ -1,15 +1,15 @@
 {
  "items": [
   {
+   "cat": "release",
+   "date": "2026-12-02",
+   "title": "Bad Monkey S2 (Apple TV)"
+  },
+  {
    "cat": "industry",
    "date": "2026-12-02",
    "note": "Year-in-review posts flood feeds for ~2 weeks",
    "title": "Spotify Wrapped + YouTube Recap live"
-  },
-  {
-   "cat": "release",
-   "date": "2026-12-02",
-   "title": "Bad Monkey S2 (Apple TV)"
   },
   {
    "cat": "release",
@@ -21,11 +21,6 @@
    "date": "2026-12-03",
    "note": "Period-romance conversation peaks",
    "title": "Pride and Prejudice (Netflix)"
-  },
-  {
-   "cat": "holiday",
-   "date": "2026-12-04",
-   "title": "Hanukkah (through Dec 12)"
   },
   {
    "cat": "release",
@@ -40,6 +35,11 @@
    "title": "Behemoth! + Ray Gunn (select theaters)"
   },
   {
+   "cat": "holiday",
+   "date": "2026-12-04",
+   "title": "Hanukkah (through Dec 12)"
+  },
+  {
    "cat": "release",
    "date": "2026-12-04",
    "title": "Spider-Man: Brand New Day extended cut (theaters)",
@@ -51,15 +51,15 @@
    "title": "Violent Night 2 in theaters"
   },
   {
-   "cat": "church",
-   "date": "2026-12-05",
-   "title": "One Love: Saturday service 5:30 pm"
-  },
-  {
    "cat": "holiday",
    "date": "2026-12-05",
    "note": "Block party 4 pm, Electric Light Parade 6 pm; overlaps the 5:30 service; downtown traffic",
    "title": "Honolulu City Lights opening night"
+  },
+  {
+   "cat": "church",
+   "date": "2026-12-05",
+   "title": "One Love: Saturday service 5:30 pm"
   },
   {
    "cat": "holiday",
@@ -85,16 +85,16 @@
    "note": "11 am–noon on Kalakaua Ave; detours"
   },
   {
-   "cat": "holiday",
-   "date": "2026-12-07",
-   "note": "Ceremony 7:50–9 am HST, theme \"Courage of Commitment\", livestreamed; evening opening 4:15 pm Fort DeRussy, parade 6 pm on Kalakaua; respectful post only",
-   "title": "Pearl Harbor 85th anniversary"
-  },
-  {
    "cat": "industry",
    "date": "2026-12-07",
    "note": "Cara Delevingne & Mike Colter; CBS Mornings from 8:15 am ET (3:15 am HST); X and TikTok reaction spike",
    "title": "Golden Globe nominations"
+  },
+  {
+   "cat": "holiday",
+   "date": "2026-12-07",
+   "note": "Ceremony 7:50–9 am HST, theme \"Courage of Commitment\", livestreamed; evening opening 4:15 pm Fort DeRussy, parade 6 pm on Kalakaua; respectful post only",
+   "title": "Pearl Harbor 85th anniversary"
   },
   {
    "cat": "industry",
@@ -127,28 +127,16 @@
    "note": "Street closures from 6:30 pm, King St to Beretania St"
   },
   {
-   "cat": "industry",
-   "date": "2026-12-10",
-   "note": "GTA VI won Game of the Year and 7 of 8 categories; Resident Evil film won Best Adaptation",
-   "title": "The Game Awards"
-  },
-  {
    "date": "2026-12-10",
    "title": "Permafrost (Netflix)",
    "cat": "release",
    "note": "Swedish crime thriller set around the Nobel Banquet"
   },
   {
-   "date": "2026-12-11",
-   "title": "HOT Holiday Concert, Kawaiaha'o Church",
-   "cat": "holiday",
-   "note": "6 pm, free"
-  },
-  {
-   "date": "2026-12-11",
-   "title": "Hale'iwa Town Christmas Parade",
-   "cat": "holiday",
-   "note": "6:30 pm, Weed Circle to Hale'iwa Beach Park"
+   "cat": "industry",
+   "date": "2026-12-10",
+   "note": "GTA VI won Game of the Year and 7 of 8 categories; Resident Evil film won Best Adaptation",
+   "title": "The Game Awards"
   },
   {
    "date": "2026-12-11",
@@ -170,6 +158,18 @@
   },
   {
    "date": "2026-12-11",
+   "title": "HOT Holiday Concert, Kawaiaha'o Church",
+   "cat": "holiday",
+   "note": "6 pm, free"
+  },
+  {
+   "date": "2026-12-11",
+   "title": "Hale'iwa Town Christmas Parade",
+   "cat": "holiday",
+   "note": "6:30 pm, Weed Circle to Hale'iwa Beach Park"
+  },
+  {
+   "date": "2026-12-11",
    "title": "Proxies (Netflix)",
    "cat": "release",
    "note": "Spanish Christmas Eve confession mystery from Oriol Paulo; genre comp for Found"
@@ -181,27 +181,16 @@
    "note": "The Debut (A24): 91% on RT from 133 reviews, Julianne Moore; expands Christmas Day. Ink streams on Netflix Jan 8"
   },
   {
-   "cat": "release",
-   "date": "2026-12-11",
-   "note": "Opened No. 1 with $14.02M in 3,355 theaters, Angel Studios' first No. 1; B+ CinemaScore, rotten with critics",
-   "title": "Zero A.D.: The Birth of Christ in theaters"
-  },
-  {
    "date": "2026-12-11",
    "title": "Timberlake docuseries (Apple TV)",
    "cat": "release",
    "note": "Parts 3 and 4 on Dec 18 and Dec 23; staggered-drop model"
   },
   {
-   "cat": "church",
-   "date": "2026-12-12",
-   "title": "One Love: Saturday service 5:30 pm"
-  },
-  {
-   "date": "2026-12-12",
-   "title": "Waimanalo Christmas Parade",
-   "cat": "church",
-   "note": "9 am, Humunuiki St to Waimanalo Beach Park; Windward campus outreach chance"
+   "cat": "release",
+   "date": "2026-12-11",
+   "note": "Opened No. 1 with $14.02M in 3,355 theaters, Angel Studios' first No. 1; B+ CinemaScore, rotten with critics",
+   "title": "Zero A.D.: The Birth of Christ in theaters"
   },
   {
    "date": "2026-12-12",
@@ -222,6 +211,17 @@
    "note": "Dec 12–13, ticketed"
   },
   {
+   "cat": "church",
+   "date": "2026-12-12",
+   "title": "One Love: Saturday service 5:30 pm"
+  },
+  {
+   "date": "2026-12-12",
+   "title": "Waimanalo Christmas Parade",
+   "cat": "church",
+   "note": "9 am, Humunuiki St to Waimanalo Beach Park; Windward campus outreach chance"
+  },
+  {
    "date": "2026-12-12",
    "title": "the eternal sunshine tour (Peacock)",
    "cat": "release",
@@ -232,11 +232,6 @@
    "date": "2026-12-13",
    "note": "42,500+ signed up; rolling closures 12:30 am-5 pm, Ala Moana to Hawaii Kai to Waikiki; eastbound H-1 exits at Waialae/22nd 3:30-8:30 am; post driving/parking guidance for services by Saturday evening",
    "title": "Honolulu Marathon (5 am start)"
-  },
-  {
-   "cat": "church",
-   "date": "2026-12-13",
-   "title": "One Love: Sunday 8:00 & 10:30 am · 3rd Sunday of Advent"
   },
   {
    "date": "2026-12-13",
@@ -251,10 +246,21 @@
    "note": "4 pm, McKinley HS Auditorium, free"
   },
   {
+   "cat": "church",
+   "date": "2026-12-13",
+   "title": "One Love: Sunday 8:00 & 10:30 am · 3rd Sunday of Advent"
+  },
+  {
    "cat": "industry",
    "date": "2026-12-14",
    "title": "Avengers: Doomsday world premiere (Intuit Dome, LA)",
    "note": "Disney+ livestream from 6 pm PT (4 pm HST); social reactions 10 pm PT / 1 am ET"
+  },
+  {
+   "date": "2026-12-14",
+   "title": "Hunt for Gollum first teaser",
+   "cat": "industry",
+   "note": "Andy Serkis directs; cast-led, nearly dialogue-free; theaters Dec 17, 2027"
   },
   {
    "cat": "industry",
@@ -277,8 +283,20 @@
   {
    "cat": "industry",
    "date": "2026-12-15",
-   "note": "Social reactions 1 am ET; full reviews late Dec 15; keep Found posts off this day",
+   "note": "First reactions mixed (Doctor Doom praised, story divisive); full reviews this evening ET; keep Found posts off today",
    "title": "Avengers: Doomsday reactions + reviews"
+  },
+  {
+   "date": "2026-12-15",
+   "title": "The Chosen: The Three Kings on Hulu",
+   "cat": "release",
+   "note": "After Monday's FOX broadcast; watch-and-discuss post for One Love"
+  },
+  {
+   "date": "2026-12-16",
+   "title": "A Deadly Affair: The Pamela Smart Story (Netflix)",
+   "cat": "release",
+   "note": "True-crime title in the pre-Christmas slate"
   },
   {
    "date": "2026-12-16",
@@ -293,9 +311,9 @@
   },
   {
    "date": "2026-12-16",
-   "title": "A Deadly Affair: The Pamela Smart Story (Netflix)",
-   "cat": "release",
-   "note": "True-crime title in the pre-Christmas slate"
+   "title": "Hapa Holiday Extravaganza (Blaisdell)",
+   "cat": "holiday",
+   "note": "7:30 pm, Hawaii Symphony with Kimié Miner and Hawaii Youth Opera Chorus"
   },
   {
    "date": "2026-12-17",
@@ -304,27 +322,16 @@
    "note": "Turkish crime mystery; genre comp for Found"
   },
   {
+   "cat": "release",
+   "date": "2026-12-18",
+   "note": "Previews Thu Dec 17; AMC and Odeon presales top $100M, 60+ AMC theaters open around the clock; Doomsday projected $400M+, Dune 3 at 77% on RT; loudest week of the year, one week before Found's trailer; Ray Gunn also hits Netflix",
+   "title": "Dunesday: Avengers: Doomsday + Dune: Part Three"
+  },
+  {
    "date": "2026-12-18",
    "title": "Washington Place Christmas Open House",
    "cat": "holiday",
    "note": "5 pm, 320 S. Beretania St, free"
-  },
-  {
-   "cat": "release",
-   "date": "2026-12-18",
-   "note": "Doomsday near $200M in domestic presales, needs $400M+ to beat the $360M record; Dune tracking $85M-$115M; loudest week of the year, one week before Found's trailer; Ray Gunn also hits Netflix",
-   "title": "Dunesday: Avengers: Doomsday + Dune: Part Three"
-  },
-  {
-   "cat": "church",
-   "date": "2026-12-19",
-   "title": "One Love: Saturday service 5:30 pm"
-  },
-  {
-   "date": "2026-12-19",
-   "title": "Whitmore + Moanalua Christmas parades",
-   "cat": "church",
-   "note": "Moanalua 6:30–8 pm from Moanalua HS; Whitmore road closures ~7:30–9 pm; same evening as the 5:30 service"
   },
   {
    "date": "2026-12-19",
@@ -346,6 +353,23 @@
   },
   {
    "cat": "church",
+   "date": "2026-12-19",
+   "title": "One Love: Saturday service 5:30 pm"
+  },
+  {
+   "date": "2026-12-19",
+   "title": "Whitmore + Moanalua Christmas parades",
+   "cat": "church",
+   "note": "Moanalua 6:30–8 pm from Moanalua HS; Whitmore road closures ~7:30–9 pm; same evening as the 5:30 service"
+  },
+  {
+   "date": "2026-12-20",
+   "title": "Olomana Christmas Parade (Maunawili, Windward)",
+   "cat": "church",
+   "note": "Lane closures ~2–3 pm from Maunawili Elementary; Windward campus outreach chance"
+  },
+  {
+   "cat": "church",
    "date": "2026-12-20",
    "title": "One Love: Sunday 8:00 & 10:30 am · 4th Sunday of Advent"
   },
@@ -356,16 +380,16 @@
    "note": "Swedish crime mystery"
   },
   {
-   "date": "2026-12-20",
-   "title": "Olomana Christmas Parade (Maunawili, Windward)",
-   "cat": "church",
-   "note": "Lane closures ~2–3 pm from Maunawili Elementary; Windward campus outreach chance"
-  },
-  {
    "date": "2026-12-21",
    "title": "Alien: Romulus streams on HBO Max",
    "cat": "release",
    "note": "Genre thriller in the week of Found's trailer"
+  },
+  {
+   "date": "2026-12-21",
+   "title": "Robert Cazimero's Christmas Week Show",
+   "cat": "holiday",
+   "note": "Dec 21–24 at Chef Chai Honolulu"
   },
   {
    "date": "2026-12-22",
@@ -385,16 +409,16 @@
    "note": "After an IMAX-only run; premiere-then-stream model like Found's"
   },
   {
-   "cat": "church",
-   "date": "2026-12-24",
-   "note": "Kaka'ako 4:30 & 6:30 pm · Windward 5:30 pm",
-   "title": "One Love: Christmas Eve services"
-  },
-  {
    "cat": "holiday",
    "date": "2026-12-24",
    "note": "Emily in Paris final season (Netflix)",
    "title": "Christmas Eve"
+  },
+  {
+   "cat": "church",
+   "date": "2026-12-24",
+   "note": "Kaka'ako 4:30 & 6:30 pm · Windward 5:30 pm",
+   "title": "One Love: Christmas Eve services"
   },
   {
    "date": "2026-12-24",
@@ -403,16 +427,16 @@
    "note": "UNLV vs. San Diego State, 2 pm kickoff; same day as Christmas Eve services, expect Manoa traffic"
   },
   {
-   "cat": "film",
-   "date": "2026-12-25",
-   "note": "Same day as HBO Max's Harry Potter, Jumanji: Open World and Werwulf",
-   "title": "Found: trailer drop"
-  },
-  {
    "cat": "holiday",
    "date": "2026-12-25",
    "note": "Harry Potter series (HBO Max) · Jumanji: Open World (tracking $45M-$47M) · Werwulf · Artificial (select theaters) · Mr. Irrelevant",
    "title": "Christmas Day"
+  },
+  {
+   "cat": "film",
+   "date": "2026-12-25",
+   "note": "Same day as HBO Max's Harry Potter, Jumanji: Open World and Werwulf",
+   "title": "Found: trailer drop"
   },
   {
    "cat": "release",
@@ -447,11 +471,6 @@
    "title": "One Love: Saturday service 5:30 pm"
   },
   {
-   "cat": "church",
-   "date": "2027-01-03",
-   "title": "One Love: Sunday 8:00 & 10:30 am · Epiphany Sunday"
-  },
-  {
    "date": "2027-01-03",
    "title": "'Twas the Light Before Christmas on Ice ends",
    "cat": "holiday",
@@ -462,6 +481,11 @@
    "title": "Critics Choice Awards (E! and USA)",
    "cat": "industry",
    "note": "7–10 pm ET (2–5 pm HST); The Odyssey leads with a record 19 nominations, Dune: Part Three 11"
+  },
+  {
+   "cat": "church",
+   "date": "2027-01-03",
+   "title": "One Love: Sunday 8:00 & 10:30 am · Epiphany Sunday"
   },
   {
    "cat": "holiday",
@@ -479,16 +503,16 @@
    "title": "One Love: Saturday service 5:30 pm"
   },
   {
-   "cat": "church",
-   "date": "2027-01-10",
-   "note": "Golden Globes ceremony tonight (CBS)",
-   "title": "One Love: Sunday 8:00 & 10:30 am · Baptism of the Lord"
-  },
-  {
    "cat": "industry",
    "date": "2027-01-10",
    "note": "Nikki Glaser hosts",
    "title": "Golden Globes ceremony (CBS)"
+  },
+  {
+   "cat": "church",
+   "date": "2027-01-10",
+   "note": "Golden Globes ceremony tonight (CBS)",
+   "title": "One Love: Sunday 8:00 & 10:30 am · Baptism of the Lord"
   },
   {
    "cat": "film",
