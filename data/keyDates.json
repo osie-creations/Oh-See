@@ -283,7 +283,7 @@
   {
    "cat": "industry",
    "date": "2026-12-15",
-   "note": "First reactions mixed (Doctor Doom praised, story divisive); full reviews this evening ET; keep Found posts off today",
+   "note": "Reviews landed at 50% on Rotten Tomatoes, the lowest Avengers film; critics say it leans on returning stars",
    "title": "Avengers: Doomsday reactions + reviews"
   },
   {
@@ -305,15 +305,21 @@
   },
   {
    "date": "2026-12-16",
-   "title": "Avengers: Doomsday early fan screenings",
+   "title": "Avengers: Doomsday opens in UK, Europe and Asia",
    "cat": "industry",
-   "note": "Two days before opening; spoiler talk ramps up"
+   "note": "UK, France, Germany, Philippines and more open today; spoilers spread ahead of the US Friday release"
   },
   {
    "date": "2026-12-16",
    "title": "Hapa Holiday Extravaganza (Blaisdell)",
    "cat": "holiday",
    "note": "7:30 pm, Hawaii Symphony with Kimié Miner and Hawaii Youth Opera Chorus"
+  },
+  {
+   "date": "2026-12-17",
+   "title": "Avengers: Doomsday opening-day fan screenings (D23)",
+   "cat": "industry",
+   "note": "11 am at AMC Disney Springs and Century City; US previews Thursday"
   },
   {
    "date": "2026-12-17",
@@ -324,7 +330,7 @@
   {
    "cat": "release",
    "date": "2026-12-18",
-   "note": "Previews Thu Dec 17; AMC and Odeon presales top $100M, 60+ AMC theaters open around the clock; Doomsday projected $400M+, Dune 3 at 77% on RT; loudest week of the year, one week before Found's trailer; Ray Gunn also hits Netflix",
+   "note": "Previews Thu Dec 17; Doomsday 50% on RT, Dune 3 79% from 197 reviews; Dune forecast $85M-$100M; AMC and Odeon presales top $100M; loudest week of the year, one week before Found's trailer; Ray Gunn also hits Netflix",
    "title": "Dunesday: Avengers: Doomsday + Dune: Part Three"
   },
   {
@@ -354,13 +360,20 @@
   {
    "cat": "church",
    "date": "2026-12-19",
-   "title": "One Love: Saturday service 5:30 pm"
+   "title": "One Love: Saturday service 5:30 pm",
+   "note": "Wetter trades, showers possible; Moanalua, Whitmore and Hawaii Kai boat parades that evening"
   },
   {
    "date": "2026-12-19",
    "title": "Whitmore + Moanalua Christmas parades",
    "cat": "church",
    "note": "Moanalua 6:30–8 pm from Moanalua HS; Whitmore road closures ~7:30–9 pm; same evening as the 5:30 service"
+  },
+  {
+   "date": "2026-12-20",
+   "title": "Breakfast with Santa, Dave & Buster's Honolulu",
+   "cat": "holiday",
+   "note": "8-10 am; family Sunday before Christmas"
   },
   {
    "date": "2026-12-20",
@@ -413,6 +426,12 @@
    "date": "2026-12-24",
    "note": "Emily in Paris final season (Netflix)",
    "title": "Christmas Eve"
+  },
+  {
+   "date": "2026-12-24",
+   "title": "King (Shah Rukh Khan) releases worldwide",
+   "cat": "release",
+   "note": "Trailer drew about 71M views in 24 hours, 2026's biggest; announced drop time"
   },
   {
    "cat": "church",
@@ -549,6 +568,12 @@
    "cat": "film",
    "date": "2027-01-27",
    "title": "Found: online release (to confirm)"
+  },
+  {
+   "date": "2027-02-12",
+   "title": "Narnia: The Magician's Nephew (theaters, IMAX)",
+   "cat": "release",
+   "note": "Greta Gerwig; IMAX previews Feb 10; Netflix Apr 2"
   }
  ]
 }
