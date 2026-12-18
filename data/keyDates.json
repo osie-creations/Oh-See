@@ -2,28 +2,6 @@
  "items": [
   {
    "cat": "release",
-   "date": "2026-12-02",
-   "title": "Bad Monkey S2 (Apple TV)"
-  },
-  {
-   "cat": "industry",
-   "date": "2026-12-02",
-   "note": "Year-in-review posts flood feeds for ~2 weeks",
-   "title": "Spotify Wrapped + YouTube Recap live"
-  },
-  {
-   "cat": "release",
-   "date": "2026-12-02",
-   "title": "The Man with the Bag (Prime Video)"
-  },
-  {
-   "cat": "release",
-   "date": "2026-12-03",
-   "note": "Period-romance conversation peaks",
-   "title": "Pride and Prejudice (Netflix)"
-  },
-  {
-   "cat": "release",
    "date": "2026-12-04",
    "note": "DuVernay doc; criticized for AI-animated archival photos",
    "title": "14th (Netflix)"
@@ -57,15 +35,21 @@
    "title": "Honolulu City Lights opening night"
   },
   {
+   "cat": "holiday",
+   "date": "2026-12-05",
+   "note": "9 am outside the Outrigger Waikiki",
+   "title": "Santa arrives in Waikiki by canoe"
+  },
+  {
    "cat": "church",
    "date": "2026-12-05",
    "title": "One Love: Saturday service 5:30 pm"
   },
   {
    "cat": "holiday",
-   "date": "2026-12-05",
-   "note": "9 am outside the Outrigger Waikiki",
-   "title": "Santa arrives in Waikiki by canoe"
+   "date": "2026-12-06",
+   "title": "Toys for Tots motorcycle caravan",
+   "note": "11 am–noon on Kalakaua Ave; detours"
   },
   {
    "cat": "church",
@@ -77,12 +61,6 @@
    "cat": "church",
    "date": "2026-12-06",
    "title": "One Love: Sunday 8:00 & 10:30 am · 2nd Sunday of Advent"
-  },
-  {
-   "cat": "holiday",
-   "date": "2026-12-06",
-   "title": "Toys for Tots motorcycle caravan",
-   "note": "11 am–noon on Kalakaua Ave; detours"
   },
   {
    "cat": "industry",
@@ -211,6 +189,12 @@
    "note": "Dec 12–13, ticketed"
   },
   {
+   "date": "2026-12-12",
+   "title": "the eternal sunshine tour (Peacock)",
+   "cat": "release",
+   "note": "Ariana Grande concert special, a day after its making-of doc"
+  },
+  {
    "cat": "church",
    "date": "2026-12-12",
    "title": "One Love: Saturday service 5:30 pm"
@@ -220,18 +204,6 @@
    "title": "Waimanalo Christmas Parade",
    "cat": "church",
    "note": "9 am, Humunuiki St to Waimanalo Beach Park; Windward campus outreach chance"
-  },
-  {
-   "date": "2026-12-12",
-   "title": "the eternal sunshine tour (Peacock)",
-   "cat": "release",
-   "note": "Ariana Grande concert special, a day after its making-of doc"
-  },
-  {
-   "cat": "church",
-   "date": "2026-12-13",
-   "note": "42,500+ signed up; rolling closures 12:30 am-5 pm, Ala Moana to Hawaii Kai to Waikiki; eastbound H-1 exits at Waialae/22nd 3:30-8:30 am; post driving/parking guidance for services by Saturday evening",
-   "title": "Honolulu Marathon (5 am start)"
   },
   {
    "date": "2026-12-13",
@@ -244,6 +216,12 @@
    "title": "O'ahu Civic Orchestra Christmas Concert",
    "cat": "holiday",
    "note": "4 pm, McKinley HS Auditorium, free"
+  },
+  {
+   "cat": "church",
+   "date": "2026-12-13",
+   "note": "42,500+ signed up; rolling closures 12:30 am-5 pm, Ala Moana to Hawaii Kai to Waikiki; eastbound H-1 exits at Waialae/22nd 3:30-8:30 am; post driving/parking guidance for services by Saturday evening",
+   "title": "Honolulu Marathon (5 am start)"
   },
   {
    "cat": "church",
@@ -330,7 +308,7 @@
   {
    "cat": "release",
    "date": "2026-12-18",
-   "note": "Previews Thu Dec 17; Doomsday 50% on RT, Dune 3 79% from 197 reviews; Dune forecast $85M-$100M; AMC and Odeon presales top $100M; loudest week of the year, one week before Found's trailer; Ray Gunn also hits Netflix",
+   "note": "Doomsday set an all-time $72M+ preview record; Dune 3 $19M+ (franchise best). Critics 42% vs audiences 85% for Doomsday; Dune 3 audience 90%. The two hold 83% of 45M seats; one week before Found's trailer; Ray Gunn also hits Netflix",
    "title": "Dunesday: Avengers: Doomsday + Dune: Part Three"
   },
   {
@@ -361,7 +339,7 @@
    "cat": "church",
    "date": "2026-12-19",
    "title": "One Love: Saturday service 5:30 pm",
-   "note": "Wetter trades, showers possible; Moanalua, Whitmore and Hawaii Kai boat parades that evening"
+   "note": "Lightest winds Saturday, weekend called good for boat parades; Moanalua, Whitmore and Hawaii Kai boat parades that evening"
   },
   {
    "date": "2026-12-19",
@@ -377,6 +355,18 @@
   },
   {
    "date": "2026-12-20",
+   "title": "HoMA Community Sunday + Hawaii's Finest Music Festival",
+   "cat": "holiday",
+   "note": "HoMA free 10 am-6 pm; Bishop Museum festival 4-10 pm"
+  },
+  {
+   "date": "2026-12-20",
+   "title": "The Åre Murders S2 (Netflix)",
+   "cat": "release",
+   "note": "Swedish crime mystery"
+  },
+  {
+   "date": "2026-12-20",
    "title": "Olomana Christmas Parade (Maunawili, Windward)",
    "cat": "church",
    "note": "Lane closures ~2–3 pm from Maunawili Elementary; Windward campus outreach chance"
@@ -385,12 +375,6 @@
    "cat": "church",
    "date": "2026-12-20",
    "title": "One Love: Sunday 8:00 & 10:30 am · 4th Sunday of Advent"
-  },
-  {
-   "date": "2026-12-20",
-   "title": "The Åre Murders S2 (Netflix)",
-   "cat": "release",
-   "note": "Swedish crime mystery"
   },
   {
    "date": "2026-12-21",
@@ -411,9 +395,16 @@
    "note": "Sacred Hearts Academy, Kaimuki; free nightly snow and light shows"
   },
   {
+   "date": "2026-12-22",
+   "title": "TikTok 2026 Recap opens (through Jan 6)",
+   "cat": "industry",
+   "note": "Auto year-recap clips flood feeds during Found's trailer week"
+  },
+  {
    "cat": "release",
    "date": "2026-12-23",
-   "title": "The Angry Birds Movie 3"
+   "title": "The Angry Birds Movie 3",
+   "note": "Forecast $15M-$25M five-day start"
   },
   {
    "cat": "release",
@@ -434,21 +425,21 @@
    "note": "Trailer drew about 71M views in 24 hours, 2026's biggest; announced drop time"
   },
   {
-   "cat": "church",
-   "date": "2026-12-24",
-   "note": "Kaka'ako 4:30 & 6:30 pm · Windward 5:30 pm",
-   "title": "One Love: Christmas Eve services"
-  },
-  {
    "date": "2026-12-24",
    "title": "Sheraton Hawaii Bowl (UH Manoa)",
    "cat": "holiday",
    "note": "UNLV vs. San Diego State, 2 pm kickoff; same day as Christmas Eve services, expect Manoa traffic"
   },
   {
+   "cat": "church",
+   "date": "2026-12-24",
+   "note": "Kaka'ako 4:30 & 6:30 pm · Windward 5:30 pm",
+   "title": "One Love: Christmas Eve services"
+  },
+  {
    "cat": "holiday",
    "date": "2026-12-25",
-   "note": "Harry Potter series (HBO Max) · Jumanji: Open World (tracking $45M-$47M) · Werwulf · Artificial (select theaters) · Mr. Irrelevant",
+   "note": "Harry Potter series (HBO Max) · Jumanji: Open World (forecast $60M-$70M) · Werwulf ($12M-$17M) · Mr. Irrelevant ($8M-$12M) · The Debut expands · Artificial (select theaters)",
    "title": "Christmas Day"
   },
   {
@@ -507,6 +498,12 @@
    "title": "One Love: Sunday 8:00 & 10:30 am · Epiphany Sunday"
   },
   {
+   "date": "2027-01-05",
+   "title": "Golden Eve special (CBS, Paramount+)",
+   "cat": "industry",
+   "note": "8 pm ET/PT; honors Sylvester Stallone and Melissa McCarthy ahead of the Jan 10 Globes"
+  },
+  {
    "cat": "holiday",
    "date": "2027-01-06",
    "title": "Epiphany"
@@ -552,7 +549,7 @@
    "date": "2027-01-21",
    "title": "Sundance Film Festival in Boulder (through Jan 31)",
    "cat": "industry",
-   "note": "First Boulder edition; overlaps Found's planned Jan 27 online release"
+   "note": "First Boulder edition; select films online Jan 28-31; overlaps Found's planned Jan 27 online release"
   },
   {
    "date": "2027-01-23",
