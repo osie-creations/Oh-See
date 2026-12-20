@@ -2,23 +2,6 @@
  "items": [
   {
    "cat": "church",
-   "date": "2026-12-05",
-   "title": "One Love: Saturday service 5:30 pm"
-  },
-  {
-   "cat": "holiday",
-   "date": "2026-12-05",
-   "note": "Block party 4 pm, Electric Light Parade 6 pm; overlaps the 5:30 service; downtown traffic",
-   "title": "Honolulu City Lights opening night"
-  },
-  {
-   "cat": "holiday",
-   "date": "2026-12-05",
-   "note": "9 am outside the Outrigger Waikiki",
-   "title": "Santa arrives in Waikiki by canoe"
-  },
-  {
-   "cat": "church",
    "date": "2026-12-06",
    "title": "Jingle Rock Run, Kaka'ako Waterfront Park",
    "note": "3–6:30 pm; keiki sprint 4 pm, sunset stroll 5 pm"
@@ -143,17 +126,6 @@
    "title": "Zero A.D.: The Birth of Christ in theaters"
   },
   {
-   "cat": "church",
-   "date": "2026-12-12",
-   "title": "One Love: Saturday service 5:30 pm"
-  },
-  {
-   "date": "2026-12-12",
-   "title": "Waimanalo Christmas Parade",
-   "cat": "church",
-   "note": "9 am, Humunuiki St to Waimanalo Beach Park; Windward campus outreach chance"
-  },
-  {
    "date": "2026-12-12",
    "title": "Ballet Hawaii's Nutcracker (Blaisdell)",
    "cat": "holiday",
@@ -172,6 +144,17 @@
    "note": "Dec 12–13, ticketed"
   },
   {
+   "cat": "church",
+   "date": "2026-12-12",
+   "title": "One Love: Saturday service 5:30 pm"
+  },
+  {
+   "date": "2026-12-12",
+   "title": "Waimanalo Christmas Parade",
+   "cat": "church",
+   "note": "9 am, Humunuiki St to Waimanalo Beach Park; Windward campus outreach chance"
+  },
+  {
    "date": "2026-12-12",
    "title": "the eternal sunshine tour (Peacock)",
    "cat": "release",
@@ -184,11 +167,6 @@
    "title": "Honolulu Marathon (5 am start)"
   },
   {
-   "cat": "church",
-   "date": "2026-12-13",
-   "title": "One Love: Sunday 8:00 & 10:30 am · 3rd Sunday of Advent"
-  },
-  {
    "date": "2026-12-13",
    "title": "Na Koa Ali'i All-State Marching Band mahalo show",
    "cat": "holiday",
@@ -199,6 +177,11 @@
    "title": "O'ahu Civic Orchestra Christmas Concert",
    "cat": "holiday",
    "note": "4 pm, McKinley HS Auditorium, free"
+  },
+  {
+   "cat": "church",
+   "date": "2026-12-13",
+   "title": "One Love: Sunday 8:00 & 10:30 am · 3rd Sunday of Advent"
   },
   {
    "cat": "industry",
@@ -280,7 +263,7 @@
   {
    "cat": "release",
    "date": "2026-12-18",
-   "note": "Doomsday: record $75M previews, $175M+ opening day, tracking $360M-$380M; B CinemaScore, 61% definite recommend. Dune 3: $40M Friday, tracking $85M, A- CinemaScore. One week before Found's trailer; Ray Gunn also hits Netflix",
+   "note": "Doomsday: record $180M Friday incl. $75M previews; projected $388.1M weekend, $533M worldwide through Friday; B CinemaScore. Dune 3: $40M Friday, projected $83.7M (series best), A- CinemaScore. One week before Found's trailer",
    "title": "Dunesday: Avengers: Doomsday + Dune: Part Three"
   },
   {
@@ -288,18 +271,6 @@
    "title": "Washington Place Christmas Open House",
    "cat": "holiday",
    "note": "5 pm, 320 S. Beretania St, free"
-  },
-  {
-   "cat": "church",
-   "date": "2026-12-19",
-   "title": "One Love: Saturday service 5:30 pm",
-   "note": "Trades ease Saturday with showers possibly spreading; Moanalua, Whitmore and Hawaii Kai boat parades that evening"
-  },
-  {
-   "date": "2026-12-19",
-   "title": "Whitmore + Moanalua Christmas parades",
-   "cat": "church",
-   "note": "Moanalua 6:30–8 pm from Moanalua HS; Whitmore road closures ~7:30–9 pm; same evening as the 5:30 service"
   },
   {
    "date": "2026-12-19",
@@ -320,15 +291,16 @@
    "note": "Dec 19–20"
   },
   {
-   "date": "2026-12-20",
-   "title": "Olomana Christmas Parade (Maunawili, Windward)",
    "cat": "church",
-   "note": "Lane closures ~2–3 pm from Maunawili Elementary; Windward campus outreach chance"
+   "date": "2026-12-19",
+   "title": "One Love: Saturday service 5:30 pm",
+   "note": "Trades ease Saturday with showers possibly spreading; Moanalua, Whitmore and Hawaii Kai boat parades that evening"
   },
   {
+   "date": "2026-12-19",
+   "title": "Whitmore + Moanalua Christmas parades",
    "cat": "church",
-   "date": "2026-12-20",
-   "title": "One Love: Sunday 8:00 & 10:30 am · 4th Sunday of Advent"
+   "note": "Moanalua 6:30–8 pm from Moanalua HS; Whitmore road closures ~7:30–9 pm; same evening as the 5:30 service"
   },
   {
    "date": "2026-12-20",
@@ -340,13 +312,30 @@
    "date": "2026-12-20",
    "title": "Dunesday weekend estimates",
    "cat": "industry",
-   "note": "Doomsday chasing Brand New Day's $360M opening record; top five on pace for the best weekend ever"
+   "note": "Studio Sunday estimates today, actuals Monday; Doomsday projected near a record $388M, top ten near $488M"
   },
   {
    "date": "2026-12-20",
    "title": "HoMA Community Sunday + Hawaii's Finest Music Festival",
    "cat": "holiday",
    "note": "HoMA free 10 am-6 pm; Bishop Museum festival 4-10 pm"
+  },
+  {
+   "date": "2026-12-20",
+   "title": "Making the Line director Q&A (Consolidated Ward)",
+   "cat": "film",
+   "note": "7 pm show; HIFF Made in Hawai'i Best Feature hula doc runs at Consolidated through Dec 24; local premiere model for Found"
+  },
+  {
+   "date": "2026-12-20",
+   "title": "Olomana Christmas Parade (Maunawili, Windward)",
+   "cat": "church",
+   "note": "Lane closures ~2–3 pm from Maunawili Elementary; Windward campus outreach chance"
+  },
+  {
+   "cat": "church",
+   "date": "2026-12-20",
+   "title": "One Love: Sunday 8:00 & 10:30 am · 4th Sunday of Advent"
   },
   {
    "date": "2026-12-20",
@@ -388,7 +377,7 @@
    "date": "2026-12-23",
    "title": "King tides (through Dec 25)",
    "cat": "holiday",
-   "note": "Morning high tides may flood low-lying coastal areas; add parking notes for Christmas services if needed"
+   "note": "Large NW swell peaks Wed with possible warning-level north and west shore surf; morning high tides may flood low-lying coastal areas Dec 23-25; add travel notes to Christmas Eve posts"
   },
   {
    "cat": "release",
@@ -403,12 +392,6 @@
    "note": "After an IMAX-only run; premiere-then-stream model like Found's"
   },
   {
-   "cat": "church",
-   "date": "2026-12-24",
-   "note": "Kaka'ako 4:30 & 6:30 pm · Windward 5:30 pm",
-   "title": "One Love: Christmas Eve services"
-  },
-  {
    "cat": "holiday",
    "date": "2026-12-24",
    "note": "Emily in Paris final season (Netflix)",
@@ -421,21 +404,33 @@
    "note": "Trailer drew about 71M views in 24 hours, 2026's biggest; announced drop time"
   },
   {
+   "cat": "church",
+   "date": "2026-12-24",
+   "note": "Kaka'ako 4:30 & 6:30 pm · Windward 5:30 pm",
+   "title": "One Love: Christmas Eve services"
+  },
+  {
    "date": "2026-12-24",
    "title": "Sheraton Hawaii Bowl (UH Manoa)",
    "cat": "holiday",
    "note": "UNLV vs. San Diego State, 2 pm kickoff; same day as Christmas Eve services, expect Manoa traffic"
   },
   {
+   "date": "2026-12-24",
+   "title": "The Good Mother (Netflix)",
+   "cat": "release",
+   "note": "Hilary Swank and Olivia Cooke thriller; genre comp the night before Found's trailer"
+  },
+  {
    "cat": "holiday",
    "date": "2026-12-25",
-   "note": "Harry Potter series (HBO Max) · Jumanji: Open World (forecast $60M-$70M) · Werwulf ($12M-$17M) · Mr. Irrelevant ($8M-$12M) · The Debut expands · Artificial (select theaters)",
+   "note": "Harry Potter series (HBO Max) · Jumanji: Open World (forecast $60M-$70M) · Werwulf ($12M-$17M) · Mr. Irrelevant ($8M-$12M) · The Debut expands · Artificial (select theaters) · Netflix streams Bills vs. Broncos and Packers vs. Bears live",
    "title": "Christmas Day"
   },
   {
    "cat": "film",
    "date": "2026-12-25",
-   "note": "Same day as HBO Max's Harry Potter, Jumanji: Open World and Werwulf",
+   "note": "Same day as HBO Max's Harry Potter, Jumanji: Open World, Werwulf and Netflix's NFL doubleheader; drop outside kickoff windows",
    "title": "Found: trailer drop"
   },
   {
@@ -477,11 +472,6 @@
    "title": "One Love: Saturday service 5:30 pm"
   },
   {
-   "cat": "church",
-   "date": "2027-01-03",
-   "title": "One Love: Sunday 8:00 & 10:30 am · Epiphany Sunday"
-  },
-  {
    "date": "2027-01-03",
    "title": "'Twas the Light Before Christmas on Ice ends",
    "cat": "holiday",
@@ -492,6 +482,11 @@
    "title": "Critics Choice Awards (E! and USA)",
    "cat": "industry",
    "note": "7–10 pm ET (2–5 pm HST); The Odyssey leads with a record 19 nominations, Dune: Part Three 11"
+  },
+  {
+   "cat": "church",
+   "date": "2027-01-03",
+   "title": "One Love: Sunday 8:00 & 10:30 am · Epiphany Sunday"
   },
   {
    "date": "2027-01-05",
@@ -515,16 +510,22 @@
    "title": "One Love: Saturday service 5:30 pm"
   },
   {
-   "cat": "church",
-   "date": "2027-01-10",
-   "note": "Golden Globes ceremony tonight (CBS)",
-   "title": "One Love: Sunday 8:00 & 10:30 am · Baptism of the Lord"
-  },
-  {
    "cat": "industry",
    "date": "2027-01-10",
    "note": "Nikki Glaser hosts",
    "title": "Golden Globes ceremony (CBS)"
+  },
+  {
+   "date": "2027-01-10",
+   "title": "Making the Line at HoMA",
+   "cat": "holiday",
+   "note": "5 pm screening with live performance and director Q&A; same day as the Globes"
+  },
+  {
+   "cat": "church",
+   "date": "2027-01-10",
+   "note": "Golden Globes ceremony tonight (CBS)",
+   "title": "One Love: Sunday 8:00 & 10:30 am · Baptism of the Lord"
   },
   {
    "cat": "film",
