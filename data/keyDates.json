@@ -1,23 +1,6 @@
 {
  "items": [
   {
-   "cat": "church",
-   "date": "2026-12-06",
-   "title": "Jingle Rock Run, Kaka'ako Waterfront Park",
-   "note": "3–6:30 pm; keiki sprint 4 pm, sunset stroll 5 pm"
-  },
-  {
-   "cat": "church",
-   "date": "2026-12-06",
-   "title": "One Love: Sunday 8:00 & 10:30 am · 2nd Sunday of Advent"
-  },
-  {
-   "cat": "holiday",
-   "date": "2026-12-06",
-   "title": "Toys for Tots motorcycle caravan",
-   "note": "11 am–noon on Kalakaua Ave; detours"
-  },
-  {
    "cat": "industry",
    "date": "2026-12-07",
    "note": "Cara Delevingne & Mike Colter; CBS Mornings from 8:15 am ET (3:15 am HST); X and TikTok reaction spike",
@@ -312,7 +295,7 @@
    "date": "2026-12-20",
    "title": "Dunesday weekend estimates",
    "cat": "industry",
-   "note": "Studio Sunday estimates today, actuals Monday; Doomsday projected near a record $388M, top ten near $488M"
+   "note": "Doomsday opened to a record $365M domestic (studio estimate) and $975M worldwide; Dune 3 took $78M; full chart about $461M"
   },
   {
    "date": "2026-12-20",
@@ -374,6 +357,18 @@
    "note": "Auto year-recap clips flood feeds during Found's trailer week"
   },
   {
+   "date": "2026-12-22",
+   "title": "Zelda movie Nintendo Direct",
+   "cat": "industry",
+   "note": "First footage in a movie-only livestream, 6 am PT / 9 am ET (4 am HST); theaters Apr 30, 2027"
+  },
+  {
+   "date": "2026-12-23",
+   "title": "King North American premieres",
+   "cat": "release",
+   "note": "Shah Rukh Khan; worldwide release Dec 24"
+  },
+  {
    "date": "2026-12-23",
    "title": "King tides (through Dec 25)",
    "cat": "holiday",
@@ -401,12 +396,12 @@
    "date": "2026-12-24",
    "title": "King (Shah Rukh Khan) releases worldwide",
    "cat": "release",
-   "note": "Trailer drew about 71M views in 24 hours, 2026's biggest; announced drop time"
+   "note": "North American premieres Dec 23; 55.4K overseas opening-day tickets pre-sold by Dec 17; trailer drew about 71M views in 24 hours"
   },
   {
    "cat": "church",
    "date": "2026-12-24",
-   "note": "Kaka'ako 4:30 & 6:30 pm · Windward 5:30 pm",
+   "note": "Kaka'ako 4:30 & 6:30 pm · Windward 5:30 pm; showers ease by Wed, windy Christmas Day possible",
    "title": "One Love: Christmas Eve services"
   },
   {
@@ -424,7 +419,7 @@
   {
    "cat": "holiday",
    "date": "2026-12-25",
-   "note": "Harry Potter series (HBO Max) · Jumanji: Open World (forecast $60M-$70M) · Werwulf ($12M-$17M) · Mr. Irrelevant ($8M-$12M) · The Debut expands · Artificial (select theaters) · Netflix streams Bills vs. Broncos and Packers vs. Bears live",
+   "note": "Harry Potter series (HBO Max) · Jumanji: Open World (forecast $60M-$70M) · Werwulf ($12M-$17M) · Mr. Irrelevant ($8M-$12M) · The Debut expands · Artificial (select theaters) · Netflix streams Bills vs. Broncos and Packers vs. Bears live · Strong trades may bring wind advisories; north and west shore surf peaks at warning levels",
    "title": "Christmas Day"
   },
   {
@@ -442,7 +437,8 @@
   {
    "cat": "church",
    "date": "2026-12-26",
-   "title": "One Love: Saturday service 5:30 pm"
+   "title": "One Love: Saturday service 5:30 pm",
+   "note": "Windy holiday weekend possible; another large swell forecast late in the weekend"
   },
   {
    "cat": "church",
@@ -562,6 +558,16 @@
    "cat": "film",
    "date": "2027-01-27",
    "title": "Found: online release (to confirm)"
+  },
+  {
+   "date": "2027-01-30",
+   "title": "One Love: Saturday service 5:30 pm",
+   "cat": "church"
+  },
+  {
+   "date": "2027-01-31",
+   "title": "One Love: Sunday 8:00 & 10:30 am · 4th Sunday after Epiphany",
+   "cat": "church"
   },
   {
    "date": "2027-02-12",
