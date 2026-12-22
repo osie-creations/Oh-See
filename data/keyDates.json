@@ -1,24 +1,6 @@
 {
  "items": [
   {
-   "cat": "industry",
-   "date": "2026-12-07",
-   "note": "Cara Delevingne & Mike Colter; CBS Mornings from 8:15 am ET (3:15 am HST); X and TikTok reaction spike",
-   "title": "Golden Globe nominations"
-  },
-  {
-   "cat": "holiday",
-   "date": "2026-12-07",
-   "note": "Ceremony 7:50–9 am HST, theme \"Courage of Commitment\", livestreamed; evening opening 4:15 pm Fort DeRussy, parade 6 pm on Kalakaua; respectful post only",
-   "title": "Pearl Harbor 85th anniversary"
-  },
-  {
-   "cat": "industry",
-   "date": "2026-12-07",
-   "title": "Spider-Verse full trailer online",
-   "note": "Same morning as Globe nominations"
-  },
-  {
    "cat": "release",
    "date": "2026-12-08",
    "title": "Only Murders in London (S6, Hulu)",
@@ -372,7 +354,7 @@
    "date": "2026-12-23",
    "title": "King tides (through Dec 25)",
    "cat": "holiday",
-   "note": "Large NW swell peaks Wed with possible warning-level north and west shore surf; morning high tides may flood low-lying coastal areas Dec 23-25; add travel notes to Christmas Eve posts"
+   "note": "Advisory-level NW swell peaks Wed; larger, possibly warning-level N/NW swell Thu (Christmas Eve); winds strengthen for Christmas; morning high tides may flood low-lying coastal areas Dec 23-25"
   },
   {
    "cat": "release",
@@ -384,7 +366,7 @@
    "cat": "release",
    "date": "2026-12-23",
    "title": "The Further Mis-Adventures of Cliff Booth (Netflix)",
-   "note": "After an IMAX-only run; premiere-then-stream model like Found's"
+   "note": "After an IMAX-only run; 77% on Rotten Tomatoes from 223 reviews, 90% audience; premiere-then-stream model like Found's"
   },
   {
    "cat": "holiday",
@@ -396,12 +378,12 @@
    "date": "2026-12-24",
    "title": "King (Shah Rukh Khan) releases worldwide",
    "cat": "release",
-   "note": "North American premieres Dec 23; 55.4K overseas opening-day tickets pre-sold by Dec 17; trailer drew about 71M views in 24 hours"
+   "note": "North American premieres Dec 23; opening-day NA pre-sales about $800K incl. premieres; trailer drew about 71M views in 24 hours"
   },
   {
    "cat": "church",
    "date": "2026-12-24",
-   "note": "Kaka'ako 4:30 & 6:30 pm · Windward 5:30 pm; showers ease by Wed, windy Christmas Day possible",
+   "note": "Kaka'ako 4:30 & 6:30 pm · Windward 5:30 pm; possibly warning-level surf and stronger winds; schedule the livestream with captions and one next step for online guests",
    "title": "One Love: Christmas Eve services"
   },
   {
@@ -427,6 +409,18 @@
    "date": "2026-12-25",
    "note": "Same day as HBO Max's Harry Potter, Jumanji: Open World, Werwulf and Netflix's NFL doubleheader; drop outside kickoff windows",
    "title": "Found: trailer drop"
+  },
+  {
+   "date": "2026-12-25",
+   "title": "Harry Potter series premieres (HBO Max)",
+   "cat": "release",
+   "note": "Midnight PT; no advance reviews, critics watch on launch day; episode one runs 62 minutes"
+  },
+  {
+   "date": "2026-12-25",
+   "title": "Mr. Irrelevant in theaters",
+   "cat": "release",
+   "note": "David Corenswet underdog football biopic; tearful premiere reactions"
   },
   {
    "cat": "release",
@@ -488,7 +482,7 @@
    "date": "2027-01-05",
    "title": "Golden Eve special (CBS, Paramount+)",
    "cat": "industry",
-   "note": "8 pm ET/PT; honors Sylvester Stallone and Melissa McCarthy ahead of the Jan 10 Globes"
+   "note": "8 pm ET/PT; honors Sylvester Stallone and Melissa McCarthy; presenters include Al Pacino, Samuel L. Jackson and Carol Burnett"
   },
   {
    "cat": "holiday",
