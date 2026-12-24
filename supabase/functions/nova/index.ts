@@ -8,9 +8,12 @@
 // Optional:
 //   NOVA_MODEL         defaults to claude-sonnet-5-5
 //
-// Request body: { system, messages, search?: boolean, max_tokens?: number, stream?: boolean }
-//  - stream:true  → Server-Sent Events: {t:"text"} chunks, {status:"searching"}, then {done:true, sources}
-//  - otherwise    → JSON { text, sources, searches, usage }
+// Request body: { system, messages, search?: boolean, max_tokens?: number, stream?: boolean, tools?: [...] }
+//  - stream:true  → Server-Sent Events: {t:"text"} chunks, {status:"searching"}, then {done:true, sources, stop}
+//  - otherwise    → JSON { text, sources, searches, usage, stop }
+//  - tools: [{ name, description, input_schema }] the app runs itself (Meeks adding a to-do, a post or a date).
+//    When Claude asks for one, the answer ends with stop:"tool_use" plus content (Claude's whole turn); the app
+//    runs the tool and asks again with that turn and a tool_result added to messages.
 
 import { createClient } from "npm:@supabase/supabase-js@2";
 
@@ -52,12 +55,17 @@ Deno.serve(async (req) => {
   // Claude needs the conversation to end on your message, so drop any trailing replies.
   while (messages.length && messages[messages.length - 1]?.role !== "user") messages.pop();
   if (!messages.length) return reply({ error: "bad_request" }, 400);
-  const tools = body?.search === false ? undefined : [{ type: "web_search_20250305", name: "web_search", max_uses: 5 }];
+  // The app's own tools: names and schemas only; the app runs them itself and sends back what happened.
+  const own = (Array.isArray(body?.tools) ? body.tools : []).slice(0, 8).filter((t: any) =>
+    t && /^[A-Za-z0-9_-]{1,64}$/.test(String(t.name)) && t.input_schema && typeof t.input_schema === "object" &&
+    JSON.stringify(t.input_schema).length < 6000
+  ).map((t: any) => ({ name: String(t.name), description: String(t.description ?? "").slice(0, 1000), input_schema: t.input_schema }));
+  const tools = [...(body?.search === false ? [] : [{ type: "web_search_20250305", name: "web_search", max_uses: 5 }]), ...own];
   const base = {
     model: Deno.env.get("NOVA_MODEL") || "claude-sonnet-5-5",
     max_tokens: Math.min(Number(body?.max_tokens) || 4000, 12000),
     system,
-    ...(tools ? { tools } : {}),
+    ...(tools.length ? { tools } : {}),
   };
   const call = (msgs: unknown[], stream: boolean) =>
     fetch(API, {
@@ -76,6 +84,7 @@ Deno.serve(async (req) => {
         const seen = new Set<string>();
         let text = "";
         let blocks: any[] = [];
+        let last: string | null = null;
         try {
           for (let round = 0; round < 4; round++) {
             // A long web search can pause the answer: hand back what Claude has so far and ask it to carry on.
@@ -131,9 +140,10 @@ Deno.serve(async (req) => {
               }
             }
             blocks = [...blocks, ...turn.filter(Boolean)];
+            last = stop;
             if (stop !== "pause_turn") break;
           }
-          send({ done: true, sources: sources.slice(0, 12) });
+          send({ done: true, sources: sources.slice(0, 12), stop: last, ...(last === "tool_use" ? { content: blocks } : {}) });
         } catch (e) {
           send({ error: "stream", detail: String(e) });
         }
@@ -145,7 +155,7 @@ Deno.serve(async (req) => {
 
   // 2b. One-shot JSON answer.
   const content: any[] = [];
-  let searches = 0, input = 0, output = 0;
+  let searches = 0, input = 0, output = 0, stop: string | null = null;
   for (let i = 0; i < 4; i++) {
     const convo = content.length ? [...messages, { role: "assistant", content }, CONTINUE] : messages;
     const r = await call(convo, false);
@@ -158,6 +168,7 @@ Deno.serve(async (req) => {
     searches += d.usage?.server_tool_use?.web_search_requests ?? 0;
     input += d.usage?.input_tokens ?? 0;
     output += d.usage?.output_tokens ?? 0;
+    stop = d.stop_reason ?? null;
     if (d.stop_reason !== "pause_turn") break;
   }
   const text = content.filter((b) => b.type === "text").map((b) => b.text).join("").trim();
@@ -166,5 +177,5 @@ Deno.serve(async (req) => {
   for (const b of content) for (const c of b.citations ?? []) {
     if (c.url && !seen.has(c.url)) { seen.add(c.url); sources.push({ url: c.url, title: c.title ?? c.url }); }
   }
-  return reply({ text, sources: sources.slice(0, 12), searches, usage: { input, output } });
+  return reply({ text, sources: sources.slice(0, 12), searches, usage: { input, output }, stop, ...(stop === "tool_use" ? { content } : {}) });
 });

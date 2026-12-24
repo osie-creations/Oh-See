@@ -3,8 +3,8 @@
   "short_name": "Oh-See",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#f6f1f5",
-  "theme_color": "#2a6c86",
+  "background_color": "#190d18",
+  "theme_color": "#190d18",
   "icons": [
     {
       "src": "icon-192.png",
