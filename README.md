@@ -12,6 +12,9 @@ Share → Add to Home Screen (iPhone) or File → Add to Dock (Mac).
   for services with `self.claude.use(name)`. `platform.js` answers those calls from this site's own Supabase
   project instead (saved records, sign-in, Meeks, file storage, downloads, notifications, voice) and shows the
   sign-in screen before loading the app.
+- `extras.js`: additions on top of that app, without changing what it already does: profile pictures (planets
+  and classic books) in the top bar and in Worlds settings, the lock-screen alert switch in Reminders, and a
+  campaign built from a PDF (Campaigns tab, or Meeks' New campaign page).
 - `classic/index.html`: the earlier one-file Oh-See, kept as a backup. It reads and writes the same records.
 - `data/`: the morning briefings, key dates and posting times, published each morning by the scheduled task.
 - `sw.js`: the service worker that shows lock-screen notifications. It does not cache pages.

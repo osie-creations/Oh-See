@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="Oh-See">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://nmuuewbavnwdjptkbxzd.supabase.co" crossorigin>
-<link rel="stylesheet" href="app.css?v=20261224b"><link rel="stylesheet" href="worlds.css?v=20261224b">
+<link rel="stylesheet" href="app.css?v=20261224c"><link rel="stylesheet" href="worlds.css?v=20261224c">
 <script>try{document.documentElement.dataset.w=localStorage.getItem('ohsee-world')||'manhattan'}catch(e){}</script>
 <style>
 /* the sign-in screen, shown only when this device isn't signed in yet */
@@ -60,6 +60,7 @@ html.gated,html.gated body{overflow:hidden}
     <a href="#home" data-nav="home">Home</a><a href="#clients" data-nav="clients">Clients</a><a href="#calendar" data-nav="calendar">Calendar</a><a href="#todo" data-nav="todo">To do<b hidden></b></a><a href="#trends" data-nav="trends">Trends</a><a href="#meeks" data-nav="meeks">Meeks</a>
   </nav>
   <button class="ib" data-do="find" aria-label="Find"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4.5a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM15 15l5 5"/></svg></button>
+  <button id="me" data-do="avatar" aria-label="Profile picture" hidden></button>
   <button id="wb" data-do="worlds" aria-label="Change world"><img src="thumbs/manhattan.jpg" alt="" width="36" height="36"></button>
 </header>
 <div class="tk" id="tk" hidden><button class="tt" data-do="go:trends">Trends</button><div class="tr"></div></div>
@@ -85,7 +86,7 @@ html.gated,html.gated body{overflow:hidden}
 <div id="toast" role="status" aria-live="polite"></div>
 <noscript>Oh-See needs JavaScript to run.</noscript>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<!-- platform.js signs you in, then loads the app: store, ui, objects, world, worlds 1-3, pages, meeks, paper, app -->
-<script src="platform.js?v=20261224b"></script>
+<!-- platform.js signs you in, then loads the app: store, ui, objects, world, worlds 1-3, pages, meeks, paper, app, and extras (profile pictures, the lock-screen alert, campaigns from a PDF) -->
+<script src="platform.js?v=20261224c"></script>
 </body>
 </html>

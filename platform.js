@@ -11,11 +11,11 @@
    It also shows the sign-in screen, and only loads the app once you're signed in. */
 (() => {
 'use strict';
-const BUILD = '20261224b';
+const BUILD = '20261224c';
 const SUPA_URL = 'https://nmuuewbavnwdjptkbxzd.supabase.co';
 /* the public key: safe to ship in the page; each record is locked to your account by row-level security */
 const SUPA_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5tdXVld2Jhdm53ZGpwdGtieHpkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYyMjcyNjIsImV4cCI6MjExMTgwMzI2Mn0.11MKV1mnjYUxUnlWNqZKy_B34I6hozWrvvqP535ZCkg';
-const APP = ['store.js', 'ui.js', 'objects.js', 'world.js', 'worlds.js', 'worlds2.js', 'worlds3.js', 'pages.js', 'meeks.js', 'paper.js', 'app.js'];
+const APP = ['store.js', 'ui.js', 'objects.js', 'world.js', 'worlds.js', 'worlds2.js', 'worlds3.js', 'pages.js', 'meeks.js', 'paper.js', 'app.js', 'extras.js'];
 const $ = s => document.querySelector(s);
 const ls = {
   get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
@@ -216,11 +216,13 @@ async function round(msgs, o, base, onText) {
   if (!end && !text) throw fail('No answer came back', 'api');
   return { text, sources: ((end && end.sources) || []).map(s => ({ url: s.url, name: s.title || s.url, title: s.title || s.url })), stop: end && end.stop, content: end && end.content };
 }
+/* a PDF Meeks reads whole, pages and all */
+const pdfBlock = b => new Promise(ok => { const r = new FileReader(); r.onload = () => { const u = String(r.result || ''); ok({ type: 'document', source: { type: 'base64', media_type: 'application/pdf', data: u.slice(u.indexOf(',') + 1) } }); }; r.onerror = () => ok(null); r.readAsDataURL(b); });
 async function ask(hist, o) {
   o = o || {}; let msgs = (hist || []).map(m => ({ role: m.role === 'assistant' ? 'assistant' : 'user', content: m.content }));
-  if (o.images && o.images.length) {
-    const pics = (await Promise.all(o.images.slice(0, 4).map(picture))).filter(Boolean), at = msgs.map(m => m.role).lastIndexOf('user');
-    if (pics.length && at >= 0) { const c = msgs[at].content; msgs[at] = { role: 'user', content: [...pics, ...(typeof c === 'string' ? [{ type: 'text', text: c }] : c)] }; }
+  if ((o.images && o.images.length) || (o.pdfs && o.pdfs.length)) {
+    const docs = (await Promise.all((o.pdfs || []).slice(0, 2).map(pdfBlock))).filter(Boolean), pics = (await Promise.all((o.images || []).slice(0, 4).map(picture))).filter(Boolean), at = msgs.map(m => m.role).lastIndexOf('user');
+    if ((docs.length || pics.length) && at >= 0) { const c = msgs[at].content; msgs[at] = { role: 'user', content: [...docs, ...pics, ...(typeof c === 'string' ? [{ type: 'text', text: c }] : c)] }; }
   }
   const tools = o.tools || [], said = [], src = [];
   const onText = o.onText ? t => { try { o.onText({ text: t }); } catch (e) {} } : null;
@@ -262,7 +264,7 @@ function jsonFrom(t) {
 }
 ask.limits = () => ({ images: true, webSearch: true });
 ask.json = async (p, o) => {
-  o = { ...(o || {}), maxTokens: 8000 }; delete o.tools; delete o.onText;
+  o = { ...(o || {}) }; o.maxTokens = o.maxTokens || 8000; delete o.tools; delete o.onText;
   const msgs = typeof p === 'string' ? [{ role: 'user', content: p }] : p;
   let r = await ask(msgs, o), v = jsonFrom(r.text);
   if (v === undefined && !(o.signal && o.signal.aborted)) { r = await ask([...msgs, { role: 'assistant', content: r.text || '…' }, { role: 'user', content: 'That reply wasn’t valid JSON. Send only the JSON now, complete, with nothing around it.' }], o); v = jsonFrom(r.text); }
@@ -324,6 +326,33 @@ async function syncPush() {
   } catch (e) {}
 }
 
+/* the morning lock-screen alert: switch it on or off for this device (the same subscriptions the earlier Oh-See used) */
+const VAPID_PUB = 'BAlQZYkviK0Bu-QuyTaH6sJUggu0eznBj3cUwhS8RnyDBFbC5P9LTAkU7IDug8VcIH4eTonZsyvWICyoXioaTik';
+const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const installed = () => navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+const pushCan = () => 'serviceWorker' in navigator && 'PushManager' in self && 'Notification' in self;
+const b64u = s => { const t = (s + '='.repeat((4 - s.length % 4) % 4)).replace(/-/g, '+').replace(/_/g, '/'), r = atob(t); return Uint8Array.from(r, c => c.charCodeAt(0)); };
+const push = {
+  async state() {
+    if (!pushCan()) return isIOS && !installed() ? 'install' : 'unsupported'; if (Notification.permission === 'denied') return 'denied';
+    const r = await sw(); if (!r) return 'unsupported'; const s = await r.pushManager.getSubscription(); return s && Notification.permission === 'granted' ? 'on' : 'off';
+  },
+  async on() {
+    if (!pushCan()) throw fail('This browser can’t show lock-screen alerts', 'unsupported');
+    const perm = await Notification.requestPermission(); /* asked first, while the tap still counts */
+    if (perm !== 'granted') return push.state();
+    const r = await sw(); if (!r) throw fail('This browser can’t show lock-screen alerts', 'unsupported');
+    let s = await r.pushManager.getSubscription(); if (!s) s = await r.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64u(VAPID_PUB) });
+    const j = s.toJSON(), { error } = await sb.from('push_subs').upsert({ endpoint: j.endpoint, p256dh: j.keys.p256dh, auth: j.keys.auth, ua: navigator.userAgent.slice(0, 200) }, { onConflict: 'endpoint' });
+    if (error) throw fail(error.message, 'save'); return 'on';
+  },
+  async off() { const r = await sw(), s = r && await r.pushManager.getSubscription(); if (s) { await sb.from('push_subs').delete().eq('endpoint', s.endpoint); await s.unsubscribe().catch(() => {}); } return 'off'; },
+  async test() {
+    const tk = await token(); let r; try { r = await fetch(SUPA_URL + '/functions/v1/push', { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: SUPA_KEY, Authorization: 'Bearer ' + tk }, body: JSON.stringify({ test: true }) }); } catch (e) { throw fail('Can’t reach Oh-See’s server. Check your connection', 'offline'); }
+    const j = await r.json().catch(() => ({})); if (!r.ok) throw fail(j.detail || j.error || r.statusText, 'push'); return j;
+  }
+};
+
 /* ---------- what the app asks for ---------- */
 const CAPS = {
   db: dbReady,
@@ -352,5 +381,5 @@ async function start() {
   });
 }
 start();
-self.OhSee = { BUILD, pull, flush, get signedIn() { return !!me(); } };
+self.OhSee = { BUILD, pull, flush, push, get email() { return (session && session.user && session.user.email) || ''; }, get signedIn() { return !!me(); } };
 })();
