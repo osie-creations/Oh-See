@@ -11,6 +11,7 @@ export const HUE = {
   cycle:     { page: '#a384f7', flat: '#3a1f96', go: '#ff8cc4', hi: '#ffd86b', sky: ['#17114e', '#33218a', '#6a45cf', '#a57af2', '#f0b4ff'], cloud: '#c9a2ff', dot: ['#8f5cf0', '#4a3fd0'], moon: 1 },
   people:    { page: '#ff8fc3', flat: '#a81a66', go: '#2bcdf0', hi: '#d9f7ff', sky: ['#35104f', '#741a7c', '#c92a8c', '#ff5f9c', '#ffb0a0'], cloud: '#ff9ac6', dot: ['#ff4fa6', '#9a3bd8'], sun: .7 },
   birthdays: { page: '#ffc845', flat: '#a83a1c', go: '#c9127a', goi: PA, hi: '#8ff2e6', sky: ['#4c1450', '#a32a50', '#ec5a3a', '#ff9a3a', '#ffd968'], cloud: '#ffd27a', dot: ['#ff9a3a', '#e0407a'], sun: .5 },
+  privacy:   { page: '#6f9bff', flat: '#16297a', go: '#ffd23a', hi: '#9ff0ff', sky: ['#070b2e', '#0e1d5c', '#1f43a8', '#3f7fe0', '#8fe3ff'], cloud: '#a6d8ff', dot: ['#3f7fe0', '#7a4bff'], stars: 1 },
   money:     { page: '#4fd39a', flat: '#0b5a49', go: '#ffcf33', hi: '#e2ff8a', sky: ['#062a3c', '#085048', '#0f7f5a', '#34b86a', '#d0ea70'], cloud: '#8ff0a8', dot: ['#25c987', '#0f8a9a'] },
   travel:    { page: '#5bbff7', flat: '#0f4fa8', go: '#ff5a68', hi: '#ffd84d', sky: ['#0d1a5c', '#173f9c', '#2478d0', '#4fb8f0', '#ffd9b0'], cloud: '#bfeaff', dot: ['#37a6f5', '#4a5ce8'], sun: .3 },
   music:     { page: '#bf73f3', flat: '#4a1296', go: '#2ee6d0', hi: '#ffa8dc', sky: ['#1c0a48', '#481490', '#8a24c8', '#d048e0', '#ff86c8'], cloud: '#f07af0', dot: ['#c23af0', '#2f6bf0'] },

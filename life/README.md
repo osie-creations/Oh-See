@@ -12,3 +12,5 @@ Sign-in and saved data use the same Supabase project as Bloom Budget (tables sta
 - Change V in sw.js with every release so phones pick it up.
 - js/look.js holds each room's colours and paints its sky (gradient, brushed clouds, halftone, skyline). Change a colour there and the page, buttons and highlights follow.
 - sounds/ has four short sounds (in, out, pop, win). Replace a file with one of the same name to change it, then bump V in sw.js.
+- js/privacy.js is the Privacy room, the vault under the building (index 14 in ORDER; drawn by vault() in js/building.js). It keeps the people-search sites to check, with their search and opt-out links (from Yael Grauer's Big Ass Data Broker Opt-Out List), the official stop-junk lists, and a web search for your own email and phone (helper task exposed).
+- js/subs.js is My subscriptions in the Money room: it finds charges that repeat in Bloom Budget (same place, about the same amount and day, two or more months running), well-known subscription names, and Bloom Budget's own repeats. Choices are kept in the hub (subx), never in Bloom Budget.

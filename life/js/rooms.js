@@ -5,6 +5,7 @@ import { $, $$, ico, toast, oops, burst, sheet, closeSheet, form, ring, bar, emp
 import { BIBLE, THEMES, TUNES } from './data.js';
 import { plan, chapters, squash, scale, KEYS, MINOR, pc, moveChord, moveSheet, between, toABC, leadABC, SHARP, FLAT } from './logic.js';
 import { workTodos, ohRow, todo as TD } from './daily.js';
+import { subsSheet } from './subs.js';
 const sum = a => Math.round(a.reduce((t, x) => t + (+x || 0), 0) * 100) / 100;
 
 /* ================= money ================= */
@@ -20,10 +21,10 @@ export const money = {
     /* Bloom Budget opens straight to a screen from the word after the # */
     const bloom = h => `href="${LINKS.budget}${h ? '#' + h : ''}" target="_blank" rel="noopener"`, un = Object.values(budget.m[today().slice(0, 7)] || {}).filter(x => !x.ok && !x.x).length;
     return `<div class="two wr"><div><section class="pn"><div class="row" style="gap:18px;flex-wrap:nowrap">${ring(B ? S / B : 0, `<b>${usd(Math.round(Math.abs(L)))}</b><small>${L < 0 ? 'over' : 'left'}</small>`, 'var(--mi)', L < 0)}<div class="grow"><h2>${MO[now.getMonth()]} so far</h2><p>${usd(S)} spent of ${usd(B)}.</p>${L > 0 ? `<p class="note mt">About ${usd(Math.floor(L / left))} a day for ${plural(left, 'day')}.</p>` : ''}</div></div><a class="bt go big mt2" style="width:100%" ${bloom('')}>${ico('money')}Open Bloom Budget</a></section>
-    <div class="grid jump">${[['cats', 'chart', 'All categories'], ['pay', 'check', 'I paid'], ['sort', 'card', un ? `Sort ${plural(un, 'charge')}` : 'Sort charges']].map(([h, i, l]) => `<a class="bt" ${bloom(h)}>${ico(i)}${l}</a>`).join('')}</div></div>
+    <div class="grid jump" style="grid-template-columns:repeat(2,minmax(0,1fr))">${[['cats', 'chart', 'All categories'], ['pay', 'check', 'I paid'], ['sort', 'card', un ? `Sort ${plural(un, 'charge')}` : 'Sort charges']].map(([h, i, l]) => `<a class="bt" ${bloom(h)}>${ico(i)}${l}</a>`).join('')}<button class="bt" type="button" data-a="subs">${ico('subs')}My subscriptions</button></div></div>
     <section class="pn"><header><h2>Categories</h2><button class="bt sm" type="button" data-a="spend">${ico('plus')}Log spending</button></header><ul>${W.sort((a, b) => a.left / (a.budget || 1) - b.left / (b.budget || 1)).map(r => `<li class="li"><a class="t cat" ${bloom('cats')}><span class="row" style="justify-content:space-between;margin-bottom:5px"><b>${esc(r.name)}</b><span>${r.left < 0 ? `<b style="color:var(--rd)">${usd(-r.left)} over</b>` : `<b>${usd(r.left)}</b> left`}</span></span>${bar(r.budget ? r.spent / r.budget : 1, /^#[0-9a-f]{3,8}$/i.test(r.color || '') ? r.color : 'var(--pk)', r.left < 0)}</a><button class="ib" type="button" data-a="spend" data-c="${esc(r.id)}" aria-label="Log spending in ${esc(r.name)}">${ico('plus')}</button></li>`).join('')}</ul><p class="note mt">Tap a category to open Bloom Budget. Tap + to log spending in it here.</p></section></div>`;
   },
-  acts: { spend: e => spendForm(e.dataset.c ? { c: e.dataset.c } : {}) }
+  acts: { spend: e => spendForm(e.dataset.c ? { c: e.dataset.c } : {}), subs: () => subsSheet() }
 };
 
 /* ================= travel ================= */

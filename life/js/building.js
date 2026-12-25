@@ -2,7 +2,7 @@
    Real 3D geometry, then "printed": ink outlines and halftone dots on a see-through background,
    so it stands on whatever the page is. Nothing moves unless you do. */
 import * as T from '../vendor/three.module.min.js';
-export const W = 4, H = 2.7, D = 2.3, AT = { w: 5, in: .6, h: 2, y: .42 }; /* AT: the attic, one big slanted roof split into two rooms */
+export const W = 4, H = 2.7, D = 2.3, AT = { w: 5, in: .6, h: 2, y: .42 }, VB = { w: 5, h: 2.1, y: -2.5 }; /* AT: the attic, one big slanted roof split into two rooms. VB: the vault, one room under the building */
 const hex = h => { const c = new T.Color(h); return [c.r, c.g, c.b]; };
 const mix = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k);
 const INK = '#160a2c';
@@ -79,17 +79,23 @@ export const ROOMS = {
     for (const [x, y, w, h, c, t] of [[-1.55, 1.12, 1.05, .56, PK, -1], [-.3, 1.38, .8, .42, '#2f6bff', 1]]) { g.box(x, y, -D + .07, w, h, .1, c); g.box(x + t * w * .24, y - .12, -D + .07, .17, .2, .1, c, { z: t * -.55 }); for (let i = 0; i < 2; i++) g.box(x - w * .1 * (1 - i), y + h * (.58 - i * .28), -D + .15, w * (.62 - i * .22), .07, .05, PA); }
     const R = '#e0202f', B2 = '#1f3fb8'; for (const [x, y, z, S] of [[.7, 1.42, .06, 's'], [1.36, 1.36, -.07, 'f'], [.42, .92, -.05, 'r'], [1.05, .87, .08, 'n'], [1.69, .9, -.06, 'u']]) { g.box(x, y, -D + .06, .56, .4, .05, PA, { z }); const q = (dx, dy, w, h, c) => g.box(x + dx, y + .2 + dy - h / 2, -D + .1, w, h, .04, c, { z }); g.same = true; if (S === 's') { q(0, .11, .48, .09, R); q(0, 0, .48, .14, YE); q(0, -.11, .48, .09, R); } if (S === 'f') { q(-.16, 0, .16, .32, B2); q(0, 0, .16, .32, PA); q(.16, 0, .16, .32, R); } if (S === 'r') { q(0, .11, .48, .1, '#ffffff'); q(0, 0, .48, .11, B2); q(0, -.11, .48, .1, R); } if (S === 'u') { q(0, .08, .48, .16, '#2f6bff'); q(0, -.08, .48, .16, YE); } if (S === 'n') { q(0, 0, .48, .32, R); g.box(x - .08, y + .04, -D + .125, .1, .32, .04, PA, { z }); g.box(x, y + .15, -D + .125, .48, .1, .04, PA, { z }); g.box(x - .08, y + .04, -D + .15, .05, .32, .04, B2, { z }); g.box(x, y + .175, -D + .15, .48, .05, .04, B2, { z }); } g.same = false; }
     g.cyl(-1.75, 0, -1.35, .3, .06, WO); g.cyl(-1.75, .05, -1.35, .05, .3, WO); g.ball(-1.75, .66, -1.35, .33, CY); g.box(-1.85, .6, -1.04, .26, .2, .05, MI); g.box(-1.6, .78, -1.06, .16, .1, .05, MI); g.torus(-1.75, .66, -1.35, .38, .025, YE, { y: .5 });
-    g.cyl(-.15, 0, -1.15, .07, .56, INK); g.cyl(-.15, .56, -1.15, .52, .07, PA); g.cyl(-.33, .63, -1.05, .1, .15, PK, .13); g.cyl(.08, .63, -1.2, .1, .15, '#2f6bff', .13); for (const x of [-.95, .65]) { g.cyl(x, 0, -1, .05, .38, INK); g.cyl(x, .38, -1, .24, .1, RD); } for (let i = 0; i < 4; i++) g.box(1.45, i * .1, -1.15, .5, .09, .36, [VI, YE, MI, PK][i], { y: (i % 2 - .5) * .24 }); }]
+    g.cyl(-.15, 0, -1.15, .07, .56, INK); g.cyl(-.15, .56, -1.15, .52, .07, PA); g.cyl(-.33, .63, -1.05, .1, .15, PK, .13); g.cyl(.08, .63, -1.2, .1, .15, '#2f6bff', .13); for (const x of [-.95, .65]) { g.cyl(x, 0, -1, .05, .38, INK); g.cyl(x, .38, -1, .24, .1, RD); } for (let i = 0; i < 4; i++) g.box(1.45, i * .1, -1.15, .5, .09, .36, [VI, YE, MI, PK][i], { y: (i % 2 - .5) * .24 }); }],
+  privacy: ['#3d6fe0', '#1f3f9e', '#dbe9ff', g => { /* the vault under the building: a round safe door, a filing cabinet, a shield, a shredder, a padlock */
+    g.disc(-.55, 1.02, -D + .06, .84, INK, .1); g.disc(-.55, 1.02, -D + .14, .74, '#c9d6f2', .08); g.disc(-.55, 1.02, -D + .2, .52, '#9fb2de', .06); g.torus(-.55, 1.02, -D + .27, .3, .05, YE); g.box(-.55, .72, -D + .27, .06, .6, .05, YE); g.box(-.55, .99, -D + .27, .6, .06, .05, YE); g.ball(-.55, 1.02, -D + .31, .1, PK); for (const y of [.62, 1.3]) g.box(.2, y, -D + .14, .14, .22, .12, INK);
+    g.box(-1.95, 0, -1.65, .62, 1.25, .58, VI); for (let i = 0; i < 3; i++) { g.box(-1.95, .18 + i * .38, -1.35, .5, .05, .03, PA); g.box(-1.95, .3 + i * .38, -1.35, .14, .05, .04, YE); }
+    g.box(1.15, 1.2, -D + .08, .72, .66, .08, PK); g.put(new T.ConeGeometry(.42, .42, 3), g.m(1.15, 1.03, -D + .12, Math.PI, 0, 0), PK); g.box(1.15, 1.28, -D + .14, .1, .42, .05, PA); g.box(1.15, 1.42, -D + .14, .36, .1, .05, PA);
+    g.box(1.75, 0, -1.4, .75, .62, .55, DK); g.box(1.75, .62, -1.4, .58, .05, .12, INK); for (let i = 0; i < 5; i++) g.box(1.51 + i * .12, .64, -1.4, .06, .26 + (i % 2) * .12, .02, PA);
+    table(g, .35, -.85, .95, .55, .55, WO); g.box(.35, .64, -.85, .34, .3, .2, YE); g.torus(.35, .99, -.85, .12, .035, '#c9d6f2'); g.box(.35, .74, -.74, .06, .1, .02, INK); g.box(0, 0, -.55, 2.4, .03, .75, CY); }]
 };
 /* A to Z from the top floor down, then the two attic rooms. Keep it the same as IDS in app.js */
-export const ORDER = ['articles', 'bible', 'birthdays', 'books', 'cycle', 'kitchen', 'marketing', 'money', 'music', 'people', 'todo', 'travel', 'calendar', 'lang'];
+export const ORDER = ['articles', 'bible', 'birthdays', 'books', 'cycle', 'kitchen', 'marketing', 'money', 'music', 'people', 'todo', 'travel', 'calendar', 'lang', 'privacy']; /* privacy is the vault under the building */
 
 /* ---------- printing ---------- */
 const VS = `attribute vec3 col;attribute vec2 dat;varying vec3 vC,vN,vP;varying vec2 vD;void main(){vC=col;vD=dat;vN=normalize(mat3(modelMatrix)*normal);vec4 w=modelMatrix*vec4(position,1.);vP=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`;
 /* colour, with the room number kept in alpha (0 is empty sky, 1 the building itself, then the rooms) */
-const colorMat = () => new T.ShaderMaterial({ blending: T.NoBlending, vertexShader: VS, uniforms: { lit: { value: new Float32Array(14) }, hot: { value: -9 } }, fragmentShader: `uniform float lit[14];uniform float hot;varying vec3 vC,vN,vP;varying vec2 vD;
+const colorMat = () => new T.ShaderMaterial({ blending: T.NoBlending, vertexShader: VS, uniforms: { lit: { value: new Float32Array(15) }, hot: { value: -9 } }, fragmentShader: `uniform float lit[15];uniform float hot;varying vec3 vC,vN,vP;varying vec2 vD;
  void main(){vec3 n=normalize(vN);float d=max(0.,dot(n,normalize(vec3(-.45,.62,.66))));float l=.62+.52*d+.1*n.y;l*=mix(.86,1.,smoothstep(-2.4,-.3,vP.z));
- float on=.35;for(int i=0;i<14;i++){if(abs(vD.y-float(i)-1.)<.5)on=lit[i];}if(vD.y<.5)on=.85;if(abs(vD.y-hot-1.)<.5)on=1.15;vec3 c=vC*l;c=mix(c*vec3(.9,.86,1.03),c*1.1+vC*vec3(.1,.08,.03),on);gl_FragColor=vec4(c,(vD.y+1.)/20.);}` });
+ float on=.35;for(int i=0;i<15;i++){if(abs(vD.y-float(i)-1.)<.5)on=lit[i];}if(vD.y<.5)on=.85;if(abs(vD.y-hot-1.)<.5)on=1.15;vec3 c=vC*l;c=mix(c*vec3(.9,.86,1.03),c*1.1+vC*vec3(.1,.08,.03),on);gl_FragColor=vec4(c,(vD.y+1.)/20.);}` });
 const infoMat = () => new T.ShaderMaterial({ blending: T.NoBlending, vertexShader: VS, fragmentShader: `varying vec3 vN,vP;varying vec2 vD;void main(){vec3 n=normalize(vN);gl_FragColor=vec4(n.x*.5+.5,n.y*.5+.5,vD.x,clamp((vP.z+4.)/6.,.02,1.));}` });
 /* flood: everything that isn't the room you're in turns into one flat colour.
    fade: that colour breaks up into dots that shrink away to nothing, between two heights on the page, and leaves the room standing in the sky. */
@@ -131,12 +137,20 @@ export class Building {
   build(cols) {
     if (this.cols === cols) return; this.cols = cols; const rows = this.rows = Math.ceil(12 / cols), g = new Geo(), BR = '#ff4f94', LT = '#ffc9a8'; if (this.main) { this.scene.remove(this.main); this.main.geometry.dispose(); }
     const bw = cols * W, bh = rows * H; this.bw = bw; this.bh = bh;
-    ORDER.forEach((k, i) => { if (i > 11) return this.attic(g, bh, i); const [wall, side, floor, fill] = ROOMS[k], [x, y] = this.pos(i); g.o = [x, y, 0]; g.room = i + 1; g.box(0, 0, -D - .1, W, H, .2, wall); g.box(-W / 2 + .07, 0, -D / 2, .14, H, D, side); g.box(W / 2 - .07, 0, -D / 2, .14, H, D, side); g.box(0, -.07, -D / 2, W, .14, D, floor); g.box(0, H - .12, -D / 2, W, .1, D, side); g.o = [x, y + .07, 0]; fill(g); });
+    ORDER.forEach((k, i) => { if (i === 14) return this.vault(g, i); if (i > 11) return this.attic(g, bh, i); const [wall, side, floor, fill] = ROOMS[k], [x, y] = this.pos(i); g.o = [x, y, 0]; g.room = i + 1; g.box(0, 0, -D - .1, W, H, .2, wall); g.box(-W / 2 + .07, 0, -D / 2, .14, H, D, side); g.box(W / 2 - .07, 0, -D / 2, .14, H, D, side); g.box(0, -.07, -D / 2, W, .14, D, floor); g.box(0, H - .12, -D / 2, W, .1, D, side); g.o = [x, y + .07, 0]; fill(g); });
     g.room = 0; g.o = [0, 0, 0]; for (let c = 0; c <= cols; c++) g.box(-bw / 2 + c * W, 0, .06, .2, bh, .16, BR); for (let r = 0; r <= rows; r++) g.box(0, r * H - .1, .09, bw + .3, .2, .22, LT); g.box(0, bh + .1, -D / 2, bw + .5, .28, D + .5, BR); for (let i = 0; i < cols * 4; i++) if (Math.abs(-bw / 2 + .5 + i) > AT.w + .45) g.box(-bw / 2 + .5 + i, bh + .38, .1, .55, .16, .2, LT);
     /* the sign, on top of the attic */
     const sw = cols > 3 ? 7.6 : 8.2, sy = bh + AT.y + AT.h + .02; this.sign = { w: sw, y: sy, h: 1.1 }; g.box(0, sy - .05, .2, sw + .24, 1.22, .16, INK); g.box(0, sy + .03, .29, sw, 1.06, .08, YE);
     /* a step to stand on */ g.box(0, -.34, -.4, bw + .7, .24, D + 1.1, '#8a5bf0');
     this.main = g.mesh(this.mat); this.scene.add(this.main);
+  }
+  /* the vault: one wide room under the step, with earth on either side */
+  vault(g, i) {
+    const [wall, side, floor, fill] = ROOMS[ORDER[i]], { w, h, y } = VB; g.room = i + 1; g.o = [0, y, 0];
+    g.box(0, 0, -D - .1, w, h, .2, wall); g.box(-w / 2 + .07, 0, -D / 2, .14, h, D, side); g.box(w / 2 - .07, 0, -D / 2, .14, h, D, side); g.box(0, -.07, -D / 2, w, .14, D, floor); g.box(0, h - .12, -D / 2, w, .1, D, side); g.o = [0, y + .07, 0]; fill(g);
+    g.room = 0; g.o = [0, 0, 0]; const bw = this.bw + .7, ew = (bw - w) / 2 - .1, eh = -.34 - (y - .3);
+    for (const s of [-1, 1]) { g.box(s * (w / 2 + .1 + ew / 2), y - .3, -D / 2 + .05, ew, eh, D + .2, '#3b1d78'); for (let k = 0; k < 7; k++) g.disc(s * (w / 2 + .45 + (k * 37 % 10) / 10 * (ew - .7)), y + .1 + (k * 53 % 9) / 9 * (h - .4), .16, .07 + (k % 3) * .03, '#5a35c8', .04); }
+    for (const s of [-1, 1]) g.box(s * w / 2, y, .06, .2, h, .16, '#ff4f94'); g.box(0, y - .1, .09, w + .3, .2, .22, '#ffc9a8'); g.box(0, y - .34, -D / 2, bw, .24, D + .4, '#8a5bf0');
   }
   /* one half of the attic: slanted on its outer side, straight where the two rooms meet, with a flat top for the sign to stand on */
   attic(g, bh, i) {
@@ -146,11 +160,11 @@ export class Building {
     g.room = 0; g.o = [X0, y, 0]; g.box(s * (mx + .24), h / 2 - L / 2 - .06, -D / 2 + .12, .34, L + .12, D + .3, '#6a34e0', { z: s * a }); for (let n = 0; n < 6; n++) { const q = (n + .5) / 6; g.box(s * (w / 2 - dx * q + .24), h * q - .13, .3, .42, .26, .1, n % 2 ? '#ff4f94' : '#8a5bf0', { z: s * a }); }
     if (s > 0) { g.o = [0, y, 0]; g.box(0, 0, .06, .2, h, .16, '#ff4f94'); g.box(0, -.14, .06, w * 2 + .9, .16, .3, '#ffc9a8'); g.box(0, h - .02, -D / 2 + .1, (w - dx) * 2 + .5, .16, D + .3, '#ffc9a8'); }
   }
-  dim(i) { return i > 11 ? { w: AT.w, h: AT.h } : { w: W, h: H }; }
-  pos(i) { if (i > 11) return [(i === 12 ? -.5 : .5) * AT.w, this.bh + AT.y]; return [(i % this.cols - (this.cols - 1) / 2) * W, (this.rows - 1 - Math.floor(i / this.cols)) * H]; }
+  dim(i) { return i === 14 ? { w: VB.w, h: VB.h } : i > 11 ? { w: AT.w, h: AT.h } : { w: W, h: H }; }
+  pos(i) { if (i === 14) return [0, VB.y]; if (i > 11) return [(i === 12 ? -.5 : .5) * AT.w, this.bh + AT.y]; return [(i % this.cols - (this.cols - 1) / 2) * W, (this.rows - 1 - Math.floor(i / this.cols)) * H]; }
 
   /* ---------- views ---------- */
-  whole() { const w = this.bw + (this.cols > 3 ? .9 : .75), top = AT.y + AT.h + 1.27, bot = .42; return { w, h: this.bh + top + bot, y: (this.bh + top - bot) / 2 }; }
+  whole() { const w = this.bw + (this.cols > 3 ? .9 : .75), top = AT.y + AT.h + 1.27, bot = .42 + (ORDER.length > 14 ? .64 - VB.y : 0); return { w, h: this.bh + top + bot, y: (this.bh + top - bot) / 2 }; }
   aspect() { const v = this.whole(); return v.w / v.h; }
   /* the whole building, fitted in a box on the picture */
   home(x, y, w, h) { const v = this.whole(), ppu = Math.min(w / v.w, h / v.h); return { px: 0, py: v.y, cx: x + w / 2, cy: y + h / 2, ppu, dist: 40, flood: 0, f0: FAR, f1: FAR, r: 0, g: 0, b: 0, r2: 0, g2: 0, b2: 0 }; }

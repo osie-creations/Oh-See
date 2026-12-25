@@ -6,6 +6,7 @@ export const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 export const calm = () => matchMedia('(prefers-reduced-motion:reduce)').matches || settings().calm;
 
 const P = {
+  privacy: 'M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6zM9 12l2 2 4-4', subs: 'M4 12a8 8 0 0114-5.3L20 9M20 4v5h-5M20 12a8 8 0 01-14 5.3L4 15M4 20v-5h5',
   home: 'M3 11l9-8 9 8M6 9v11h12V9M10 20v-6h4v6', todo: 'M4 6l2 2 3-4M4 13l2 2 3-4M4 20l2 2 3-4M13 6h8M13 13h8M13 20h8', kitchen: 'M7 3v7a3 3 0 006 0V3M10 3v18M17 3c-2 2-2 7 0 9v9', cycle: 'M12 3s6 7 6 11a6 6 0 01-12 0c0-4 6-11 6-11z',
   people: 'M8 11a4 4 0 100-8 4 4 0 000 8zM2 21c0-4 2-7 6-7s6 3 6 7M16 4a4 4 0 010 7M17 14c3 0 5 3 5 7', birthdays: 'M4 21V12h16v9M4 16c2 2 4-1 6 0s4-2 6 0 3 0 4 0M8 12V8M12 12V8M16 12V8M8 5V4M12 5V4M16 5V4', travel: 'M3 13l18-9-6 17-4-7-8-1z', music: 'M9 18V5l11-2v13M9 18a3 3 0 11-6 0 3 3 0 016 0zM20 16a3 3 0 11-6 0 3 3 0 016 0z',
   books: 'M4 4h5v17H4zM9 4h5v17H9zM15 5l5-1 2 16-5 1z', articles: 'M4 4h16v16H4zM8 8h8M8 12h8M8 16h5', bible: 'M5 3h13a2 2 0 012 2v16H7a2 2 0 01-2-2zM12 7v8M9 10h6', money: 'M12 3v18M17 7c-1-2-9-3-9 1s9 3 9 7-8 3-10 1', marketing: 'M3 10v5h4l9 5V5l-9 5zM20 9v7',

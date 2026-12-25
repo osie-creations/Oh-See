@@ -8,6 +8,7 @@ import { calendar, evWhen, place, more10 } from './calendar.js';
 import { evOn, evDone, tickEv, nextEv, plan, nowState, nowM, doneBlock, tidy } from './day.js';
 import { hm, span } from './plan.js';
 import { money, travel, music, books, articles, bible, marketing, spendForm, trips, activePlan, nextRead } from './rooms.js';
+import { privacy } from './privacy.js';
 import { squash } from './logic.js';
 import { ask } from './quiz.js';
 import { lang } from './lang.js';
@@ -15,8 +16,8 @@ import { tone, speak, prime, voiceFor } from './audio.js';
 import { BRAIN } from './data.js';
 import { seed } from './sample.js';
 const APP = 'Main Character';
-export const ROOMS = { todo, kitchen, cycle, people, birthdays, money, travel, music, books, articles, bible, marketing, calendar, lang }, /* A to Z down the house, then the two attic rooms. Keep it the same as ORDER in building.js */
-  IDS = ['articles', 'bible', 'birthdays', 'books', 'cycle', 'kitchen', 'marketing', 'money', 'music', 'people', 'todo', 'travel', 'calendar', 'lang'], UP = ['calendar', 'lang'], AZ = [...IDS].sort((a, b) => ROOMS[a].title.localeCompare(ROOMS[b].title));
+export const ROOMS = { todo, kitchen, cycle, people, birthdays, money, travel, music, books, articles, bible, marketing, calendar, lang, privacy }, /* A to Z down the house, then the two attic rooms. Keep it the same as ORDER in building.js */
+  IDS = ['articles', 'bible', 'birthdays', 'books', 'cycle', 'kitchen', 'marketing', 'money', 'music', 'people', 'todo', 'travel', 'calendar', 'lang', 'privacy'], UP = ['calendar', 'lang'], AZ = [...IDS].sort((a, b) => ROOMS[a].title.localeCompare(ROOMS[b].title));
 let B = null, EASE = null, cur = 'home'; const st = {}; IDS.forEach(k => st[k] = { tab: ROOMS[k].tab });
 const count = k => { try { return ROOMS[k].count(); } catch { return 0; } };
 
@@ -64,7 +65,7 @@ function head() {
   const p = Math.min(w * .6 / 3.86, 84); return { h: Math.round(s + 36 + 2.48 * p), ppu: p, cx: w - 12 - 1.93 * p, cy: s + 12 + 1.31 * p };
 }
 /* the attic is wider and lower than the other rooms, so it sits a little differently */
-const roomView = (k, dy = 0) => { const q = head(); if (UP.includes(k)) { const p = q.ppu * (innerWidth >= 900 ? 1.06 : .9), r = q.cx + (innerWidth >= 900 ? 2 : 1.93) * q.ppu + (innerWidth >= 900 ? 0 : 4); return B.room(IDS.indexOf(k), r - 2.5 * p, q.cy + .32 * q.ppu + dy, p, flat(k), -460, -160); } return B.room(IDS.indexOf(k), q.cx, q.cy + dy, q.ppu, flat(k), -460, -160); };
+const roomView = (k, dy = 0) => { const q = head(); if (UP.includes(k) || k === 'privacy') { /* the vault is as wide and low as the attic */ const p = q.ppu * (innerWidth >= 900 ? 1.06 : .9), r = q.cx + (innerWidth >= 900 ? 2 : 1.93) * q.ppu + (innerWidth >= 900 ? 0 : 4); return B.room(IDS.indexOf(k), r - 2.5 * p, q.cy + .32 * q.ppu + dy, p, flat(k), -460, -160); } return B.room(IDS.indexOf(k), q.cx, q.cy + dy, q.ppu, flat(k), -460, -160); };
 const homeView = () => { const r = $('#bw').getBoundingClientRect(); return B.home(r.left - rail(), r.top, r.width, r.height); };
 function lights() { const nx = nextThing(); IDS.forEach((k, i) => { const b = $$('#bw .rm')[i], c = count(k); if (!b) return; b.classList.toggle('hot', !!c || nx?.room === k); $('em', b)?.remove(); if (c) b.insertAdjacentHTML('beforeend', `<em aria-label="${c} waiting">${c > 9 ? '9+' : c}</em>`); if (B) B.lit[i] = c || nx?.room === k ? 1 : .35; }); }
 /* put the labels on their rooms */
@@ -74,7 +75,7 @@ function labels(v, ox, oy) {
 }
 function mountHome() {
   const w = $('#bw'); if (!w) return; lights(); const C = cols();
-  if (!B) { w.classList.add('flatb'); IDS.forEach((k, i) => { const e = $$('.rm', w)[i], R = Math.ceil(12 / C), up = UP.indexOf(k) + 1; Object.assign(e.style, { left: up ? up * 38 - 26 + '%' : (i % C) / C * 100 + '%', top: up ? '11%' : 26 + Math.floor(i / C) * 74 / R + '%', width: up ? '38%' : 100 / C + '%', height: up ? '15%' : 74 / R + '%', background: HUE[k].page }); }); Object.assign($('#sg').style, { inset: '0 0 auto', height: '10%', fontSize: Math.min(44, w.clientWidth / 13) + 'px' }); return; }
+  if (!B) { w.classList.add('flatb'); IDS.forEach((k, i) => { const e = $$('.rm', w)[i], R = Math.ceil(12 / C), up = UP.indexOf(k) + 1; Object.assign(e.style, k === 'privacy' ? { left: '31%', top: '89%', width: '38%', height: '10%', background: HUE[k].page } : { left: up ? up * 38 - 26 + '%' : (i % C) / C * 100 + '%', top: up ? '11%' : 26 + Math.floor(i / C) * 62 / R + '%', width: up ? '38%' : 100 / C + '%', height: up ? '15%' : 62 / R + '%', background: HUE[k].page }); }); Object.assign($('#sg').style, { inset: '0 0 auto', height: '10%', fontSize: Math.min(44, w.clientWidth / 13) + 'px' }); return; }
   B.build(C); if (w.classList.contains('flatb')) { w.classList.remove('flatb'); $$('.rm', w).forEach(e => e.style.background = ''); } if (C < 4) w.style.height = Math.round(w.clientWidth / B.aspect()) + 'px'; const r = w.getBoundingClientRect(); if (moving) return labels(homeView(), r.left - rail(), r.top);
   pin(false, r.left - rail(), r.top + scrollY, r.width, r.height); B.free = true; B.solo(-9); const v = B.home(0, 0, B.w, B.h); labels(v, 0, 0); B.show(v);
 }
