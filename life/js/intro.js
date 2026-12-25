@@ -16,21 +16,24 @@ const io = k => k * k * (3 - 2 * k), out3 = k => 1 - (1 - k) ** 3, back = k => {
 /* a smooth curve through points */
 const curve = (P, u) => { const n = P.length - 1, i = Math.min(n - 1, Math.floor(u * n)), k = u * n - i, p = j => P[cl(j, 0, n)], a = p(i - 1), b = p(i), c = p(i + 1), d = p(i + 2), f = q => .5 * (2 * b[q] + (c[q] - a[q]) * k + (2 * a[q] - 5 * b[q] + 4 * c[q] - d[q]) * k * k + (3 * b[q] - a[q] - 3 * c[q] + d[q]) * k ** 3); return [f(0), f(1), f(2)]; };
 
+/* violet warming to magenta, with the logo's dots climbing up from the bottom: each row smaller and fainter until they melt into the violet */
+const sheet = (W, H, d, f) => { const c = document.createElement('canvas'); c.width = W * d; c.height = H * d; const g = c.getContext('2d'); g.scale(d, d); f(g); return c; };
+const climb = (W, H, d, ox, oy, u, top, full, glow, peak) => sheet(W, H, d, g => {
+  const G = g.createLinearGradient(0, 0, 0, H); glow.forEach(([p, c]) => G.addColorStop(p, c)); g.fillStyle = G; g.fillRect(0, 0, W, H); g.translate(ox, oy); g.scale(u, u); g.rotate(24 * Math.PI / 180); g.fillStyle = PK;
+  const far = Math.hypot(W, H) / u, N = 24, band = [...Array(N + 1)].map(() => new Path2D()), n = Math.ceil(far / 22);
+  for (let i = -n; i < n; i++) for (let j = -n; j < n; j++) { const X = i * 22 + 11, Y = j * 22 + 11, sy = X * .4067 + Y * .9135, sx = X * .9135 - Y * .4067; if (sy < top || sy > (H - oy) / u + 10 || sx < -ox / u - 10 || sx > (W - ox) / u + 10) continue; const k = cl((sy - top) / (full - top)), r = 7.2 * k ** .85, q = Math.round(k * N); if (r < .5) continue; band[q].moveTo(X + r, Y); band[q].arc(X, Y, r, 0, 7); }
+  band.forEach((p, q) => { const k = q / N; g.globalAlpha = peak * k * k * (3 - 2 * k); g.fill(p); });
+});
+const place = () => { const d = Math.min(devicePixelRatio || 1, 2), W = innerWidth, H = innerHeight, S = Math.min(W * .64, H * .38, 330), u = S / 512; return { d, W, H, S, u, ox: W / 2 - S / 2, oy: H * .43 - S / 2 }; };
+const dusk = ({ W, H, d, ox, oy, u }) => climb(W, H, d, ox, oy, u, (H * .1 - oy) / u, Math.max(430, (H * .82 - oy) / u), [[0, BAR], [.07, '#2b1c84'], [.2, '#441db0'], [.36, VI], [.58, '#7423ca'], [.8, '#a22bbd'], [1, '#cf329f']], .82);
+
 let host = null;
 function play(replay) {
   if (host) return; host = document.createElement('div'); host.id = 'intro'; host.setAttribute('aria-hidden', 'true'); const cv = document.createElement('canvas'), x = cv.getContext('2d'); host.append(cv); document.body.append(host);
   let W, H, d, u, ox, oy, bg, tile, lid, fs, hw, hh; const L = 'MAIN', R = 'CHARACTER';
   function size() {
-    d = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * d; cv.height = H * d; const S = Math.min(W * .64, H * .38, 330); u = S / 512; ox = W / 2 - S / 2; oy = H * .43 - S / 2; hw = W / 2 / u; hh = H / 2 / u;
-    const mk = f => { const c = document.createElement('canvas'); c.width = cv.width; c.height = cv.height; const g = c.getContext('2d'); g.scale(d, d); f(g); return c; };
-    /* violet warming to magenta, with the logo's dots climbing up from the bottom: each row smaller and fainter until they melt into the violet */
-    const climb = (top, full, glow, peak) => mk(g => {
-      const G = g.createLinearGradient(0, 0, 0, H); glow.forEach(([p, c]) => G.addColorStop(p, c)); g.fillStyle = G; g.fillRect(0, 0, W, H); g.translate(ox, oy); g.scale(u, u); g.rotate(24 * Math.PI / 180); g.fillStyle = PK;
-      const far = Math.hypot(W, H) / u, N = 24, band = [...Array(N + 1)].map(() => new Path2D()), n = Math.ceil(far / 22);
-      for (let i = -n; i < n; i++) for (let j = -n; j < n; j++) { const X = i * 22 + 11, Y = j * 22 + 11, sy = X * .4067 + Y * .9135, sx = X * .9135 - Y * .4067; if (sy < top || sy > (H - oy) / u + 10 || sx < -ox / u - 10 || sx > (W - ox) / u + 10) continue; const k = cl((sy - top) / (full - top)), r = 7.2 * k ** .85, q = Math.round(k * N); if (r < .5) continue; band[q].moveTo(X + r, Y); band[q].arc(X, Y, r, 0, 7); }
-      band.forEach((p, q) => { const k = q / N; g.globalAlpha = peak * k * k * (3 - 2 * k); g.fill(p); });
-    });
-    bg = climb((H * .1 - oy) / u, Math.max(430, (H * .82 - oy) / u), [[0, BAR], [.07, '#2b1c84'], [.2, '#441db0'], [.36, VI], [.58, '#7423ca'], [.8, '#a22bbd'], [1, '#cf329f']], .82); tile = climb(90, 470, [[0, VI], [1, VI]], 1); /* the tile's own fade, so the logo keeps its dots */
+    const p = place(), S = p.S; ({ d, W, H, u, ox, oy } = p); cv.width = W * d; cv.height = H * d; hw = W / 2 / u; hh = H / 2 / u;
+    bg = dusk(p); tile = climb(W, H, d, ox, oy, u, 90, 470, [[0, VI], [1, VI]], 1); /* the tile's own fade, so the logo keeps its dots */
     lid = x.createLinearGradient(0, 0, 0, 96); [1, .8, .45, .16, 0].forEach((k, i) => lid.addColorStop(i / 4, BAR + Math.round(k * 255).toString(16).padStart(2, '0'))); /* everything melts into the phone's top bar */
     x.font = '400 100px Marker,Dela,Impact,sans-serif'; fs = [100 * S / x.measureText(L).width, 100 * S / x.measureText(R).width];
   }
@@ -83,7 +86,7 @@ function play(replay) {
   const tick = n => { if (dead) return; t0 ||= n; const t = (n - t0) / 1000; try { if (t > T.settle) tell(); if (!go && t >= T.out && (ready || t > T.out + 2)) go = n; if (go) { host.style.background = 'none'; host.style.pointerEvents = 'none'; const k = (n - go) / 1000 / (T.end - T.out); if (k >= 1) return end(); leave(cl(k)); } else frame(t); } catch (e) { console.warn('intro', e); return end(); } requestAnimationFrame(tick); };
   api.settled = settled; api.done = () => ready = true; api.frame = t => { dead = true; clearTimeout(stop); host.style.background = 'none'; t >= T.out ? leave(cl((t - T.out) / (T.end - T.out))) : frame(t); }; requestAnimationFrame(tick);
 }
-const api = window.mcIntro = { settled: Promise.resolve(), done() {}, play: () => play(true), T };
+const api = window.mcIntro = { settled: Promise.resolve(), done() {}, play: () => play(true), paper: () => dusk(place()), T };
 /* fresh opens only: not a refresh, not a tap on a reminder, not in calm mode */
 let seen = null; try { seen = sessionStorage.getItem('mc-in'); sessionStorage.setItem('mc-in', '1'); } catch { }
 const h = location.hash.slice(1); if (!seen && (!h || h === 'home') && get('mc-intro') !== 'off' && get('mc-calm') !== '1' && !matchMedia('(prefers-reduced-motion:reduce)').matches) try { play(); } catch (e) { console.warn('intro', e); host?.remove(); host = null; }

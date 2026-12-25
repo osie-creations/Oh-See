@@ -5,6 +5,7 @@ Sign-in and saved data use the same Supabase project as Bloom Budget (tables sta
 - To add a room: write it like the others, list it in ROOMS in js/app.js, and give it a room in js/building.js.
 - js/calendar.js is the Calendar room in the attic. js/plan.js works out how a day fits together; js/day.js keeps the plan in step with to-dos, meals and events.
 - Calendars are read from private links by supabase/functions/hub-cal, every 15 minutes. The link is stored on the server and never sent back to a device.
+- js/quiz.js asks one question when the app opens. Each question is one line there; add your own.
 - supabase/ holds the database setup and server functions. mac/ holds the iMessage helper; install.sh contains a copy of helper.js.
 - Change V in sw.js with every release so phones pick it up.
 - js/look.js holds each room's colours and paints its sky (gradient, brushed clouds, halftone, skyline). Change a colour there and the page, buttons and highlights follow.
