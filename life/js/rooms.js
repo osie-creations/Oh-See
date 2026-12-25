@@ -111,7 +111,7 @@ const tuneForm = (v, c) => form(v.id ? 'Tune settings' : 'New tune', [{ k: 'titl
 
 /* ================= books ================= */
 const BST = [['new', 'Not started'], ['reading', 'In progress'], ['done', 'Finished']], BC = ['#ff8ab8', '#19c7ea', '#ffe23d', '#2bd48f', '#d9c8ff', '#ff9a4a'];
-const cov = b => `<span class="cov" style="font-size:${Math.max(10, Math.min(15, 116 / Math.max(...b.title.split(/\s+/).map(w => w.length)))).toFixed(1)}px;--c:${BC[[...b.title].reduce((t, c) => t + c.charCodeAt(0), 0) % 6]};${/^\d+$/.test(String(b.cover || '')) && db.mode === 'live' ? `background-image:url(https://covers.openlibrary.org/b/id/${b.cover}-M.jpg)` : ''}">${b.cover && db.mode === 'live' ? '' : esc(b.title)}</span>`;
+const cov = b => `<span class="cov" style="font-size:${Math.max(8.5, Math.min(15, 98 / Math.max(...b.title.split(/\s+/).map(w => w.length)))).toFixed(1)}px;--c:${BC[[...b.title].reduce((t, c) => t + c.charCodeAt(0), 0) % 6]};${/^\d+$/.test(String(b.cover || '')) && db.mode === 'live' ? `background-image:url(https://covers.openlibrary.org/b/id/${b.cover}-M.jpg)` : ''}">${b.cover && db.mode === 'live' ? '' : esc(b.title)}</span>`;
 export const reading = () => all('book').filter(b => b.shelf === 'own' && b.status === 'reading');
 export const books = {
   title: 'Books', tab: 'own', count: () => 0,
