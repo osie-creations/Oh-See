@@ -2,6 +2,8 @@
    sky: top of the page to the horizon. flat: the chosen tab. go: main buttons (goi is their text). hi: highlights.
    page: the room's own colour, for tiles and soft cards. dot: the two halftone colours. cloud: brush strokes in the sky. */
 const INK = '#160a2c', PA = '#fffdf4';
+/* the phone's own top bar. Every sky starts from this colour and fades into the room's, so there's never a line under the clock. Keep it the same in index.html, app.css, intro.js and the manifest. */
+export const BAR = '#1d1a6e'; const phone = () => innerWidth < 900;
 export const HUE = {
   home:      { page: '#5b1fd0', flat: '#3a1f96', go: '#ff3d8b', hi: '#ffe23d', sky: ['#1d1a6e', '#3b2494', '#8a2ba0', '#f0509a', '#ffa066'], cloud: '#ff5fa8', dot: ['#c936c0', '#7a3be0'], sun: .8 },
   todo:      { page: '#ff9a62', flat: '#a82a2a', go: '#5b2bd6', goi: PA, hi: '#ffe23d', sky: ['#3a1244', '#8c1f4c', '#dc4340', '#ff8248', '#ffc56a'], cloud: '#ffb05e', dot: ['#ff5a4a', '#c22f6e'], sun: .2 },
@@ -56,7 +58,8 @@ function paint(k, W, H, dark) {
   const p = wide ? 11 : 9; chips(x, W * .06, H * .04, m * (wide ? .42 : .5), t.dot[0], p, r, .34); chips(x, W * 1.0, H * .42, m * (wide ? .3 : .42), t.dot[1], p * 1.1, r, .36); chips(x, 0, H * .97, m * (wide ? .32 : .4), t.dot[0], p * 1.1, r, .34); if (wide) chips(x, W * .62, 0, m * .26, t.dot[1], p, r, .26);
   /* a flick of paint */
   x.fillStyle = t.dot[0]; for (let i = 0; i < (wide ? 90 : 46); i++) { const a = r() * TAU, q = (r() ** 2) * m * .5; x.globalAlpha = .18 + r() * .32; x.beginPath(); x.arc(W * .1 + Math.cos(a) * q, H * .1 + Math.sin(a) * q * .8, .5 + r() ** 3 * 2.4, 0, TAU); x.fill(); } x.globalAlpha = 1;
-  if (dark) { x.fillStyle = '#07031a66'; x.fillRect(0, 0, W, H); } return cv;
+  if (dark) { x.fillStyle = '#07031a66'; x.fillRect(0, 0, W, H); }
+  if (phone()) { const h = 190, G = x.createLinearGradient(0, 0, 0, h); [1, .86, .62, .36, .14, 0].forEach((k, i) => G.addColorStop(i / 5, BAR + Math.round(k * 255).toString(16).padStart(2, '0'))); x.fillStyle = G; x.fillRect(0, 0, W, h); } return cv;
 }
 const kept = new Map(); let showing = null;
 /* a phone's address bar and keyboard change the height all the time; only repaint when the page really changes shape */
@@ -67,7 +70,7 @@ const SW = `url("data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www
 /* dress the page for home or for a room */
 export function dress(k, dark, fade) {
   const home = !HUE[k] || k === 'home', t = HUE[home ? 'home' : k], s = document.documentElement.style, host = document.getElementById('sky'), c = ready(k, dark);
-  for (const [a, b] of Object.entries({ '--pg': t.page, '--dk': mix(t.sky[1], '#0c0424', .35), '--top0': t.sky[0], '--flat': t.flat, '--go': t.go, '--goi': t.goi || INK, '--hi': t.hi, '--ul': t.goi ? t.hi : t.go, '--sw': SW })) s.setProperty(a, b);
-  document.documentElement.classList.toggle('at-home', home); document.querySelectorAll('meta[name=theme-color]').forEach(m => m.content = t.sky[0]);
+  for (const [a, b] of Object.entries({ '--pg': t.page, '--dk': mix(t.sky[1], '#0c0424', .35), '--top0': phone() ? BAR : t.sky[0], '--flat': t.flat, '--go': t.go, '--goi': t.goi || INK, '--hi': t.hi, '--ul': t.goi ? t.hi : t.go, '--sw': SW })) s.setProperty(a, b);
+  document.documentElement.classList.toggle('at-home', home); document.querySelectorAll('meta[name=theme-color]').forEach(m => m.content = phone() ? BAR : t.sky[0]);
   if (host && showing !== c) { const old = showing; showing = c; host.append(c); if (old && fade) c.animate([{ opacity: 0 }, { opacity: 1 }], 420).finished.then(() => old !== showing && old.remove(), () => { }); else for (const e of [...host.children]) if (e !== c) e.remove(); }
 }

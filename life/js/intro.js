@@ -2,7 +2,7 @@
    Plays when the app is opened fresh. Tap to skip. Turn it off in Settings. */
 (() => {
 'use strict';
-const INK = '#160a2c', YE = '#ffe23d', PK = '#ff3d8b', VI = '#5b1fd0', CY = '#9eeafa', DK = '#7d1450';
+const INK = '#160a2c', YE = '#ffe23d', PK = '#ff3d8b', VI = '#5b1fd0', CY = '#9eeafa', DK = '#7d1450', BAR = '#1d1a6e';
 const get = k => { try { return localStorage.getItem(k); } catch { return null; } };
 /* ---------- the logo, in the same 512 square it was drawn in ---------- */
 const CP = new Path2D('M447.6 103.2A160 160 0 1 0 447.6 308.8L383.2 254.9A76 76 0 1 1 383.2 157.1Z'), MP = new Path2D('M82 430V150H168L254 260L340 150H426V430H338V296L254 400L170 296V430Z');
@@ -19,9 +19,9 @@ const curve = (P, u) => { const n = P.length - 1, i = Math.min(n - 1, Math.floor
 let host = null;
 function play(replay) {
   if (host) return; host = document.createElement('div'); host.id = 'intro'; host.setAttribute('aria-hidden', 'true'); const cv = document.createElement('canvas'), x = cv.getContext('2d'); host.append(cv); document.body.append(host);
-  let W, H, d, u, ox, oy, bg, tile, page, fs, dark, hw, hh; const L = 'MAIN', R = 'CHARACTER';
+  let W, H, d, u, ox, oy, bg, tile, lid, fs, hw, hh; const L = 'MAIN', R = 'CHARACTER';
   function size() {
-    d = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * d; cv.height = H * d; const S = Math.min(W * .64, H * .38, 330); u = S / 512; ox = W / 2 - S / 2; oy = H * .43 - S / 2; hw = W / 2 / u; hh = H / 2 / u; dark = document.documentElement.hasAttribute('data-dark') || (get('mc-look') !== 'light' && matchMedia('(prefers-color-scheme:dark)').matches);
+    d = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * d; cv.height = H * d; const S = Math.min(W * .64, H * .38, 330); u = S / 512; ox = W / 2 - S / 2; oy = H * .43 - S / 2; hw = W / 2 / u; hh = H / 2 / u;
     const mk = f => { const c = document.createElement('canvas'); c.width = cv.width; c.height = cv.height; const g = c.getContext('2d'); g.scale(d, d); f(g); return c; };
     /* violet warming to magenta, with the logo's dots climbing up from the bottom: each row smaller and fainter until they melt into the violet */
     const climb = (top, full, glow, peak) => mk(g => {
@@ -30,10 +30,8 @@ function play(replay) {
       for (let i = -n; i < n; i++) for (let j = -n; j < n; j++) { const X = i * 22 + 11, Y = j * 22 + 11, sy = X * .4067 + Y * .9135, sx = X * .9135 - Y * .4067; if (sy < top || sy > (H - oy) / u + 10 || sx < -ox / u - 10 || sx > (W - ox) / u + 10) continue; const k = cl((sy - top) / (full - top)), r = 7.2 * k ** .85, q = Math.round(k * N); if (r < .5) continue; band[q].moveTo(X + r, Y); band[q].arc(X, Y, r, 0, 7); }
       band.forEach((p, q) => { const k = q / N; g.globalAlpha = peak * k * k * (3 - 2 * k); g.fill(p); });
     });
-    bg = climb((H * .1 - oy) / u, Math.max(430, (H * .82 - oy) / u), [[0, '#4d19bd'], [.3, VI], [.56, '#7423ca'], [.8, '#a22bbd'], [1, '#cf329f']], .82); tile = climb(90, 470, [[0, VI], [1, VI]], 1); /* the tile's own fade, so the logo keeps its dots */
-    page = mk(g => { /* the app's own sunset, with the halftone scattering up from the corner */
-      const G = g.createLinearGradient(0, 0, 0, H); (dark ? ['#120e3c', '#331560', '#74265e', '#9a4a4a', '#b8684a'] : ['#2a1d84', '#8a2ba0', '#f0509a', '#ff8a72', '#ffc07a']).forEach((c, i) => G.addColorStop([0, .2, .46, .78, 1][i], c)); g.fillStyle = G; g.fillRect(0, 0, W, H); let q = 7; const R = () => (q = q * 16807 % 2147483647) / 2147483647, m = Math.min(W, H) * .62, p = 10; g.globalAlpha = .4;
-      for (const [cx, cy, c] of [[W * .04, H * .03, '#c936c0'], [W, H * .5, '#7a3be0'], [0, H, '#ff3d8b']]) { g.fillStyle = c; g.beginPath(); for (let i = -m; i < m; i += p) for (let j = -m; j < m; j += p) { const k = 1 - Math.hypot(i, j) / m, z = p * .36 * Math.max(0, k) * (.7 + R() * .5); if (z < .5) continue; const X = cx + i * .87 - j * .5 + R() * 2, Y = cy + i * .5 + j * .87 + R() * 2; for (let n = 0; n < 4; n++) { const t = .52 + n * Math.PI / 2 + (R() - .5) * .5; g[n ? 'lineTo' : 'moveTo'](X + Math.cos(t) * z * 1.2, Y + Math.sin(t) * z * 1.2); } g.closePath(); } g.fill(); } });
+    bg = climb((H * .1 - oy) / u, Math.max(430, (H * .82 - oy) / u), [[0, BAR], [.07, '#2b1c84'], [.2, '#441db0'], [.36, VI], [.58, '#7423ca'], [.8, '#a22bbd'], [1, '#cf329f']], .82); tile = climb(90, 470, [[0, VI], [1, VI]], 1); /* the tile's own fade, so the logo keeps its dots */
+    lid = x.createLinearGradient(0, 0, 0, 96); [1, .8, .45, .16, 0].forEach((k, i) => lid.addColorStop(i / 4, BAR + Math.round(k * 255).toString(16).padStart(2, '0'))); /* everything melts into the phone's top bar */
     x.font = '400 100px Marker,Dela,Impact,sans-serif'; fs = [100 * S / x.measureText(L).width, 100 * S / x.measureText(R).width];
   }
   size(); Promise.all(['Marker', 'Dela'].map(f => document.fonts?.load('400 100px ' + f))).then(size, () => {});
@@ -55,8 +53,8 @@ function play(replay) {
   const star = (cx, cy, r, n, k, rot, sy = 1) => { x.beginPath(); for (let i = 0; i < n * 2; i++) { const a = i / n / 2 * Math.PI * 2 + rot, q = i % 2 ? r * k : r * (1 + (i * 37 % 11) / 34); x.lineTo(cx + Math.cos(a) * q, cy + Math.sin(a) * q * sy); } x.closePath(); };
   function frame(t) {
     x.setTransform(d, 0, 0, d, 0, 0); x.globalCompositeOperation = 'source-over'; x.clearRect(0, 0, W, H); const kt = pr(t, T.tile, T.tileEnd), e = kt ? back(kt) : 0, hit = pr(t, T.land, T.land + .34), sh = t >= T.land && hit < 1 ? (1 - hit) ** 2 * 13 : 0, dx = Math.sin(t * 95) * sh, dy = Math.cos(t * 80) * sh;
-    if (kt > 0) x.drawImage(page, 0, 0, W, H);
-    x.save(); if (kt > 0) { const S = 512 * u, k = Math.min(1.04, e), X = mix(0, ox, k), Y = mix(0, oy, k), w = mix(W, S, k), h = mix(H, S, k), r = Math.max(0, mix(0, 112 * u, cl(k))); x.beginPath(); if (x.roundRect) x.roundRect(X, Y, w, h, r); else x.rect(X, Y, w, h); x.clip(); }
+    if (kt > 0) x.drawImage(bg, 0, 0, W, H); /* the dots stay put while the logo closes in on itself */
+    x.save(); if (kt > 0) { const S = 512 * u, k = Math.min(1.04, e), X = mix(0, ox, k), Y = mix(0, oy, k), w = mix(W, S, k), h = mix(H, S, k), r = Math.max(0, mix(0, 112 * u, cl(k))); x.beginPath(); const box = o => { x.beginPath(); if (x.roundRect) x.roundRect(X + o, Y + o, w, h, r); else x.rect(X + o, Y + o, w, h); }; x.lineJoin = 'round'; x.fillStyle = x.strokeStyle = INK; x.lineWidth = 18 * u; for (const o of [13 * u, 0]) { box(o); x.fill(); x.stroke(); } box(0); x.clip(); }
     x.drawImage(bg, 0, 0, W, H); if (kt > 0) { x.globalAlpha = cl(kt * 1.7); x.drawImage(tile, 0, 0, W, H); x.globalAlpha = 1; } x.translate(ox + dx, oy + dy); x.scale(u, u);
     /* speed lines while they fly */
     const sp = 1 - pr(t, T.land - .2, T.land); if (sp > 0) { x.save(); x.translate(256, 256); x.globalAlpha = .5 * sp; x.fillStyle = '#8a4bff'; const st = Math.floor(t * 14); for (let i = 0; i < 26; i++) { const a = (i * 137.5 + st * 41) * Math.PI / 180, r0 = 330 + (i * 71 + st * 53) % 260, len = 900; x.rotate(a); x.beginPath(); x.moveTo(r0, 0); x.lineTo(r0 + len, -11); x.lineTo(r0 + len, 11); x.fill(); x.rotate(-a); } x.restore(); }
@@ -67,12 +65,13 @@ function play(replay) {
     if (t < T.land - .3 && cAt(t)[2] > mAt(t)[2]) { drawM(t); drawC(t); } else { drawC(t); drawM(t); }
     if (hit > 0 && hit < 1) { x.fillStyle = '#fffdf4'; x.strokeStyle = INK; x.lineWidth = 7; for (let i = 0; i < 9; i++) { const a = Math.PI + i / 8 * Math.PI, r = 150 + 230 * out3(hit), s = (1 - hit) * (15 + i * 7 % 12); if (s < 1) continue; x.beginPath(); x.arc(MC[0] + Math.cos(a) * r, 462 + Math.sin(a) * r * .32, s, 0, 7); x.fill(); x.stroke(); } }
     x.restore();
+    x.fillStyle = lid; x.fillRect(0, 0, W, 96);
     /* the name, painted on in brush letters with a stroke under it */
     if (t > T.title) {
-      const S = 512 * u, y1 = S * .07 + fs[0] * .74, y2 = y1 + fs[1] * .98, G = []; x.save(); x.translate(W / 2, oy + S); x.rotate(-.06); x.lineJoin = 'round'; x.textBaseline = 'alphabetic';
+      const S = 512 * u, y1 = S * .1 + fs[0] * .74, y2 = y1 + fs[1] * .98, G = []; x.save(); x.translate(W / 2, oy + S); x.rotate(-.06); x.lineJoin = 'round'; x.textBaseline = 'alphabetic';
       [[L, fs[0], y1, 0], [R, fs[1], y2, 4]].forEach(([s, f, y, o]) => { x.font = `400 ${f}px Marker,Dela,Impact,sans-serif`; let X = -x.measureText(s).width / 2; [...s].forEach((c, i) => { const k = pr(t, T.title + (i + o) * .03, T.title + (i + o) * .03 + .26), w = x.measureText(s.slice(0, i + 1)).width - x.measureText(s.slice(0, i)).width; if (k > 0) G.push([c, f, X, y, w, back(k)]); X += w; }); });
       const put = way => G.forEach(([c, f, X, y, w, b]) => { x.save(); x.font = `400 ${f}px Marker,Dela,Impact,sans-serif`; x.translate(X + w / 2, y + (1 - b) * f * .9); x.rotate((1 - b) * .5); x.scale(cl(b, .01, 1.3), cl(b, .01, 1.3)); way(c, -w / 2, f); x.restore(); });
-      const z = io(pr(t, T.title + .3, T.title + .55)); if (z > 0) { const q = S * 1.12 * z, h = S * .034, x0 = -S * .56, y0 = y2 + fs[1] * .24; x.fillStyle = VI; x.beginPath(); x.moveTo(x0, y0 + h * .7); x.quadraticCurveTo(x0 + q * .5, y0 - h * .2, x0 + q, y0 - h * .1); x.lineTo(x0 + q * .93, y0 + h * .35); x.quadraticCurveTo(x0 + q * .5, y0 + h * .75, x0 + q * .06, y0 + h * 1.35); x.closePath(); x.fill(); }
+      const z = io(pr(t, T.title + .3, T.title + .55)); if (z > 0) { const q = S * 1.12 * z, h = S * .034, x0 = -S * .56, y0 = y2 + fs[1] * .24; x.fillStyle = YE; x.beginPath(); x.moveTo(x0, y0 + h * .7); x.quadraticCurveTo(x0 + q * .5, y0 - h * .2, x0 + q, y0 - h * .1); x.lineTo(x0 + q * .93, y0 + h * .35); x.quadraticCurveTo(x0 + q * .5, y0 + h * .75, x0 + q * .06, y0 + h * 1.35); x.closePath(); x.fill(); }
       put((c, X, f) => { x.strokeStyle = INK; x.lineWidth = Math.max(6, S * .045); x.strokeText(c, X, 0); }); put((c, X) => { x.fillStyle = '#fffdf4'; x.fillText(c, X, 0); }); x.restore();
     }
   }

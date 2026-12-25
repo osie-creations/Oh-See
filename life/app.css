@@ -12,6 +12,8 @@
 html{-webkit-text-size-adjust:100%;height:100%;background:var(--top0)}body{margin:0;min-height:100%;font:500 17px/1.4 Barlow,system-ui,sans-serif;color:var(--ink);overflow-x:clip}
 /* the sky and the city, painted in js/look.js */
 #sky{position:fixed;left:var(--rail);right:0;top:0;height:100lvh;z-index:-1;pointer-events:none;background:var(--top0)}#sky canvas{position:absolute;left:0;top:0;width:100%;height:100lvh;object-fit:cover;object-position:50% 100%}
+/* cards dissolve into the top bar instead of being sliced off by it */
+@media(max-width:899px){body::before{content:"";position:fixed;z-index:15;left:0;right:0;top:0;height:calc(var(--top) + 18px);background:linear-gradient(var(--top0) calc(100% - 18px),transparent);pointer-events:none}}
 h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation;background:none;border:0;padding:0;text-align:inherit}a{color:var(--link)}
 :focus-visible{outline:3px solid var(--cy);outline-offset:2px}main:focus-visible{outline:0}.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;flex:none}
 h1{font:400 clamp(27px,7vw,38px)/1.06 var(--h)}h2{font:400 20px/1.16 var(--h)}h3{font:700 17px/1.25 Barlow}small,.sm-t{font-size:15px;color:var(--ink2)}
@@ -57,7 +59,7 @@ main>.note{padding:0 2px;color:#fffdf4;text-shadow:0 1px 2px #160a2c,0 0 8px #16
 .burst{position:fixed;z-index:70;width:210px;height:210px;margin:-105px 0 0 -105px;pointer-events:none;display:grid;place-items:center;animation:bst .8s cubic-bezier(.2,.9,.3,1) both}.burst svg{position:absolute;inset:0}.burst b{position:relative;font:400 23px/1 var(--h);color:#d60d68;-webkit-text-stroke:5px #160a2c;paint-order:stroke fill;transform:rotate(-9deg);text-align:center;max-width:150px}@keyframes bst{0%{transform:scale(.3) rotate(-10deg);opacity:0}20%{transform:scale(1.06);opacity:1}32%{transform:scale(1)}78%{transform:scale(1);opacity:1}100%{transform:scale(1.05);opacity:0}}
 .busy{display:flex;align-items:center;gap:6px;font-weight:700;padding:14px 0}.busy i{width:13px;height:13px;border-radius:50%;background:var(--pk);border:2px solid var(--line);animation:bz .9s steps(6) infinite}.busy i:nth-child(2){animation-delay:.15s;background:var(--ye)}.busy i:nth-child(3){animation-delay:.3s;background:var(--cy);margin-right:8px}@keyframes bz{40%{transform:translateY(-8px)}}
 
-#intro{position:fixed;inset:0;z-index:100;background:#5b1fd0;touch-action:none;cursor:pointer}#intro canvas{display:block;width:100%;height:100%}
+#intro{position:fixed;inset:0;z-index:100;background:#1d1a6e;touch-action:none;cursor:pointer}#intro canvas{display:block;width:100%;height:100%}
 
 /* home: greeting, the one next thing, the building, your day */
 .hm{display:grid;gap:14px;padding-top:calc(var(--top) + 14px)}.hi{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;color:#fffdf4}.hi h1{font-size:clamp(30px,8.6vw,38px)}.hi .tag{text-shadow:none}.hi p{margin-top:8px;font-weight:600;text-shadow:0 1px 2px #160a2c}
