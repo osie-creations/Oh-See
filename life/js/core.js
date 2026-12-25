@@ -3,7 +3,7 @@
    then synced to your private table (hub_docs) when you're signed in. */
 export const SUPA = { url: 'https://ayjmnlzyrwiydtyrlvym.supabase.co', key: 'sb_publishable_WnD8tI1w_c24R2ascx6oRg_lnS_-9TU' };
 export const OHSEE = { url: 'https://nmuuewbavnwdjptkbxzd.supabase.co', key: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5tdXVld2Jhdm53ZGpwdGtieHpkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYyMjcyNjIsImV4cCI6MjExMTgwMzI2Mn0.11MKV1mnjYUxUnlWNqZKy_B34I6hozWrvvqP535ZCkg' };
-export const LINKS = { budget: 'https://osie-creations.github.io/budget/', ohsee: 'https://osie-creations.github.io/Oh-See/' };
+export const LINKS = { budget: 'https://osie-creations.github.io/Budget/Brightwork%20iPhone%20app/', ohsee: 'https://osie-creations.github.io/Oh-See/' };
 
 /* ---------- days, always local ---------- */
 const pad = n => String(n).padStart(2, '0');
