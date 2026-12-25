@@ -19,12 +19,18 @@ const curve = (P, u) => { const n = P.length - 1, i = Math.min(n - 1, Math.floor
 let host = null;
 function play(replay) {
   if (host) return; host = document.createElement('div'); host.id = 'intro'; host.setAttribute('aria-hidden', 'true'); const cv = document.createElement('canvas'), x = cv.getContext('2d'); host.append(cv); document.body.append(host);
-  let W, H, d, u, ox, oy, bg, page, fs, dark, hw, hh; const L = 'MAIN', R = 'CHARACTER';
+  let W, H, d, u, ox, oy, bg, tile, page, fs, dark, hw, hh; const L = 'MAIN', R = 'CHARACTER';
   function size() {
     d = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * d; cv.height = H * d; const S = Math.min(W * .64, H * .38, 330); u = S / 512; ox = W / 2 - S / 2; oy = H * .43 - S / 2; hw = W / 2 / u; hh = H / 2 / u; dark = document.documentElement.hasAttribute('data-dark') || (get('mc-look') !== 'light' && matchMedia('(prefers-color-scheme:dark)').matches);
     const mk = f => { const c = document.createElement('canvas'); c.width = cv.width; c.height = cv.height; const g = c.getContext('2d'); g.scale(d, d); f(g); return c; };
-    /* violet with the logo's own dots, running to the edges of the screen */
-    bg = mk(g => { g.fillStyle = VI; g.fillRect(0, 0, W, H); g.translate(ox, oy); g.scale(u, u); g.beginPath(); g.rect(-ox / u, 330, W / u, H / u); g.clip(); g.rotate(24 * Math.PI / 180); g.fillStyle = PK; g.beginPath(); const far = Math.hypot(W, H) / u; for (let i = Math.floor(-far / 22); i < far / 22; i++) for (let j = Math.floor(-far / 22); j < far / 22; j++) { const X = i * 22 + 11, Y = j * 22 + 11, sy = X * .4067 + Y * .9135, sx = X * .9135 - Y * .4067; if (sy < 320 || sy > (H - oy) / u + 10 || sx < -ox / u - 10 || sx > (W - ox) / u + 10) continue; g.moveTo(X + 6, Y); g.arc(X, Y, 6, 0, 7); } g.fill(); });
+    /* violet warming to magenta, with the logo's dots climbing up from the bottom: each row smaller and fainter until they melt into the violet */
+    const climb = (top, full, glow, peak) => mk(g => {
+      const G = g.createLinearGradient(0, 0, 0, H); glow.forEach(([p, c]) => G.addColorStop(p, c)); g.fillStyle = G; g.fillRect(0, 0, W, H); g.translate(ox, oy); g.scale(u, u); g.rotate(24 * Math.PI / 180); g.fillStyle = PK;
+      const far = Math.hypot(W, H) / u, N = 24, band = [...Array(N + 1)].map(() => new Path2D()), n = Math.ceil(far / 22);
+      for (let i = -n; i < n; i++) for (let j = -n; j < n; j++) { const X = i * 22 + 11, Y = j * 22 + 11, sy = X * .4067 + Y * .9135, sx = X * .9135 - Y * .4067; if (sy < top || sy > (H - oy) / u + 10 || sx < -ox / u - 10 || sx > (W - ox) / u + 10) continue; const k = cl((sy - top) / (full - top)), r = 7.2 * k ** .85, q = Math.round(k * N); if (r < .5) continue; band[q].moveTo(X + r, Y); band[q].arc(X, Y, r, 0, 7); }
+      band.forEach((p, q) => { const k = q / N; g.globalAlpha = peak * k * k * (3 - 2 * k); g.fill(p); });
+    });
+    bg = climb((H * .1 - oy) / u, Math.max(430, (H * .82 - oy) / u), [[0, '#4d19bd'], [.3, VI], [.56, '#7423ca'], [.8, '#a22bbd'], [1, '#cf329f']], .82); tile = climb(90, 470, [[0, VI], [1, VI]], 1); /* the tile's own fade, so the logo keeps its dots */
     page = mk(g => { /* the app's own sunset, with the halftone scattering up from the corner */
       const G = g.createLinearGradient(0, 0, 0, H); (dark ? ['#120e3c', '#331560', '#74265e', '#9a4a4a', '#b8684a'] : ['#2a1d84', '#8a2ba0', '#f0509a', '#ff8a72', '#ffc07a']).forEach((c, i) => G.addColorStop([0, .2, .46, .78, 1][i], c)); g.fillStyle = G; g.fillRect(0, 0, W, H); let q = 7; const R = () => (q = q * 16807 % 2147483647) / 2147483647, m = Math.min(W, H) * .62, p = 10; g.globalAlpha = .4;
       for (const [cx, cy, c] of [[W * .04, H * .03, '#c936c0'], [W, H * .5, '#7a3be0'], [0, H, '#ff3d8b']]) { g.fillStyle = c; g.beginPath(); for (let i = -m; i < m; i += p) for (let j = -m; j < m; j += p) { const k = 1 - Math.hypot(i, j) / m, z = p * .36 * Math.max(0, k) * (.7 + R() * .5); if (z < .5) continue; const X = cx + i * .87 - j * .5 + R() * 2, Y = cy + i * .5 + j * .87 + R() * 2; for (let n = 0; n < 4; n++) { const t = .52 + n * Math.PI / 2 + (R() - .5) * .5; g[n ? 'lineTo' : 'moveTo'](X + Math.cos(t) * z * 1.2, Y + Math.sin(t) * z * 1.2); } g.closePath(); } g.fill(); } });
@@ -51,7 +57,7 @@ function play(replay) {
     x.setTransform(d, 0, 0, d, 0, 0); x.globalCompositeOperation = 'source-over'; x.clearRect(0, 0, W, H); const kt = pr(t, T.tile, T.tileEnd), e = kt ? back(kt) : 0, hit = pr(t, T.land, T.land + .34), sh = t >= T.land && hit < 1 ? (1 - hit) ** 2 * 13 : 0, dx = Math.sin(t * 95) * sh, dy = Math.cos(t * 80) * sh;
     if (kt > 0) x.drawImage(page, 0, 0, W, H);
     x.save(); if (kt > 0) { const S = 512 * u, k = Math.min(1.04, e), X = mix(0, ox, k), Y = mix(0, oy, k), w = mix(W, S, k), h = mix(H, S, k), r = Math.max(0, mix(0, 112 * u, cl(k))); x.beginPath(); if (x.roundRect) x.roundRect(X, Y, w, h, r); else x.rect(X, Y, w, h); x.clip(); }
-    x.drawImage(bg, 0, 0, W, H); x.translate(ox + dx, oy + dy); x.scale(u, u);
+    x.drawImage(bg, 0, 0, W, H); if (kt > 0) { x.globalAlpha = cl(kt * 1.7); x.drawImage(tile, 0, 0, W, H); x.globalAlpha = 1; } x.translate(ox + dx, oy + dy); x.scale(u, u);
     /* speed lines while they fly */
     const sp = 1 - pr(t, T.land - .2, T.land); if (sp > 0) { x.save(); x.translate(256, 256); x.globalAlpha = .5 * sp; x.fillStyle = '#8a4bff'; const st = Math.floor(t * 14); for (let i = 0; i < 26; i++) { const a = (i * 137.5 + st * 41) * Math.PI / 180, r0 = 330 + (i * 71 + st * 53) % 260, len = 900; x.rotate(a); x.beginPath(); x.moveTo(r0, 0); x.lineTo(r0 + len, -11); x.lineTo(r0 + len, 11); x.fill(); x.rotate(-a); } x.restore(); }
     /* the hit */

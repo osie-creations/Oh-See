@@ -124,7 +124,7 @@ export class Building {
     g.room = 0; g.o = [0, 0, 0]; for (let c = 0; c <= cols; c++) g.box(-bw / 2 + c * W, 0, .06, .2, bh, .16, BR); for (let r = 0; r <= rows; r++) g.box(0, r * H - .1, .09, bw + .3, .2, .22, LT); g.box(0, bh + .1, -D / 2, bw + .5, .28, D + .5, BR); for (let i = 0; i < cols * 4; i++) g.box(-bw / 2 + .5 + i, bh + .38, .1, .55, .16, .2, LT);
     /* roof: the sign, a water tank, a string of bulbs */
     const sw = cols > 3 ? 8.6 : Math.min(bw * .7, 10); this.sign = { w: sw, y: bh + .8, h: 1.2 }; g.box(0, bh + .75, -.4, sw + .24, 1.32, .16, INK); g.box(0, bh + .83, -.31, sw, 1.16, .08, YE); for (const s of [-.38, -.13, .13, .38]) g.box(sw * s, bh + .3, -.6, .1, .6, .1, DK); if (cols > 3) for (let i = 0; i < 7; i++) g.ball(-sw / 2 + .3 + i * (sw - .6) / 6, bh + 2.24, -.3, .14, YE);
-    const tx = bw / 2 - .95; for (const a of [-.3, .3]) for (const b of [-1.2, -1.8]) g.box(tx + a, bh + .3, b, .07, .55, .07, INK); g.cyl(tx, bh + .8, -1.5, .46, .7, WO); g.cyl(tx, bh + 1.5, -1.5, .52, .4, RD, .03);
+    const tx = bw / 2 - .95; if (cols < 4) for (const a of [-.3, .3]) for (const b of [-1.2, -1.8]) g.box(tx + a, bh + .3, b, .07, .55, .07, INK); if (cols < 4) { g.cyl(tx, bh + .8, -1.5, .46, .7, WO); g.cyl(tx, bh + 1.5, -1.5, .52, .4, RD, .03); } /* on a wide screen the clock hangs there instead */
     /* a step to stand on */ g.box(0, -.34, -.4, bw + .7, .24, D + 1.1, '#8a5bf0');
     this.main = g.mesh(this.mat); this.scene.add(this.main);
   }
