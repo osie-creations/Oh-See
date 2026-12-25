@@ -2,7 +2,7 @@
    Real 3D geometry, then "printed": ink outlines and halftone dots on a see-through background,
    so it stands on whatever the page is. Nothing moves unless you do. */
 import * as T from '../vendor/three.module.min.js';
-export const W = 4, H = 2.7, D = 2.3, AT = { w: 5, top: 3.8, h: 2, y: .42 }; /* AT: the attic, a mansard on the roof */
+export const W = 4, H = 2.7, D = 2.3, AT = { w: 5, in: .6, h: 2, y: .42 }; /* AT: the attic, one big slanted roof split into two rooms */
 const hex = h => { const c = new T.Color(h); return [c.r, c.g, c.b]; };
 const mix = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k);
 const INK = '#160a2c';
@@ -74,16 +74,22 @@ export const ROOMS = {
     g.box(-.62, .42, -D + .06, 1.85, 1.36, .08, PA); g.box(-.62, 1.46, -D + .1, 1.85, .32, .08, PK); for (const x of [-1.25, -.83, -.41, .01]) g.box(x, 1.68, -D + .16, .07, .22, .06, INK); for (let r = 0; r < 3; r++) for (let c = 0; c < 5; c++) g.box(-1.33 + c * .355, .52 + r * .31, -D + .11, .28, .24, .05, ({ 3: CY, 6: YE, 8: PK, 12: VI, 14: CO })[r * 5 + c] || '#e9dcf7'); g.torus(-.62, .95, -D + .18, .2, .03, RD);
     g.disc(1.12, 1.36, -D + .08, .42, INK, .1); g.disc(1.12, 1.36, -D + .13, .34, PA, .08); g.box(1.12, 1.36, -D + .2, .05, .24, .04, INK); g.box(1.2, 1.33, -D + .2, .2, .05, .04, PK); g.ball(1.12, 1.36, -D + .22, .045, RD);
     table(g, 1.2, -1.3, 1.25, .62, .52, WO); g.cyl(1, .61, -1.25, .2, .05, VI); g.put(new T.ConeGeometry(.16, .24, 16), g.m(1, .78, -1.25), CY); g.put(new T.ConeGeometry(.16, .24, 16), g.m(1, 1, -1.25, Math.PI), YE); g.cyl(1, 1.12, -1.25, .2, .05, VI); g.box(1.5, .61, -1.25, .34, .07, .4, RD, { y: .2 }); g.box(1.5, .68, -1.25, .3, .07, .36, MI, { y: -.1 });
-    g.box(-1.75, 0, -1.25, .85, .52, .6, CO); g.box(-1.75, .5, -1.25, .9, .1, .64, '#d14a30'); g.box(-1.75, .22, -.93, .16, .18, .05, YE); g.box(-1.72, .6, -1.35, .5, .34, .42, WO, { y: .15 }); g.box(-1.72, .72, -1.12, .52, .07, .03, PA, { y: .15 }); g.box(-.1, 0, -.62, 1.7, .03, .55, VI); g.box(-.1, .01, -.62, 1.4, .03, .36, PK); }]
+    g.box(-1.75, 0, -1.25, .85, .52, .6, CO); g.box(-1.75, .5, -1.25, .9, .1, .64, '#d14a30'); g.box(-1.75, .22, -.93, .16, .18, .05, YE); g.box(-1.72, .6, -1.35, .5, .34, .42, WO, { y: .15 }); g.box(-1.72, .72, -1.12, .52, .07, .03, PA, { y: .15 }); g.box(-.1, 0, -.62, 1.7, .03, .55, VI); g.box(-.1, .01, -.62, 1.4, .03, .36, PK); }],
+  lang: ['#ffdcb4', '#c98a5a', '#ffe9c2', g => { /* a little language café: speech bubbles, postcards from four places, a globe, two cups */
+    for (const [x, y, w, h, c, t] of [[-1.55, 1.12, 1.05, .56, PK, -1], [-.3, 1.38, .8, .42, '#2f6bff', 1]]) { g.box(x, y, -D + .07, w, h, .1, c); g.box(x + t * w * .24, y - .12, -D + .07, .17, .2, .1, c, { z: t * -.55 }); for (let i = 0; i < 2; i++) g.box(x - w * .1 * (1 - i), y + h * (.58 - i * .28), -D + .15, w * (.62 - i * .22), .07, .05, PA); }
+    const R = '#e0202f', B2 = '#1f3fb8'; for (const [x, y, z, S] of [[.62, 1.42, .06, 's'], [1.28, 1.36, -.07, 'f'], [.6, .92, -.05, 'r'], [1.26, .86, .08, 'n']]) { g.box(x, y, -D + .06, .56, .4, .05, PA, { z }); const q = (dx, dy, w, h, c) => g.box(x + dx, y + .2 + dy - h / 2, -D + .1, w, h, .04, c, { z }); g.same = true; if (S === 's') { q(0, .11, .48, .09, R); q(0, 0, .48, .14, YE); q(0, -.11, .48, .09, R); } if (S === 'f') { q(-.16, 0, .16, .32, B2); q(0, 0, .16, .32, PA); q(.16, 0, .16, .32, R); } if (S === 'r') { q(0, .11, .48, .1, '#ffffff'); q(0, 0, .48, .11, B2); q(0, -.11, .48, .1, R); } if (S === 'n') { q(0, 0, .48, .32, R); g.box(x - .08, y + .04, -D + .125, .1, .32, .04, PA, { z }); g.box(x, y + .15, -D + .125, .48, .1, .04, PA, { z }); g.box(x - .08, y + .04, -D + .15, .05, .32, .04, B2, { z }); g.box(x, y + .175, -D + .15, .48, .05, .04, B2, { z }); } g.same = false; }
+    g.cyl(-1.75, 0, -1.35, .3, .06, WO); g.cyl(-1.75, .05, -1.35, .05, .3, WO); g.ball(-1.75, .66, -1.35, .33, CY); g.box(-1.85, .6, -1.04, .26, .2, .05, MI); g.box(-1.6, .78, -1.06, .16, .1, .05, MI); g.torus(-1.75, .66, -1.35, .38, .025, YE, { y: .5 });
+    g.cyl(-.15, 0, -1.15, .07, .56, INK); g.cyl(-.15, .56, -1.15, .52, .07, PA); g.cyl(-.33, .63, -1.05, .1, .15, PK, .13); g.cyl(.08, .63, -1.2, .1, .15, '#2f6bff', .13); for (const x of [-.95, .65]) { g.cyl(x, 0, -1, .05, .38, INK); g.cyl(x, .38, -1, .24, .1, RD); } for (let i = 0; i < 4; i++) g.box(1.45, i * .1, -1.15, .5, .09, .36, [VI, YE, MI, PK][i], { y: (i % 2 - .5) * .24 }); }]
 };
-export const ORDER = Object.keys(ROOMS);
+/* A to Z from the top floor down, then the two attic rooms. Keep it the same as IDS in app.js */
+export const ORDER = ['articles', 'bible', 'birthdays', 'books', 'cycle', 'kitchen', 'marketing', 'money', 'music', 'people', 'todo', 'travel', 'calendar', 'lang'];
 
 /* ---------- printing ---------- */
 const VS = `attribute vec3 col;attribute vec2 dat;varying vec3 vC,vN,vP;varying vec2 vD;void main(){vC=col;vD=dat;vN=normalize(mat3(modelMatrix)*normal);vec4 w=modelMatrix*vec4(position,1.);vP=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`;
 /* colour, with the room number kept in alpha (0 is empty sky, 1 the building itself, then the rooms) */
-const colorMat = () => new T.ShaderMaterial({ blending: T.NoBlending, vertexShader: VS, uniforms: { lit: { value: new Float32Array(13) }, hot: { value: -9 } }, fragmentShader: `uniform float lit[13];uniform float hot;varying vec3 vC,vN,vP;varying vec2 vD;
+const colorMat = () => new T.ShaderMaterial({ blending: T.NoBlending, vertexShader: VS, uniforms: { lit: { value: new Float32Array(14) }, hot: { value: -9 } }, fragmentShader: `uniform float lit[14];uniform float hot;varying vec3 vC,vN,vP;varying vec2 vD;
  void main(){vec3 n=normalize(vN);float d=max(0.,dot(n,normalize(vec3(-.45,.62,.66))));float l=.62+.52*d+.1*n.y;l*=mix(.86,1.,smoothstep(-2.4,-.3,vP.z));
- float on=.35;for(int i=0;i<13;i++){if(abs(vD.y-float(i)-1.)<.5)on=lit[i];}if(vD.y<.5)on=.85;if(abs(vD.y-hot-1.)<.5)on=1.15;vec3 c=vC*l;c=mix(c*vec3(.9,.86,1.03),c*1.1+vC*vec3(.1,.08,.03),on);gl_FragColor=vec4(c,(vD.y+1.)/20.);}` });
+ float on=.35;for(int i=0;i<14;i++){if(abs(vD.y-float(i)-1.)<.5)on=lit[i];}if(vD.y<.5)on=.85;if(abs(vD.y-hot-1.)<.5)on=1.15;vec3 c=vC*l;c=mix(c*vec3(.9,.86,1.03),c*1.1+vC*vec3(.1,.08,.03),on);gl_FragColor=vec4(c,(vD.y+1.)/20.);}` });
 const infoMat = () => new T.ShaderMaterial({ blending: T.NoBlending, vertexShader: VS, fragmentShader: `varying vec3 vN,vP;varying vec2 vD;void main(){vec3 n=normalize(vN);gl_FragColor=vec4(n.x*.5+.5,n.y*.5+.5,vD.x,clamp((vP.z+4.)/6.,.02,1.));}` });
 /* flood: everything that isn't the room you're in turns into one flat colour.
    fade: that colour breaks up into dots that shrink away to nothing, between two heights on the page, and leaves the room standing in the sky. */
@@ -125,23 +131,23 @@ export class Building {
   build(cols) {
     if (this.cols === cols) return; this.cols = cols; const rows = this.rows = Math.ceil(12 / cols), g = new Geo(), BR = '#ff4f94', LT = '#ffc9a8'; if (this.main) { this.scene.remove(this.main); this.main.geometry.dispose(); }
     const bw = cols * W, bh = rows * H; this.bw = bw; this.bh = bh;
-    ORDER.forEach((k, i) => { if (i === 12) return this.attic(g, bh); const [wall, side, floor, fill] = ROOMS[k], [x, y] = this.pos(i); g.o = [x, y, 0]; g.room = i + 1; g.box(0, 0, -D - .1, W, H, .2, wall); g.box(-W / 2 + .07, 0, -D / 2, .14, H, D, side); g.box(W / 2 - .07, 0, -D / 2, .14, H, D, side); g.box(0, -.07, -D / 2, W, .14, D, floor); g.box(0, H - .12, -D / 2, W, .1, D, side); g.o = [x, y + .07, 0]; fill(g); });
-    g.room = 0; g.o = [0, 0, 0]; for (let c = 0; c <= cols; c++) g.box(-bw / 2 + c * W, 0, .06, .2, bh, .16, BR); for (let r = 0; r <= rows; r++) g.box(0, r * H - .1, .09, bw + .3, .2, .22, LT); g.box(0, bh + .1, -D / 2, bw + .5, .28, D + .5, BR); for (let i = 0; i < cols * 4; i++) if (Math.abs(-bw / 2 + .5 + i) > AT.w / 2 + .3) g.box(-bw / 2 + .5 + i, bh + .38, .1, .55, .16, .2, LT);
-    /* roof: the sign, a water tank, a string of bulbs */
-    const sw = cols > 3 ? 7.6 : 8.2, sy = bh + AT.y + AT.h + .02; this.sign = { w: sw, y: sy, h: 1.1 }; g.box(0, sy - .05, .2, sw + .24, 1.22, .16, INK); g.box(0, sy + .03, .29, sw, 1.06, .08, YE); for (const s of [-1, 1]) { g.box(s * (sw / 2 - .35), bh + .3, -.1, .1, 2.2, .1, DK); g.box(s * (sw / 2 - .8), bh + .25, -.1, .08, 1.5, .08, DK, { z: s * .62 }); }
-    const tx = bw / 2 - .95; if (cols < 4) for (const a of [-.3, .3]) for (const b of [-1.2, -1.8]) g.box(tx + a, bh + .3, b, .07, .55, .07, INK); if (cols < 4) { g.cyl(tx, bh + .8, -1.5, .46, .7, WO); g.cyl(tx, bh + 1.5, -1.5, .52, .4, RD, .03); } /* on a wide screen the clock hangs there instead */
+    ORDER.forEach((k, i) => { if (i > 11) return this.attic(g, bh, i); const [wall, side, floor, fill] = ROOMS[k], [x, y] = this.pos(i); g.o = [x, y, 0]; g.room = i + 1; g.box(0, 0, -D - .1, W, H, .2, wall); g.box(-W / 2 + .07, 0, -D / 2, .14, H, D, side); g.box(W / 2 - .07, 0, -D / 2, .14, H, D, side); g.box(0, -.07, -D / 2, W, .14, D, floor); g.box(0, H - .12, -D / 2, W, .1, D, side); g.o = [x, y + .07, 0]; fill(g); });
+    g.room = 0; g.o = [0, 0, 0]; for (let c = 0; c <= cols; c++) g.box(-bw / 2 + c * W, 0, .06, .2, bh, .16, BR); for (let r = 0; r <= rows; r++) g.box(0, r * H - .1, .09, bw + .3, .2, .22, LT); g.box(0, bh + .1, -D / 2, bw + .5, .28, D + .5, BR); for (let i = 0; i < cols * 4; i++) if (Math.abs(-bw / 2 + .5 + i) > AT.w + .45) g.box(-bw / 2 + .5 + i, bh + .38, .1, .55, .16, .2, LT);
+    /* the sign, on top of the attic */
+    const sw = cols > 3 ? 7.6 : 8.2, sy = bh + AT.y + AT.h + .02; this.sign = { w: sw, y: sy, h: 1.1 }; g.box(0, sy - .05, .2, sw + .24, 1.22, .16, INK); g.box(0, sy + .03, .29, sw, 1.06, .08, YE);
     /* a step to stand on */ g.box(0, -.34, -.4, bw + .7, .24, D + 1.1, '#8a5bf0');
     this.main = g.mesh(this.mat); this.scene.add(this.main);
   }
-  /* the attic: slanted sides, a flat top for the sign to stand on */
-  attic(g, bh) {
-    const [wall, side, floor, fill] = ROOMS.calendar, { w, top, h } = AT, y = bh + AT.y, dx = (w - top) / 2, a = Math.atan(dx / h), L = Math.hypot(dx, h), mx = (w + top) / 4; g.room = 13; g.o = [0, y, 0];
-    g.put(new T.ShapeGeometry(new T.Shape([[-w / 2, 0], [w / 2, 0], [top / 2, h], [-top / 2, h]].map(p => new T.Vector2(...p)))), g.m(0, 0, -D), wall); for (const s of [-1, 1]) g.box(s * mx, h / 2 - L / 2, -D / 2, .14, L, D, side, { z: s * a }); g.box(0, h - .1, -D / 2, top, .1, D, side); g.box(0, -.07, -D / 2, w, .14, D, floor); g.o = [0, y + .07, 0]; fill(g);
+  /* one half of the attic: slanted on its outer side, straight where the two rooms meet, with a flat top for the sign to stand on */
+  attic(g, bh, i) {
+    const k = ORDER[i], [wall, side, floor, fill] = ROOMS[k], { w, in: dx, h } = AT, y = bh + AT.y, s = i === 12 ? -1 : 1, X0 = s * w / 2, a = Math.atan(dx / h), L = Math.hypot(dx, h), mx = w / 2 - dx / 2; g.room = i + 1; g.o = [X0, y, 0];
+    const P = s < 0 ? [[-w / 2, 0], [w / 2, 0], [w / 2, h], [-w / 2 + dx, h]] : [[-w / 2, 0], [w / 2, 0], [w / 2 - dx, h], [-w / 2, h]]; g.put(new T.ShapeGeometry(new T.Shape(P.map(p => new T.Vector2(...p)))), g.m(0, 0, -D), wall); g.box(s * mx, h / 2 - L / 2, -D / 2, .14, L, D, side, { z: s * a }); g.box(-s * (w / 2 - .07), 0, -D / 2, .14, h, D, side); g.box(-s * dx / 2, h - .1, -D / 2, w - dx, .1, D, side); g.box(0, -.07, -D / 2, w, .14, D, floor); g.o = [X0, y + .07, 0]; fill(g);
     /* the roof itself, in rows of shingles */
-    g.room = 0; g.o = [0, y, 0]; for (const s of [-1, 1]) { g.box(s * (mx + .24), h / 2 - L / 2 - .06, -D / 2 + .12, .34, L + .12, D + .3, '#6a34e0', { z: s * a }); for (let i = 0; i < 6; i++) { const k = (i + .5) / 6, X = w / 2 - dx * k + .24; g.box(s * X, h * k - .13, .3, .42, .26, .1, i % 2 ? '#ff4f94' : '#8a5bf0', { z: s * a }); } } g.box(0, -.14, .06, w + .9, .16, .3, '#ffc9a8'); g.box(0, h - .02, -D / 2 + .1, top + .5, .16, D + .3, '#ffc9a8');
+    g.room = 0; g.o = [X0, y, 0]; g.box(s * (mx + .24), h / 2 - L / 2 - .06, -D / 2 + .12, .34, L + .12, D + .3, '#6a34e0', { z: s * a }); for (let n = 0; n < 6; n++) { const q = (n + .5) / 6; g.box(s * (w / 2 - dx * q + .24), h * q - .13, .3, .42, .26, .1, n % 2 ? '#ff4f94' : '#8a5bf0', { z: s * a }); }
+    if (s > 0) { g.o = [0, y, 0]; g.box(0, 0, .06, .2, h, .16, '#ff4f94'); g.box(0, -.14, .06, w * 2 + .9, .16, .3, '#ffc9a8'); g.box(0, h - .02, -D / 2 + .1, (w - dx) * 2 + .5, .16, D + .3, '#ffc9a8'); }
   }
-  dim(i) { return i === 12 ? { w: AT.w, h: AT.h } : { w: W, h: H }; }
-  pos(i) { if (i === 12) return [0, this.bh + AT.y]; return [(i % this.cols - (this.cols - 1) / 2) * W, (this.rows - 1 - Math.floor(i / this.cols)) * H]; }
+  dim(i) { return i > 11 ? { w: AT.w, h: AT.h } : { w: W, h: H }; }
+  pos(i) { if (i > 11) return [(i === 12 ? -.5 : .5) * AT.w, this.bh + AT.y]; return [(i % this.cols - (this.cols - 1) / 2) * W, (this.rows - 1 - Math.floor(i / this.cols)) * H]; }
 
   /* ---------- views ---------- */
   whole() { const w = this.bw + (this.cols > 3 ? .9 : .75), top = AT.y + AT.h + 1.27, bot = .42; return { w, h: this.bh + top + bot, y: (this.bh + top - bot) / 2 }; }
@@ -157,7 +163,7 @@ export class Building {
   aim(v, lx = 0, ly = 0) { const c = this.cam, k = v.dist / 40, w = this.w, h = this.h; c.aspect = w / h; c.fov = 2 * Math.atan(h / v.ppu / 2 / v.dist) * 180 / Math.PI; c.position.set(v.px + v.dist * (.014 + .02 * lx), v.py + v.dist * (.021 - .008 * ly) * (1 + (1 - k) * .8), v.dist); c.lookAt(v.px, v.py, 0); c.setViewOffset(w, h, w / 2 - v.cx, h / 2 - v.cy, w, h); c.updateMatrixWorld(); }
   /* where a point of the building lands on the picture */
   spot(x, y, z = .15) { this.aim(this.v); const p = new T.Vector3(x, y, z).project(this.cam); return [(p.x + 1) / 2 * this.w, (1 - p.y) / 2 * this.h]; }
-  rect(i) { const [x, y] = this.pos(i), { w, h } = this.dim(i), q = i === 12 ? w - 1 : w, a = this.spot(x - q / 2 + .1, y + h - .1), b = this.spot(x + q / 2 - .1, y + .1); return [a[0], a[1], b[0] - a[0], b[1] - a[1]]; }
+  rect(i) { const [x, y] = this.pos(i), { w, h } = this.dim(i), l = i === 12 ? AT.in : 0, r = i === 13 ? AT.in : 0, a = this.spot(x - w / 2 + .1 + l, y + h - .1), b = this.spot(x + w / 2 - .1 - r, y + .1); return [a[0], a[1], b[0] - a[0], b[1] - a[1]]; }
   signRect() { const s = this.sign, a = this.spot(-s.w / 2, s.y + s.h, .33), b = this.spot(s.w / 2, s.y, .33); return [a[0], a[1], b[0] - a[0], b[1] - a[1]]; }
 
   /* ---------- drawing ---------- */

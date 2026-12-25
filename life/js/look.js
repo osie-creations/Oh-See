@@ -18,6 +18,7 @@ export const HUE = {
   articles:  { page: '#8b9fff', flat: '#2a3bb0', go: '#ff9142', hi: '#d3f1ff', sky: ['#121a5a', '#2a389c', '#4f62d8', '#8a96f8', '#ffc9c0'], cloud: '#c3ccff', dot: ['#6a80ff', '#7a4ae0'] },
   bible:     { page: '#4a36b0', flat: '#2a1f7a', go: '#2ee6d0', hi: '#ffc857', on: PA, sky: ['#0b0a38', '#18145c', '#33207c', '#6e3296', '#ff9a62'], cloud: '#8a4ac0', dot: ['#4a3cc0', '#a03ab0'], sun: .5, stars: 1 },
   calendar:  { page: '#cfe95a', flat: '#3a2a9c', go: '#c2f542', hi: '#ffc4e6', sky: ['#141a5e', '#2f3fa6', '#7a6fe0', '#f07fc0', '#ffd08a'], cloud: '#ffa8d8', dot: ['#8a6cf0', '#ff6fb8'], sun: .35 },
+  lang:      { page: '#ffd6b0', flat: '#7a2456', go: '#2f6bff', goi: PA, hi: '#ffe08a', sky: ['#1a1350', '#4a2a86', '#a8589c', '#f59a98', '#ffe0a8'], cloud: '#ffd0b8', dot: ['#ff8f9a', '#6f6fe0'], sun: .62 },
   marketing: { page: '#ff6b82', flat: '#8f0f3a', go: '#241563', goi: PA, hi: '#ffe23d', sky: ['#280a34', '#6e0f44', '#c41c50', '#ff4a5e', '#ff9f70'], cloud: '#ff8a90', dot: ['#ff3a6a', '#a02ac0'] }
 };
 const rnd = s => () => (s = s * 16807 % 2147483647) / 2147483647, cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), TAU = Math.PI * 2;

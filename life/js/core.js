@@ -51,7 +51,7 @@ export const patch = (c, id, o) => put(c, { ...(get(c, id) || {}), ...o, id });
 export function del(c, id) { const was = get(c, id); docs.delete(c + '/' + id); write(c + '/' + id, null); return was; }
 
 const DEF = {
-  name: '', theme: 'auto', ask: true, quiet: ['22:00', '07:00'],
+  name: '', theme: 'auto', ask: true, lang: 'es', quiet: ['22:00', '07:00'],
   checks: ['09:00', '12:30', '16:00', '19:30'],
   meals: { breakfast: ['08:00', '10:00', true], lunch: ['12:00', '14:00', true], snack: ['15:30', '16:30', true], dinner: ['18:00', '20:00', true] },
   mealEvery: 30, water: { times: ['09:30', '11:30', '13:30', '15:30', '17:30'], goal: 8 }, day: ['09:00', '21:00'], lead: 15,
