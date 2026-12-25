@@ -2,7 +2,10 @@
    A line is: question | right answer | wrong | wrong | something worth knowing. Add your own under any heading. */
 import { get, put, settings, db, pull, esc } from './core.js';
 import { $, ico, burst } from './ui.js';
-export const KINDS = { fun: ['Fun fact', 'spark', '#ffe23d'], travel: ['Travel', 'travel', '#8fdcff'], general: ['General knowledge', 'brain', '#ffb3d6'], history: ['History', 'sand', '#c2f542'] };
+export const KINDS = { fun: ['Fun fact', 'spark', '#ffe23d'], travel: ['Travel', 'travel', '#8fdcff'], general: ['General knowledge', 'brain', '#ffb3d6'], history: ['History', 'sand', '#c2f542'], cars: ['Cars', 'gear', '#ff8a3d'] };
+/* a month can have its own subject: every question that month comes from it */
+export const MONTHS = { '2026-12': 'cars' };
+const pool = () => { const d = new Date(), k = MONTHS[d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0')]; const L = k && ALL.filter(q => q.k === k); return L && L.length ? L : ALL.filter(q => !Object.values(MONTHS).includes(q.k)); };
 const BANK = {
 fun: `
 How many hearts does an octopus have? | Three | One | Eight | Two pump blood to the gills. The third sends it everywhere else.
@@ -169,6 +172,87 @@ Which instrument has 47 strings and seven pedals? | The concert harp | The grand
 What’s a group of three related books or movies called? | A trilogy | A triptych | A trio | A triptych is a picture in three panels.
 Which blood type can be given to almost anyone? | O negative | AB positive | A positive | AB positive is the opposite. It can receive from almost anyone.
 What does a semicolon join? | Two complete thoughts | A list and its title | A name and a job | If each side could be its own sentence, it fits.`,
+cars: `
+What does horsepower measure? | How much work an engine can do over time | How hard it twists from a stop | How fast it revs | Torque is the shove you feel. Horsepower is how long it keeps pulling. Say: “It makes great power up top.”
+What does torque feel like from the driver’s seat? | The shove in your back when you step on it | The top speed | How smooth it idles | Big trucks and diesels have lots of torque low down. Say: “It’s got tons of low-end torque.”
+What does a turbocharger use to force more air into the engine? | Exhaust gas spinning a turbine | A belt from the engine | An electric fan only | “Turbo lag” is the short wait while it spools up. Say: “Once the turbo spools, it pulls hard.”
+How is a supercharger different from a turbo? | It’s driven by a belt from the engine | It runs on exhaust gas | It only works in cold weather | No lag, and that famous whine. Say: “I love the supercharger whine.”
+What does “naturally aspirated” mean? | No turbo or supercharger | It runs on electricity | It has two engines | Car people love NA engines for instant response and high revs. Say: “It’s NA, so it loves to rev.”
+What’s a V8? | Eight cylinders in two rows shaped like a V | Eight gears | An engine that makes 800 horsepower | Think Mustang GT, Corvette, Camaro SS. Say: “Nothing sounds like a V8.”
+What’s a “boxer” or flat engine? | Cylinders lying flat, punching outward | An engine built for racing only | A V8 turned upside down | Subaru and Porsche use them. It sits low, which helps handling. Say: “The boxer has that Subaru rumble.”
+What does an engine’s displacement, like 5.0 liters, tell you? | How much air all its cylinders hold | How much fuel the tank holds | How much oil it needs | Bigger usually means more power. The Mustang GT is famous as the “Five-Oh”.
+What does “redline” mean? | The highest safe engine speed | The car’s top speed | The fuel warning light | It’s the red zone on the tachometer. Say: “It revs all the way to 8,000 rpm.”
+What does rpm stand for? | Revolutions per minute | Rate of power made | Rotations per mile | It’s how fast the engine spins, shown on the tachometer.
+What does a spark plug do? | Lights the fuel and air in each cylinder | Charges the battery | Cools the engine | A worn one makes the engine stumble, called a misfire. Diesels don’t use them.
+What does the radiator do? | Cools the engine | Heats the cabin | Filters the oil | Coolant runs through the engine and gets cooled by air passing through the radiator up front.
+What does the alternator do? | Charges the battery while the engine runs | Starts the engine | Changes gears | If your lights dim and the battery keeps dying, the alternator is a usual suspect.
+What does the timing belt or chain do? | Keeps the engine’s valves moving in step with the pistons | Turns the wheels | Drives the radio | A belt has to be replaced every so often. If it snaps, some engines are ruined.
+Why does engine oil matter? | It keeps metal parts from grinding together | It makes the car faster | It cools the cabin | Old, dirty oil wears an engine out. That’s why oil changes matter.
+What does the transmission do? | Changes gears so the engine stays in its happy range | Steers the car | Stops the car | Car people say “trans” or “gearbox”.
+What does the clutch do in a manual car? | Disconnects the engine from the wheels so you can shift | Works the brakes | Turns on the turbo | The third pedal. Say: “It’s a three-pedal car”, or “row your own gears”.
+What does “Save the Manuals” mean to car people? | They love stick shifts and want them to keep being made | They collect owner’s books | They want old cars banned | Fewer new cars come with a manual every year, so fans cheer each one that does.
+What’s a dual-clutch transmission, or DCT? | An automatic that shifts super fast using two clutches | A manual with two pedals | A gearbox for trucks only | Porsche calls theirs PDK. Shifts take a blink.
+What’s a CVT? | An automatic with no fixed gears | A racing manual | A type of turbo | Smooth and good on gas, but enthusiasts find them dull. Lots of everyday cars use them.
+What does rear-wheel drive mean? | The engine powers only the back wheels | The engine sits in the back | You can only drive in reverse | Most sports cars are RWD, which makes drifting possible.
+What does all-wheel drive help with most? | Grip in rain, snow and launches | Top speed | Fuel economy | Subaru and Audi’s quattro are famous for it.
+What’s the difference between AWD and 4WD? | 4WD is built for off-road, often with low gears | They’re exactly the same | 4WD is only for race cars | Jeeps and trucks have 4WD. Most crossovers have AWD.
+What does a limited-slip differential do? | Sends power to the wheel with more grip | Limits your top speed | Stops the car from skidding on its own | Say “LSD”. Without one, a spinning wheel steals all the power.
+What’s understeer? | The front slides and the car won’t turn as much as you want | The back slides out | The car turns too sharply | Also called “push”. Most everyday cars are set up to understeer because it’s safer.
+What’s oversteer? | The back of the car slides out | The front won’t turn | The steering wheel is too heavy | Control it on purpose and it’s a drift.
+What is drifting? | Sliding a car sideways through corners on purpose | Coasting with the engine off | Driving very slowly in traffic | It started on Japan’s mountain roads. Formula Drift is the big U.S. series.
+What do shocks, or dampers, do? | Stop the car from bouncing after a bump | Hold up the car’s weight | Steer the wheels | Springs hold the car up. Shocks calm the bounce.
+What are coilovers? | Adjustable shocks and springs in one unit | A kind of seat cover | Extra-wide tires | People add them to lower a car and fine-tune handling. Say: “It’s on coilovers.”
+What does “stance” mean in car culture? | A car set very low with wheels tucked under the fenders | A car’s horsepower | A driving style | Some love the look, some say it ruins handling. Ask which side someone’s on.
+What does a sway bar do? | Keeps the car from leaning in corners | Holds the doors on | Adds horsepower | Also called an anti-roll bar. Thicker ones mean flatter cornering.
+What does ABS stop from happening? | Wheels locking up when you brake hard | The engine stalling | Tires going flat | You can feel it pulse in the pedal during a hard stop.
+Why do performance cars have huge brakes, often with bright calipers? | To stop hard over and over without fading | Only for looks | To make the car heavier | Calipers squeeze the pads onto the rotors. Brembo is the famous name.
+What do carbon-ceramic brakes do better? | Handle extreme heat without fading | Squeak less in traffic | Cost less | They’re on supercars and can cost thousands to replace.
+What does 0 to 60 measure? | How fast a car speeds up from a stop | Its top speed | Its fuel economy | Under 4 seconds is properly quick. Some electric cars do it in about 2.
+What’s a quarter-mile time? | How quickly a car covers a quarter mile from a stop | A lap time on a track | How far it goes on a quarter tank | It’s the drag racing number. Say: “It runs a low twelve.”
+What’s a dyno? | A machine that measures a car’s power at the wheels | A type of racing tire | A car show judge | “Dyno sheet” is the printout people show off after mods.
+What does “mods” mean? | Changes made to a car after it leaves the factory | Car models | Speed fines | Common first mods: wheels, tires, intake, exhaust, a tune. Ask: “Is it modded?”
+What does OEM mean? | Parts made by or for the car’s original maker | Parts for off-road use | Old engine models | Aftermarket means made by someone else. “OEM+” means subtle, factory-looking mods.
+What is an ECU tune? | Reprogramming the car’s computer for more power | A radio station | A wheel alignment | Turbo cars gain the most. “Stage 1” is usually just a tune.
+What’s a “sleeper”? | A plain-looking car that’s secretly very fast | A car with a bed in it | A car that won’t start | Think a family wagon with a monster engine. Car people love them.
+What does JDM stand for? | Japanese Domestic Market | Joint Driving Machine | Just Drive More | Cars and parts made for Japan. Fans use it for Japanese car culture in general.
+What engine is the Toyota Supra’s legendary 2JZ? | A tough turbo inline-six | A small V8 | An electric motor | Famous for handling huge power upgrades. It’s a big part of the Fast and Furious era.
+What nickname does the Nissan GT-R have? | Godzilla | The Beast | Thunder | It earned it by beating faster-looking cars at racetracks.
+What car is famous for always being the answer to “what should I buy?” | Mazda Miata | Ford F-150 | Toyota Prius | A small, light, two-seat convertible. The running joke is “Miata is always the answer.”
+What’s a “hot hatch”? | A small hatchback with a sporty engine | A car with a sunroof | A pickup with a cover | The VW Golf GTI started it. The Civic Type R is a famous one today.
+What’s a muscle car? | An American car with a big engine and rear-wheel drive | A small sports car | An off-road truck | Classic ones are from the 1960s and 70s. Mustang, Camaro and Challenger carry the idea on.
+What’s a pony car? | A smaller, sporty American coupe like the first Mustang | A kids’ car | A horse trailer | The Mustang started the class in 1964. The Camaro answered back.
+What’s a “restomod”? | A classic car with modern parts underneath | A brand new car | A car taken apart for parts | Old looks, new engine, brakes and air conditioning. Say: “It’s a restomod, so it drives like a new car.”
+What does “numbers matching” mean for a classic car? | It still has its original engine and transmission | Its license plate matches its VIN | It was raced | It can make a classic worth a lot more.
+What’s a VIN? | A car’s unique 17-character ID number | The engine’s size | A tire size | It’s on the dashboard by the windshield and on the door frame.
+In a tire size like 225/45R17, what does 17 mean? | It fits a 17-inch wheel | It lasts 17,000 miles | It holds 17 psi | 225 is the width in millimeters. 45 is how tall the sidewall is, as a percent of that width.
+Why do summer tires grip better than all-seasons? | Softer rubber that sticks in warm weather | They’re always wider | They have more air | They get hard and slippery in the cold, so don’t run them in winter.
+What does “track day” mean? | A day you drive your own car on a racetrack | A day at a car dealer | A car show | Drivers get time on track in groups. It’s legal, timed speed without the street risk.
+What is autocross? | A timed run through a cone course in a parking lot | A long road race | A kind of drag race | It’s cheap, safe and a great way to start. The SCCA runs lots of them.
+What’s a “cold air intake”? | A part that feeds the engine cooler air | A cabin air conditioner | A radiator cover | A classic first mod. Mostly it makes the engine sound louder when you step on it.
+What does a downpipe or straight pipe change most? | The exhaust sound, and sometimes power | The steering feel | The brakes | Straight-piped cars are very loud and often not street legal.
+What does “Cars and Coffee” mean? | A casual weekend morning car meetup | A drive-through café | A car wash | A friendly way to meet car people. Ask about their build. People love telling the story.
+What’s a “build”? | All the work someone has done to their car | A new car being made | A garage | Great opener: “What’s done to it?” or “What’s your build?”
+What does “daily driver” mean? | The car someone uses every day | A rental car | A delivery van | As opposed to a weekend car or a track car. Say: “Is this your daily?”
+What’s the “frunk” on a car? | A trunk in the front | A fold-out step | A roof box | Electric cars and mid-engine cars have one, where the engine would usually be.
+What does regenerative braking do in an electric car? | Turns slowing down into charge for the battery | Cools the tires | Makes the brakes louder | Many EVs can be driven with one pedal because of it.
+What does kWh measure on an EV? | How much energy the battery holds | The car’s top speed | The motor’s weight | Like the size of a gas tank. Bigger usually means more range.
+Where is a mid-engine car’s engine? | Behind the seats, ahead of the rear wheels | Under the front hood | In the trunk over the back bumper | Better balance. Ferraris, Lamborghinis and the newest Corvette are mid-engine.
+What’s Porsche’s most famous model, made since the 1960s? | The 911 | The Cayenne | The Boxster | Its engine hangs behind the rear wheels. Fans debate “air-cooled” older ones versus newer “water-cooled”.
+What animal is on the Ferrari badge? | A prancing horse | A raging bull | A leaping cat | The raging bull is Lamborghini. The leaping cat is Jaguar.
+What does the BMW “M” stand for? | Motorsport | Munich | Maximum | M cars, like the M3, are the fast versions. AMG is the Mercedes version. RS is Audi’s.
+What does “Type R” mean on a Honda? | Its most hardcore performance model | A rugged off-roader | A hybrid | VTEC is Honda’s famous engine tech. The joke is “VTEC just kicked in, yo.”
+What does the check engine light usually mean? | The car’s computer stored a fault code | You need gas | Your oil is low | A cheap OBD-II scanner reads the code. Flashing means stop driving soon.
+What does an OBD-II port do? | Lets you plug in and read the car’s computer | Charges your phone | Fills the tires | Every car sold in the U.S. since 1996 has one, under the dashboard.
+What does “wheelbase” mean? | The distance between the front and rear axles | How wide the tires are | How big the wheels are | Longer feels steadier. Shorter feels more nimble.
+What’s a “coupe”? | A car with two doors and a fixed roof | A four-door family car | A pickup truck | A sedan has four doors. A convertible’s roof folds. A “targa” has a roof panel that comes off.
+What’s the difference between a crossover and an SUV? | Crossovers are built like cars, classic SUVs like trucks | There’s no difference | SUVs are always smaller | A Toyota RAV4 is a crossover. A Chevy Tahoe is a traditional SUV.
+What does “wagon” mean, and why do enthusiasts love them? | A long-roof car, and fast ones are rare | A pickup with a camper | A limo | Enthusiasts joke that “brown diesel manual wagon” is the dream car.
+What’s weight distribution, like 50/50? | How a car’s weight splits front to back | Its fuel to oil ratio | Its brake balance | Mazda and BMW brag about near 50/50, which helps handling feel balanced.
+What does “lift-off oversteer” mean? | The back slides when you suddenly let off the gas mid-corner | Wheels lifting on a jump | A car flipping | Classic old 911s were known for it. Say: “It can bite if you lift.”
+What’s the Nürburgring? | A famous, very long racetrack in Germany | A car brand | A racing tire | Carmakers brag about “’Ring times”. Car people call it the Green Hell.
+What’s Le Mans famous for? | A 24-hour endurance race in France | The fastest drag strip | A car museum | Teams of drivers take turns through the day and night.
+What’s Formula 1? | The top level of open-wheel racing worldwide | A U.S. stock car series | A drag racing class | NASCAR is the big American stock car series. IndyCar runs the Indy 500.
+`,
 history: `
 In what year did the Titanic sink? | 1912 | 1898 | 1931 | It was on its very first trip.
 Who was the first woman to fly solo across the Atlantic? | Amelia Earhart | Bessie Coleman | Harriet Quimby | She landed in a farmer’s field in Northern Ireland in 1932.
@@ -249,7 +333,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) { lef
 export function ask(force) {
   if (up) return up; if (!force && (seen() || !settings().ask)) return Promise.resolve();
   return up = new Promise(done => {
-    const q = choose(ALL, get('quiz', 'main') || {}), [name, pic, col] = KINDS[q.k], O = mix([q.a, ...q.no]), e = document.createElement('div'); e.id = 'quiz'; e.setAttribute('role', 'dialog'); e.setAttribute('aria-modal', 'true'); e.setAttribute('aria-labelledby', 'quizq');
+    const q = choose(pool(), get('quiz', 'main') || {}), [name, pic, col] = KINDS[q.k], O = mix([q.a, ...q.no]), e = document.createElement('div'); e.id = 'quiz'; e.setAttribute('role', 'dialog'); e.setAttribute('aria-modal', 'true'); e.setAttribute('aria-labelledby', 'quizq');
     e.innerHTML = `<div class="qz"><h1><span>Quick one</span></h1><section class="pn"><span class="qk" style="--c:${col}">${ico(pic)}${name}</span><h2 id="quizq" tabindex="-1">${esc(q.q)}</h2><div class="qo">${O.map((o, i) => `<button class="bt" type="button" data-o="${i}">${esc(o)}</button>`).join('')}</div><div class="qr" role="status"></div></section></div>`;
     const paper = window.mcIntro?.paper?.(); if (paper) { paper.className = 'qbg'; e.prepend(paper); } document.body.append(e); $('#app').inert = true; document.documentElement.classList.add('asking'); setTimeout(() => $('#quizq', e)?.focus({ preventScroll: true }), 30);
     const size = () => { const p = window.mcIntro?.paper?.(), o = $('.qbg', e); if (p && o) { p.className = 'qbg'; o.replaceWith(p); } }; addEventListener('resize', size);
