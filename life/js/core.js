@@ -54,9 +54,10 @@ const DEF = {
   name: '', theme: 'auto', quiet: ['22:00', '07:00'],
   checks: ['09:00', '12:30', '16:00', '19:30'],
   meals: { breakfast: ['08:00', '10:00', true], lunch: ['12:00', '14:00', true], snack: ['15:30', '16:30', true], dinner: ['18:00', '20:00', true] },
-  mealEvery: 30, remind: { todo: true, meals: true, birthdays: true, people: true, cycle: true, bible: true }
+  mealEvery: 30, water: { times: ['09:30', '11:30', '13:30', '15:30', '17:30'], goal: 8 }, day: ['09:00', '21:00'], lead: 15,
+  remind: { todo: true, water: true, meals: true, calendar: true, blocks: true, birthdays: true, people: true, cycle: true, bible: true }
 };
-export const settings = () => { const s = get('settings', 'main') || {}; return { ...DEF, ...s, meals: { ...DEF.meals, ...(s.meals || {}) }, remind: { ...DEF.remind, ...(s.remind || {}) } }; };
+export const settings = () => { const s = get('settings', 'main') || {}; return { ...DEF, ...s, meals: { ...DEF.meals, ...(s.meals || {}) }, remind: { ...DEF.remind, ...(s.remind || {}) }, water: { ...DEF.water, ...(s.water || {}) } }; };
 export const setSettings = o => patch('settings', 'main', { tz: Intl.DateTimeFormat().resolvedOptions().timeZone, ...o });
 
 /* ---------- sync: saved here first, then sent; the newest edit to a record wins ---------- */
@@ -97,10 +98,11 @@ export const canSync = () => !!self.supabase && /(^|\.)(github\.io|ositalks\.com
 export async function start(seed) {
   if (canSync()) {
     db.sb = self.supabase.createClient(SUPA.url, SUPA.key, { auth: { persistSession: true, autoRefreshToken: true } });
-    /* offline still opens: use the sign-in kept on this device */
+    /* open straight away with the sign-in kept on this device; it renews itself in the background, or offline, later */
+    db.sb.auth.onAuthStateChange(e => { if (e === 'SIGNED_OUT' && db.mode === 'live') location.reload(); });
     const kept = ls.get('sb-' + new URL(SUPA.url).hostname.split('.')[0] + '-auth-token', null);
-    let s = null; try { s = (await db.sb.auth.getSession()).data.session; } catch {}
-    const u = s?.user || kept?.user; if (!u) { db.mode = 'gate'; return; }
+    let s = null; if (!kept?.user) try { s = (await db.sb.auth.getSession()).data.session; } catch {}
+    const u = kept?.user || s?.user; if (!u) { db.mode = 'gate'; return; }
     live(u); return;
   }
   loadCache(); if (!docs.size && seed) { seed(); }
@@ -190,6 +192,42 @@ const OHS = () => [
   { path: 'todos/b', data: { text: 'Send flyer to the printer', due: addDays(today(), 1), project: 'a', done: false } },
   { path: 'posts/a', data: { idea: 'Behind the scenes reel', date: addDays(today(), 2), platform: 'Instagram', project: 'a' } }
 ];
+
+/* ---------- your Google and iCloud calendars, read by the server and only ever read ---------- */
+export const cals = {
+  list: [], ready: false, at: 0, err: '', _d: null,
+  async load(force) {
+    if (db.mode !== 'live') { if (!this.ready) { this.list = CALS(); this.ready = true; this._d = null; } return this; }
+    const key = 'mc-cals:' + db.user.id; if (!this.ready) { const c = ls.get(key, null); if (c) { this.list = c; this.ready = true; this._d = null; } }
+    if (!force && Date.now() - this.at < 45000) return this;
+    const { data, error } = await db.sb.from('hub_cals').select('id,kind,name,color,area,todo,sig,error,synced_at').order('created_at'); if (error || !Array.isArray(data)) { this.err = 'Couldn’t check your calendars. Showing what I had.'; return this; }
+    /* only fetch the events of calendars that changed */
+    const old = Object.fromEntries(this.list.map(c => [c.id, c])), want = data.filter(c => old[c.id]?.sig !== c.sig || !old[c.id].events).map(c => c.id); let ev = {};
+    if (want.length) { const r = await db.sb.from('hub_cals').select('id,events').in('id', want); if (r.error) { this.err = 'Couldn’t check your calendars. Showing what I had.'; return this; } ev = Object.fromEntries(r.data.map(x => [x.id, x.events])); }
+    this.err = ''; this.list = data.map(c => ({ ...c, events: ev[c.id] || old[c.id]?.events || [] })); this.ready = true; this.at = Date.now(); this._d = null; ls.set(key, this.list); fire(); return this;
+  },
+  async call(body) { if (db.mode !== 'live') throw new Error('This one switches on when the app goes live. It needs your sign-in.'); const { data, error } = await db.sb.functions.invoke('hub-cal', { body }); if (error) { let m = ''; try { m = (await error.context.json()).error; } catch {} throw new Error(m || 'Couldn’t reach the server. Check your signal and try again.'); } await this.load(true); return data; },
+  add(url, name, area) { return this.call({ add: { url, name, area } }); },
+  refresh() { return this.call({ refresh: true }); },
+  async set(id, o) { if (db.mode === 'live') { const { error } = await db.sb.from('hub_cals').update(o).eq('id', id); if (error) throw new Error('That didn’t save. Try again.'); } this.list = this.list.map(c => c.id === id ? { ...c, ...o } : c); this._d = null; if (db.mode === 'live') ls.set('mc-cals:' + db.user.id, this.list); fire(); },
+  async drop(id) { if (db.mode === 'live') { const { error } = await db.sb.from('hub_cals').delete().eq('id', id); if (error) throw new Error('That didn’t work. Try again.'); } this.list = this.list.filter(c => c.id !== id); this._d = null; if (db.mode === 'live') ls.set('mc-cals:' + db.user.id, this.list); fire(); },
+  /* every event, filed under the days it touches, in this device's time */
+  days() {
+    if (this._d) return this._d; const D = {}, seen = new Set(), add = (d, o) => (D[d] ||= []).push(o);
+    for (const c of this.list) for (const e of c.events || []) {
+      const sig = e.t + e.s + e.e; if (seen.has(sig)) continue; seen.add(sig); const o = { key: e.k, t: e.t, l: e.l || '', u: e.u || '', cal: c.id, color: c.color, area: c.area, todo: c.todo };
+      if (e.d) { for (let d = e.s, n = 0; d < e.e && n < 40; d = addDays(d, 1), n++) add(d, { ...o, all: true, s: 0, e: 0, cont: n > 0 }); continue; }
+      const a = new Date(e.s); let d = iso(a), s = a.getHours() * 60 + a.getMinutes(), left = Math.max(0, Math.round((new Date(e.e) - a) / 6e4)); for (let n = 0; n < 14 && (!n || left > 0); n++) { const m = Math.min(left, 1440 - s); add(d, { ...o, s, e: s + m, cont: n > 0 }); left -= m; s = 0; d = addDays(d, 1); }
+    }
+    for (const d in D) D[d].sort((a, b) => (b.all ? 1 : 0) - (a.all ? 1 : 0) || a.s - b.s || a.e - b.e); return this._d = D;
+  }
+};
+const CALS = () => {
+  const T = today(), e = (n, a, b, t, x = {}) => { const d = at(addDays(T, n)), p = m => { const q = new Date(d); q.setHours(Math.floor(m / 60), m % 60, 0, 0); return q.toISOString(); }; return { k: t + n, t, s: p(a), e: p(b), ...x }; }, day = (n, t) => ({ k: t + n, t, s: addDays(T, n), e: addDays(T, n + 1), d: 1 });
+  return [{ id: 'g', kind: 'google', name: 'Personal', color: '#ff5fa8', area: 'me', todo: true, error: '', synced_at: new Date().toISOString(), events: [e(0, 870, 930, 'Dentist cleaning', { l: 'Dr. Reyes, 14 Palm Ave' }), day(0, 'Rent due'), e(1, 600, 660, 'Pottery class', { l: 'Studio 5' }), e(3, 1110, 1230, 'Dinner with Theo', { l: 'Noodle House' }), day(8, 'Mom visits'), day(9, 'Mom visits')] },
+    { id: 'w', kind: 'google', name: 'Work', color: '#2bcdf0', area: 'work', todo: true, error: '', synced_at: new Date().toISOString(), events: [e(0, 630, 675, 'Team check-in', { l: 'Video call', u: 'https://zoom.us/j/123456789' }), e(1, 840, 900, 'Client call', { u: 'https://meet.google.com/abc-defg-hij' }), e(2, 660, 720, 'Launch review'), e(7, 630, 675, 'Team check-in', { u: 'https://zoom.us/j/123456789' })] },
+    { id: 'f', kind: 'icloud', name: 'Family', color: '#ffc23d', area: 'me', todo: true, error: '', synced_at: new Date().toISOString(), events: [e(0, 1140, 1200, 'Call with Grandma'), e(5, 540, 600, 'Vet for Biscuit')] }];
+};
 
 /* ---------- lock-screen reminders ---------- */
 const VAPID = 'BBIJ_VqT1gPnEHGxgo5F61CfoVixQvRAf8rrqKK_-KvLZ0QOSK3NzHIT5vZCL6qdFuv57CQaV-qFp1N89Bo6xOI';

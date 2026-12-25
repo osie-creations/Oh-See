@@ -125,6 +125,7 @@ export const TUNES = {
 
 /* ---------- how the app works with your brain, with sources ---------- */
 export const BRAIN = [
+  ['Time you can see', 'Trouble sensing how long things take is common with ADHD. So your plan is drawn to size, the block you’re in counts down, and you get a warning before time’s up.', 'https://add.org/adhd-time-blindness/', 'ADDA, on time blindness'],
   ['One next thing, not a wall of things', 'Knowing what to do is rarely the problem. Doing it at the right moment is. Home picks one thing and hides the rest until you ask.', 'https://www.guilford.com/excerpts/barkley18_ch9.pdf?t=1', 'Barkley, Taking Charge of Adult ADHD'],
   ['Time you can see', 'Many adults with ADHD describe time blindness. The focus timer is a shrinking shape, and meals and days are drawn as a line you can look at.', 'https://positivepsychology.com/adhd-in-adults/', 'PositivePsychology guide'],
   ['“When this, then that”', 'If-then plans helped children with ADHD follow through in several small studies. They haven’t been tested well in adults yet, but ADHD therapists use them. Add a “when” to any to-do.', 'https://apsard.org/?p=4314', 'APSARD'],
