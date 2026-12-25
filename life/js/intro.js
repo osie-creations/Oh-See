@@ -34,9 +34,9 @@ function play(replay) {
     page = mk(g => { /* the app's own sunset, with the halftone scattering up from the corner */
       const G = g.createLinearGradient(0, 0, 0, H); (dark ? ['#120e3c', '#331560', '#74265e', '#9a4a4a', '#b8684a'] : ['#2a1d84', '#8a2ba0', '#f0509a', '#ff8a72', '#ffc07a']).forEach((c, i) => G.addColorStop([0, .2, .46, .78, 1][i], c)); g.fillStyle = G; g.fillRect(0, 0, W, H); let q = 7; const R = () => (q = q * 16807 % 2147483647) / 2147483647, m = Math.min(W, H) * .62, p = 10; g.globalAlpha = .4;
       for (const [cx, cy, c] of [[W * .04, H * .03, '#c936c0'], [W, H * .5, '#7a3be0'], [0, H, '#ff3d8b']]) { g.fillStyle = c; g.beginPath(); for (let i = -m; i < m; i += p) for (let j = -m; j < m; j += p) { const k = 1 - Math.hypot(i, j) / m, z = p * .36 * Math.max(0, k) * (.7 + R() * .5); if (z < .5) continue; const X = cx + i * .87 - j * .5 + R() * 2, Y = cy + i * .5 + j * .87 + R() * 2; for (let n = 0; n < 4; n++) { const t = .52 + n * Math.PI / 2 + (R() - .5) * .5; g[n ? 'lineTo' : 'moveTo'](X + Math.cos(t) * z * 1.2, Y + Math.sin(t) * z * 1.2); } g.closePath(); } g.fill(); } });
-    x.font = '400 100px Dela,Impact,sans-serif'; fs = [100 * S / x.measureText(L).width, 100 * S / x.measureText(R).width];
+    x.font = '400 100px Marker,Dela,Impact,sans-serif'; fs = [100 * S / x.measureText(L).width, 100 * S / x.measureText(R).width];
   }
-  size(); document.fonts?.load('400 100px Dela').then(size, () => {});
+  size(); Promise.all(['Marker', 'Dela'].map(f => document.fonts?.load('400 100px ' + f))).then(size, () => {});
   /* flight plans: x and y as fractions of the screen from its middle, then size */
   const at = (p, c) => [256 + p[0] * hw, 256 + (p[1] * hh), p[2]], C = () => [[-1.7, .75, .7], [-.7, .15, 1.1], [.15, -.62, 1.35], [.8, -.25, 1.7], [.45, .5, 1.5], [-.5, .42, 1.05], [-.55, -.3, .8]].map(p => at(p)).concat([[...CC, 1]]), M = () => [[1.7, -.8, .7], [.75, .1, 1.2], [.05, .66, 1.6], [-.8, .2, 1.45], [-.5, -.52, 1.05], [.25, -.7, .9]].map(p => at(p)).concat([[MC[0], MC[1] - hh * .95, 1.15]]);
   const cAt = t => curve(C(), io(pr(t, .08, T.c) ** .92)), mAt = t => t < T.land - .16 ? curve(M(), io(pr(t, 0, T.land - .16) ** .92)) : (() => { const k = pr(t, T.land - .16, T.land) ** 2; return [MC[0], mix(MC[1] - hh * .95, MC[1], k), mix(1.15, 1, k)]; })();
@@ -67,8 +67,14 @@ function play(replay) {
     if (t < T.land - .3 && cAt(t)[2] > mAt(t)[2]) { drawM(t); drawC(t); } else { drawC(t); drawM(t); }
     if (hit > 0 && hit < 1) { x.fillStyle = '#fffdf4'; x.strokeStyle = INK; x.lineWidth = 7; for (let i = 0; i < 9; i++) { const a = Math.PI + i / 8 * Math.PI, r = 150 + 230 * out3(hit), s = (1 - hit) * (15 + i * 7 % 12); if (s < 1) continue; x.beginPath(); x.arc(MC[0] + Math.cos(a) * r, 462 + Math.sin(a) * r * .32, s, 0, 7); x.fill(); x.stroke(); } }
     x.restore();
-    /* the name */
-    if (t > T.title) { const S = 512 * u, y1 = oy + S + S * .1 + fs[0] * .75, y2 = y1 + fs[1] * .98; [[L, fs[0], y1, 0], [R, fs[1], y2, 4]].forEach(([s, f, y, o]) => { x.font = `400 ${f}px Dela,Impact,sans-serif`; x.textBaseline = 'alphabetic'; x.fillStyle = dark ? '#fff6e6' : INK; let X = W / 2 - x.measureText(s).width / 2; [...s].forEach((c, i) => { const k = pr(t, T.title + (i + o) * .03, T.title + (i + o) * .03 + .26), w = x.measureText(s.slice(0, i + 1)).width - x.measureText(s.slice(0, i)).width; if (k > 0) { const b = back(k); x.save(); x.translate(X + w / 2, y + (1 - b) * f * .9); x.rotate((1 - b) * .5); x.scale(cl(b, .01, 1.3), cl(b, .01, 1.3)); x.fillText(c, -w / 2, 0); x.restore(); } X += w; }); }); }
+    /* the name, painted on in brush letters with a stroke under it */
+    if (t > T.title) {
+      const S = 512 * u, y1 = S * .07 + fs[0] * .74, y2 = y1 + fs[1] * .98, G = []; x.save(); x.translate(W / 2, oy + S); x.rotate(-.06); x.lineJoin = 'round'; x.textBaseline = 'alphabetic';
+      [[L, fs[0], y1, 0], [R, fs[1], y2, 4]].forEach(([s, f, y, o]) => { x.font = `400 ${f}px Marker,Dela,Impact,sans-serif`; let X = -x.measureText(s).width / 2; [...s].forEach((c, i) => { const k = pr(t, T.title + (i + o) * .03, T.title + (i + o) * .03 + .26), w = x.measureText(s.slice(0, i + 1)).width - x.measureText(s.slice(0, i)).width; if (k > 0) G.push([c, f, X, y, w, back(k)]); X += w; }); });
+      const put = way => G.forEach(([c, f, X, y, w, b]) => { x.save(); x.font = `400 ${f}px Marker,Dela,Impact,sans-serif`; x.translate(X + w / 2, y + (1 - b) * f * .9); x.rotate((1 - b) * .5); x.scale(cl(b, .01, 1.3), cl(b, .01, 1.3)); way(c, -w / 2, f); x.restore(); });
+      const z = io(pr(t, T.title + .3, T.title + .55)); if (z > 0) { const q = S * 1.12 * z, h = S * .034, x0 = -S * .56, y0 = y2 + fs[1] * .24; x.fillStyle = VI; x.beginPath(); x.moveTo(x0, y0 + h * .7); x.quadraticCurveTo(x0 + q * .5, y0 - h * .2, x0 + q, y0 - h * .1); x.lineTo(x0 + q * .93, y0 + h * .35); x.quadraticCurveTo(x0 + q * .5, y0 + h * .75, x0 + q * .06, y0 + h * 1.35); x.closePath(); x.fill(); }
+      put((c, X, f) => { x.strokeStyle = INK; x.lineWidth = Math.max(6, S * .045); x.strokeText(c, X, 0); }); put((c, X) => { x.fillStyle = '#fffdf4'; x.fillText(c, X, 0); }); x.restore();
+    }
   }
   /* opens onto the app through a comic burst */
   function leave(k) { frame(T.settle + .5); const r = Math.hypot(W, H) * .72 * k ** 1.7, cx = W / 2, cy = oy + 256 * u; x.setTransform(d, 0, 0, d, 0, 0); if (r > 2) { x.lineJoin = 'round'; star(cx, cy, r + 26, 16, .74, k * .5); x.fillStyle = INK; x.fill(); star(cx, cy, r + 14, 16, .74, k * .5); x.fillStyle = YE; x.fill(); star(cx, cy, r, 16, .74, k * .5); x.globalCompositeOperation = 'destination-out'; x.fill(); x.globalCompositeOperation = 'source-over'; } }

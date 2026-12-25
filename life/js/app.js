@@ -39,7 +39,7 @@ const nowCard = () => { const x = nextThing(); return `<section class="pn now" i
 function home() {
   const n = settings().name, h = new Date().getHours(), L = line(), nx = L.findIndex(x => x[0] >= nowHM() && !x[3]);
   return `<div class="hm"><div class="hi"><div><svg class="crown" viewBox="0 0 60 40" aria-hidden="true"><path d="M6 33L4 9L19 21L29 3L39 20L56 7L53 30"/><path d="M9 39Q30 33 54 36"/></svg><h1><span>${h < 5 ? 'Still up' : h < 12 ? 'Morning' : h < 17 ? 'Hey' : 'Evening'}${n ? ', ' + esc(n) : ''}</span></h1><p>${long(today())}${db.state === 'offline' ? '. Offline, saving here for now' : ''}</p>${db.mode === 'preview' ? '<p><span class="tag">Preview</span> Made-up people and numbers</p>' : ''}</div><div id="clock">${face()}</div></div>
-  ${nowCard()}<div class="bw" id="bw">${IDS.map(k => `<button class="rm" type="button" data-a="go" data-to="${k}"><span>${esc(ROOMS[k].title)}</span></button>`).join('')}<div class="sg" id="sg" aria-hidden="true">${APP.toUpperCase()}</div></div>
+  ${nowCard()}<div class="bw" id="bw">${IDS.map(k => `<button class="rm" type="button" data-a="go" data-to="${k}"><span>${esc(ROOMS[k].title)}</span></button>`).join('')}<div class="sg" id="sg" aria-hidden="true"><span>${APP}</span></div></div>
   ${L.length ? `<section class="pn" id="today"><header><h2>Your day</h2></header><div class="day">${L.map((x, i) => `<button class="dl ${x[3] ? 'past' : i < nx ? 'gone' : i === nx ? 'nxt' : ''}" type="button" data-a="go" data-to="${x[2]}"><time>${clock(x[0]) || 'Heads up'}</time><span class="t">${esc(x[1])}</span>${i === nx ? '<span class="tag">Next</span>' : ''}</button>`).join('')}</div></section>` : ''}</div>`;
 }
 
@@ -59,7 +59,7 @@ function lights() { const nx = nextThing(); IDS.forEach((k, i) => { const b = $$
 /* put the labels on their rooms */
 function labels(v, ox, oy) {
   const w = $('#bw'), W = w.clientWidth, H = w.clientHeight, keep = B.v, px = n => n.toFixed(1) + 'px'; B.v = v; IDS.forEach((k, i) => { const [x, y, a, b] = B.rect(i); Object.assign($$('.rm', w)[i].style, { left: px(x - ox), top: px(y - oy), width: px(a), height: px(b) }); });
-  const [x, y, a, b] = B.signRect(), s = $('#sg'); Object.assign(s.style, { left: px(x - ox), top: px(y - oy), width: px(a), height: px(b), fontSize: '20px' }); const r = document.createRange(); r.selectNodeContents(s); s.style.fontSize = Math.min(20 * a * .88 / (r.getBoundingClientRect().width || 1), b * .62) + 'px'; B.v = keep;
+  const [x, y, a, b] = B.signRect(), s = $('#sg'); Object.assign(s.style, { left: px(x - ox), top: px(y - oy), width: px(a), height: px(b), fontSize: '20px' }); const r = document.createRange(); r.selectNodeContents(s); s.style.fontSize = Math.min(20 * a * .84 / (r.getBoundingClientRect().width || 1), b * .66) + 'px'; B.v = keep;
 }
 function mountHome() {
   const w = $('#bw'); if (!w) return; lights(); const C = cols();
@@ -73,7 +73,7 @@ const mount = () => cur === 'home' ? mountHome() : mountBan(cur);
 /* ---------- drawing ---------- */
 const ctx = { get s() { return st[cur]; }, draw: () => draw(), go };
 function nav() {
-  $('#nav').innerHTML = `<div class="brand"><img src="icons/logo-round.png" alt="" width="44" height="44">${APP}</div>` + [['home', 'Home'], ['todo', 'To do']].map(x => nb(...x)).join('') + `<button class="add" type="button" data-a="capture" aria-label="Add something">${ico('plus')}<span>Add something</span></button>` + nb('kitchen', 'Kitchen') + IDS.slice(2).map(k => nb(k, ROOMS[k].title, 'wide-only')).join('') + `<button class="more" type="button" data-a="rooms" ${cur !== 'home' && cur !== 'todo' && cur !== 'kitchen' ? 'aria-current="page"' : ''}>${ico('grid')}Rooms</button><button class="wide-only" type="button" data-a="settings">${ico('gear')}Settings</button>`;
+  $('#nav').innerHTML = `<div class="brand"><img src="icons/logo-round.png?v=2" alt="" width="44" height="44"><span>${APP}</span></div>` + [['home', 'Home'], ['todo', 'To do']].map(x => nb(...x)).join('') + `<button class="add" type="button" data-a="capture" aria-label="Add something">${ico('plus')}<span>Add something</span></button>` + nb('kitchen', 'Kitchen') + IDS.slice(2).map(k => nb(k, ROOMS[k].title, 'wide-only')).join('') + `<button class="more" type="button" data-a="rooms" ${cur !== 'home' && cur !== 'todo' && cur !== 'kitchen' ? 'aria-current="page"' : ''}>${ico('grid')}Rooms</button><button class="wide-only" type="button" data-a="settings">${ico('gear')}Settings</button>`;
 }
 const nb = (k, l, c = '') => `<button class="${c}" type="button" data-a="go" data-to="${k}" ${cur === k ? 'aria-current="page"' : ''}>${ico(k)}${l}${k !== 'home' && count(k) ? `<em>${Math.min(99, count(k))}</em>` : ''}</button>`;
 let wait = false;
@@ -130,7 +130,7 @@ async function sets() {
 }
 function look() { const t = settings().theme, d = t === 'dark' || (t !== 'light' && matchMedia('(prefers-color-scheme:dark)').matches); document.documentElement.toggleAttribute('data-dark', d); try { localStorage.setItem('mc-look', t); localStorage.setItem('mc-calm', settings().calm ? '1' : ''); } catch { } if (drawn) dress(cur, d); if (B) { B.still = calm(); B.kick(); } }
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change', look);
-function gate(msg = '') { if ($('#gate')) return; dress('home', dark()); drawn = ''; $('#nav').hidden = true; $('main').innerHTML = `<div id="gate"><section class="pn"><img src="icons/logo-round.png" alt="" width="88" height="88" style="display:block;margin-bottom:12px"><h1>${APP}</h1><p>Sign in with your Bloom Budget email and password.</p><form data-f="gate" class="mt2"><div class="fl"><label for="ge">Email</label><input id="ge" type="email" autocomplete="username"></div><div class="fl"><label for="gp">Password</label><input id="gp" type="password" autocomplete="current-password"></div><p class="err" role="alert" id="gm" hidden></p><button class="bt go big">Sign in</button></form></section></div>`; }
+function gate(msg = '') { if ($('#gate')) return; dress('home', dark()); drawn = ''; $('#nav').hidden = true; $('main').innerHTML = `<div id="gate"><section class="pn"><img src="icons/logo-round.png?v=2" alt="" width="88" height="88" style="display:block;margin-bottom:12px"><h1>${APP}</h1><p>Sign in with your Bloom Budget email and password.</p><form data-f="gate" class="mt2"><div class="fl"><label for="ge">Email</label><input id="ge" type="email" autocomplete="username"></div><div class="fl"><label for="gp">Password</label><input id="gp" type="password" autocomplete="current-password"></div><p class="err" role="alert" id="gm" hidden></p><button class="bt go big">Sign in</button></form></section></div>`; }
 async function entered() { $('#nav').hidden = false; cur = ROOMS[location.hash.slice(1)] ? location.hash.slice(1) : 'home'; look(); draw(true); await Promise.allSettled([budget.load(), ohsee.load(), texts.load()]); draw(); }
 
 /* ---------- taps ---------- */
