@@ -5,3 +5,5 @@ Sign-in and saved data use the same Supabase project as Bloom Budget (tables sta
 - To add a room: write it like the others, list it in ROOMS in js/app.js, and give it a room in js/building.js.
 - supabase/ holds the database setup and server functions. mac/ holds the iMessage helper; install.sh contains a copy of helper.js.
 - Change V in sw.js with every release so phones pick it up.
+- js/look.js holds each room's colours and paints its sky (gradient, brushed clouds, halftone, skyline). Change a colour there and the page, buttons and highlights follow.
+- sounds/ has four short sounds (in, out, pop, win). Replace a file with one of the same name to change it, then bump V in sw.js.
