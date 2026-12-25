@@ -6,7 +6,7 @@ Sign-in and saved data use the same Supabase project as Bloom Budget (tables sta
 - js/calendar.js is the Calendar room in the attic. js/plan.js works out how a day fits together; js/day.js keeps the plan in step with to-dos, meals and events.
 - Calendars are read from private links by supabase/functions/hub-cal, every 15 minutes. The link is stored on the server and never sent back to a device.
 - js/quiz.js asks one question when the app opens. Each question is one line there; add your own.
-- js/lang.js is the Languages room; js/lang-data.js holds its words, phrases, basics and verbs, one per line. Anything not in there is worked out by the helper (tasks say and conj) and then kept.
+- js/audio.js is where every sound starts: it keeps the piano and voices audible when an iPhone is on silent. js/lang.js is the Languages room; js/lang-data.js holds its words, phrases, basics and verbs, one per line. Anything not in there is worked out by the helper (tasks say and conj) and then kept.
 - fonts/dela-ru and fira-ru are Dela Gothic One and Fira Sans (SIL Open Font License) for Russian letters.
 - supabase/ holds the database setup and server functions. mac/ holds the iMessage helper; install.sh contains a copy of helper.js.
 - Change V in sw.js with every release so phones pick it up.

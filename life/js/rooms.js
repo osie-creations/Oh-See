@@ -1,4 +1,5 @@
 /* Money, Travel, Music, Books, Articles, Bible, Marketing */
+import { tone } from './audio.js';
 import { all, get, put, patch, del, today, addDays, diff, at, short, long, say, clock, usd, esc, safeUrl, plural, uid, ai, budget, ohsee, db, upload, fileUrl, dropFile, MO, LINKS } from './core.js';
 import { $, $$, ico, toast, oops, burst, sheet, closeSheet, form, ring, bar, empty, tabs, busy, script, save, calm } from './ui.js';
 import { BIBLE, THEMES, TUNES } from './data.js';
@@ -75,7 +76,6 @@ async function drawCards(P) {
 }
 
 /* ================= music ================= */
-let actx = null; export function tone(m, len = .7) { try { actx ||= new (self.AudioContext || self.webkitAudioContext)(); actx.resume(); const t = actx.currentTime, g = actx.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.22, t + .012); g.gain.exponentialRampToValueAtTime(.001, t + len); g.connect(actx.destination); for (const [k, v] of [[1, 1], [2, .35], [3, .12]]) { const o = actx.createOscillator(), h = actx.createGain(); o.type = 'triangle'; o.frequency.value = 440 * 2 ** ((m - 69) / 12) * k; h.gain.value = v; o.connect(h).connect(g); o.start(t); o.stop(t + len); } } catch { } }
 const kb = (sc, a = 'note', lo = 60, n = 24) => { const W = []; for (let m = lo; m < lo + n; m++) if (![1, 3, 6, 8, 10].includes(m % 12)) W.push(m); const nm = m => sc.pcs.includes(m % 12) ? sc.notes[sc.pcs.indexOf(m % 12)] : '', cl = m => (sc.pcs.includes(m % 12) ? 'in ' : '') + (m % 12 === sc.root ? 'rt' : ''), pw = 100 / W.length; return `<div style="overflow-x:auto"><div class="kb" style="min-width:${W.length * 37}px">${W.map(m => `<button type="button" class="w ${cl(m)}" data-a="${a}" data-m="${m}" aria-label="${nm(m) || SHARP[m % 12]}">${nm(m)}</button>`).join('')}${W.map((m, i) => i < W.length - 1 + (n % 12 ? 1 : 0) && [0, 2, 5, 7, 9].includes(m % 12) ? `<button type="button" class="b ${cl(m + 1)}" data-a="${a}" data-m="${m + 1}" aria-label="${nm(m + 1) || SHARP[(m + 1) % 12]}" style="left:${(i + 1) * pw - pw * .31}%;width:${pw * .62}%">${nm(m + 1)}</button>` : '').join('')}</div></div>`; };
 const DUR = [[1, 'Eighth'], [2, 'Quarter'], [3, 'Dotted'], [4, 'Half'], [8, 'Whole']];
 const trans = (t, key) => { const by = between(t.key, key); return { key, by, abc: t.abc.replace('K:' + t.key, 'K:' + key) }; };
