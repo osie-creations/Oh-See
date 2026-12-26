@@ -14,7 +14,7 @@ async function send(uid: string, m: { title: string; body: string; url: string }
   for (const s of data || []) try { await webpush.sendNotification(s.sub, JSON.stringify(m), { TTL: 3600, urgency: "high" }); n++; } catch (e) { const c = (e as { statusCode?: number }).statusCode; if (c === 404 || c === 410) await db.from("hub_push").delete().eq("id", s.id); else console.error("push", c); }
   return n;
 }
-async function docs(uid: string) { const out: [string, Record<string, unknown>][] = []; for (let i = 0; ; i += 1000) { const { data, error } = await db.from("hub_docs").select("path,data").eq("user_id", uid).or("path.like.settings/%,path.like.todo/%,path.like.routine/%,path.like.tick/%,path.like.meal/%,path.like.mealday/%,path.like.person/%,path.like.cycle/%,path.like.plan/%").order("path").range(i, i + 999); if (error) throw error; for (const r of data) out.push([r.path, r.data]); if (data.length < 1000) return out; } }
+async function docs(uid: string) { const out: [string, Record<string, unknown>][] = []; for (let i = 0; ; i += 1000) { const { data, error } = await db.from("hub_docs").select("path,data").eq("user_id", uid).or("path.like.settings/%,path.like.todo/%,path.like.appt/%,path.like.routine/%,path.like.tick/%,path.like.meal/%,path.like.mealday/%,path.like.person/%,path.like.cycle/%,path.like.plan/%").order("path").range(i, i + 999); if (error) throw error; for (const r of data) out.push([r.path, r.data]); if (data.length < 1000) return out; } }
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   const h = req.headers.get("x-cron-secret");
