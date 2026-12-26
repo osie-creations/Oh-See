@@ -112,7 +112,7 @@ const tuneForm = (v, c) => form(v.id ? 'Tune settings' : 'New tune', [{ k: 'titl
 
 /* ================= books ================= */
 const BST = [['new', 'Not started'], ['reading', 'In progress'], ['done', 'Finished']], BC = ['#ff8ab8', '#19c7ea', '#ffe23d', '#2bd48f', '#d9c8ff', '#ff9a4a'];
-const cov = b => `<span class="cov" style="font-size:${Math.max(8.5, Math.min(15, 98 / Math.max(...b.title.split(/\s+/).map(w => w.length)))).toFixed(1)}px;--c:${BC[[...b.title].reduce((t, c) => t + c.charCodeAt(0), 0) % 6]};${/^\d+$/.test(String(b.cover || '')) && db.mode === 'live' ? `background-image:url(https://covers.openlibrary.org/b/id/${b.cover}-M.jpg)` : ''}">${b.cover && db.mode === 'live' ? '' : esc(b.title)}</span>`;
+const cov = b => `<span class="cov" style="font-size:${Math.max(8.5, Math.min(15, 98 / Math.max(...b.title.split(/\s+/).map(w => w.length)))).toFixed(1)}px;--c:${BC[[...b.title].reduce((t, c) => t + c.charCodeAt(0), 0) % 6]};${b.img ? `background-image:url(${b.img})` : /^\d+$/.test(String(b.cover || '')) && db.mode === 'live' ? `background-image:url(https://covers.openlibrary.org/b/id/${b.cover}-M.jpg)` : ''}">${b.img || (b.cover && db.mode === 'live') ? '' : esc(b.title)}</span>`;
 export const reading = () => all('book').filter(b => b.shelf === 'own' && b.status === 'reading');
 export const books = {
   title: 'Books', tab: 'own', count: () => 0,
@@ -125,8 +125,27 @@ export const books = {
   acts: { addBook: (e, c) => bookForm({ shelf: c.s.tab === 'want' ? 'want' : 'own', status: 'new' }), book: e => bookForm(get('book', e.dataset.id)) }
 };
 function bookForm(v) {
-  let cover = v.cover || ''; const b = form(v.id ? 'Edit book' : 'Add a book', [{ k: 'title', l: 'Title', req: 1 }, { k: 'author', l: 'Author' }, { k: 'shelf', l: 'Do you have it?', t: 'one', o: [['want', 'Want to read'], ['own', 'Bought it']] }, { k: 'status', l: 'If you have it', t: 'one', o: BST }, { k: 'page', l: 'Page you’re on', t: 'num' }, { k: 'pages', l: 'Total pages', t: 'num' }, { k: 'note', l: 'Thoughts', t: 'area', rows: 2 }], v, o => { const fin = o.status === 'done' && v.status !== 'done'; put('book', { ...(v.id ? get('book', v.id) : {}), ...o, shelf: o.shelf || 'want', status: o.shelf === 'own' ? o.status || 'new' : 'new', cover, at: Date.now() }); if (fin) burst(null, 'THE END!'); }, { del: v.id && (() => { const w = del('book', v.id); toast('Deleted.', () => put('book', w)); }) });
+  let cover = v.cover || '', img = v.img || ''; const b = form(v.id ? 'Edit book' : 'Add a book', [{ k: 'title', l: 'Title', req: 1 }, { k: 'author', l: 'Author' }, { k: 'shelf', l: 'Do you have it?', t: 'one', o: [['want', 'Want to read'], ['own', 'Bought it']] }, { k: 'status', l: 'If you have it', t: 'one', o: BST }, { k: 'page', l: 'Page you’re on', t: 'num' }, { k: 'pages', l: 'Total pages', t: 'num' }, { k: 'note', l: 'Thoughts', t: 'area', rows: 2 }], v, o => { const fin = o.status === 'done' && v.status !== 'done'; put('book', { ...(v.id ? get('book', v.id) : {}), ...o, shelf: o.shelf || 'want', status: o.shelf === 'own' ? o.status || 'new' : 'new', cover, img, at: Date.now() }); if (fin) burst(null, 'THE END!'); }, { del: v.id && (() => { const w = del('book', v.id); toast('Deleted.', () => put('book', w)); }) });
+  coverPick(b, () => ({ title: $('#f-title', b).value || 'Book', cover, img }), x => { img = x; });
   if (db.mode !== 'live' || v.id) return; $('.fl', b).insertAdjacentHTML('beforeend', '<div id="hits"></div>'); let t = 0; $('#f-title', b).addEventListener('input', e => { clearTimeout(t); const q = e.target.value.trim(); if (q.length < 3) return; t = setTimeout(async () => { try { const r = await (await fetch('https://openlibrary.org/search.json?limit=4&fields=title,author_name,cover_i,number_of_pages_median&q=' + encodeURIComponent(q))).json(); const H = $('#hits', b); if (!H) return; H.innerHTML = r.docs.map((d, i) => `<button class="dl" type="button" data-h="${i}"><span class="t">${esc(d.title)}<br><small>${esc(d.author_name?.[0] || '')}</small></span></button>`).join(''); H.onclick = x => { const d = r.docs[x.target.closest('[data-h]')?.dataset.h]; if (!d) return; $('#f-title', b).value = d.title; $('#f-author', b).value = d.author_name?.[0] || ''; if (d.number_of_pages_median) $('#f-pages', b).value = d.number_of_pages_median; cover = d.cover_i || ''; H.innerHTML = ''; }; } catch { } }, 450); });
+}
+
+/* your own cover photo: shrunk to a small JPG so it saves with the book */
+async function shrinkCover(f) {
+  const im = new Image(); im.src = URL.createObjectURL(f); await im.decode();
+  const k = Math.min(1, 360 / im.naturalHeight, 240 / im.naturalWidth), cv = document.createElement('canvas');
+  cv.width = Math.round(im.naturalWidth * k); cv.height = Math.round(im.naturalHeight * k);
+  cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height); URL.revokeObjectURL(im.src);
+  return cv.toDataURL('image/jpeg', 0.82);
+}
+function coverPick(b, cur, set) {
+  const at = $('#f-author', b)?.closest('.fl'); if (!at) return;
+  at.insertAdjacentHTML('afterend', '<div class="fl"><label>Cover</label><div class="cvp"><span class="cvw"></span><div class="cvb"><label class="bt">' + ico('plus') + '<span class="cvl"></span><input type="file" accept="image/*" hidden id="f-cvimg"></label><button class="bt cvx" type="button">Remove my photo</button><small class="note">If the right cover isn’t found, take a photo of it or save one from the web.</small></div></div></div>');
+  const W = $('.cvw', b), show = () => { const c = cur(); W.innerHTML = cov(c); $('.cvl', b).textContent = c.img ? 'Change photo' : 'Add a cover photo'; $('.cvx', b).hidden = !c.img; };
+  show(); $('#f-title', b)?.addEventListener('input', () => { if (!cur().img) show(); });
+  $('#f-cvimg', b).addEventListener('change', async e => { const f = e.target.files[0]; if (!f) return; try { set(await shrinkCover(f)); show(); } catch { toast('That photo couldn’t be opened. Try a JPG or PNG.'); } e.target.value = ''; });
+  $('.cvx', b).addEventListener('click', () => { set(''); show(); });
+  b.addEventListener('click', e => { if (e.target.closest('#hits [data-h]')) setTimeout(show, 0); });
 }
 
 /* ================= articles ================= */
