@@ -1,60 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-12-11",
-   "title": "Avengers: Doomsday soundtrack out",
-   "cat": "industry",
-   "note": "Led by Sienna Spiro's 'The End of the World' cover, already a top TikTok sound"
-  },
-  {
-   "date": "2026-12-11",
-   "title": "Bad Day (Netflix)",
-   "cat": "release",
-   "note": "Cameron Diaz action comedy; one-day ticking-clock premise"
-  },
-  {
-   "date": "2026-12-11",
-   "title": "George Michael: The Faith Tour (IMAX)",
-   "cat": "release",
-   "note": "1988 concert film; opened with about $2.1M; event-screening model"
-  },
-  {
-   "date": "2026-12-11",
-   "title": "HOT Holiday Concert, Kawaiaha'o Church",
-   "cat": "holiday",
-   "note": "6 pm, free"
-  },
-  {
-   "date": "2026-12-11",
-   "title": "Hale'iwa Town Christmas Parade",
-   "cat": "holiday",
-   "note": "6:30 pm, Weed Circle to Hale'iwa Beach Park"
-  },
-  {
-   "date": "2026-12-11",
-   "title": "Proxies (Netflix)",
-   "cat": "release",
-   "note": "Spanish Christmas Eve confession mystery from Oriol Paulo; genre comp for Found"
-  },
-  {
-   "date": "2026-12-11",
-   "title": "The Debut, Elsinore + Ink in theaters",
-   "cat": "release",
-   "note": "The Debut (A24): 91% on RT from 133 reviews, Julianne Moore; expands Christmas Day. Ink streams on Netflix Jan 8"
-  },
-  {
-   "date": "2026-12-11",
-   "title": "Timberlake docuseries (Apple TV)",
-   "cat": "release",
-   "note": "Parts 3 and 4 on Dec 18 and Dec 23; staggered-drop model"
-  },
-  {
-   "cat": "release",
-   "date": "2026-12-11",
-   "note": "Opened No. 1 with $14.02M in 3,355 theaters, Angel Studios' first No. 1; B+ CinemaScore, rotten with critics",
-   "title": "Zero A.D.: The Birth of Christ in theaters"
-  },
-  {
    "date": "2026-12-12",
    "title": "Ballet Hawaii's Nutcracker (Blaisdell)",
    "cat": "holiday",
@@ -402,7 +348,7 @@
    "cat": "church",
    "date": "2026-12-26",
    "title": "One Love: Saturday service 5:30 pm",
-   "note": "High Surf Warning on north shores; gusty ENE trades 15–25 mph through the weekend"
+   "note": "High Surf Warning on north shores; breezy trades; pre-dawn high tide 6:01 am (+2.5 ft) may wet normally dry beach areas"
   },
   {
    "date": "2026-12-26",
@@ -411,16 +357,34 @@
    "note": "Idris Elba documentary with King Charles III"
   },
   {
+   "date": "2026-12-27",
+   "title": "Christmas weekend box office estimates",
+   "cat": "industry",
+   "note": "Projections chase the $296.7M Christmas weekend record from 2015; Jumanji: Open World projected $45M-$50M, Werwulf $18M-$20M"
+  },
+  {
    "cat": "church",
    "date": "2026-12-27",
    "title": "One Love: Sunday 8:00 & 10:30 am · 1st Sunday after Christmas",
-   "note": "Big surf and gusty trades continue; possibly larger swells next week"
+   "note": "Cold front brings more showers; dangerous north and west surf continues"
+  },
+  {
+   "date": "2026-12-28",
+   "title": "Signal (Netflix)",
+   "cat": "release",
+   "note": "Crime mystery; genre comp for Found"
   },
   {
    "date": "2026-12-29",
    "title": "Spider-Man: Brand New Day on Netflix",
    "cat": "release",
    "note": "Theater-to-streaming path like Found's"
+  },
+  {
+   "date": "2026-12-30",
+   "title": "CFP: Fiesta Bowl, Miami vs. Utah",
+   "cat": "industry",
+   "note": "7:30 pm ET / 2:30 pm HST on TNT, truTV, TBS, HBO Max"
   },
   {
    "cat": "holiday",
@@ -431,7 +395,14 @@
   {
    "cat": "holiday",
    "date": "2027-01-01",
-   "title": "New Year's Day"
+   "title": "New Year's Day",
+   "note": "CFP quarterfinals: Cotton Bowl (Iowa vs. Notre Dame) 7 am HST, Peach Bowl (BYU vs. Georgia) 11 am HST, Rose Bowl (Texas vs. Wake Forest) 3 pm HST"
+  },
+  {
+   "date": "2027-01-01",
+   "title": "The Twin (Netflix)",
+   "cat": "release",
+   "note": "New crime series"
   },
   {
    "cat": "church",
@@ -449,6 +420,12 @@
    "title": "Critics Choice Awards (E! and USA)",
    "cat": "industry",
    "note": "7–10 pm ET (2–5 pm HST); The Odyssey leads with a record 19 nominations, Dune: Part Three 11"
+  },
+  {
+   "date": "2027-01-03",
+   "title": "Harry Potter episode 3 (HBO Max)",
+   "cat": "release",
+   "note": "Weekly through Feb 7; episodes 4 and 5 (Jan 10, Jan 17) bracket Found's premiere week; 83% on RT"
   },
   {
    "cat": "church",
@@ -568,6 +545,22 @@
    "title": "Lunar New Year",
    "cat": "holiday",
    "note": "Year of the Goat; Chinatown celebrations"
+  },
+  {
+   "date": "2027-02-06",
+   "title": "One Love: Saturday service 5:30 pm",
+   "cat": "church"
+  },
+  {
+   "date": "2027-02-07",
+   "title": "Harry Potter season finale (HBO Max)",
+   "cat": "release",
+   "note": "Episode 8"
+  },
+  {
+   "date": "2027-02-07",
+   "title": "One Love: Sunday 8:00 & 10:30 am · Transfiguration Sunday",
+   "cat": "church"
   },
   {
    "date": "2027-02-10",
