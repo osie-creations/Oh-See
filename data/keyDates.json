@@ -1,41 +1,6 @@
 {
  "items": [
   {
-   "date": "2026-12-12",
-   "title": "Ballet Hawaii's Nutcracker (Blaisdell)",
-   "cat": "holiday",
-   "note": "Sat 4 pm, Sun 2 pm; Honolulu-set, with hula"
-  },
-  {
-   "date": "2026-12-12",
-   "title": "Downtown Family Christmas Parade + Kalakaua Merrie Mile",
-   "cat": "holiday",
-   "note": "Parade 10 am downtown (hosted by New Life Church Honolulu); Merrie Mile 7 am in Waikiki; also 'Aiea 9 am, 'Ewa Beach 10 am, Nanakuli 4 pm"
-  },
-  {
-   "cat": "holiday",
-   "date": "2026-12-12",
-   "title": "Mele Kalikimaka Marketplace (Blaisdell)",
-   "note": "Dec 12–13, ticketed"
-  },
-  {
-   "cat": "church",
-   "date": "2026-12-12",
-   "title": "One Love: Saturday service 5:30 pm"
-  },
-  {
-   "date": "2026-12-12",
-   "title": "Waimanalo Christmas Parade",
-   "cat": "church",
-   "note": "9 am, Humunuiki St to Waimanalo Beach Park; Windward campus outreach chance"
-  },
-  {
-   "date": "2026-12-12",
-   "title": "the eternal sunshine tour (Peacock)",
-   "cat": "release",
-   "note": "Ariana Grande concert special, a day after its making-of doc"
-  },
-  {
    "cat": "church",
    "date": "2026-12-13",
    "note": "42,500+ signed up; rolling closures 12:30 am-5 pm, Ala Moana to Hawaii Kai to Waikiki; eastbound H-1 exits at Waialae/22nd 3:30-8:30 am; post driving/parking guidance for services by Saturday evening",
@@ -360,13 +325,13 @@
    "date": "2026-12-27",
    "title": "Christmas weekend box office estimates",
    "cat": "industry",
-   "note": "Projections chase the $296.7M Christmas weekend record from 2015; Jumanji: Open World projected $45M-$50M, Werwulf $18M-$20M"
+   "note": "Saturday estimates put the weekend near $300M, around the 2015 record; Jumanji: Open World set a Christmas Day opening record ($25.8M) and tracks ~$56M; Doomsday ~$120M second weekend, ~$640M domestic after ten days"
   },
   {
    "cat": "church",
    "date": "2026-12-27",
    "title": "One Love: Sunday 8:00 & 10:30 am · 1st Sunday after Christmas",
-   "note": "Cold front brings more showers; dangerous north and west surf continues"
+   "note": "Gusty ENE trades peak today; High Surf Warning on most north shores"
   },
   {
    "date": "2026-12-28",
@@ -387,6 +352,12 @@
    "note": "7:30 pm ET / 2:30 pm HST on TNT, truTV, TBS, HBO Max"
   },
   {
+   "date": "2026-12-31",
+   "title": "Honolulu City Lights + 'Twas the Light Before Christmas on Ice end",
+   "cat": "holiday",
+   "note": "Per Aloha State Daily; Kapolei City Lights runs through Jan 3"
+  },
+  {
    "cat": "holiday",
    "date": "2026-12-31",
    "title": "New Year's Eve",
@@ -402,18 +373,12 @@
    "date": "2027-01-01",
    "title": "The Twin (Netflix)",
    "cat": "release",
-   "note": "New crime series"
+   "note": "Jamie Dornan twin mystery, six episodes; genre comp for Found"
   },
   {
    "cat": "church",
    "date": "2027-01-02",
    "title": "One Love: Saturday service 5:30 pm"
-  },
-  {
-   "date": "2027-01-03",
-   "title": "'Twas the Light Before Christmas on Ice ends",
-   "cat": "holiday",
-   "note": "Light display + ice rink, Hawaii Convention Center"
   },
   {
    "date": "2027-01-03",
@@ -426,6 +391,12 @@
    "title": "Harry Potter episode 3 (HBO Max)",
    "cat": "release",
    "note": "Weekly through Feb 7; episodes 4 and 5 (Jan 10, Jan 17) bracket Found's premiere week; 83% on RT"
+  },
+  {
+   "date": "2027-01-03",
+   "title": "Kapolei City Lights ends",
+   "cat": "holiday",
+   "note": "Kapolei Hale, free; open until 10 pm Fri-Sun"
   },
   {
    "cat": "church",
@@ -478,6 +449,12 @@
    "note": "Runs through Jan 15 at 5 pm PT, ending on Found's premiere day"
   },
   {
+   "date": "2027-01-14",
+   "title": "3 Body Problem S2 (Netflix)",
+   "cat": "release",
+   "note": "Six episodes, the day before Found's premiere"
+  },
+  {
    "date": "2027-01-15",
    "title": "Children of Blood and Bone + The Beekeeper 2 open",
    "cat": "release",
@@ -487,6 +464,12 @@
    "cat": "film",
    "date": "2027-01-15",
    "title": "Found: premiere"
+  },
+  {
+   "date": "2027-01-15",
+   "title": "The Take (Netflix)",
+   "cat": "release",
+   "note": "Denzel Washington, Robert Pattinson, Daisy Edgar-Jones heist thriller; same day as Found's premiere"
   },
   {
    "date": "2027-01-16",
@@ -529,6 +512,18 @@
    "cat": "film",
    "date": "2027-01-27",
    "title": "Found: online release (to confirm)"
+  },
+  {
+   "date": "2027-01-27",
+   "title": "Squid Game: The VIP Challenge (Netflix)",
+   "cat": "release",
+   "note": "Same day as Found's planned online release"
+  },
+  {
+   "date": "2027-01-29",
+   "title": "Just Picture It (Netflix)",
+   "cat": "release",
+   "note": "Millie Bobby Brown mystery-tinged film about photos from the future"
   },
   {
    "date": "2027-01-30",
