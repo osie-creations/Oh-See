@@ -16,3 +16,4 @@ Sign-in and saved data use the same Supabase project as Bloom Budget (tables sta
 - js/subs.js is My subscriptions in the Money room: it finds charges that repeat in Bloom Budget (same place, about the same amount and day, two or more months running), well-known subscription names, and Bloom Budget's own repeats. Choices are kept in the hub (subx), never in Bloom Budget.
 
 - `js/appt.js`: things that happen at a set time ("leave at 10", "breakfast around 11"). They're kept apart from to-dos, go on the calendar, and act as fixed blocks in the day plan. To-dos without a time still get fitted around them. The add form asks which kind it is, and "Type it out" (hub-ai `sort`) splits a typed paragraph into both kinds for you to check.
+- Books are sorted into groups (GROUPS in js/rooms.js). Books saved without a cover get one looked up from Open Library the next time the Books room is opened.
