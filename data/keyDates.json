@@ -2,36 +2,6 @@
  "items": [
   {
    "cat": "industry",
-   "date": "2026-12-14",
-   "title": "Avengers: Doomsday world premiere (Intuit Dome, LA)",
-   "note": "Disney+ livestream from 6 pm PT (4 pm HST); social reactions 10 pm PT / 1 am ET"
-  },
-  {
-   "date": "2026-12-14",
-   "title": "Hunt for Gollum first teaser",
-   "cat": "industry",
-   "note": "Andy Serkis directs; cast-led, nearly dialogue-free; theaters Dec 17, 2027"
-  },
-  {
-   "cat": "industry",
-   "date": "2026-12-14",
-   "note": "Check volunteer admins use main profiles",
-   "title": "Meta deletes extra Facebook profiles"
-  },
-  {
-   "cat": "release",
-   "date": "2026-12-14",
-   "note": "8 pm ET/PT on Fox; Hulu and The Chosen app Dec 15; Taye Diggs as Balthasar; One Love watch-night idea; early review calls it uneven",
-   "title": "The Chosen: The Three Kings (FOX)"
-  },
-  {
-   "date": "2026-12-14",
-   "title": "The Strangers: Chapter 3 (Prime Video)",
-   "cat": "release",
-   "note": "Horror-thriller streaming debut"
-  },
-  {
-   "cat": "industry",
    "date": "2026-12-15",
    "note": "Reviews landed at 50% on Rotten Tomatoes, the lowest Avengers film; critics say it leans on returning stars",
    "title": "Avengers: Doomsday reactions + reviews"
@@ -312,15 +282,15 @@
   },
   {
    "date": "2026-12-28",
-   "title": "Signal (Netflix)",
-   "cat": "release",
-   "note": "Crime mystery; genre comp for Found"
-  },
-  {
-   "date": "2026-12-28",
    "title": "High Surf Warning on north and west shores",
    "cat": "church",
    "note": "Moderate to breezy trades all week; occasional windward showers Thu-Fri"
+  },
+  {
+   "date": "2026-12-28",
+   "title": "Signal (Netflix)",
+   "cat": "release",
+   "note": "Crime mystery; genre comp for Found"
   },
   {
    "date": "2026-12-29",
@@ -344,7 +314,7 @@
    "cat": "holiday",
    "date": "2026-12-31",
    "title": "New Year's Eve",
-   "note": "Waikiki fireworks at midnight; free Noon Year's Eve keiki events at Hawai'i State Library (11 am–noon) and Mililani Town Center (noon Pineapple Drop); Wai Kai night market 8 pm–1 am with midnight fireworks; First Alert for strong trades near advisory levels, easing Jan 1"
+   "note": "Waikiki fireworks at midnight; free Noon Year's Eve keiki events at Hawai'i State Library (11 am–noon) and Mililani Town Center (noon Pineapple Drop); Wai Kai night market 8 pm–1 am; First Alert for trades near advisory levels, easing Jan 1; windward showers Thu–Fri"
   },
   {
    "cat": "holiday",
@@ -354,15 +324,21 @@
   },
   {
    "date": "2027-01-01",
-   "title": "The Twin (Netflix)",
+   "title": "Pendulum in theaters",
    "cat": "release",
-   "note": "Jamie Dornan twin mystery, six episodes; genre comp for Found"
+   "note": "Joseph Gordon-Levitt cult-retreat thriller (Vertical); the only new wide release on the first weekend of 2027"
   },
   {
    "date": "2027-01-01",
    "title": "Seven streams on Netflix",
    "cat": "release",
    "note": "Classic detective thriller lands alongside The Twin; mystery mood two weeks before Found's premiere"
+  },
+  {
+   "date": "2027-01-01",
+   "title": "The Twin (Netflix)",
+   "cat": "release",
+   "note": "Jamie Dornan twin mystery, six episodes; genre comp for Found"
   },
   {
    "cat": "church",
@@ -379,7 +355,7 @@
    "date": "2027-01-03",
    "title": "Harry Potter episode 3 (HBO Max)",
    "cat": "release",
-   "note": "Weekly through Feb 7; episodes 4 and 5 (Jan 10, Jan 17) bracket Found's premiere week; 83% on RT"
+   "note": "Moves to its Sunday 8 pm ET (3 pm HST) slot; premiere drew a record 46.8M global viewers in three days; episodes 4 and 5 (Jan 10, Jan 17) bracket Found's premiere week"
   },
   {
    "date": "2027-01-03",
@@ -402,6 +378,12 @@
    "cat": "holiday",
    "date": "2027-01-06",
    "title": "Epiphany"
+  },
+  {
+   "date": "2027-01-07",
+   "title": "Palm Springs International Film Festival (through Jan 18)",
+   "cat": "industry",
+   "note": "182 films; opening night Jan 8 with Place to Be; overlaps Found's premiere week"
   },
   {
    "date": "2027-01-08",
@@ -436,6 +418,12 @@
    "title": "Oscar nominations voting opens",
    "cat": "industry",
    "note": "Runs through Jan 15 at 5 pm PT, ending on Found's premiere day"
+  },
+  {
+   "date": "2027-01-11",
+   "title": "Sony Championship Hawai'i at Waialae (through Jan 16)",
+   "cat": "holiday",
+   "note": "PGA Tour Champions; rounds Jan 14-16; kids 15 and under and military families free"
   },
   {
    "date": "2027-01-14",
@@ -525,6 +513,12 @@
    "cat": "church"
   },
   {
+   "date": "2027-02-05",
+   "title": "Remain in theaters",
+   "cat": "release",
+   "note": "M. Night Shyamalan supernatural mystery with Jake Gyllenhaal; genre comp for Found"
+  },
+  {
    "date": "2027-02-06",
    "title": "Lunar New Year",
    "cat": "holiday",
@@ -563,6 +557,12 @@
    "title": "Super Bowl LXI + Valentine's Day",
    "cat": "industry",
    "note": "First Super Bowl on Valentine's Day, SoFi Stadium; Jay-Z headlines halftime; One Love Sunday services same morning"
+  },
+  {
+   "date": "2027-02-17",
+   "title": "Oswald on Disney+",
+   "cat": "release",
+   "note": "Jon Favreau three-episode event; first full trailer dropped Christmas Day"
   }
  ]
 }
