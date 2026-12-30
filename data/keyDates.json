@@ -1,18 +1,6 @@
 {
  "items": [
   {
-   "cat": "industry",
-   "date": "2026-12-15",
-   "note": "Reviews landed at 50% on Rotten Tomatoes, the lowest Avengers film; critics say it leans on returning stars",
-   "title": "Avengers: Doomsday reactions + reviews"
-  },
-  {
-   "date": "2026-12-15",
-   "title": "The Chosen: The Three Kings on Hulu",
-   "cat": "release",
-   "note": "After Monday's FOX broadcast; watch-and-discuss post for One Love"
-  },
-  {
    "date": "2026-12-16",
    "title": "A Deadly Affair: The Pamela Smart Story (Netflix)",
    "cat": "release",
@@ -282,6 +270,12 @@
   },
   {
    "date": "2026-12-28",
+   "title": "Doomsday posts $21.2M Monday after Christmas",
+   "cat": "industry",
+   "note": "$658.3M domestic and about $1.59B worldwide; Jumanji $64.1M four-day, Dune 3 $163.9M"
+  },
+  {
+   "date": "2026-12-28",
    "title": "High Surf Warning on north and west shores",
    "cat": "church",
    "note": "Moderate to breezy trades all week; occasional windward showers Thu-Fri"
@@ -303,6 +297,12 @@
    "title": "CFP: Fiesta Bowl, Miami vs. Utah",
    "cat": "industry",
    "note": "7:30 pm ET / 2:30 pm HST on TNT, truTV, TBS, HBO Max"
+  },
+  {
+   "date": "2026-12-31",
+   "title": "Dick Clark's New Year's Rockin' Eve (ABC + Disney+)",
+   "cat": "industry",
+   "note": "8 pm ET / 3 pm HST; first Disney+ simulcast; Seacrest and Rita Ora host, Lainey Wilson headlines"
   },
   {
    "date": "2026-12-31",
@@ -332,7 +332,7 @@
    "date": "2027-01-01",
    "title": "Seven streams on Netflix",
    "cat": "release",
-   "note": "Classic detective thriller lands alongside The Twin; mystery mood two weeks before Found's premiere"
+   "note": "With The Game and Knives Out, alongside The Twin; mystery binge two weeks before Found's premiere"
   },
   {
    "date": "2027-01-01",
@@ -406,6 +406,12 @@
    "title": "Making the Line at HoMA",
    "cat": "holiday",
    "note": "5 pm screening with live performance and director Q&A; same day as the Globes"
+  },
+  {
+   "date": "2027-01-10",
+   "title": "New Year's 'Ohana Festival (JCCH)",
+   "cat": "holiday",
+   "note": "10 am-3 pm, free, family and pet friendly; free shuttle parking from Washington Middle School; same day as Sunday services and the Globes"
   },
   {
    "cat": "church",
