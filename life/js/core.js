@@ -122,6 +122,9 @@ export async function ai(task, input) {
   return data;
 }
 
+/* small single-purpose helpers on the server */
+export async function lookup(name, body) { const { data, error } = await db.sb.functions.invoke(name, { body }); if (!error) return data; let m = ''; try { m = (await error.context.json()).error; } catch { } throw Object.assign(new Error(m || 'Couldn’t reach the helper. Check your signal and try again.'), { code: error.context?.status }); }
+
 /* ---------- private files (tickets, photos) ---------- */
 export async function upload(file) {
   if (db.mode !== 'live') { /* preview: small files stay on this device */
