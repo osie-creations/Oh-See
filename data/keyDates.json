@@ -1,44 +1,9 @@
 {
  "items": [
   {
-   "date": "2026-12-16",
-   "title": "A Deadly Affair: The Pamela Smart Story (Netflix)",
-   "cat": "release",
-   "note": "True-crime title in the pre-Christmas slate"
-  },
-  {
-   "date": "2026-12-16",
-   "title": "Avengers: Doomsday Canadian premiere (Toronto)",
-   "cat": "industry"
-  },
-  {
-   "date": "2026-12-16",
-   "title": "Avengers: Doomsday opens in UK, Europe and Asia",
-   "cat": "industry",
-   "note": "UK, France, Germany, Philippines and more open today; spoilers spread ahead of the US Friday release"
-  },
-  {
-   "date": "2026-12-16",
-   "title": "Hapa Holiday Extravaganza (Blaisdell)",
-   "cat": "holiday",
-   "note": "7:30 pm, Hawaii Symphony with Kimié Miner and Hawaii Youth Opera Chorus"
-  },
-  {
-   "date": "2026-12-17",
-   "title": "Avengers: Doomsday opening-day fan screenings (D23)",
-   "cat": "industry",
-   "note": "11 am at AMC Disney Springs and Century City; US previews Thursday"
-  },
-  {
-   "date": "2026-12-17",
-   "title": "Hide and See (Netflix)",
-   "cat": "release",
-   "note": "Turkish crime mystery; genre comp for Found"
-  },
-  {
    "cat": "release",
    "date": "2026-12-18",
-   "note": "Doomsday: record $180M Friday incl. $75M previews; projected $388.1M weekend, $533M worldwide through Friday; B CinemaScore. Dune 3: $40M Friday, projected $83.7M (series best), A- CinemaScore. One week before Found's trailer",
+   "note": "Doomsday: record $180M Friday incl. $75M previews; projected $388.1M weekend, $533M worldwide through Friday; B CinemaScore. Dune 3: $40M Friday, projected $83.7M (series best), A- CinemaScore. One week before Found's trailer. As of Dec 30: Doomsday $700.6M domestic, Dune 3 about $405M worldwide",
    "title": "Dunesday: Avengers: Doomsday + Dune: Part Three"
   },
   {
@@ -317,6 +282,12 @@
    "note": "Waikiki fireworks at midnight; free Noon Year's Eve keiki events at Hawai'i State Library (11 am–noon) and Mililani Town Center (noon Pineapple Drop); Wai Kai night market 8 pm–1 am; First Alert for trades near advisory levels, easing Jan 1; windward showers Thu–Fri"
   },
   {
+   "date": "2027-01-01",
+   "title": "First Friday Honolulu",
+   "cat": "holiday",
+   "note": "Chinatown and downtown, mostly 5-9 pm, free to walk around"
+  },
+  {
    "cat": "holiday",
    "date": "2027-01-01",
    "title": "New Year's Day",
@@ -326,7 +297,7 @@
    "date": "2027-01-01",
    "title": "Pendulum in theaters",
    "cat": "release",
-   "note": "Joseph Gordon-Levitt cult-retreat thriller (Vertical); the only new wide release on the first weekend of 2027"
+   "note": "Joseph Gordon-Levitt cult-retreat thriller (Vertical); opens at 6% on Rotten Tomatoes from 16 reviews; the only new wide release on the first weekend of 2027"
   },
   {
    "date": "2027-01-01",
@@ -347,9 +318,9 @@
   },
   {
    "date": "2027-01-03",
-   "title": "Critics Choice Awards (E! and USA)",
+   "title": "Critics Choice Awards (Peacock, USA, E!)",
    "cat": "industry",
-   "note": "7-10 pm ET (2-5 pm HST) on E! and USA; Janelle James hosts; The Odyssey leads with a record 19 nominations, Dune: Part Three 11"
+   "note": "7-10 pm ET (2-5 pm HST), simulcast on Peacock, USA and E!; Janelle James hosts; The Odyssey leads with a record 19 nominations, Dune: Part Three 11"
   },
   {
    "date": "2027-01-03",
@@ -369,6 +340,12 @@
    "title": "One Love: Sunday 8:00 & 10:30 am · Epiphany Sunday"
   },
   {
+   "date": "2027-01-04",
+   "title": "Da Hui Backdoor Shootout window opens (Pipeline)",
+   "cat": "holiday",
+   "note": "Runs Jan 4-16 on good-surf days; free viewing from Ehukai Beach Park"
+  },
+  {
    "date": "2027-01-05",
    "title": "Golden Eve special (CBS, Paramount+)",
    "cat": "industry",
@@ -380,6 +357,12 @@
    "title": "Epiphany"
   },
   {
+   "date": "2027-01-06",
+   "title": "TikTok 2026 Recap closes",
+   "cat": "industry",
+   "note": "Last day to post the auto-built year recap"
+  },
+  {
    "date": "2027-01-07",
    "title": "Palm Springs International Film Festival (through Jan 18)",
    "cat": "industry",
@@ -387,8 +370,20 @@
   },
   {
    "date": "2027-01-08",
+   "title": "Bishop Museum free night",
+   "cat": "holiday",
+   "note": "5-9 pm, free entry with night market and live music; Hokusai's Great Wave also opens at HoMA (through Apr 25)"
+  },
+  {
+   "date": "2027-01-08",
    "title": "Ink on Netflix; Artificial expands",
    "cat": "release"
+  },
+  {
+   "date": "2027-01-09",
+   "title": "Hawaii Pop Con (Blaisdell, Jan 9-10)",
+   "cat": "holiday",
+   "note": "Fan convention the weekend before Found's premiere; possible outreach spot"
   },
   {
    "cat": "church",
@@ -461,13 +456,20 @@
   },
   {
    "date": "2027-01-17",
+   "title": "'Onipa'a Peace March",
+   "cat": "holiday",
+   "note": "Mauna 'Ala to 'Iolani Palace, free; same day as Sunday services"
+  },
+  {
+   "date": "2027-01-17",
    "title": "One Love: Sunday 8:00 & 10:30 am · 2nd Sunday after Epiphany",
    "cat": "church"
   },
   {
    "date": "2027-01-18",
    "title": "Martin Luther King Jr. Day",
-   "cat": "holiday"
+   "cat": "holiday",
+   "note": "MLK Day parade through Waikiki"
   },
   {
    "date": "2027-01-21",
@@ -510,6 +512,12 @@
   },
   {
    "date": "2027-01-30",
+   "title": "Chinatown Festival & Lunar New Year Parade",
+   "cat": "holiday",
+   "note": "Lion dances Jan 29 6-9 pm; Chinatown Cultural Plaza celebration Jan 29-30"
+  },
+  {
+   "date": "2027-01-30",
    "title": "One Love: Saturday service 5:30 pm",
    "cat": "church"
   },
@@ -523,6 +531,12 @@
    "title": "Remain in theaters",
    "cat": "release",
    "note": "M. Night Shyamalan supernatural mystery with Jake Gyllenhaal; genre comp for Found"
+  },
+  {
+   "date": "2027-02-05",
+   "title": "The Comeback King in theaters",
+   "cat": "release",
+   "note": "Glen Powell, Judd Apatow (Universal); trailer was the second most-watched on YouTube Dec 31"
   },
   {
    "date": "2027-02-06",
