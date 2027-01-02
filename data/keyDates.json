@@ -1,18 +1,6 @@
 {
  "items": [
   {
-   "cat": "release",
-   "date": "2026-12-18",
-   "note": "Doomsday: record $180M Friday incl. $75M previews; projected $388.1M weekend, $533M worldwide through Friday; B CinemaScore. Dune 3: $40M Friday, projected $83.7M (series best), A- CinemaScore. One week before Found's trailer. As of Dec 30: Doomsday $700.6M domestic, Dune 3 about $405M worldwide",
-   "title": "Dunesday: Avengers: Doomsday + Dune: Part Three"
-  },
-  {
-   "date": "2026-12-18",
-   "title": "Washington Place Christmas Open House",
-   "cat": "holiday",
-   "note": "5 pm, 320 S. Beretania St, free"
-  },
-  {
    "date": "2026-12-19",
    "title": "Elf in Concert (Hawaii Symphony, Blaisdell)",
    "cat": "holiday",
@@ -265,6 +253,12 @@
   },
   {
    "date": "2026-12-31",
+   "title": "2026 domestic box office closes above $10.5B",
+   "cat": "industry",
+   "note": "Up about 20% year over year per TheWrap; The Odyssey about $1.8B worldwide, an R-rated record"
+  },
+  {
+   "date": "2026-12-31",
    "title": "Dick Clark's New Year's Rockin' Eve (ABC + Disney+)",
    "cat": "industry",
    "note": "8 pm ET / 3 pm HST; first Disney+ simulcast; Seacrest and Rita Ora host, Lainey Wilson headlines"
@@ -292,6 +286,12 @@
    "date": "2027-01-01",
    "title": "New Year's Day",
    "note": "CFP quarterfinals: Cotton Bowl (Iowa vs. Notre Dame) 7 am HST, Peach Bowl (BYU vs. Georgia) 11 am HST, Rose Bowl (Texas vs. Wake Forest) 3 pm HST"
+  },
+  {
+   "date": "2027-01-01",
+   "title": "New Year's Day box office",
+   "cat": "industry",
+   "note": "Estimates: Doomsday $13.1M ($713.8M domestic), Jumanji $7.8M ($91.0M in seven days), Dune 3 $5.9M ($187.0M in 14 days)"
   },
   {
    "date": "2027-01-01",
@@ -335,9 +335,16 @@
    "note": "Kapolei Hale, free; open until 10 pm Fri-Sun"
   },
   {
+   "date": "2027-01-03",
+   "title": "New Year's weekend estimates",
+   "cat": "industry",
+   "note": "Boxoffice Pro forecast: Doomsday $50-60M, Jumanji $25-30M, Dune 3 $20-25M; no new wide studio release"
+  },
+  {
    "cat": "church",
    "date": "2027-01-03",
-   "title": "One Love: Sunday 8:00 & 10:30 am · Epiphany Sunday"
+   "title": "One Love: Sunday 8:00 & 10:30 am · Epiphany Sunday",
+   "note": "Vision Sunday window (Jan 3 or Jan 10); Critics Choice airs 2 pm HST after services"
   },
   {
    "date": "2027-01-04",
@@ -346,10 +353,22 @@
    "note": "Runs Jan 4-16 on good-surf days; free viewing from Ehukai Beach Park"
   },
   {
+   "date": "2027-01-04",
+   "title": "Sanctuary Ocean Count registration opens",
+   "cat": "church",
+   "note": "Sign up Jan 4 to noon Jan 18 at oceancount.org; free whale count Jan 30, 8 am-12:15 pm at shore sites; possible One Love group outing"
+  },
+  {
    "date": "2027-01-05",
    "title": "Golden Eve special (CBS, Paramount+)",
    "cat": "industry",
    "note": "8 pm ET/PT; honors Sylvester Stallone and Melissa McCarthy; presenters include Al Pacino, Samuel L. Jackson and Carol Burnett"
+  },
+  {
+   "date": "2027-01-06",
+   "title": "Actor Awards nominations",
+   "cat": "industry",
+   "note": "Four days before the Golden Globes"
   },
   {
    "cat": "holiday",
@@ -367,6 +386,12 @@
    "title": "Palm Springs International Film Festival (through Jan 18)",
    "cat": "industry",
    "note": "182 films; opening night Jan 8 with Place to Be; overlaps Found's premiere week"
+  },
+  {
+   "date": "2027-01-07",
+   "title": "The Pitt Season 3 (HBO Max)",
+   "cat": "release",
+   "note": "9 pm ET, 15 weekly episodes through Apr 15; the week before Found's premiere"
   },
   {
    "date": "2027-01-08",
@@ -411,7 +436,7 @@
   {
    "cat": "church",
    "date": "2027-01-10",
-   "note": "Golden Globes ceremony tonight (CBS)",
+   "note": "Golden Globes ceremony tonight (CBS); alternate Vision Sunday date",
    "title": "One Love: Sunday 8:00 & 10:30 am · Baptism of the Lord"
   },
   {
@@ -445,6 +470,18 @@
   },
   {
    "date": "2027-01-15",
+   "title": "Polynesian Bowl",
+   "cat": "holiday",
+   "note": "5 pm HST; 'Onipa'a Schools March Day also Jan 15"
+  },
+  {
+   "date": "2027-01-15",
+   "title": "River in theaters",
+   "cat": "release",
+   "note": "Universal/Blumhouse slasher with Jane Levy and Jessica Rothe; 94% on Rotten Tomatoes after TIFF; same day as Found's premiere"
+  },
+  {
+   "date": "2027-01-15",
    "title": "The Take (Netflix)",
    "cat": "release",
    "note": "Denzel Washington, Robert Pattinson, Daisy Edgar-Jones heist thriller; same day as Found's premiere"
@@ -469,7 +506,7 @@
    "date": "2027-01-18",
    "title": "Martin Luther King Jr. Day",
    "cat": "holiday",
-   "note": "MLK Day parade through Waikiki"
+   "note": "MLK Day parade starts at Ala Moana Regional Park (2026 start was 8:30 am; 2027 times due early January)"
   },
   {
    "date": "2027-01-21",
@@ -514,12 +551,24 @@
    "date": "2027-01-30",
    "title": "Chinatown Festival & Lunar New Year Parade",
    "cat": "holiday",
-   "note": "Lion dances Jan 29 6-9 pm; Chinatown Cultural Plaza celebration Jan 29-30"
+   "note": "Festival 9 am-10 pm at 'A'ala Park and N. Beretania; parade 4:30 pm from the State Capitol down Hotel St; Chinese Chamber celebration at Chinatown Cultural Plaza Jan 29 5 pm-Jan 30 10 pm"
   },
   {
    "date": "2027-01-30",
    "title": "One Love: Saturday service 5:30 pm",
    "cat": "church"
+  },
+  {
+   "date": "2027-01-30",
+   "title": "Sanctuary Ocean Count",
+   "cat": "church",
+   "note": "8 am-12:15 pm at shore sites around O'ahu; free; registration closes noon Jan 18"
+  },
+  {
+   "date": "2027-01-30",
+   "title": "YMCA Camp Erdman Community Day (Waialua)",
+   "cat": "holiday",
+   "note": "10 am-3 pm, free but everyone needs an advance ticket; Hawaiian games, crafts, hikes, food vendors"
   },
   {
    "date": "2027-01-31",
